@@ -16,17 +16,24 @@ namespace GravityBox.Tests
     public sealed partial class COgheSlimeTrialTests
     {
         /// <summary>The trial's rooms in picker order (the definitions' scene sequence).</summary>
-        public static readonly string[] Rooms={"S1","S2","S3","S4"};
+        public static readonly string[] Rooms={"S1","S2","S3","S4","S5","S6","S7","S8"};
 
         // ---- the follow camera (presentation only) ------------------------------------------------------------------------
         private void FrameNow(float dt)=>game.CameraRig.Frame(width,height,dt,false,new Rect(0,0,width,height));
         /// <summary>Box-local lane point under a screen point (through the camera as it is now).</summary>
         private Vector3 LaneAt(Vector2 screen){Assert.IsTrue(slime.ToLane(screen,out var w));return Local(w);}
+        /// <summary>The play frame never looks past the room's walls; on an axis where the room is smaller than the frame
+        /// (S5 is 60 cm tall, the window 80 cm) the frame is centred on the room instead.</summary>
         private void AssertFrameInsideRoom(string when)
         {
             var f=COgheSlimeControl.Layout(new Rect(0,0,width,height)).Frame;const float pad=.05f;
-            foreach(var corner in new[]{f.min,f.max,new Vector2(f.xMin,f.yMax),new Vector2(f.xMax,f.yMin)})
-            {var q=LaneAt(corner);Assert.IsTrue(q.x>=slime.RoomMin.x-pad&&q.x<=slime.RoomMax.x+pad&&q.y>=slime.RoomMin.y-pad&&q.y<=slime.RoomMax.y+pad,$"{when}: frame corner shows {q:F3}, outside the room");}
+            Vector3 a=LaneAt(f.min),b=LaneAt(f.max);Vector2 lo=Vector2.Min(a,b),hi=Vector2.Max(a,b);
+            for(int axis=0;axis<2;axis++)
+            {
+                float r0=slime.RoomMin[axis],r1=slime.RoomMax[axis];
+                if(hi[axis]-lo[axis]>r1-r0+2*pad)Assert.AreEqual((r0+r1)*.5f,(lo[axis]+hi[axis])*.5f,.02f,$"{when}: room smaller than the frame on axis {axis}: centred ({lo:F3}…{hi:F3})");
+                else Assert.IsTrue(lo[axis]>=r0-pad&&hi[axis]<=r1+pad,$"{when}: the frame shows {lo:F3}…{hi:F3}, outside the room on axis {axis}");
+            }
         }
         [UnityTest,Timeout(900000)] public IEnumerator SlimeFollowCamera()
         {
@@ -102,6 +109,81 @@ namespace GravityBox.Tests
             File.WriteAllText($"{Out}/s4-miss.txt",log.ToString());
         }
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS4(){yield return Wander("S4",44,40);}
+
+        // ---- S5 · Hành lang khe (search-coghe.slime.s5.txt) ----------------------------------------------------------------
+        /// <summary>Slit 1 (a soft low throw), the 24 cm tunnel (a firm flat throw), up onto the step, slit 3 straight into the exit.</summary>
+        public static readonly Vector2[] S5Squeeze={new Vector2(10,.4f),new Vector2(0,.7f),new Vector2(60,.8f),new Vector2(0,.7f)};
+        /// <summary>The solve, plus the squeeze itself: the body is visibly flatter inside each slit than at rest.</summary>
+        private IEnumerator SolveS5(int fps,bool retry)
+        {
+            float flat=9;perTick=()=>{var c=Body;bool inSlit=c.x>-.56f&&c.x<-.50f||c.x>-.11f&&c.x<.15f||c.x>.59f&&c.x<.65f;if(inSlit&&!game.Owner.Completed)flat=Mathf.Min(flat,BodyHeight());};
+            try{if(retry)yield return SolveAfterRetry("S5","squeeze",S5Squeeze,fps);else yield return SolveAt("S5","squeeze",S5Squeeze,fps);}finally{perTick=null;}
+            File.AppendAllText($"{Out}/s5-squeeze.txt",$"{DateTime.UtcNow:HH:mm} {fps}fps retry={retry}: lowest body height inside a slit {flat*100:F1} cm\n");
+            Assert.Less(flat,.045f,$"the body squeezed (lowest height in a slit {flat*100:F1} cm; 6.8 cm at rest)");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS5Squeeze60(){yield return SolveS5(60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS5Squeeze30(){yield return SolveS5(30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS5SqueezeAfterRetry60(){yield return SolveS5(60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS5SqueezeAfterRetry30(){yield return SolveS5(30,true);}
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS5(){yield return Wander("S5",55,40);}
+
+        // ---- S5–S8 searches (Explicit) ----------------------------------------------------------------------------------
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS5()
+        {
+            yield return Load("S5");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>();
+            // every power through slit 1 (the "does power matter?" table), then the chain
+            yield return Chain("S5",a,report,"0 spawn -> through slit 1",Range(-5,15,5).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>-.46f);
+            yield return Chain("S5",a,report,"1 -> through the low tunnel",Range(-5,15,5).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.19f);
+            yield return Chain("S5",a,report,"2 -> onto the step",Range(20,70,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.43f&&o.Body.y>-.17f&&o.Body.x<.58f);
+            yield return Chain("S5",a,report,"3 -> through slit 3",Range(-5,15,5).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.69f);
+            if(!report.ToString().Contains("won=True")||a.Count<5)yield return Chain("S5",a,report,"4 -> exit",Range(-10,30,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
+            report.AppendLine($"CHAIN: {string.Join(", ",a)}");File.WriteAllText($"{Out}/search-coghe.slime.s5.txt",report.ToString());
+        }
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS6()
+        {
+            yield return Load("S6");ticksPerFrame=16;var report=new StringBuilder();
+            var wins=new List<Outcome>();yield return Stage("one throw from the ledge (any)",new Shot[0],Range(-80,85,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won,wins,report);
+            var byBounce=wins.GroupBy(o=>Mathf.Min(o.Bounces,3)).OrderBy(g=>g.Key);
+            foreach(var g in byBounce)report.AppendLine($"  wins with {g.Key}{(g.Key==3?"+":"")} bounces: {g.Count()} [{string.Join(" ",g.Select(o=>o.Shot))}]");
+            report.AppendLine($"  best single bank: {wins.FirstOrDefault(o=>o.Bounces==1)}");report.AppendLine($"  best double bank: {wins.FirstOrDefault(o=>o.Bounces>=2)}");report.AppendLine($"  best direct (0 bounces): {wins.FirstOrDefault(o=>o.Bounces==0)}");
+            // the correction: a throw that lands on the floor, then a flat shot into the pocket
+            var floor=new List<Outcome>();yield return Stage("to the floor",new Shot[0],Range(-60,0,10).ToArray(),Range(.1f,.6f,.1f).ToArray(),o=>!o.Lost&&!o.Won&&o.Body.y<-.2f&&o.Body.x>-.34f&&o.Body.x<0,floor,report);
+            if(floor.Count>0){var roll=new List<Outcome>();yield return Stage("floor -> pocket",new[]{floor[0].Shot},Range(170,200,5).ToArray(),Range(.1f,.8f,.1f).ToArray(),o=>o.Won,roll,report);}
+            File.WriteAllText($"{Out}/search-coghe.slime.s6.txt",report.ToString());
+        }
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS7()
+        {
+            yield return Load("S7");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>();
+            yield return Chain("S7",a,report,"0 floor -> shaft A -> ledge 1",Range(95,160,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.40f&&o.Body.y<.50f&&o.Body.x>-.03f);
+            yield return Chain("S7",a,report,"1 ram crate 1 (shaft B on)",Range(-10,15,5).ToArray(),Range(.1f,.7f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0)&&o.Body.y>.40f);
+            yield return Chain("S7",a,report,"2 shaft B -> ledge 2",Range(75,110,5).ToArray(),Range(.1f,.8f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>1.0f&&o.Body.y<1.12f&&o.Body.x<-.02f);
+            yield return Chain("S7",a,report,"3 ram crate 2 (shaft C on)",Range(165,190,5).ToArray(),Range(.1f,.7f,.1f).ToArray(),o=>!o.Lost&&o.Pad(1)&&o.Body.y>1.0f);
+            yield return Chain("S7",a,report,"4 shaft C -> ledge 3",Range(75,110,5).ToArray(),Range(.1f,.8f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.y>1.6f&&o.Body.x>.0f);
+            if(a.Count==5)yield return Chain("S7",a,report,"5 -> exit",Range(-10,40,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
+            report.AppendLine($"CHAIN: {string.Join(", ",a)}");
+            // without wind: the best launches from ledge 1 and ledge 2 do not reach the next ledge
+            var noWind=new List<Outcome>();yield return Stage("ledge 1 straight up, shaft B off",new[]{a[0]},Range(60,120,10).ToArray(),F(.8f,1f),o=>o.Body.y>.9f,noWind,report);
+            File.WriteAllText($"{Out}/search-coghe.slime.s7.txt",report.ToString());
+        }
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS8()
+        {
+            yield return Load("S8");ticksPerFrame=16;var report=new StringBuilder();
+            var low=new List<Shot>();
+            yield return Chain("S8",low,report,"LOW 0 ram the crate",Range(-10,20,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0));
+            yield return Chain("S8",low,report,"LOW 1 through the slit",Range(-5,15,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.43f);
+            if(low.Count==2)yield return Chain("S8",low,report,"LOW 2 -> exit",Range(-10,30,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
+            report.AppendLine($"LOW: {string.Join(", ",low)}");
+            var up=new List<Shot>();
+            yield return Chain("S8",up,report,"UP 0 floor -> L1",Range(95,150,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.08f&&o.Body.y<.32f);
+            yield return Chain("S8",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.42f&&o.Body.y<.66f&&o.Bounces>=1);
+            yield return Chain("S8",up,report,"UP 2 L2 -> gallery",Range(20,80,10).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>-.44f);
+            yield return Chain("S8",up,report,"UP 3 gallery -> over the chamber wall",Range(10,80,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.42f);
+            if(up.Count==4)yield return Chain("S8",up,report,"UP 4 -> exit",Range(-10,40,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
+            report.AppendLine($"UP: {string.Join(", ",up)}");
+            // shortcuts: L1 straight up the wall (no bank) and L1 straight onto the gallery
+            var run=new List<Outcome>();if(up.Count>0)yield return Stage("SHORTCUT? L1 up the wall / onto the gallery",new[]{up[0]},Range(60,100,4).ToArray(),Range(.6f,1f,.1f).ToArray(),o=>!o.Lost&&(o.Body.x<-.74f&&o.Body.y>.42f&&o.Bounces==0||o.Body.y>.84f),run,report);
+            File.WriteAllText($"{Out}/search-coghe.slime.s8.txt",report.ToString());
+        }
 
         // ---- S4 · Giếng kính: search (Explicit) ----------------------------------------------------------------------------
         private static Func<Outcome,bool> OnWall(bool right,float y0,float y1)=>o=>!o.Lost&&!o.Won&&(right?o.Body.x>.17f:o.Body.x<-.17f)&&o.Body.y>y0-.05f&&o.Body.y<y1+.05f;

@@ -249,11 +249,7 @@ namespace GravityBox.Tests
             else
             {
                 // S4–S8: the frame shows a window of the room (S1–S3 size) and never looks past the room's walls
-                foreach(var corner in new[]{l.Frame.min,l.Frame.max,new Vector2(l.Frame.xMin,l.Frame.yMax),new Vector2(l.Frame.xMax,l.Frame.yMin)})
-                {
-                    Assert.IsTrue(slime.ToLane(corner,out var lane),"frame corner on the lane");var q=Local(lane);const float pad=.05f;
-                    Assert.IsTrue(q.x>=min.x-pad&&q.x<=max.x+pad&&q.y>=min.y-pad&&q.y<=max.y+pad,$"frame corner {corner} shows {q:F3}, outside the room: "+info);
-                }
+                AssertFrameInsideRoom("layout "+info);
                 foreach(var ui in new[]{l.Retry,l.Pause,l.Title,l.Goal})Assert.IsFalse(ui.Contains(body),"UI does not cover the slime: "+info);
                 Assert.Greater(Mathf.Min(r.xMax,w)-Mathf.Max(r.xMin,0),w*.75f,"the room uses the screen width (as S1–S3): "+info);
                 // the same slime size on screen as in S1 (the follow window is the S1–S3 room)

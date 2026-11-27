@@ -54,7 +54,7 @@ namespace GravityBox.Tests
             void Loaded(Scene s,LoadSceneMode m){game=Object.FindFirstObjectByType<VenomCampaign>();game.AutoAdvance=false;game.Owner.enabled=false;game.Owner.Rotation.enabled=false;}
             SceneManager.sceneLoaded+=Loaded;
             try{yield return SceneManager.LoadSceneAsync("COgheSlime"+key);}finally{SceneManager.sceneLoaded-=Loaded;}
-            Layout(w,h);slime=game.Slime;Assert.IsNotNull(slime,"Slime Trial levels carry COgheSlimeControl");
+            Layout(w,h);slime=game.Slime;Assert.IsNotNull(slime,"Slime Trial levels carry COgheSlimeControl");maxY=float.MinValue;
             COgheSlimeControl.HintDone=false;
             Assert.IsNull(game.Personality,"No personality in the trial");Assert.IsNull(game.Intelligence,"No Intelligence in the trial");Assert.IsNull(game.ProductUI,"No product UI in the trial");
             yield return Ticks(.6f);
@@ -65,7 +65,9 @@ namespace GravityBox.Tests
             if(target!=null){game.Owner.View.targetTexture=null;target.Release();Object.Destroy(target);}
             target=new RenderTexture(w,h,24);game.Owner.View.targetTexture=target;game.CameraRig.Frame(w,h,0,true,new Rect(0,0,w,h));
         }
-        private void Tick(){game.Owner.Step(Dt);game.Owner.Rotation.Step(Dt);if(!game.Owner.Paused)Physics.Simulate(Dt);perTick?.Invoke();}
+        private void Tick(){game.Owner.Step(Dt);game.Owner.Rotation.Step(Dt);if(!game.Owner.Paused)Physics.Simulate(Dt);if(!game.Owner.Completed)maxY=Mathf.Max(maxY,Body.y);perTick?.Invoke();}
+        /// <summary>Highest body centre (box-local y) since the last <see cref="Load"/> or search replay.</summary>
+        private float maxY=float.MinValue;
         private IEnumerator Ticks(float seconds,Func<bool> stop=null)
         {
             int n=Mathf.RoundToInt(seconds/Dt);

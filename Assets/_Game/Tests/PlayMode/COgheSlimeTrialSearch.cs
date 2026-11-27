@@ -24,7 +24,10 @@ namespace GravityBox.Tests
         private sealed class Outcome
         {
             public Shot Shot;public bool Taken,Won,Lost;public string Failure;public Vector3 Body;public float Crate=-1;public bool FanOn;public float Carried;public int Robust;
-            public override string ToString()=>$"{Shot} taken={Taken} won={Won} lost={Lost}{(Lost?" ("+Failure+")":"")} body={Body:F3} crate={Crate:F3} fan={(FanOn?"on":"off")} carried={Carried:F2} robust={Robust}";
+            /// <summary>S5–S8: bounces on green bands, pads loaded (1/0 in hierarchy order), highest body centre since the reset.</summary>
+            public int Bounces;public string Pads="";public float MaxY;
+            public bool Pad(int i)=>i<Pads.Length&&Pads[i]=='1';
+            public override string ToString()=>$"{Shot} taken={Taken} won={Won} lost={Lost}{(Lost?" ("+Failure+")":"")} body={Body:F3} crate={Crate:F3} fan={(FanOn?"on":"off")} carried={Carried:F2} bounces={Bounces} pads={Pads} maxY={MaxY:F2} robust={Robust}";
         }
         /// <summary>One launch without assertions (search, recovery): settles, pulls, flies until still or the level ends.</summary>
         private IEnumerator Shoot(Shot s,Outcome o=null,float flight=4)
@@ -41,10 +44,11 @@ namespace GravityBox.Tests
             o.Won=game.Owner.Completed;o.Lost=game.Owner.Lost;o.Failure=game.Failure;o.Body=Body;
             var r=game.Owner.Apparatus.GetComponentInChildren<COgheRailSlider>();if(r!=null)o.Crate=r.Position;
             var f=game.Owner.Apparatus.GetComponentInChildren<COgheSlimeFan>();if(f!=null){o.FanOn=f.Running;o.Carried=f.Carried;}
+            o.Bounces=slime.Bounces;o.MaxY=maxY;o.Pads=string.Concat(game.Owner.Apparatus.GetComponentsInChildren<COgheSlimePad>().Select(p=>p.Loaded?"1":"0"));
         }
         private IEnumerator Replay(IList<Shot> prefix,Shot? candidate,Outcome o)
         {
-            game.ResetLevel();yield return Ticks(.6f);
+            game.ResetLevel();yield return Ticks(.6f);maxY=float.MinValue;
             foreach(var s in prefix){var p=new Outcome();yield return Shoot(s,p);if(!p.Taken||game.Owner.Lost||game.Owner.Completed)break;}
             if(candidate.HasValue&&!game.Owner.Lost&&!game.Owner.Completed){o.Shot=candidate.Value;yield return Shoot(candidate.Value,o);}
             Observe(o);
