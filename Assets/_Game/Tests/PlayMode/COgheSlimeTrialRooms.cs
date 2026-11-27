@@ -127,6 +127,88 @@ namespace GravityBox.Tests
         [UnityTest,Timeout(900000)] public IEnumerator SlimeS5SqueezeAfterRetry30(){yield return SolveS5(30,true);}
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS5(){yield return Wander("S5",55,40);}
 
+        // ---- S6 · Phòng nảy (search-coghe.slime.s6.txt) -----------------------------------------------------------------
+        /// <summary>One throw from the ledge: off the green post and back into the pocket under the ledge.</summary>
+        public static readonly Vector2[] S6SingleBank={new Vector2(20,.3f)};
+        /// <summary>One throw, two green bands (the left wall band or the ceiling, then the post).</summary>
+        public static readonly Vector2[] S6DoubleBank={new Vector2(137,.85f)};
+        private IEnumerator SolveS6(Vector2[] shots,int bounces,int fps,bool retry)
+        {
+            if(retry)yield return SolveAfterRetry("S6",$"bank x{bounces}",shots,fps);else yield return SolveAt("S6",$"bank x{bounces}",shots,fps);
+            Assert.GreaterOrEqual(slime.Bounces,bounces,$"the win used {bounces} bounce(s): {State()}");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6SingleBank60(){yield return SolveS6(S6SingleBank,1,60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6SingleBank30(){yield return SolveS6(S6SingleBank,1,30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6SingleBankAfterRetry60(){yield return SolveS6(S6SingleBank,1,60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6SingleBankAfterRetry30(){yield return SolveS6(S6SingleBank,1,30,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6DoubleBank60(){yield return SolveS6(S6DoubleBank,2,60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6DoubleBank30(){yield return SolveS6(S6DoubleBank,2,30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6DoubleBankAfterRetry60(){yield return SolveS6(S6DoubleBank,2,60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS6DoubleBankAfterRetry30(){yield return SolveS6(S6DoubleBank,2,30,true);}
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS6(){yield return Wander("S6",66,40);}
+
+        // ---- S7 · Tháp quạt (search-coghe.slime.s7.txt) ------------------------------------------------------------------
+        /// <summary>Into shaft A, ram crate 1 (shaft B on), up shaft B, ram crate 2 (shaft C on), up shaft C, exit.</summary>
+        public static readonly Vector2[] S7Chain={new Vector2(140,.9f),new Vector2(0,.6f),new Vector2(80,.4f),new Vector2(185,.2f),new Vector2(95,.3f)};
+        private IEnumerator SolveS7(int fps,bool retry)
+        {
+            if(retry)yield return SolveAfterRetry("S7","three shafts",S7Chain,fps);else yield return SolveAt("S7","three shafts",S7Chain,fps);
+            var fans=game.Owner.Apparatus.GetComponentsInChildren<COgheSlimeFan>();Assert.AreEqual(3,fans.Length);
+            foreach(var f in fans)Assert.IsTrue(f.Running,$"{f.name} runs at the end (both crates on their pads)");
+            Assert.Greater(fans.Sum(f=>f.Carried),1.5f,"the wind carried the body up the tower");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS7Chain60(){yield return SolveS7(60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS7Chain30(){yield return SolveS7(30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS7ChainAfterRetry60(){yield return SolveS7(60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS7ChainAfterRetry30(){yield return SolveS7(30,true);}
+        /// <summary>No climbing without wind: from ledge 1 with shaft B off, the strongest launches never reach ledge 2's
+        /// height; shaft B and C are off until their crates are rammed; THỬ LẠI switches them off again.</summary>
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS7NeedsTheWind()
+        {
+            yield return Load("S7");var fans=game.Owner.Apparatus.GetComponentsInChildren<COgheSlimeFan>();var log=new StringBuilder();
+            Assert.IsTrue(fans[0].Running&&!fans[1].Running&&!fans[2].Running,"only shaft A runs at the start");
+            foreach(var v in new[]{new Vector2(90,1f),new Vector2(80,1f),new Vector2(100,1f),new Vector2(110,1f)})
+            {
+                game.ResetLevel();yield return Ticks(.6f);maxY=float.MinValue;yield return Shoot(new Shot(S7Chain[0].x,S7Chain[0].y));
+                Assert.Greater(Body.y,.40f,"on ledge 1: "+State());float before=maxY;maxY=float.MinValue;
+                yield return Shoot(new Shot(v.x,v.y));log.AppendLine($"ledge 1, shaft B off, {v}: highest {maxY:F3} -> {State()}");
+                Assert.IsFalse(fans[1].Running,"shaft B still off");Assert.Less(maxY,1.0f+.045f,"no launch reaches ledge 2 without wind");
+            }
+            yield return Shoot(new Shot(S7Chain[1].x,S7Chain[1].y));Assert.IsTrue(fans[1].Running||game.Owner.Lost,"the ram starts shaft B");
+            game.ResetLevel();yield return Ticks(.6f);Assert.IsFalse(fans[1].Running||fans[2].Running,"THỬ LẠI stops shafts B and C");
+            File.WriteAllText($"{Out}/s7-needs-wind.txt",log.ToString());
+        }
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS7(){yield return Wander("S7",77,40);}
+
+        // ---- S8 · Phòng máy (search-coghe.slime.s8.txt) ------------------------------------------------------------------
+        /// <summary>Lower way: ram the crate (laser off), hop over it, squeeze through the slit, exit.</summary>
+        public static readonly Vector2[] S8Lower={new Vector2(5,.5f),new Vector2(65,.5f),new Vector2(5,.4f),new Vector2(20,.2f)};
+        /// <summary>Upper way: floor → L1, bank off the green face onto L2, the gallery, over the chamber wall, exit.</summary>
+        public static readonly Vector2[] S8Upper={new Vector2(105,.9f)};
+        private IEnumerator SolveS8(bool upper,int fps,bool retry)
+        {
+            var shots=upper?S8Upper:S8Lower;string label=upper?"upper (stick + bounce)":"lower (laser + slit)";
+            if(retry)yield return SolveAfterRetry("S8",label,shots,fps);else yield return SolveAt("S8",label,shots,fps);
+            var laser=game.Owner.Apparatus.GetComponentInChildren<COgheSlimeLaser>();
+            if(upper){Assert.IsTrue(laser.On,"the upper way leaves the laser on");Assert.GreaterOrEqual(slime.Bounces,1,"the upper way banks off the green face");Assert.Greater(maxY,.84f,"it went over the gallery");}
+            else{Assert.IsFalse(laser.On,"the lower way switched the laser off");Assert.Less(maxY,.10f,"it stayed low (never on the gallery)");}
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8Lower60(){yield return SolveS8(false,60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8Lower30(){yield return SolveS8(false,30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8LowerAfterRetry60(){yield return SolveS8(false,60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8LowerAfterRetry30(){yield return SolveS8(false,30,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8Upper60(){yield return SolveS8(true,60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8Upper30(){yield return SolveS8(true,30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8UpperAfterRetry60(){yield return SolveS8(true,60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS8UpperAfterRetry30(){yield return SolveS8(true,30,true);}
+        /// <summary>No shortcut: 60 random launches; every win took one of the two chains (the laser off, or a bounce and the
+        /// gallery's height); 0 stuck, 0 out of the box (the laser may fail a launch: Retry).</summary>
+        [UnityTest,Timeout(3600000)] public IEnumerator SlimeWanderS8()
+        {
+            var laser=default(COgheSlimeLaser);
+            yield return Wander("S8",88,60,()=>{laser=laser??game.Owner.Apparatus.GetComponentInChildren<COgheSlimeLaser>();return !laser.On||slime.Bounces>=1&&maxY>.84f?null:$"laser on, bounces {slime.Bounces}, highest {maxY:F2}";});
+        }
+
         // ---- S5–S8 searches (Explicit) ----------------------------------------------------------------------------------
         [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS5()
         {
@@ -184,7 +266,7 @@ namespace GravityBox.Tests
             var up=new List<Shot>();
             yield return Chain("S8",up,report,"UP 0 floor -> L1",Range(95,150,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.08f&&o.Body.y<.32f);
             yield return Chain("S8",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.33f&&o.Body.y<.66f&&o.Bounces>=1);
-            yield return Chain("S8",up,report,"UP 2 L2 -> gallery",Range(20,80,10).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>-.44f);
+            yield return Chain("S8",up,report,"UP 2 L2 -> gallery",Range(20,80,10).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.86f&&o.Body.x>-.44f);
             yield return Chain("S8",up,report,"UP 3 gallery -> over the chamber wall",Range(10,80,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.42f);
             if(up.Count==4)yield return Chain("S8",up,report,"UP 4 -> exit",Range(-10,40,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"UP: {string.Join(", ",up)}");

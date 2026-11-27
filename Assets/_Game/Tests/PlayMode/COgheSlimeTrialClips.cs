@@ -113,5 +113,43 @@ namespace GravityBox.Tests
             Caption($"Thoát. {slime.Launches} cú.");yield return Ticks(1.0f);
             EndClip("S5 · Hành lang khe: dẹp người chui qua khe");
         }
+
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS6()
+        {
+            yield return StartClip("S6","S6");
+            Caption("Bệ cao bên trái. Lỗ thoát nằm DƯỚI chính bệ này");yield return Ticks(1.4f);
+            Caption("Ném thẳng ra không quay lại được: rơi xuống sàn");yield return ClipLaunch(new Vector2(-20,.2f));
+            Caption("Sửa: từ sàn ném ngang trái, trượt vào hốc");yield return ClipLaunch(new Vector2(180,.2f));yield return Ticks(1.0f);
+            Assert.IsTrue(game.Owner.Completed,"the correction wins");Caption($"Thoát sau {slime.Launches} cú. THỬ LẠI: thử nảy");yield return Ticks(.8f);yield return ClipRetry();
+            Caption("Nảy 1 lần: ném vào cột xanh, dội ngược về hốc");yield return ClipLaunch(S6SingleBank[0],2f);yield return Ticks(1.0f);
+            Assert.IsTrue(game.Owner.Completed,"the single bank wins");Caption($"1 cú, {slime.Bounces} lần nảy. THỬ LẠI");yield return Ticks(.8f);yield return ClipRetry();
+            Caption("Nảy 2 lần: dải xanh tường trái, rồi cột xanh");yield return ClipLaunch(S6DoubleBank[0],2.4f);yield return Ticks(1.0f);
+            Assert.IsTrue(game.Owner.Completed,"the double bank wins");Caption($"1 cú, {slime.Bounces} lần nảy.");yield return Ticks(1.0f);
+            EndClip("S6 · Phòng nảy: dải xanh không bám, nảy ngược");
+        }
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS7()
+        {
+            yield return StartClip("S7","S7");
+            string[] text={"Ném vào cột gió A (sát tường trái): gió nâng slime đang bay","Húc thùng 1 lên nút: quạt B chạy","Bật nhẹ lên: gió B chở lên bệ 2","Húc thùng 2: quạt C chạy","Bật nhẹ lên cột gió C","Vào lỗ thoát"};
+            Caption("Tháp 210 cm, tường trơn: chỉ gió mới đưa lên được");yield return Ticks(1.2f);
+            for(int i=0;i<S7Chain.Length;i++){Caption(text[Mathf.Min(i,text.Length-1)]);yield return ClipLaunch(S7Chain[i],2.2f);if(game.Owner.Completed)break;}
+            yield return Ticks(1.4f);Assert.IsTrue(game.Owner.Completed,"S7 clip ends with the win");
+            Caption($"Thoát. {slime.Launches} cú.");yield return Ticks(1.0f);
+            EndClip("S7 · Tháp quạt: slime nhẹ, gió nâng");
+        }
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS8()
+        {
+            yield return StartClip("S8","S8");
+            Caption("Hai đường. Đường dưới: thùng, laser, khe");yield return Ticks(1.2f);
+            string[] low={"Húc thùng lên nút: laser tắt","Nhảy qua thùng","Dẹp người chui khe 3,5 cm","Vào lỗ thoát"};
+            for(int i=0;i<S8Lower.Length;i++){Caption(low[Mathf.Min(i,low.Length-1)]);yield return ClipLaunch(S8Lower[i]);if(game.Owner.Completed)break;}
+            yield return Ticks(1.2f);Assert.IsTrue(game.Owner.Completed,"the lower way wins in the clip");
+            Caption($"Đường dưới: {slime.Launches} cú. THỬ LẠI: đường trên");yield return Ticks(.8f);yield return ClipRetry();
+            string[] up={"Bám mảng kính trần L1 trên tường trái","Nảy vào mặt xanh, quay về bám L2 (gờ trơn chặn đường thẳng)","Lên sàn trên của khối máy","Qua vách buồng thoát","Vào lỗ thoát"};
+            for(int i=0;i<S8Upper.Length;i++){Caption(up[Mathf.Min(i,up.Length-1)]);yield return ClipLaunch(S8Upper[i],1.8f);if(game.Owner.Completed)break;}
+            yield return Ticks(1.2f);Assert.IsTrue(game.Owner.Completed,"the upper way wins in the clip");
+            Caption($"Đường trên: {slime.Launches} cú, {slime.Bounces} lần nảy, laser vẫn bật.");yield return Ticks(1.0f);
+            EndClip("S8 · Phòng máy: leo + nảy, hoặc thùng + laser + khe");
+        }
     }
 }

@@ -198,7 +198,7 @@ namespace GravityBox.Tests
         }
 
         // ---- wander: random launches, no softlock without Retry, no NaN, nothing leaves the box -----------------------
-        private IEnumerator Wander(string key,int seed,int launches)
+        private IEnumerator Wander(string key,int seed,int launches,Func<string> chainBroken=null)
         {
             yield return Load(key);var rng=new System.Random(seed);var log=new StringBuilder();int fails=0,lasers=0,stuck=0,wins=0;
             float outside=0;
@@ -213,8 +213,8 @@ namespace GravityBox.Tests
                 if(game.Owner.Lost||game.Owner.Completed)
                 {
                     if(game.Owner.Lost){fails++;if(game.Failure!=null&&game.Failure.Contains("laser"))lasers++;else Assert.Fail($"{key} wander: lost for a reason other than the laser: {game.Failure} {State()}");}
-                    else wins++;
-                    game.ResetLevel();yield return Ticks(.6f);Assert.AreEqual(0,slime.Launches,"Retry clears the launches");
+                    else{wins++;string broken=chainBroken?.Invoke();if(broken!=null)Assert.Fail($"{key} wander: a win that skipped the chain: {broken} {State()}\n{log}");}
+                    game.ResetLevel();maxY=float.MinValue;yield return Ticks(.6f);Assert.AreEqual(0,slime.Launches,"Retry clears the launches");
                 }
                 yield return Settle(6);
                 if(!slime.Anchored&&!game.Owner.Lost&&!game.Owner.Completed){stuck++;log.AppendLine($"  {i}: not anchored after 6 s: {State()} -> Retry");game.ResetLevel();yield return Ticks(.6f);continue;}
