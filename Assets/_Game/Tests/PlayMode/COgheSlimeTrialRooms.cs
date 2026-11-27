@@ -149,7 +149,7 @@ namespace GravityBox.Tests
 
         // ---- S7 · Tháp quạt (search-coghe.slime.s7.txt) ------------------------------------------------------------------
         /// <summary>Into shaft A, ram crate 1 (shaft B on), up shaft B, ram crate 2 (shaft C on), up shaft C, exit.</summary>
-        public static readonly Vector2[] S7Chain={new Vector2(140,.9f),new Vector2(0,.6f),new Vector2(80,.4f),new Vector2(185,.2f),new Vector2(95,.3f)};
+        public static readonly Vector2[] S7Chain={new Vector2(135,.5f),new Vector2(0,.5f),new Vector2(90,.2f),new Vector2(180,.2f),new Vector2(90,.2f),new Vector2(-10,.2f)};
         private IEnumerator SolveS7(int fps,bool retry)
         {
             if(retry)yield return SolveAfterRetry("S7","three shafts",S7Chain,fps);else yield return SolveAt("S7","three shafts",S7Chain,fps);
@@ -184,7 +184,7 @@ namespace GravityBox.Tests
         /// <summary>Lower way: ram the crate (laser off), hop over it, squeeze through the slit, exit.</summary>
         public static readonly Vector2[] S8Lower={new Vector2(5,.5f),new Vector2(65,.5f),new Vector2(5,.4f),new Vector2(20,.2f)};
         /// <summary>Upper way: floor → L1, bank off the green face onto L2, the gallery, over the chamber wall, exit.</summary>
-        public static readonly Vector2[] S8Upper={new Vector2(105,.9f)};
+        public static readonly Vector2[] S8Upper={new Vector2(100,.9f),new Vector2(50,1f),new Vector2(70,.95f),new Vector2(10,.7f),new Vector2(60,.7f),new Vector2(0,.2f)};
         private IEnumerator SolveS8(bool upper,int fps,bool retry)
         {
             var shots=upper?S8Upper:S8Lower;string label=upper?"upper (stick + bounce)":"lower (laser + slit)";
