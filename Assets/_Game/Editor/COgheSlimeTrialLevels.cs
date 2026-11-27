@@ -339,8 +339,9 @@ namespace GravityBox.Editor
   static void SlimeS8(ExpansionContext c,COgheSlimeControl control)
   {
    c.Spawn=new Vector3(-.62f,-.255f,0);c.Exit=new Vector3(.80f,-.21f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
-   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.10f,.30f,.36f,.64f);   // left: L1, L2 (probe: a bank from L1 comes back to the wall at y .36….40; L2 stays ≥ .59 m over the floor's body centre)
-   SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-.78f,.33f,0),new Vector3(.04f,.04f,.20f)));   // x −.80…−.76, y .31….35: no straight wall run L1 → L2
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.16f,.34f,.38f,.64f);   // left: L1, L2 (a bank from L1 returns to the wall ~.2 m higher; L2 stays ≥ .59 m over a floor body's centre)
+   SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-.78f,.36f,0),new Vector3(.04f,.04f,.20f)));   // x −.80…−.76, y .34….38: no straight wall run L1 → L2
+   SlimeWallBands(panes[4],slimeMax.x,-.12f,slimeMax.y);   // exit chamber: a body dropped from the gallery slides down to the floor (v3: it stuck at .63 m)
    var block=NextPlinth(c,"Machine block",new Vector3(-.04f,.445f,0),new Vector3(.80f,.79f,.20f));   // x −.44….36, y .05….84: no launch from L1 reaches its top
    SlimeBounceFace(c,block.First(f=>f.Normal.x<-.9f),"Machine block green face",new Vector2(-.44f,.05f),new Vector2(-.44f,.84f));
    const float slit=.035f;float wallTop=.90f;
