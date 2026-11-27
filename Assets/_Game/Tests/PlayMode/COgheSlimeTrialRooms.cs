@@ -146,6 +146,8 @@ namespace GravityBox.Tests
             var byBounce=wins.GroupBy(o=>Mathf.Min(o.Bounces,3)).OrderBy(g=>g.Key);
             foreach(var g in byBounce)report.AppendLine($"  wins with {g.Key}{(g.Key==3?"+":"")} bounces: {g.Count()} [{string.Join(" ",g.Select(o=>o.Shot))}]");
             report.AppendLine($"  best single bank: {wins.FirstOrDefault(o=>o.Bounces==1)}");report.AppendLine($"  best double bank: {wins.FirstOrDefault(o=>o.Bounces>=2)}");report.AppendLine($"  best direct (0 bounces): {wins.FirstOrDefault(o=>o.Bounces==0)}");
+            var fine=new List<Outcome>();yield return Stage("double bank, fine grid (left wall band or ceiling)",new Shot[0],Range(95,140,3).ToArray().Concat(Range(55,75,2)).ToArray(),Range(.6f,1f,.05f).ToArray(),o=>o.Won&&o.Bounces>=2,fine,report);
+            report.AppendLine($"  best fine double bank: {fine.FirstOrDefault()}");
             // the correction: a throw that lands on the floor, then a flat shot into the pocket
             var floor=new List<Outcome>();yield return Stage("to the floor",new Shot[0],Range(-60,0,10).ToArray(),Range(.1f,.6f,.1f).ToArray(),o=>!o.Lost&&!o.Won&&o.Body.y<-.2f&&o.Body.x>-.34f&&o.Body.x<0,floor,report);
             if(floor.Count>0){var roll=new List<Outcome>();yield return Stage("floor -> pocket",new[]{floor[0].Shot},Range(170,200,5).ToArray(),Range(.1f,.8f,.1f).ToArray(),o=>o.Won,roll,report);}
