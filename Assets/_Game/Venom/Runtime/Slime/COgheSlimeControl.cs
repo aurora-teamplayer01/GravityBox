@@ -450,7 +450,7 @@ namespace GravityBox.Venom
                     Vector2 dir=d.normalized,side=new Vector2(-dir.y,dir.x),tip=c+d*Mathf.Min(1,k);float a=14*l.Unit;
                     exitArrow.SetPosition(0,At(tip-dir*a+side*a*.8f));exitArrow.SetPosition(1,At(tip));exitArrow.SetPosition(2,At(tip-dir*a-side*a*.8f));
                     exitArrow.startWidth=exitArrow.endWidth=4*l.Unit*pixel;
-                    Vector2 at=tip-dir*a*2.2f;Label(exitText,new Rect(at.x-40*l.Unit,at.y-11*l.Unit,80*l.Unit,22*l.Unit),13*l.Unit,"LỐI RA");
+                    Vector2 at=tip-dir*a*(Mathf.Abs(dir.x)>.5f?4.4f:2.4f);/* beside a side arrow the label needs its own width */Label(exitText,new Rect(at.x-40*l.Unit,at.y-11*l.Unit,80*l.Unit,22*l.Unit),13*l.Unit,"LỐI RA");
                 }
             }
         }
