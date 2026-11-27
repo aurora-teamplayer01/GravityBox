@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GravityBox.Venom::GravityBox.Venom.VenomCampaignDefinition
   Id: coghe.slime.s4
   Title: "S4 \xB7 Gi\u1EBFng k\xEDnh"
-  Lesson: "Leo l\xEAn l\u1ED7 tr\xEAn cao. K\xEDnh tr\u1EA7n th\xEC b\xE1m, d\u1EA3i
-    t\xEDm th\xEC tr\u01B0\u1EE3t."
+  Lesson: "Leo l\xEAn l\u1ED7 tr\xEAn cao. D\u1EA3i t\xEDm th\xEC tr\u01B0\u1EE3t."
   Order: 4
   CanRotate: 0
   Boss: 0
@@ -31,4 +30,8 @@ MonoBehaviour:
   - COgheSlimeS2
   - COgheSlimeS3
   - COgheSlimeS4
+  - COgheSlimeS5
+  - COgheSlimeS6
+  - COgheSlimeS7
+  - COgheSlimeS8
   ProgressKey: coghe.slime.trial

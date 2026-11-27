@@ -32,7 +32,11 @@ namespace GravityBox.Editor
    new SlimeLevel{Key="S2",Title="S2 · Hành lang laser",Goal="Laser chặn lối ra. Nút dưới sàn tắt laser.",Build=SlimeS2},
    new SlimeLevel{Key="S3",Title="S3 · Quạt khổng lồ",Goal="Quạt chặn ống dưới vách. Ra lỗ bên phải.",Build=SlimeS3},
    // S4–S8 (Mrk 26/11/2026: "thể hiện nhiều hơn tính chất và đặc tính slime"; larger boxes, the camera follows the body)
-   new SlimeLevel{Key="S4",Title="S4 · Giếng kính",Goal="Leo lên lỗ trên cao. Kính trần thì bám, dải tím thì trượt.",Build=SlimeS4,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.50f,.10f),Follow=true}};
+   new SlimeLevel{Key="S4",Title="S4 · Giếng kính",Goal="Leo lên lỗ trên cao. Dải tím thì trượt.",Build=SlimeS4,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.50f,.10f),Follow=true},
+   new SlimeLevel{Key="S5",Title="S5 · Hành lang khe",Goal="Khe thấp hơn slime: dẹp người mà chui.",Build=SlimeS5,Min=new Vector3(-1.00f,-.30f,-.10f),Max=new Vector3(1.00f,.30f,.10f),Follow=true},
+   new SlimeLevel{Key="S6",Title="S6 · Phòng nảy",Goal="Dải xanh nảy bật lại. Lỗ thoát dưới bệ.",Build=SlimeS6,Min=new Vector3(-.60f,-.30f,-.10f),Max=new Vector3(.60f,.90f,.10f),Follow=true},
+   new SlimeLevel{Key="S7",Title="S7 · Tháp quạt",Goal="Gió nâng slime đang bay. Thùng bật quạt.",Build=SlimeS7,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.70f,.10f),Follow=true},
+   new SlimeLevel{Key="S8",Title="S8 · Phòng máy",Goal="Leo trên (bám, nảy) hay chui dưới (khe).",Build=SlimeS8,Min=new Vector3(-.80f,-.30f,-.10f),Max=new Vector3(.80f,1.10f,.10f),Follow=true}};
   public static string SlimeScenePath(string key)=>$"{SlimeFolder}/COgheSlime{key}.unity";
 
   [MenuItem("Gravity Box/COghe/Slime Trial/Generate levels")]
@@ -81,7 +85,7 @@ namespace GravityBox.Editor
 
   static void BuildSlime(SlimeLevel d,int order,string[] names)
   {
-   meshSerial=(990+order)*1000;slimeMin=d.Min;slimeMax=d.Max;var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+   meshSerial=(990+order)*1000;slimeMin=d.Min;slimeMax=d.Max;slimeOwnLook.Clear();var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
    var owner=new GameObject("COghe Slime Trial · "+d.Title).AddComponent<VenomLevelController>();
    owner.MatterProfile=AssetDatabase.LoadAssetAtPath<VenomProfile>(Folder+"/Matter.asset");owner.ControlMode=VenomControlMode.TouchSurface;
    owner.RotationProfile=AssetDatabase.LoadAssetAtPath<RotationSettings>("Assets/_Game/PhysicsLab/Profiles/Hand rotation.asset");owner.IndicatorMaterial=mint;owner.ApertureRadius=.046f;
@@ -105,13 +109,14 @@ namespace GravityBox.Editor
    var duct=MechanismVisual(c.Root,"Exit duct",c.Exit+c.Outward*.018f,new Vector3(.104f,.018f,.104f),exitMint,PrimitiveType.Cylinder);duct.localRotation=Quaternion.FromToRotation(Vector3.up,c.Outward);
    var mark=new GameObject("Exit mark",typeof(LineRenderer)).GetComponent<LineRenderer>();mark.transform.SetParent(c.Root,false);mark.useWorldSpace=false;mark.sharedMaterial=exitMint;mark.startWidth=mark.endWidth=.004f;mark.positionCount=33;
    for(int i=0;i<=32;i++){float a=Mathf.PI*.5f+i*Mathf.PI/32;float sx=c.Outward.x>0?1:-1;mark.SetPosition(i,new Vector3(c.Exit.x+sx*Mathf.Cos(a)*owner.ApertureRadius,c.Exit.y+Mathf.Sin(a)*owner.ApertureRadius,slimeMax.z-.003f));}
-   var label=new GameObject("Exit label",typeof(TextMesh)).GetComponent<TextMesh>();label.transform.SetParent(c.Root,false);label.transform.localPosition=c.Exit-c.Outward*.07f+Vector3.up*(owner.ApertureRadius+.025f)+Vector3.forward*(slimeMax.z-.004f);
+   var label=new GameObject("Exit label",typeof(TextMesh)).GetComponent<TextMesh>();label.transform.SetParent(c.Root,false);float labelUp=c.Exit.y+owner.ApertureRadius+.025f<slimeMax.y-.03f?owner.ApertureRadius+.025f:-(owner.ApertureRadius+.025f);   // under a vent near the roof (S7)
+   label.transform.localPosition=c.Exit-c.Outward*.07f+Vector3.up*labelUp+Vector3.forward*(slimeMax.z-.004f);
    label.text="LỐI RA";label.fontSize=64;label.characterSize=.005f;label.anchor=TextAnchor.MiddleCenter;label.color=new Color(.10f,.55f,.40f);label.font=control.Font;label.GetComponent<MeshRenderer>().sharedMaterial=control.Font.material;
    game.Surfaces=c.Surfaces.ToArray();game.Props=c.Props.ToArray();owner.CrawlFaces=Enumerable.Repeat(floor.Shape,6).ToArray();foreach(var prop in c.Props)prop.transform.SetParent(owner.Apparatus,true);
    var camera=new GameObject("Camera",typeof(Camera),typeof(AudioListener)).GetComponent<Camera>();camera.transform.SetParent(owner.transform,false);camera.tag="MainCamera";camera.orthographic=true;camera.nearClipPlane=.005f;camera.farClipPlane=15;camera.clearFlags=CameraClearFlags.SolidColor;camera.transform.rotation=Quaternion.Euler(def.CameraEuler);camera.transform.position=-camera.transform.forward*3;owner.View=camera;
    Lighting();COgheDayLabBuilder.ApplyExpansionLevel(game,$"Meshes/SlimeTrial/{d.Key}");COgheDayLabBuilder.ApplyGlassPreview(game,true);
    var ivory=SpatialMaterial("Ivory bodies",new Color(.88f,.87f,.76f));var slipMat=SpatialMaterial("Lavender slippery",new Color(.53f,.48f,.72f));
-   foreach(var p in c.Surfaces)if(!p.ExteriorGlass&&p!=floor&&p.GetComponent<Renderer>()!=null&&p.GetComponentInParent<VenomMovableProp>()==null)p.GetComponent<Renderer>().sharedMaterial=p.Slippery?slipMat:ivory;
+   foreach(var p in c.Surfaces)if(!p.ExteriorGlass&&p!=floor&&p.GetComponent<Renderer>()!=null&&p.GetComponentInParent<VenomMovableProp>()==null&&!slimeOwnLook.Contains(p))p.GetComponent<Renderer>().sharedMaterial=p.Slippery?slipMat:ivory;
    EditorUtility.SetDirty(def);EditorSceneManager.SaveScene(scene,SlimeScenePath(d.Key));
   }
 
@@ -239,6 +244,151 @@ namespace GravityBox.Editor
    c.Spawn=new Vector3(0,-.255f,0);c.Exit=new Vector3(-.30f,1.34f,0);c.Outward=Vector3.left;var panes=SlimeShell(c);
    SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,slimeMax.y,.00f,.20f,.50f,.70f,1.00f,1.20f);   // right: R1 R2 R3
    SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.25f,.45f,.75f,.95f,1.22f,1.50f);    // left: L1 L2, the exit patch
+  }
+
+
+  // S5 · Hành lang khe — SQUEEZE. A 200 × 60 cm corridor, the camera follows sideways. Three glass walls reach the roof;
+  // each leaves a slit 3.5 cm high under it (the resting body is ≈ 6.8 cm tall): the soft body flattens and flows
+  // through (probe 27/11/2026: every power from 10 % to 100 % passes a 3.5 cm floor slit; the body is 3.3 cm tall in
+  // it). D1: a plain floor slit. D2: a 24 cm long low tunnel. D3: a slit on top of a 12 cm step. The walls' faces are
+  // lavender: a throw into a wall grips nothing and slides down in front of its slit. Exit low in the right wall.
+  static void SlimeS5(ExpansionContext c,COgheSlimeControl control)
+  {
+   c.Spawn=new Vector3(-.85f,-.255f,0);c.Exit=new Vector3(1.00f,-.10f,0);c.Outward=Vector3.right;SlimeShell(c);
+   const float slit=.035f;float roof=slimeMax.y;
+   SlimeAllSlick(NextPlinth(c,"Slit wall 1",new Vector3(-.53f,(slimeMin.y+slit+roof)*.5f,0),new Vector3(.04f,roof-slimeMin.y-slit,.20f)));
+   SlimeAllSlick(NextPlinth(c,"Low tunnel",new Vector3(.02f,(slimeMin.y+slit+roof)*.5f,0),new Vector3(.24f,roof-slimeMin.y-slit,.20f)));
+   NextPlinth(c,"Step",new Vector3(.70f,-.24f,0),new Vector3(.60f,.12f,.20f));   // x .40…1.00, top −.18: bare top, slick riser
+   SlimeAllSlick(NextPlinth(c,"Slit wall 3",new Vector3(.62f,(-.18f+slit+roof)*.5f,0),new Vector3(.04f,roof-(-.18f+slit),.20f)));
+   // the slits' mouths are printed on the back glass (a slit is seen edge-on): a lavender lip line over each
+   var lip=SlimeSprite("Slit lip",new Color(.42f,.36f,.70f,.85f));
+   foreach(var (x0,x1,y) in new[]{(-.55f,-.51f,slimeMin.y+slit),(-.10f,.14f,slimeMin.y+slit),(.60f,.64f,-.18f+slit)})BackPrint(c.Root,"Slit lip (back glass)",new Vector2(x0-.01f,y),new Vector2(x1+.01f,y+.006f),lip,.003f);
+  }
+
+  // S6 · Phòng nảy — ELASTIC. 120 × 120 cm, the camera follows both ways. Green bands are slick (no grip) and restitutive:
+  // the soft body rebounds with about 0.65 of its speed (probe 27/11/2026, PhysX bounciness 0.9, combine Maximum). The
+  // slime starts on a high ledge (top left); the exit is in the pocket UNDER that ledge (left wall, low), so no throw can
+  // fly into it from the ledge: it must turn back. Single bank: off the green divider post. Double bank: off the green
+  // ceiling band, then the post. A throw that lands on the floor is a correction (a flat shot enters the pocket); the
+  // post stops 20 cm over the floor, so the right half is never a dead end.
+  static void SlimeS6(ExpansionContext c,COgheSlimeControl control)
+  {
+   c.Spawn=new Vector3(-.48f,.545f,0);c.Exit=new Vector3(-.60f,-.21f,0);c.Outward=Vector3.left;SlimeShell(c);
+   NextPlinth(c,"Spawn ledge",new Vector3(-.47f,.25f,0),new Vector3(.26f,.50f,.20f));   // x −.60…−.34, y .00….50: bare top, slick sides and underside
+   SlimeBounceBand(c,"Divider post",new Vector3(.02f,.225f,0),new Vector3(.04f,.65f,.20f));   // x .00….04, y −.10….55
+   SlimeBounceBand(c,"Ceiling band",new Vector3(-.20f,.885f,0),new Vector3(.80f,.03f,.20f));  // x −.60….20, y .87….90
+  }
+
+  // S7 · Tháp quạt — LIGHT. A 60 × 200 cm tower, the camera follows up. Both walls are lavender: no climbing. Three updraft
+  // shafts carry the light airborne body up (1 m/s) and a lid of wind sets it down on a rest ledge, where it sticks (the
+  // wind never blows a stuck body). Shaft A always runs; shaft B starts when the crate on ledge 1 is rammed onto its pad;
+  // shaft C when the crate on ledge 2 is. No launch climbs a ledge-to-ledge step without wind (60 cm). A miss falls back
+  // into a running shaft or onto a lower ledge. Exit in the right wall beside the top ledge.
+  static void SlimeS7(ExpansionContext c,COgheSlimeControl control)
+  {
+   c.Spawn=new Vector3(.15f,-.255f,0);c.Exit=new Vector3(.30f,1.65f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y);SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,1.55f);   // right wall bare beside the top ledge only
+   NextPlinth(c,"Ledge 1",new Vector3(.14f,.36f,0),new Vector3(.32f,.04f,.20f));    // x −.02….30, top .38
+   NextPlinth(c,"Ledge 2",new Vector3(-.16f,.98f,0),new Vector3(.28f,.04f,.20f));   // x −.30…−.02, top 1.00
+   NextPlinth(c,"Ledge 3",new Vector3(.16f,1.58f,0),new Vector3(.28f,.04f,.20f));   // x .02….30, top 1.60
+   var crateA=SlimeCrate(c,"Crate 1",new Vector3(.17f,.417f,0),Vector3.right,.05f,.07f);var padA=SlimePad(c,"Shaft B pad",crateA,new Vector3(.22f,.3825f,0));
+   var crateB=SlimeCrate(c,"Crate 2",new Vector3(-.17f,1.037f,0),Vector3.left,.05f,.07f);var padB=SlimePad(c,"Shaft C pad",crateB,new Vector3(-.22f,1.0025f,0));
+   SlimeShaft(c,"Shaft A",null,new Vector2(-.22f,-.06f),-.22f,.46f,new Vector2(-.22f,-.02f),1);
+   SlimeShaft(c,"Shaft B",padA,new Vector2(.02f,.18f),.45f,1.10f,new Vector2(-.02f,.18f),-1);
+   SlimeShaft(c,"Shaft C",padB,new Vector2(-.20f,-.04f),1.05f,1.64f,new Vector2(-.20f,.02f),1);
+  }
+  /// <summary>An updraft column x0…x1, y0…y1 (holds 1 m/s up) under a lid of wind (x range <paramref name="lid"/>, 9 cm
+  /// tall, pushing toward <paramref name="side"/>), driven by a fan on the back glass at its foot. Runs while
+  /// <paramref name="pad"/> is loaded (null: always).</summary>
+  static COgheSlimeFan SlimeShaft(ExpansionContext c,string name,COgheSlimePad pad,Vector2 x,float y0,float y1,Vector2 lid,int side)
+  {
+   var fan=new GameObject(name,typeof(COgheSlimeFan)).GetComponent<COgheSlimeFan>();fan.transform.SetParent(c.Root,false);fan.Pad=pad;fan.RunsWhenLoaded=pad!=null;
+   float lidY0=y1-.06f,lidY1=y1+.03f;
+   fan.Zones=new[]{
+    new COgheSlimeFan.Zone{Centre=new Vector3((x.x+x.y)*.5f,(y0+y1)*.5f,0),HalfSize=new Vector3((x.y-x.x)*.5f,(y1-y0)*.5f,.10f),Accel=new Vector3(0,9.81f,0),HoldVertical=true,VerticalSpeed=1.0f,Gain=10,Flow=Vector3.up},
+    new COgheSlimeFan.Zone{Centre=new Vector3((lid.x+lid.y)*.5f,(lidY0+lidY1)*.5f,0),HalfSize=new Vector3((lid.y-lid.x)*.5f,(lidY1-lidY0)*.5f,.10f),Accel=new Vector3(14*side,9.81f,0),HoldVertical=true,VerticalSpeed=0,Gain=8,Flow=Vector3.right*side}};
+   var steel=SlimeMaterial("Fan steel",new Color(.70f,.74f,.78f));Vector3 hubAt=new Vector3((x.x+x.y)*.5f,y0+.03f,slimeMax.z-.02f);
+   var housing=MechanismVisual(c.Root,name+" housing",hubAt+Vector3.forward*.008f,new Vector3(.12f,.006f,.12f),steel,PrimitiveType.Cylinder);housing.localRotation=Quaternion.Euler(90,0,0);
+   var blades=new GameObject(name+" blades").transform;blades.SetParent(c.Root,false);blades.localPosition=hubAt;fan.Blades=blades;fan.SpinAxis=Vector3.forward;
+   var bladeMat=SlimeMaterial("Fan blade",new Color(.20f,.55f,.70f));
+   for(int i=0;i<4;i++){var b=MechanismVisual(blades,"Fan blade",Vector3.zero,new Vector3(.018f,.05f,.004f),bladeMat);b.localRotation=Quaternion.Euler(0,0,i*90);b.localPosition=b.localRotation*new Vector3(0,.028f,0);b.localRotation*=Quaternion.Euler(0,25,0);}
+   var glow=SlimeSprite("Air glow",new Color(.55f,.80f,1f,.22f));
+   fan.AirGlow=new[]{BackPrint(c.Root,name+" updraft (back glass)",new Vector2(x.x,y0),new Vector2(x.y,y1),glow).GetComponent<Renderer>(),BackPrint(c.Root,name+" lid (back glass)",new Vector2(lid.x,lidY0),new Vector2(lid.y,lidY1),glow).GetComponent<Renderer>()};
+   var air=SlimeMaterial("Wind white",new Color(.92f,.97f,1f));var streaks=new List<Transform>();var zones=new List<int>();
+   for(int i=0;i<6;i++){var s=MechanismVisual(c.Root,name+" wind streak",new Vector3(x.x+.02f+(i%3)*(x.y-x.x-.04f)*.5f,y0,-.06f+(i%4)*.04f),new Vector3(.05f,.003f,.003f),air);streaks.Add(s);zones.Add(0);}
+   for(int i=0;i<3;i++){var s=MechanismVisual(c.Root,name+" wind streak",new Vector3(0,lidY0+.02f+i*.025f,-.06f+i*.05f),new Vector3(.05f,.003f,.003f),air);streaks.Add(s);zones.Add(1);}
+   fan.Streaks=streaks.ToArray();fan.StreakZones=zones.ToArray();
+   return fan;
+  }
+
+  // S8 · Phòng máy — everything, two ways. 160 × 140 cm, the camera follows both ways. A machine block fills the middle
+  // (x −.44….36, y .05….84): its top is a bare gallery, its left face a green bounce band, the space under it a low corridor.
+  // The exit is low in the right wall of the exit chamber, closed on the left by a glass wall with a 3.5 cm floor slit and
+  // open above it (the wall stops at .90, 20 cm under the roof).
+  // Upper way (stick + bounce): stick to the left wall's bare patch L1, bank off the green face back onto patch L2 (same
+  // wall, 14 cm higher; a slick bump between them stops a straight run up the wall, as S4's line B would), hop onto the
+  // gallery, over the chamber wall, drop to the exit. Lower way (squeeze + laser): in the corridor ram the crate onto
+  // its pad (the laser curtain goes off), pass where the laser was, squeeze through the slit, exit. A launch into the
+  // live laser fails (Retry), as in S2.
+  static void SlimeS8(ExpansionContext c,COgheSlimeControl control)
+  {
+   c.Spawn=new Vector3(-.62f,-.255f,0);c.Exit=new Vector3(.80f,-.21f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.10f,.30f,.44f,.64f);   // left: L1, L2
+   SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-.78f,.355f,0),new Vector3(.04f,.05f,.20f)));   // x −.80…−.76, y .33….38: no straight wall run L1 → L2
+   var block=NextPlinth(c,"Machine block",new Vector3(-.04f,.445f,0),new Vector3(.80f,.79f,.20f));   // x −.44….36, y .05….84: no launch from L1 reaches its top
+   SlimeBounceFace(c,block.First(f=>f.Normal.x<-.9f),"Machine block green face",new Vector2(-.44f,.05f),new Vector2(-.44f,.84f));
+   const float slit=.035f;float wallTop=.90f;
+   SlimeAllSlick(NextPlinth(c,"Chamber wall",new Vector3(.38f,(slimeMin.y+slit+wallTop)*.5f,0),new Vector3(.04f,wallTop-slimeMin.y-slit,.20f)));   // x .36….40, the slit under it
+   var lip=SlimeSprite("Slit lip",new Color(.42f,.36f,.70f,.85f));BackPrint(c.Root,"Slit lip (back glass)",new Vector2(.35f,slimeMin.y+slit),new Vector2(.41f,slimeMin.y+slit+.006f),lip,.003f);
+   var crate=SlimeCrate(c,"Crate",new Vector3(-.12f,-.268f,0),Vector3.right,.06f,.06f);var pad=SlimePad(c,"Laser pad",crate,new Vector3(-.06f,-.2975f,0));
+   SlimeLaserCurtain(c,pad,.20f,slimeMin.y,.05f);
+  }
+  /// <summary>A full-depth red laser curtain at x between y0 and y1 (S2's look), off while <paramref name="pad"/> is loaded.</summary>
+  static COgheSlimeLaser SlimeLaserCurtain(ExpansionContext c,COgheSlimePad pad,float x,float y0,float y1)
+  {
+   var laser=new GameObject("Laser curtain",typeof(COgheSlimeLaser)).GetComponent<COgheSlimeLaser>();laser.transform.SetParent(c.Root,false);
+   float h=(y1-y0)*.5f,mid=(y0+y1)*.5f;laser.Pad=pad;laser.Centre=new Vector3(x,mid,0);laser.HalfSize=new Vector3(.004f,h,.10f);
+   var red=SlimeMaterial("Laser red",new Color(1f,.10f,.08f),true);var beams=new List<Renderer>();
+   for(int i=0;i<7;i++){var b=MechanismVisual(c.Root,"Laser beam",new Vector3(x,mid,-.075f+i*.025f),new Vector3(.005f,h,.005f),red,PrimitiveType.Cylinder);beams.Add(b.GetComponent<Renderer>());}
+   int rows=Mathf.Max(2,Mathf.RoundToInt((y1-y0)/.14f));
+   for(int i=0;i<rows;i++){var b=MechanismVisual(c.Root,"Laser beam",new Vector3(x,y0+.03f+i*(y1-y0-.06f)/(rows-1),0),new Vector3(.002f,.10f,.002f),red,PrimitiveType.Cylinder);b.localRotation=Quaternion.Euler(90,0,0);beams.Add(b.GetComponent<Renderer>());}
+   beams.Add(BackPrint(c.Root,"Laser glow (back glass)",new Vector2(x-.012f,y0),new Vector2(x+.012f,y1),SlimeSprite("Laser glow",new Color(1f,.15f,.1f,.30f))).GetComponent<Renderer>());
+   laser.Beams=beams.ToArray();
+   foreach(float y in new[]{y0+.007f,y1-.007f})MechanismVisual(c.Root,"Laser emitter",new Vector3(x,y,0),new Vector3(.03f,.014f,.19f),metal);
+   return laser;
+  }
+
+  // ---- bounce bands (S6, S8) ---------------------------------------------------------------------------------------
+  static readonly HashSet<VenomSurfacePatch> slimeOwnLook=new HashSet<VenomSurfacePatch>();
+  static PhysicsMaterial SlimeBounceMaterial()
+  {
+   string path=SlimeFolder+"/Bounce green.physicMaterial";var m=AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(path);
+   if(m==null){m=new PhysicsMaterial("Bounce green");AssetDatabase.CreateAsset(m,path);}
+   m.bounciness=.9f;m.bounceCombine=PhysicsMaterialCombine.Maximum;m.dynamicFriction=0;m.staticFriction=0;m.frictionCombine=PhysicsMaterialCombine.Minimum;EditorUtility.SetDirty(m);return m;
+  }
+  /// <summary>A free green bounce block (all faces bounce): box-local centre and size.</summary>
+  static COgheSlimeBounce SlimeBounceBand(ExpansionContext c,string name,Vector3 centre,Vector3 size)
+  {
+   var faces=NextPlinth(c,name,centre,size);var band=SlimeBounceOn(c,faces,name);
+   Vector2 lo=new Vector2(centre.x-size.x*.5f,centre.y-size.y*.5f),hi=new Vector2(centre.x+size.x*.5f,centre.y+size.y*.5f);
+   band.Glow=new[]{BackPrint(c.Root,name+" glow (back glass)",lo-Vector2.one*.006f,hi+Vector2.one*.006f,SlimeSprite("Bounce glow",new Color(.20f,.78f,.36f,.55f))).GetComponent<Renderer>()};
+   return band;
+  }
+  /// <summary>One face of a block made a green bounce face (its back-glass print spans lo…hi, widened toward the room).</summary>
+  static COgheSlimeBounce SlimeBounceFace(ExpansionContext c,VenomSurfacePatch face,string name,Vector2 lo,Vector2 hi)
+  {
+   var band=SlimeBounceOn(c,new List<VenomSurfacePatch>{face},name);Vector3 n=face.Normal;
+   if(hi.x-lo.x<.001f){lo.x=Mathf.Min(lo.x,lo.x+n.x*.016f);hi.x=Mathf.Max(hi.x,hi.x+n.x*.016f);}
+   if(hi.y-lo.y<.001f){lo.y=Mathf.Min(lo.y,lo.y+n.y*.016f);hi.y=Mathf.Max(hi.y,hi.y+n.y*.016f);}
+   band.Glow=new[]{BackPrint(c.Root,name+" glow (back glass)",lo,hi,SlimeSprite("Bounce glow",new Color(.20f,.78f,.36f,.55f))).GetComponent<Renderer>()};
+   return band;
+  }
+  static COgheSlimeBounce SlimeBounceOn(ExpansionContext c,List<VenomSurfacePatch> faces,string name)
+  {
+   var mat=SlimeBounceMaterial();var green=SlimeMaterial("Bounce green",new Color(.22f,.74f,.38f));
+   foreach(var f in faces){f.Slippery=true;if(f.Shape!=null)f.Shape.sharedMaterial=mat;var r=f.GetComponent<Renderer>();if(r!=null)r.sharedMaterial=green;slimeOwnLook.Add(f);}
+   var band=new GameObject(name+" (bounce)",typeof(COgheSlimeBounce)).GetComponent<COgheSlimeBounce>();band.transform.SetParent(c.Root,false);
+   band.Shapes=faces.Where(f=>f.Shape!=null).Select(f=>f.Shape).ToArray();return band;
   }
 
   /// <summary>A crate on a floor rail (no handle, no taps): only a ram along the rail moves it; the far end is a latch.</summary>
