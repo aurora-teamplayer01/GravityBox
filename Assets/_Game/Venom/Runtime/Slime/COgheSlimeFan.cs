@@ -19,7 +19,9 @@ namespace GravityBox.Venom
         public Renderer[] AirGlow=System.Array.Empty<Renderer>();
         public Transform[] Streaks=System.Array.Empty<Transform>();
         public int[] StreakZones=System.Array.Empty<int>();
-        public bool Running=>Pad==null||!Pad.Loaded;
+        /// <summary>S7: the pad starts this fan instead of stopping it (a crate rammed onto the pad switches the shaft on).</summary>
+        public bool RunsWhenLoaded;
+        public bool Running=>Pad==null||(RunsWhenLoaded?Pad.Loaded:!Pad.Loaded);
         /// <summary>Simulation seconds the body has been carried by the wind since the level was reset (tests, clips).</summary>
         public float Carried {get;private set;}
         private float spin,angle,flow;

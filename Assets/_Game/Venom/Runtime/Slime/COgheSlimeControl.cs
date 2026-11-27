@@ -82,6 +82,10 @@ namespace GravityBox.Venom
         public int Refusals {get;private set;}
         public int Cancels {get;private set;}
         public int Landings {get;private set;}
+        /// <summary>Hits on a green bounce band (COgheSlimeBounce) since the last reset; S6/S8 tests and the wander oracle.</summary>
+        public int Bounces {get;private set;}
+        public float LastBounceAt {get;private set;}=-10;
+        private COgheSlimeBounce[] bouncers=Array.Empty<COgheSlimeBounce>();private bool bounceTouch;
         public bool Flying {get;private set;}
         public string LastCancel {get;private set;}
         /// <summary>The ghost-finger hint: once per app session, off after the first launch (Docs: same text for everyone).</summary>
@@ -95,11 +99,11 @@ namespace GravityBox.Venom
         private float launchedAt=-10,landingUntil=-10;
         private readonly List<int> group=new List<int>(32);
 
-        public void Initialize(VenomCampaign owner){game=owner;BuildPresentation();ResetState();}
+        public void Initialize(VenomCampaign owner){game=owner;bouncers=owner.GetComponentsInChildren<COgheSlimeBounce>(true);BuildPresentation();ResetState();}
         public void ResetState()
         {
             Pulling=false;pending=null;pendingRecord=null;Flying=false;launchedAt=landingUntil=-10;restingGripless=0;System.Array.Clear(viaVent,0,viaVent.Length);ventTracked=false;Power=0;PullVector=PreviewVelocity=Vector3.zero;
-            Toast=null;toastUntil=0;History.Clear();Launches=Refusals=Cancels=Landings=0;LastCancel=null;
+            Toast=null;toastUntil=0;History.Clear();Launches=Refusals=Cancels=Landings=Bounces=0;LastCancel=null;LastBounceAt=-10;bounceTouch=false;
         }
 
         // ---- the one input API (VenomCampaign's pointer path, the HUD and the tests all come through here) --------
@@ -180,6 +184,7 @@ namespace GravityBox.Venom
             int contacts=0;foreach(int i in group)if(game.Motion.Support(i,out _,out _,out _))contacts++;
             restingGripless=grips<2&&contacts>=2&&v.magnitude<.05f?restingGripless+dt:0;
             if(restingGripless>=RestingLaunchSeconds)grips=Mathf.Max(grips,2);
+            if(bouncers.Length>0)CountBounce(now);
             if(float.IsNaN(c.x)||float.IsNaN(c.y)||float.IsNaN(c.z)){Debug.LogError("SLIME NaN body centre");game.Fail("Lỗi vật lý (NaN). Thử lại.");return;}
             if(pending.HasValue)
             {
@@ -253,6 +258,20 @@ namespace GravityBox.Venom
                 else if(p.z<-.02f)viaVent[i]=false;
             }
             ventTracked=true;
+        }
+        /// <summary>A bounce = the body touches a green band (a particle within its radius + 4 mm of the band) after not
+        /// touching one; 0.12 s debounce. Presentation flash on the band. Counting only: PhysX does the rebound.</summary>
+        private void CountBounce(float now)
+        {
+            COgheSlimeBounce hit=null;float reach=game.Matter.Profile.ParticleRadius+.004f;
+            foreach(int i in group)
+            {
+                if(!game.Motion.Support(i,out var shape,out var point,out _)||shape==null||(game.Matter.Bodies[i].position-point).magnitude>reach)continue;
+                foreach(var b in bouncers)if(Array.IndexOf(b.Shapes,shape)>=0){hit=b;break;}
+                if(hit!=null)break;
+            }
+            if(hit!=null&&!bounceTouch&&now>LastBounceAt+.12f){Bounces++;LastBounceAt=now;hit.Flash();Debug.Log($"SLIME BOUNCE {game.Definition.Id} #{Bounces} on {hit.name} at {game.Root.InverseTransformPoint(Centre()):F3}");}
+            bounceTouch=hit!=null;
         }
         private void Wobble()
         {
