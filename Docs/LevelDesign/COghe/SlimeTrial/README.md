@@ -56,3 +56,35 @@ không mở khóa, không Personality/Intelligence/ProductUI/quảng cáo (defin
 | 30 test Slime Trial (không Explicit) sau review Codex | `8e5522bc` | 30/30 đạt (solve 60/30 fps từ load mới và sau THỬ LẠI cho S1, S2, S3 A, S3 B; huỷ; huỷ giữa thả và tick; lỗ thoát vs xuyên kính; retry khôi phục; S3 cần một trong hai đường; layout 720×1280/720×1612; chuột + touch thật; wander 3×40 cú) |
 
 Review độc lập của Codex (`~/.buzz/WORK_LOGS/SLIME_TRIAL_REVIEW_2026_11_19.md`): 2 lỗi P2 + 1 gate, đã sửa ở `8e5522bc`.
+
+## S4–S8: năm phòng lớn hơn, camera đi theo (27/11/2026)
+
+Yêu cầu: Mrk 26/11/2026 04:07 UTC (thread Buzz `0a0d672f…`): "Với style này mày thiết kế thêm 5 màn chơi, thể hiện nhiều hơn
+tính chất và đặc tính slime của COghe. Có thể mở rộng cái hộp (…) chiều dọc hoặc ngang, Camera di chuyển khi COghe di chuyển".
+Nhánh `claude/slime-s4-s8` (local, không push), từ `5490af41`. Kế hoạch: `~/.buzz/PLANS/SLIME_TRIAL_S4_S8_PLAN.md`.
+Cùng luật S1–S3: một thao tác (kéo lùi–thả), hộp kính nhìn ngang, làn z = 0, kính trần bám, lớp phủ tím trơn; ngoài
+`SpatialOrder`, không save, không DNA (`ProgressKey = coghe.slime.trial`). Trạng thái: **Prototype, Editor/batch Mac, chưa ai cầm máy chơi.**
+
+| Phòng | Hộp (cm) | Tính chất | Hồ sơ |
+| --- | --- | --- | --- |
+| S4 Giếng kính | 60 × 180 | Bám: nhảy giữa các mảng kính trần, dải tím trượt | [S4](S4.md) |
+| S5 Hành lang khe | 200 × 60 | Dẹp: khe 3,5 cm, thân 6,8 cm | [S5](S5.md) |
+| S6 Phòng nảy | 120 × 120 | Đàn hồi: dải xanh nảy, không bám | [S6](S6.md) |
+| S7 Tháp quạt | 60 × 210 | Nhẹ: cột gió nâng thân đang bay, thùng bật quạt | [S7](S7.md) |
+| S8 Phòng máy | 160 × 140 | Tổng hợp, hai đường (bám + nảy / thùng + laser + khe) | [S8](S8.md) |
+
+### Phần dùng chung
+
+| Mục | Giá trị |
+| --- | --- |
+| Cỡ phòng | Theo từng màn (`SlimeLevel.Min/Max` trong builder → `COgheSlimeControl.RoomMin/RoomMax`). S1–S3 giữ 60 × 80 × 20; file scene S1–S3 không đổi byte nào. |
+| Camera đi theo (`COgheSlimeControl.Follow`, `VenomCampaignCamera.Frame`) | Khung = phòng S1–S3 (60 × 80 × 20 cm + lề), nên slime to bằng S1 (test so `orthographicSize`). Đích = tâm thân + nhìn trước theo vận tốc 0,22 s (tối đa 14 cm), kẹp để khung chơi không ra ngoài phòng (phòng thấp hơn khung thì căn giữa trục đó), lerp 10/s như cũ, nhảy (snap) khi load/THỬ LẠI, đứng yên khi đang kéo. Chỉ trình bày, không chạm trạng thái mô phỏng. |
+| Mũi tên "LỐI RA" | Lỗ thoát ngoài khung → mũi tên mint ở mép khung chỉ về lỗ. |
+| Chọn màn | 8 màn: nút ◀ (màn) ▶, ba nút 40u trong đúng dải 128u cũ, quay vòng; THỬ LẠI, DỪNG, vùng chơi không đổi. Phím 1–8 vẫn nạp thẳng. |
+| Mới ở runtime | `COgheSlimeBounce` (dải nảy: mặt trơn + PhysicsMaterial bounciness 0,9, combine Maximum, ma sát 0; đếm `Bounces`), `COgheSlimeFan.RunsWhenLoaded` (nút bật quạt), `Zone.Centring` (cột gió giữ thân khỏi trôi ngang; 0 ở S3). |
+| Probe (Explicit, `COgheSlimeTrialProbes.cs`) | Khe: thân chui khe 3,5 cm ở mọi lực 10–100 % (dẹp còn 3,3 cm), không dội ngược. Nảy: bounciness 0,9 → thân nảy lại ≈ 0,64–0,68; 0,6 → ≈ 0,43–0,46. |
+| Giới hạn năng lượng | Cú mạnh nhất (3,4 m/s) nâng tâm tối đa 0,59 m; ở khoảng ngang d: ≈ 0,59 − 0,42·d². Nảy không thêm năng lượng. Mọi ngưỡng "không đi tắt" dựa trên số này và được search kiểm. |
+
+### Kiểm chứng S4–S8
+
+(điền ở commit cuối, xem bên dưới)
