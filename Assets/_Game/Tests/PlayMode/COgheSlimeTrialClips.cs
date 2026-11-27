@@ -36,9 +36,9 @@ namespace GravityBox.Tests
             COgheSlimeControl.ReservedTop=0;ticksPerFrame=2;
         }
         /// <summary>A visible launch: rest, then a 0.5 s drag (press in the room's middle), release, flight.</summary>
-        private IEnumerator ClipLaunch(Vector2 shot,float after=1.2f)
+        private IEnumerator ClipLaunch(Vector2 shot,float after=1.2f,int holdTicks=60)
         {
-            yield return Settle();yield return Ticks(.35f);yield return Pull(shot.x,shot.y,60);
+            yield return Settle();yield return Ticks(.35f);yield return Pull(shot.x,shot.y,holdTicks);
             yield return Ticks(after,()=>game.Owner.Lost);yield return Settle(3);
         }
         private IEnumerator ClipRetry(){yield return Ticks(.4f);var l=COgheSlimeControl.Layout(new Rect(0,0,width,height));Assert.IsTrue(slime.PressHud(l.Retry.center));yield return Ticks(.8f);}
@@ -143,7 +143,9 @@ namespace GravityBox.Tests
             yield return Ticks(1.2f);Assert.IsTrue(game.Owner.Completed,"the lower way wins in the clip");
             Caption($"Đường dưới: {slime.Launches} cú. THỬ LẠI: đường trên");yield return Ticks(.8f);yield return ClipRetry();
             string[] up={"Bám mảng kính trần L1 trên tường trái","Nảy vào mặt xanh, quay về bám L2 (gờ trơn chặn đường thẳng)","Lên sàn trên của khối máy","Qua vách buồng thoát","Vào lỗ thoát"};
-            for(int i=0;i<S8Upper.Length;i++){Caption(up[Mathf.Min(i,up.Length-1)]);yield return ClipLaunch(S8Upper[i],1.8f);if(game.Owner.Completed)break;}
+            // the solves' 0.13 s drag: with a 0.5 s drag the over-the-wall throw touched the roof and fell back (the charge
+            // reshapes the body; this step is sensitive, see S8.md)
+            for(int i=0;i<S8Upper.Length;i++){Caption(up[Mathf.Min(i,up.Length-1)]);yield return ClipLaunch(S8Upper[i],1.8f,16);if(game.Owner.Completed)break;}
             yield return Ticks(1.2f);Assert.IsTrue(game.Owner.Completed,"the upper way wins in the clip");
             Caption($"Đường trên: {slime.Launches} cú, {slime.Bounces} lần nảy, laser vẫn bật.");yield return Ticks(1.0f);
             EndClip("S8 · Phòng máy: leo + nảy, hoặc thùng + laser + khe");

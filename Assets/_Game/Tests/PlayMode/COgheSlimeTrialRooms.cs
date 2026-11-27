@@ -111,8 +111,9 @@ namespace GravityBox.Tests
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS4(){yield return Wander("S4",44,40);}
 
         // ---- S5 · Hành lang khe (search-coghe.slime.s5.txt) ----------------------------------------------------------------
-        /// <summary>Slit 1 (a soft low throw), the 24 cm tunnel (a firm flat throw), up onto the step, slit 3 straight into the exit.</summary>
-        public static readonly Vector2[] S5Squeeze={new Vector2(10,.4f),new Vector2(0,.7f),new Vector2(60,.8f),new Vector2(0,.7f)};
+        /// <summary>Slit 1 (a soft low throw), the 24 cm tunnel (a firm flat throw), up onto the step, slit 3 straight into
+        /// the exit aiming 5° down (search: −5° wins at every power 30–100 %; 0°/70 % from 4 cm off the wall once came back).</summary>
+        public static readonly Vector2[] S5Squeeze={new Vector2(10,.4f),new Vector2(0,.7f),new Vector2(60,.8f),new Vector2(-5,.5f)};
         /// <summary>The solve, plus the squeeze itself: the body is visibly flatter inside each slit than at rest.</summary>
         private IEnumerator SolveS5(int fps,bool retry)
         {
@@ -167,7 +168,8 @@ namespace GravityBox.Tests
         {
             yield return Load("S7");var fans=game.Owner.Apparatus.GetComponentsInChildren<COgheSlimeFan>();var log=new StringBuilder();
             Assert.IsTrue(fans[0].Running&&!fans[1].Running&&!fans[2].Running,"only shaft A runs at the start");
-            foreach(var v in new[]{new Vector2(90,1f),new Vector2(80,1f),new Vector2(100,1f),new Vector2(110,1f)})
+            // throws that cannot land on crate 1 (an 80° throw drifted onto it, rammed it and switched shaft B on: r11)
+            foreach(var v in new[]{new Vector2(90,1f),new Vector2(95,.9f),new Vector2(100,1f),new Vector2(110,1f)})
             {
                 game.ResetLevel();yield return Ticks(.6f);maxY=float.MinValue;yield return Shoot(new Shot(S7Chain[0].x,S7Chain[0].y));
                 Assert.Greater(Body.y,.37f,"on ledge 1: "+State());float before=maxY;maxY=float.MinValue;
