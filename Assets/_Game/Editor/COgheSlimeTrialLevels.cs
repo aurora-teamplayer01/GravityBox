@@ -35,7 +35,7 @@ namespace GravityBox.Editor
    new SlimeLevel{Key="S4",Title="S4 · Giếng kính",Goal="Leo lên lỗ trên cao. Dải tím thì trượt.",Build=SlimeS4,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.50f,.10f),Follow=true},
    new SlimeLevel{Key="S5",Title="S5 · Hành lang khe",Goal="Khe thấp hơn slime: dẹp người mà chui.",Build=SlimeS5,Min=new Vector3(-1.00f,-.30f,-.10f),Max=new Vector3(1.00f,.30f,.10f),Follow=true},
    new SlimeLevel{Key="S6",Title="S6 · Phòng nảy",Goal="Dải xanh nảy bật lại. Lỗ thoát dưới bệ.",Build=SlimeS6,Min=new Vector3(-.60f,-.30f,-.10f),Max=new Vector3(.60f,.90f,.10f),Follow=true},
-   new SlimeLevel{Key="S7",Title="S7 · Tháp quạt",Goal="Gió nâng slime đang bay. Thùng bật quạt.",Build=SlimeS7,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.70f,.10f),Follow=true},
+   new SlimeLevel{Key="S7",Title="S7 · Tháp quạt",Goal="Gió nâng slime đang bay. Thùng bật quạt.",Build=SlimeS7,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.80f,.10f),Follow=true},
    new SlimeLevel{Key="S8",Title="S8 · Phòng máy",Goal="Leo trên (bám, nảy) hay chui dưới (khe).",Build=SlimeS8,Min=new Vector3(-.80f,-.30f,-.10f),Max=new Vector3(.80f,1.10f,.10f),Follow=true}};
   public static string SlimeScenePath(string key)=>$"{SlimeFolder}/COgheSlime{key}.unity";
 
@@ -269,7 +269,7 @@ namespace GravityBox.Editor
   // the soft body rebounds with about 0.65 of its speed (probe 27/11/2026, PhysX bounciness 0.9, combine Maximum). The
   // slime starts on a high ledge (top left); the exit is in the pocket UNDER that ledge (left wall, low), so no throw can
   // fly into it from the ledge: it must turn back. Single bank: off the green divider post. Double bank: off the green
-  // ceiling band, then the post. A throw that lands on the floor is a correction (a flat shot enters the pocket); the
+  // band on the left wall above the ledge (or the ceiling band), then the post. A throw that lands on the floor is a correction (a flat shot enters the pocket); the
   // post stops 20 cm over the floor, so the right half is never a dead end. The floor left of the post is lavender: a
   // banked body lands and slides on into the vent (a body at rest there may launch after 1 s, the resting rule).
   static void SlimeS6(ExpansionContext c,COgheSlimeControl control)
@@ -279,9 +279,10 @@ namespace GravityBox.Editor
    NextPlinth(c,"Spawn ledge",new Vector3(-.47f,.25f,0),new Vector3(.26f,.50f,.20f));   // x −.60…−.34, y .00….50: bare top, slick sides and underside
    SlimeBounceBand(c,"Divider post",new Vector3(.02f,.225f,0),new Vector3(.04f,.65f,.20f));   // x .00….04, y −.10….55
    SlimeBounceBand(c,"Ceiling band",new Vector3(-.20f,.885f,0),new Vector3(.80f,.03f,.20f));  // x −.60….20, y .87….90
+   SlimeBounceBand(c,"Left wall band",new Vector3(-.5925f,.70f,0),new Vector3(.015f,.30f,.20f)); // x −.60…−.585, y .55….85: a throw up-left comes back right (search v2: the ceiling + post double bank was one grid cell)
   }
 
-  // S7 · Tháp quạt — LIGHT. A 60 × 200 cm tower, the camera follows up. Both walls are lavender: no climbing. Three updraft
+  // S7 · Tháp quạt — LIGHT. A 60 × 210 cm tower, the camera follows up. Both walls are lavender: no climbing. Three updraft
   // shafts carry the light airborne body up (1 m/s) and a lid of wind sets it down on a rest ledge, where it sticks (the
   // wind never blows a stuck body). Shaft A always runs; shaft B starts when the crate on ledge 1 is rammed onto its pad;
   // shaft C when the crate on ledge 2 is. No launch climbs a ledge-to-ledge step without wind (60 cm). A miss falls back
@@ -299,7 +300,7 @@ namespace GravityBox.Editor
    // 16 cm column, was crossed in 0.1 s: 0/126 throws lifted); B and C rise over their ledges: a launch straight up rides them
    SlimeShaft(c,"Shaft A",null,new Vector2(-.30f,-.12f),-.25f,.46f,new Vector2(-.30f,-.02f),1);
    SlimeShaft(c,"Shaft B",padA,new Vector2(-.02f,.20f),.45f,1.10f,new Vector2(-.02f,.20f),-1);
-   SlimeShaft(c,"Shaft C",padB,new Vector2(-.26f,-.02f),1.05f,1.64f,new Vector2(-.26f,.02f),1);
+   SlimeShaft(c,"Shaft C",padB,new Vector2(-.26f,-.02f),1.05f,1.70f,new Vector2(-.26f,.02f),1);   // its lid holds the body at ~1.69 m, clear of the roof (v2: 1.70 m roof, the body stuck to it, 3/64)
   }
   /// <summary>An updraft column x0…x1, y0…y1 (holds 1 m/s up) under a lid of wind (x range <paramref name="lid"/>, 9 cm
   /// tall, pushing toward <paramref name="side"/>), driven by a fan on the back glass at its foot. Runs while
@@ -330,15 +331,15 @@ namespace GravityBox.Editor
   // The exit is low in the right wall of the exit chamber, closed on the left by a glass wall with a 3.5 cm floor slit and
   // open above it (the wall stops at .90, 20 cm under the roof).
   // Upper way (stick + bounce): stick to the left wall's bare patch L1, bank off the green face back onto patch L2 (same
-  // wall, 14 cm higher; a slick bump between them stops a straight run up the wall, as S4's line B would), hop onto the
+  // wall, just above; a slick bump between them stops a straight run up the wall, as S4's line B would), hop onto the
   // gallery, over the chamber wall, drop to the exit. Lower way (squeeze + laser): in the corridor ram the crate onto
   // its pad (the laser curtain goes off), pass where the laser was, squeeze through the slit, exit. A launch into the
   // live laser fails (Retry), as in S2.
   static void SlimeS8(ExpansionContext c,COgheSlimeControl control)
   {
    c.Spawn=new Vector3(-.62f,-.255f,0);c.Exit=new Vector3(.80f,-.21f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
-   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.10f,.30f,.44f,.64f);   // left: L1, L2
-   SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-.78f,.355f,0),new Vector3(.04f,.05f,.20f)));   // x −.80…−.76, y .33….38: no straight wall run L1 → L2
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.10f,.30f,.38f,.64f);   // left: L1, L2 (probe: a bank from L1 comes back to the wall at y .36….40)
+   SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-.78f,.33f,0),new Vector3(.04f,.04f,.20f)));   // x −.80…−.76, y .31….35: no straight wall run L1 → L2
    var block=NextPlinth(c,"Machine block",new Vector3(-.04f,.445f,0),new Vector3(.80f,.79f,.20f));   // x −.44….36, y .05….84: no launch from L1 reaches its top
    SlimeBounceFace(c,block.First(f=>f.Normal.x<-.9f),"Machine block green face",new Vector2(-.44f,.05f),new Vector2(-.44f,.84f));
    const float slit=.035f;float wallTop=.90f;
