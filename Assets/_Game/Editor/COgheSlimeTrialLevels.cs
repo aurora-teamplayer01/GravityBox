@@ -291,6 +291,7 @@ namespace GravityBox.Editor
   {
    c.Spawn=new Vector3(.15f,-.255f,0);c.Exit=new Vector3(.30f,1.65f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
    SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y);SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,1.55f);   // right wall bare beside the top ledge only
+   SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));   // slick roof: an updraft overshoot stays in the wind lid (v3: 59/64 stuck to the bare roof)
    NextPlinth(c,"Ledge 1",new Vector3(.14f,.36f,0),new Vector3(.32f,.04f,.20f));    // x −.02….30, top .38
    NextPlinth(c,"Ledge 2",new Vector3(-.16f,.98f,0),new Vector3(.28f,.04f,.20f));   // x −.30…−.02, top 1.00
    NextPlinth(c,"Ledge 3",new Vector3(.16f,1.58f,0),new Vector3(.28f,.04f,.20f));   // x .02….30, top 1.60
@@ -338,7 +339,7 @@ namespace GravityBox.Editor
   static void SlimeS8(ExpansionContext c,COgheSlimeControl control)
   {
    c.Spawn=new Vector3(-.62f,-.255f,0);c.Exit=new Vector3(.80f,-.21f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
-   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.10f,.30f,.38f,.64f);   // left: L1, L2 (probe: a bank from L1 comes back to the wall at y .36….40)
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.10f,.30f,.36f,.64f);   // left: L1, L2 (probe: a bank from L1 comes back to the wall at y .36….40; L2 stays ≥ .59 m over the floor's body centre)
    SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-.78f,.33f,0),new Vector3(.04f,.04f,.20f)));   // x −.80…−.76, y .31….35: no straight wall run L1 → L2
    var block=NextPlinth(c,"Machine block",new Vector3(-.04f,.445f,0),new Vector3(.80f,.79f,.20f));   // x −.44….36, y .05….84: no launch from L1 reaches its top
    SlimeBounceFace(c,block.First(f=>f.Normal.x<-.9f),"Machine block green face",new Vector2(-.44f,.05f),new Vector2(-.44f,.84f));
