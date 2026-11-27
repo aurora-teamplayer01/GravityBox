@@ -266,7 +266,7 @@ namespace GravityBox.Venom
         public struct HudLayout
         {
             public Rect Play,Frame,Retry,Pause,Title,Goal,Message;public float Unit;
-            /// <summary>The room picker strip (S1 S2 S3) between THỬ LẠI and DỪNG.</summary>
+            /// <summary>The room picker strip between THỬ LẠI and DỪNG: three buttons (S1 S2 S3, or ◀ room ▶ for more rooms).</summary>
             public Rect Rooms;
             /// <summary>Button <paramref name="index"/> of <paramref name="count"/> inside <see cref="Rooms"/>.</summary>
             public Rect Room(int index,int count)
@@ -300,8 +300,12 @@ namespace GravityBox.Venom
         {
             if(game==null)return false;var l=Layout(Area());
             if(l.Retry.Contains(screen)){CancelPull("retry");game.ResetLevel();return true;}
-            int rooms=RoomCount;
-            for(int i=0;i<rooms;i++)if(l.Room(i,rooms).Contains(screen)){CancelPull("room");game.Load(i+1);return true;}   // the digit keys' path
+            int buttons=PickerButtons;
+            for(int i=0;i<buttons;i++)if(l.Room(i,buttons).Contains(screen))
+            {
+                if(Stepper&&i==1)return true;   // the current room's label: nothing to do (and never a pull)
+                CancelPull("room");game.Load(!Stepper?i+1:i==0?PreviousRoom:NextRoom);return true;   // the digit keys' path
+            }
             if(l.Pause.Contains(screen)&&!game.Owner.Completed&&!game.Owner.Lost){CancelPull("pause");game.Owner.TogglePause();return true;}
             return false;
         }
@@ -324,6 +328,21 @@ namespace GravityBox.Venom
         public bool ExitArrowShown=>exitArrow!=null&&exitArrow.enabled;
         /// <summary>Rooms offered by the picker (the trial's scene sequence; 0 hides it).</summary>
         public int RoomCount=>roomNames.Length;
+        /// <summary>More than three rooms (S1–S8): the picker is a stepper ◀ current ▶ (three 40-unit buttons in the same
+        /// 128-unit strip as S1 S2 S3, so the layout of THỬ LẠI, DỪNG and the play area does not move). It wraps around.
+        /// Digit keys 1–8 still load a room directly.</summary>
+        public bool Stepper=>RoomCount>3;
+        public int PickerButtons=>Stepper?3:RoomCount;
+        public int PreviousRoom=>RoomCount<1?1:(game.Definition.Order-2+RoomCount)%RoomCount+1;
+        public int NextRoom=>RoomCount<1?1:game.Definition.Order%RoomCount+1;
+        /// <summary>The label a picker button shows (tests read it).</summary>
+        public string PickerLabel(int button)
+        {
+            if(!Stepper)return roomNames[button];
+            if(button==1)return roomNames[Mathf.Clamp(game.Definition.Order-1,0,RoomCount-1)];
+            bool glyph=Font!=null&&Font.HasCharacter('\u25C0')&&Font.HasCharacter('\u25B6');
+            return button==0?(glyph?"\u25C0":"<"):(glyph?"\u25B6":">");
+        }
         private static readonly Color RoomIdle=new Color(.10f,.16f,.18f,.82f),RoomHere=new Color(.04f,.60f,.40f,.95f);private float pixelWorld=.001f,hudUnit=2;
         private static readonly Color Ready=new Color(.04f,.60f,.40f),Blocked=new Color(.86f,.22f,.16f),Faint=new Color(.08f,.30f,.36f,.9f);
         private LineRenderer Line(string name,Transform parent,float width,int points)
@@ -368,12 +387,10 @@ namespace GravityBox.Venom
                 exitText=Text("Exit arrow label",hud,TextAnchor.MiddleCenter,new Color(.06f,.50f,.36f));
             }
             var sequence=game.Definition.SceneSequence;int n=sequence!=null&&sequence.Length>1?sequence.Length:0;
-            roomNames=new string[n];roomBoxes=new Transform[n];roomTexts=new TextMesh[n];
-            for(int i=0;i<n;i++)
-            {
-                roomNames[i]=sequence[i].StartsWith("COgheSlime",System.StringComparison.Ordinal)?sequence[i].Substring("COgheSlime".Length):(i+1).ToString();
-                roomBoxes[i]=Box("Room button "+roomNames[i],hud,RoomIdle);roomTexts[i]=Text("Room label "+roomNames[i],hud,TextAnchor.MiddleCenter,Color.white);
-            }
+            roomNames=new string[n];
+            for(int i=0;i<n;i++)roomNames[i]=sequence[i].StartsWith("COgheSlime",System.StringComparison.Ordinal)?sequence[i].Substring("COgheSlime".Length):(i+1).ToString();
+            int buttons=PickerButtons;roomBoxes=new Transform[buttons];roomTexts=new TextMesh[buttons];
+            for(int i=0;i<buttons;i++){roomBoxes[i]=Box("Room button "+i,hud,RoomIdle);roomTexts[i]=Text("Room label "+i,hud,TextAnchor.MiddleCenter,Color.white);}
         }
         private void LateUpdate(){if(game!=null){var a=Area();PlaceHud(a,Screen.width,Screen.height);Present(Time.unscaledTime);}}
         /// <summary>Lays the camera-space HUD out for a <paramref name="width"/>×<paramref name="height"/> target (the clip
@@ -398,8 +415,8 @@ namespace GravityBox.Venom
             if(tintBlock==null)tintBlock=new MaterialPropertyBlock();
             for(int i=0;i<roomBoxes.Length;i++)
             {
-                Button(roomBoxes[i],roomTexts[i],l.Room(i,roomBoxes.Length),roomNames[i]);
-                tintBlock.SetColor("_Color",i+1==game.Definition.Order?RoomHere:RoomIdle);roomBoxes[i].GetComponent<MeshRenderer>().SetPropertyBlock(tintBlock);
+                Button(roomBoxes[i],roomTexts[i],l.Room(i,roomBoxes.Length),PickerLabel(i));
+                tintBlock.SetColor("_Color",(Stepper?i==1:i+1==game.Definition.Order)?RoomHere:RoomIdle);roomBoxes[i].GetComponent<MeshRenderer>().SetPropertyBlock(tintBlock);
             }
             if(exitArrow!=null)
             {
