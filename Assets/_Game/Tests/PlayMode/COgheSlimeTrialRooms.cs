@@ -154,9 +154,11 @@ namespace GravityBox.Tests
         [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS7()
         {
             yield return Load("S7");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>();
-            yield return Chain("S7",a,report,"0 floor -> shaft A -> ledge 1",Range(95,160,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.40f&&o.Body.y<.50f&&o.Body.x>-.03f);
+            yield return Chain("S7",a,report,"0 floor -> shaft A -> ledge 1",Range(110,180,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.40f&&o.Body.y<.50f&&o.Body.x>-.03f);
+            if(a.Count==0){report.AppendLine("STOP: shaft A lifts nothing");File.WriteAllText($"{Out}/search-coghe.slime.s7.txt",report.ToString());yield break;}
             yield return Chain("S7",a,report,"1 ram crate 1 (shaft B on)",Range(-10,15,5).ToArray(),Range(.1f,.7f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0)&&o.Body.y>.40f);
             yield return Chain("S7",a,report,"2 shaft B -> ledge 2",Range(75,110,5).ToArray(),Range(.1f,.8f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>1.0f&&o.Body.y<1.12f&&o.Body.x<-.02f);
+            if(a.Count<3){report.AppendLine("STOP: shaft B");File.WriteAllText($"{Out}/search-coghe.slime.s7.txt",report.ToString());yield break;}
             yield return Chain("S7",a,report,"3 ram crate 2 (shaft C on)",Range(165,190,5).ToArray(),Range(.1f,.7f,.1f).ToArray(),o=>!o.Lost&&o.Pad(1)&&o.Body.y>1.0f);
             yield return Chain("S7",a,report,"4 shaft C -> ledge 3",Range(75,110,5).ToArray(),Range(.1f,.8f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.y>1.6f&&o.Body.x>.0f);
             if(a.Count==5)yield return Chain("S7",a,report,"5 -> exit",Range(-10,40,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
@@ -170,8 +172,10 @@ namespace GravityBox.Tests
             yield return Load("S8");ticksPerFrame=16;var report=new StringBuilder();
             var low=new List<Shot>();
             yield return Chain("S8",low,report,"LOW 0 ram the crate",Range(-10,20,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0));
-            yield return Chain("S8",low,report,"LOW 1 through the slit",Range(-5,15,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.43f);
-            if(low.Count==2)yield return Chain("S8",low,report,"LOW 2 -> exit",Range(-10,30,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
+            // the rammed crate is latched on its pad: hop over it (the laser is off), then flat through the slit
+            yield return Chain("S8",low,report,"LOW 1 over the crate",Range(25,75,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.0f&&o.Body.y<-.2f);
+            yield return Chain("S8",low,report,"LOW 2 through the slit",Range(-5,15,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.43f);
+            if(low.Count==3)yield return Chain("S8",low,report,"LOW 3 -> exit",Range(-10,30,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"LOW: {string.Join(", ",low)}");
             var up=new List<Shot>();
             yield return Chain("S8",up,report,"UP 0 floor -> L1",Range(95,150,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.08f&&o.Body.y<.32f);

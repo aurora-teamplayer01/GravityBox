@@ -103,8 +103,9 @@ namespace GravityBox.Tests
         {
             yield return StartClip("S5","S5");
             Caption("Hành lang 200 cm, khe chỉ cao 3,5 cm (slime cao 6,8 cm)");yield return Ticks(1.2f);
-            Caption("Ném mạnh hơi chếch lên: đập tường trên khe, trượt xuống");yield return ClipLaunch(new Vector2(15,.9f));
-            Caption("Ném nhẹ, thấp: slime dẹp lại, chui qua khe 1");yield return ClipLaunch(new Vector2(5,.4f));
+            Caption("Ném mạnh, hơi chếch lên: đập tường trên khe, trượt xuống");yield return ClipLaunch(new Vector2(15,.9f));
+            Caption("Không chui được. THỬ LẠI");yield return ClipRetry();
+            Caption("Ném nhẹ, thấp: slime dẹp lại, chui qua khe 1");yield return ClipLaunch(S5Squeeze[0]);
             Caption("Đường hầm thấp dài 24 cm: cần ném thẳng, chắc tay");yield return ClipLaunch(S5Squeeze[1]);
             Caption("Lên bậc");yield return ClipLaunch(S5Squeeze[2]);
             Caption("Khe 3 trên bậc, ra thẳng lỗ thoát");yield return ClipLaunch(S5Squeeze[3]);

@@ -125,7 +125,7 @@ namespace GravityBox.Tests
         }
         private string State()
         {
-            var sb=new StringBuilder($"body={Body:F3} anchored={slime.Anchored} grips={slime.GripCount()} won={game.Owner.Completed} lost={game.Owner.Lost} failure={game.Failure} escaped={game.Matter.EscapedCount} launches={slime.Launches}");
+            var sb=new StringBuilder($"body={Body:F3} anchored={slime.Anchored} grips={slime.GripCount()} bounces={slime.Bounces} won={game.Owner.Completed} lost={game.Owner.Lost} failure={game.Failure} escaped={game.Matter.EscapedCount} launches={slime.Launches}");
             foreach(var r in game.Owner.Apparatus.GetComponentsInChildren<COgheRailSlider>())sb.Append($" crate={r.Position:F3}/{r.Travel:F3}");
             foreach(var f in game.Owner.Apparatus.GetComponentsInChildren<COgheSlimeFan>())sb.Append($" fan={(f.Running?"on":"off")} carried={f.Carried:F2}s");
             return sb.ToString();
@@ -149,6 +149,7 @@ namespace GravityBox.Tests
         }
         [UnityTest,Explicit,Timeout(900000)] public IEnumerator SlimeProbeS3A(){yield return Probe("S3","S3A",new Vector2(75,.9f),new Vector2(0,.5f));}
         [UnityTest,Explicit,Timeout(900000)] public IEnumerator SlimeProbeS3B(){yield return Probe("S3","S3B",new Vector2(185,.3f),new Vector2(0,.6f),new Vector2(0,.5f));}
+        [UnityTest,Explicit,Timeout(900000)] public IEnumerator SlimeProbeS8Bank(){yield return Probe("S8","S8bank",new Vector2(105,.9f),new Vector2(60,1f),new Vector2(50,.9f));}
         [UnityTest,Explicit,Timeout(900000)] public IEnumerator SlimeProbeS2(){yield return Probe("S2","S2",new Vector2(-30,.15f),new Vector2(0,.6f),new Vector2(65,.9f));}
 
         // ---- probe: one launch in S1, frames + trace (feel check) -----------------------------------------------------
