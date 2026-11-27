@@ -99,10 +99,19 @@ namespace GravityBox.Tests
         /// move per rendered frame, so a 60 fps run makes twice as many moves as a 30 fps run over the same drag.</summary>
         private IEnumerator Pull(float angle,float power,int holdTicks=16,Vector3? press=null)
         {
-            Vector3 a=W(press?.x??0,press?.y??.10f),b=a+game.Root.TransformDirection(PullFor(angle,power));
+            Vector3 a=PressPoint(press),b=a+game.Root.TransformDirection(PullFor(angle,power));
             game.BeginPointer(S(a));int frames=Mathf.Max(1,holdTicks/ticksPerFrame);
             for(int k=1;k<=frames;k++){for(int t=0;t<holdTicks/frames;t++)Tick();game.MovePointer(S(Vector3.Lerp(a,b,k/(float)frames)));yield return null;}
             game.EndPointer(S(b));
+        }
+        /// <summary>Where a scripted pull presses: <paramref name="press"/> (box-local) if given; else the room's middle
+        /// (S1–S3, unchanged); in a follow room (S4–S8) the lane point under the play area's centre, wherever the camera is.</summary>
+        private Vector3 PressPoint(Vector3? press)
+        {
+            if(press.HasValue)return W(press.Value.x,press.Value.y);
+            if(!slime.Follow)return W(0,.10f);
+            game.CameraRig.Frame(width,height,0,true,new Rect(0,0,width,height));
+            Assert.IsTrue(slime.ToLane(COgheSlimeControl.Layout(new Rect(0,0,width,height)).Play.center,out var world),"the play area's centre maps to the lane");return world;
         }
         private IEnumerator Launch(float angle,float power,float flight=4)
         {

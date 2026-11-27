@@ -23,7 +23,8 @@ namespace GravityBox.Tests
             yield return Load(key);ticksPerFrame=4;
             clipDir=$"{Out}/clips/{name}";if(Directory.Exists(clipDir))Directory.Delete(clipDir,true);Directory.CreateDirectory(clipDir);
             clipFrame=0;clipCaptions.Clear();int tick=0;
-            perTick=()=>{if(++tick%4==0)Frame($"{clipDir}/f{clipFrame++:0000}.png");};
+            // follow rooms: the camera eases every captured frame as it does in play (VenomCampaign.LateUpdate at 30 fps)
+            perTick=()=>{if(++tick%4==0){if(slime.Follow&&!slime.Pulling)game.CameraRig.Frame(width,height,4*Dt,false,new Rect(0,0,width,height));Frame($"{clipDir}/f{clipFrame++:0000}.png");}};
         }
         private void Caption(string text)=>clipCaptions.Add((clipFrame,text));
         private void EndClip(string header)
@@ -81,6 +82,21 @@ namespace GravityBox.Tests
             yield return Ticks(1.4f);Assert.IsTrue(game.Owner.Completed,"way B wins in the clip");
             Caption($"B xong: {slime.Launches} cú bật.");yield return Ticks(1.2f);
             EndClip("S3 · Hai cách thoát khác nhau: cưỡi gió / tắt quạt");
+        }
+
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS4()
+        {
+            yield return StartClip("S4","S4");
+            Caption("Giếng kính 60×180 cm: camera đi theo slime");yield return Ticks(1.2f);
+            Caption("Đường A: nhảy chéo qua giếng, bám mảng kính trần");
+            for(int i=0;i<S4LineA.Length;i++){if(i==S4LineA.Length-1)Caption("Cú cuối: vào lỗ trên tường trái");yield return ClipLaunch(S4LineA[i]);}
+            yield return Ticks(1.2f);Assert.IsTrue(game.Owner.Completed,"line A wins in the clip");
+            Caption($"A xong: {slime.Launches} cú. THỬ LẠI: đường B");yield return Ticks(.8f);yield return ClipRetry();
+            Caption("Đường B: bật thẳng lên dọc tường phải, dính lại mảng trên");
+            for(int i=0;i<S4LineB.Length;i++){if(i==S4LineB.Length-1)Caption("Từ R3 chéo sang lỗ thoát");yield return ClipLaunch(S4LineB[i]);}
+            yield return Ticks(1.2f);Assert.IsTrue(game.Owner.Completed,"line B wins in the clip");
+            Caption($"B xong: {slime.Launches} cú.");yield return Ticks(1.0f);
+            EndClip("S4 · Giếng kính: bám kính trần, trượt dải tím");
         }
     }
 }

@@ -206,7 +206,7 @@ namespace GravityBox.Tests
             // not recorded as escaped is inside the box, and nothing is NaN
             void Check(){for(int i=0;i<game.Matter.Bodies.Length;i++){var p=Local(game.Matter.Bodies[i].position);if(float.IsNaN(p.x))outside=999;
                 if(game.Owner.Completed||game.Matter.Escaped[i])continue;
-                if(Mathf.Abs(p.x)>.31f||p.y<-.31f||p.y>.51f||Mathf.Abs(p.z)>.11f)outside=Mathf.Max(outside,p.magnitude);}}
+                if(p.x<slime.RoomMin.x-.01f||p.x>slime.RoomMax.x+.01f||p.y<slime.RoomMin.y-.01f||p.y>slime.RoomMax.y+.01f||p.z<slime.RoomMin.z-.01f||p.z>slime.RoomMax.z+.01f)outside=Mathf.Max(outside,p.magnitude);}}
             ticksPerFrame=8;
             for(int i=0;i<launches;i++)
             {
@@ -230,7 +230,7 @@ namespace GravityBox.Tests
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS2(){yield return Wander("S2",22,40);}
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS3(){yield return Wander("S3",33,40);}
 
-        // ---- portrait layouts --------------------------------------------------------------------------------------------
+        // ---- portrait layouts ----------------------------------------------------------------------------------------------
         private IEnumerator LayoutCheck(string key,int w,int h)
         {
             yield return Load(key,w,h);var l=COgheSlimeControl.Layout(new Rect(0,0,w,h));
@@ -238,27 +238,56 @@ namespace GravityBox.Tests
             for(int i=0;i<8;i++){var c=new Vector3((i&1)==0?min.x:max.x,(i&2)==0?min.y:max.y,(i&4)==0?min.z:max.z);var p=S(game.Root.TransformPoint(c));r=Rect.MinMaxRect(Mathf.Min(r.xMin,p.x),Mathf.Min(r.yMin,p.y),Mathf.Max(r.xMax,p.x),Mathf.Max(r.yMax,p.y));}
             string info=$"{key} {w}x{h}: room {r} play {l.Play} retry {l.Retry} pause {l.Pause} title {l.Title} goal {l.Goal}";
             File.AppendAllText($"{Out}/layout.txt",info+"\n");
-            Assert.IsTrue(l.Play.Contains(r.min)&&l.Play.Contains(r.max),"the room lies in the pull area: "+info);
-            foreach(var ui in new[]{l.Retry,l.Pause,l.Title,l.Goal})Assert.IsFalse(ui.Overlaps(r),"UI does not cover the room: "+info);
+            Vector2 body=S(slime.Centre());
+            if(!slime.Follow)
+            {
+                Assert.IsTrue(l.Play.Contains(r.min)&&l.Play.Contains(r.max),"the room lies in the pull area: "+info);
+                foreach(var ui in new[]{l.Retry,l.Pause,l.Title,l.Goal})Assert.IsFalse(ui.Overlaps(r),"UI does not cover the room: "+info);
+                Assert.IsTrue(l.Play.Contains(S(game.Owner.Outlet.position)),"door inside the pull area: "+info);
+                Assert.Greater(r.width,w*.75f,"the room uses the screen width: "+info);
+            }
+            else
+            {
+                // S4–S8: the frame shows a window of the room (S1–S3 size) and never looks past the room's walls
+                foreach(var corner in new[]{l.Frame.min,l.Frame.max,new Vector2(l.Frame.xMin,l.Frame.yMax),new Vector2(l.Frame.xMax,l.Frame.yMin)})
+                {
+                    Assert.IsTrue(slime.ToLane(corner,out var lane),"frame corner on the lane");var q=Local(lane);const float pad=.05f;
+                    Assert.IsTrue(q.x>=min.x-pad&&q.x<=max.x+pad&&q.y>=min.y-pad&&q.y<=max.y+pad,$"frame corner {corner} shows {q:F3}, outside the room: "+info);
+                }
+                foreach(var ui in new[]{l.Retry,l.Pause,l.Title,l.Goal})Assert.IsFalse(ui.Contains(body),"UI does not cover the slime: "+info);
+                Assert.Greater(Mathf.Min(r.xMax,w)-Mathf.Max(r.xMin,0),w*.75f,"the room uses the screen width (as S1–S3): "+info);
+                // the same slime size on screen as in S1 (the follow window is the S1–S3 room)
+                float size=game.Owner.View.orthographicSize;File.AppendAllText($"{Out}/layout.txt",$"  follow: ortho {size:F4} exit arrow {slime.ExitArrowShown}\n");
+                Assert.AreEqual(S1Ortho(w,h),size,.002f,"same zoom as S1: "+info);
+                slime.PlaceHud(new Rect(0,0,w,h),w,h);bool exitOn=l.Frame.Contains(S(game.Owner.Outlet.position));
+                Assert.AreEqual(!exitOn,slime.ExitArrowShown,"the LỐI RA arrow shows exactly while the exit is off the frame: "+info);
+            }
+            Assert.IsTrue(l.Play.Contains(body),"slime inside the pull area: "+info);
             Assert.IsFalse(l.Retry.Overlaps(l.Pause),"buttons apart");
-            // the room picker S1 S2 S3: three separate buttons between THỬ LẠI and DỪNG, on screen, outside the pull area
-            Assert.AreEqual(3,slime.RoomCount,"the picker offers the three rooms");var area=new Rect(0,0,w,h);
+            // the room picker: three buttons between THỬ LẠI and DỪNG (◀ room ▶ for S1–S8), on screen, outside the pull area
+            Assert.AreEqual(Rooms.Length,slime.RoomCount,"the picker offers every room");Assert.AreEqual(3,slime.PickerButtons);var area=new Rect(0,0,w,h);
             for(int i=0;i<3;i++)
             {
-                var b=l.Room(i,3);string at=$" room button {i+1} {b}: "+info;
+                var b=l.Room(i,3);string at=$" picker button {i} '{slime.PickerLabel(i)}' {b}: "+info;
                 Assert.IsTrue(area.Contains(b.min)&&area.Contains(b.max),"picker on screen"+at);
-                Assert.IsFalse(b.Overlaps(r),"picker does not cover the room"+at);Assert.IsFalse(b.Overlaps(l.Play),"picker outside the pull area"+at);
+                Assert.IsFalse(b.Overlaps(r)&&!slime.Follow,"picker does not cover the room"+at);Assert.IsFalse(b.Overlaps(l.Play),"picker outside the pull area"+at);
                 Assert.IsFalse(b.Overlaps(l.Retry)||b.Overlaps(l.Pause),"picker apart from THỬ LẠI/DỪNG"+at);
                 Assert.IsFalse(slime.AllowsPointer(b.center),"a press on the picker never starts a pull"+at);
-                Assert.GreaterOrEqual(b.width,36*l.Unit,"finger-sized"+at);
+                Assert.GreaterOrEqual(b.width,39.9f*l.Unit,"finger-sized (40 units)"+at);Assert.GreaterOrEqual(b.height,40*l.Unit,"finger-sized"+at);
                 for(int j=i+1;j<3;j++)Assert.IsFalse(b.Overlaps(l.Room(j,3)),"picker buttons apart"+at);
             }
-            Assert.IsTrue(l.Play.Contains(S(slime.Centre()))&&l.Play.Contains(S(game.Owner.Outlet.position)),"slime and door inside the pull area: "+info);
-            Assert.Greater(r.width,w*.75f,"the room uses the screen width: "+info);
+            Assert.AreEqual(key,slime.PickerLabel(1),"the stepper shows the current room");
             Directory.CreateDirectory(Out+"/layout");Frame($"{Out}/layout/{key}-{w}x{h}.png");
         }
-        [UnityTest,Timeout(900000)] public IEnumerator SlimeLayout720x1280(){foreach(var k in new[]{"S1","S2","S3"})yield return LayoutCheck(k,720,1280);}
-        [UnityTest,Timeout(900000)] public IEnumerator SlimeLayout720x1612(){foreach(var k in new[]{"S1","S2","S3"})yield return LayoutCheck(k,720,1612);}
+        private readonly Dictionary<(int,int),float> s1Ortho=new Dictionary<(int,int),float>();
+        /// <summary>S1's camera size at this resolution (the follow rooms must match it).</summary>
+        private float S1Ortho(int w,int h)=>s1Ortho.TryGetValue((w,h),out var v)?v:float.NaN;
+        private IEnumerator Layouts(int w,int h)
+        {
+            foreach(var k in Rooms){yield return LayoutCheck(k,w,h);if(k=="S1")s1Ortho[(w,h)]=game.Owner.View.orthographicSize;}
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeLayout720x1280(){yield return Layouts(720,1280);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeLayout720x1612(){yield return Layouts(720,1612);}
 
         // ---- the room picker with real Input System events ----------------------------------------------------------------
         /// <summary>Waits for the scene the picker loaded and re-attaches the harness (as <see cref="Load"/> does).</summary>
@@ -270,36 +299,41 @@ namespace GravityBox.Tests
             Assert.AreEqual("COgheSlime"+key,SceneManager.GetActiveScene().name,"the picker loaded "+key);
             yield return null;Layout(width,height);slime=game.Slime;Assert.IsNotNull(slime);yield return Ticks(.3f);
         }
+        private IEnumerator Tap(Touchscreen touch,int id,Vector2 p)
+        {
+            InputSystem.QueueStateEvent(touch,new TouchState{touchId=id,phase=UnityEngine.InputSystem.TouchPhase.Began,position=p});yield return null;
+            InputSystem.QueueStateEvent(touch,new TouchState{touchId=id,phase=UnityEngine.InputSystem.TouchPhase.Ended,position=p});
+        }
         [UnityTest,Timeout(900000)] public IEnumerator SlimeRoomPickerRealInput()
         {
-            yield return Load("S1");yield return Settle();var mouse=InputSystem.AddDevice<Mouse>();var touch=InputSystem.AddDevice<Touchscreen>();
-            var log=new StringBuilder();
+            yield return Load("S1");yield return Settle();var mouse=InputSystem.AddDevice<Mouse>();var touch=InputSystem.AddDevice<Touchscreen>();var keys=InputSystem.AddDevice<Keyboard>();
+            var log=new StringBuilder();string last=Rooms[Rooms.Length-1];
             try
             {
-                // a real mouse click on S3 (screen pixels) from S1: loads S3 through game.Load, no pull, no launch
+                // a real mouse click on ▶ (screen pixels) from S1: loads S2 through game.Load, no pull, no launch
                 var l=COgheSlimeControl.Layout(new Rect(0,0,width,height));Vector2 p=l.Room(2,3).center;var before=slime;
                 bool loaded=false;void Mark(Scene s,LoadSceneMode m)=>loaded=true;SceneManager.sceneLoaded+=Mark;
                 InputSystem.QueueStateEvent(mouse,new MouseState{position=p});yield return null;
                 InputSystem.QueueStateEvent(mouse,new MouseState{position=p,buttons=1});yield return null;
                 Assert.IsFalse(before.Pulling,"the press on the picker did not start a pull");Assert.AreEqual(0,before.Launches);
                 InputSystem.QueueStateEvent(mouse,new MouseState{position=p});
-                yield return Picked("S3");SceneManager.sceneLoaded-=Mark;Assert.IsTrue(loaded);
-                Assert.AreEqual(3,game.Definition.Order,"S3 is the current room (highlighted)");Assert.AreEqual(0,slime.Launches);Assert.IsFalse(slime.Pulling);log.AppendLine($"mouse {p} -> {SceneManager.GetActiveScene().name}");
-                // a real touch tap on S2 from S3
-                l=COgheSlimeControl.Layout(new Rect(0,0,width,height));p=l.Room(1,3).center;
-                InputSystem.QueueStateEvent(touch,new TouchState{touchId=2,phase=UnityEngine.InputSystem.TouchPhase.Began,position=p});yield return null;
-                InputSystem.QueueStateEvent(touch,new TouchState{touchId=2,phase=UnityEngine.InputSystem.TouchPhase.Ended,position=p});
-                yield return Picked("S2");
-                Assert.AreEqual(2,game.Definition.Order);Assert.AreEqual(0,slime.Launches);Assert.IsFalse(slime.Pulling);log.AppendLine($"touch {p} -> {SceneManager.GetActiveScene().name}");
-                // back to S1 by touch, and the room still plays: a pull from the body launches
-                p=COgheSlimeControl.Layout(new Rect(0,0,width,height)).Room(0,3).center;
-                InputSystem.QueueStateEvent(touch,new TouchState{touchId=3,phase=UnityEngine.InputSystem.TouchPhase.Began,position=p});yield return null;
-                InputSystem.QueueStateEvent(touch,new TouchState{touchId=3,phase=UnityEngine.InputSystem.TouchPhase.Ended,position=p});
-                yield return Picked("S1");yield return Settle();
-                yield return Pull(60,.7f);for(int k=0;k<4;k++)Tick();Assert.AreEqual(1,slime.Launches,"S1 plays after the picker");log.AppendLine($"touch {p} -> S1, launch ok");
+                yield return Picked("S2");SceneManager.sceneLoaded-=Mark;Assert.IsTrue(loaded);
+                Assert.AreEqual(2,game.Definition.Order,"S2 is the current room");Assert.AreEqual("S2",slime.PickerLabel(1));Assert.AreEqual(0,slime.Launches);Assert.IsFalse(slime.Pulling);log.AppendLine($"mouse ▶ {p} -> {SceneManager.GetActiveScene().name}");
+                // the middle label is not a button that loads anything, and never a pull
+                p=l.Room(1,3).center;yield return Tap(touch,4,p);for(int f=0;f<6;f++)yield return null;
+                Assert.AreEqual("COgheSlimeS2",SceneManager.GetActiveScene().name,"the label press stays");Assert.IsFalse(slime.Pulling);
+                // a real touch tap on ◀ from S2 → S1, and ◀ again from S1 wraps to the last room
+                yield return Tap(touch,2,l.Room(0,3).center);yield return Picked("S1");Assert.AreEqual(1,game.Definition.Order);log.AppendLine($"touch ◀ -> {SceneManager.GetActiveScene().name}");
+                yield return Tap(touch,3,l.Room(0,3).center);yield return Picked(last);Assert.AreEqual(Rooms.Length,game.Definition.Order,"◀ from S1 wraps to the last room");log.AppendLine($"touch ◀ -> {SceneManager.GetActiveScene().name}");
+                // ▶ from the last room wraps to S1, and the room still plays: a pull launches
+                yield return Tap(touch,5,l.Room(2,3).center);yield return Picked("S1");yield return Settle();
+                yield return Pull(60,.7f);for(int k=0;k<4;k++)Tick();Assert.AreEqual(1,slime.Launches,"S1 plays after the picker");log.AppendLine("touch ▶ -> S1, launch ok");
+                // the digit keys still load a room directly (4 → S4)
+                InputSystem.QueueStateEvent(keys,new KeyboardState(Key.Digit4));yield return null;InputSystem.QueueStateEvent(keys,new KeyboardState());
+                yield return Picked("S4");Assert.AreEqual(4,game.Definition.Order);log.AppendLine("key 4 -> S4");
                 File.WriteAllText($"{Out}/picker-input.txt",log.ToString());
             }
-            finally{InputSystem.RemoveDevice(mouse);InputSystem.RemoveDevice(touch);}
+            finally{InputSystem.RemoveDevice(mouse);InputSystem.RemoveDevice(touch);InputSystem.RemoveDevice(keys);}
         }
 
         // ---- real Input System events in screen pixels ------------------------------------------------------------------
