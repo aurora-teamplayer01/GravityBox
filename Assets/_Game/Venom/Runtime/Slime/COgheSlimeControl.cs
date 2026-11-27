@@ -47,6 +47,24 @@ namespace GravityBox.Venom
         public bool Hint;
         public Material Ink;
         public Font Font;
+        /// <summary>S4–S8 (rooms larger than one screen): the camera follows the body with a window of the S1–S3 room size
+        /// (<see cref="FollowWindow"/>) instead of framing the whole room. Presentation only (VenomCampaignCamera.Frame).</summary>
+        public bool Follow;
+
+        // ---- follow camera (presentation only: reads the body, never writes simulation state) ----------------------
+        /// <summary>The window a follow camera frames, box-local metres: the S1–S3 room (60 × 80 × 20 cm), so the slime keeps
+        /// the same size on screen in every room.</summary>
+        public static readonly Vector3 FollowWindow=new Vector3(.60f,.80f,.20f);
+        /// <summary>Look-ahead along the body's velocity: seconds of flight, capped in metres.</summary>
+        public const float LookAheadSeconds=.22f,LookAheadMax=.14f;
+        /// <summary>Box-local point the follow camera aims at: the body centre plus a look-ahead along its in-plane velocity.</summary>
+        public Vector3 FollowPoint()
+        {
+            if(game==null)return Vector3.zero;CollectGroup();if(group.Count==0)return game.Root.InverseTransformPoint(game.Owner.Outlet.position);
+            Vector3 c=Vector3.zero,v=Vector3.zero;foreach(int i in group){c+=game.Matter.Bodies[i].position;v+=game.Matter.Bodies[i].linearVelocity;}
+            c/=group.Count;v/=group.Count;Vector3 local=game.Root.InverseTransformPoint(c),lv=game.Root.InverseTransformDirection(v);lv.z=0;
+            local+=Vector3.ClampMagnitude(lv*LookAheadSeconds,LookAheadMax);local.z=0;return local;
+        }
 
         // ---- state ---------------------------------------------------------------------------------------------
         public sealed class LaunchRecord
@@ -130,7 +148,8 @@ namespace GravityBox.Venom
             PullVector=Vector3.ClampMagnitude(pull,MaxPull);Power=PowerFor(pull.magnitude);
             PreviewVelocity=pull.magnitude>=DeadZone?pull.normalized*SpeedFor(Power):Vector3.zero;
         }
-        private bool ToLane(Vector2 screen,out Vector3 world)
+        /// <summary>The lane-plane point under a screen point, through the camera as it is now (it may be following).</summary>
+        public bool ToLane(Vector2 screen,out Vector3 world)
         {
             world=default;var view=game.Owner.View;if(view==null)return false;
             var ray=view.ScreenPointToRay(screen);var plane=new Plane(game.Root.forward,game.Root.TransformPoint(new Vector3(0,0,Lane)));
@@ -300,6 +319,9 @@ namespace GravityBox.Venom
         private TextMesh powerText,title,goal,message,retryText,pauseText,hintText;
         private Transform retryBox,pauseBox,messageBox,hud;private Transform[] roomBoxes=new Transform[0];private TextMesh[] roomTexts=new TextMesh[0];private string[] roomNames=new string[0];
         private MaterialPropertyBlock tintBlock;
+        /// <summary>Follow rooms: a mint arrow at the frame's edge toward the exit while the exit is off screen.</summary>
+        private LineRenderer exitArrow;private TextMesh exitText;
+        public bool ExitArrowShown=>exitArrow!=null&&exitArrow.enabled;
         /// <summary>Rooms offered by the picker (the trial's scene sequence; 0 hides it).</summary>
         public int RoomCount=>roomNames.Length;
         private static readonly Color RoomIdle=new Color(.10f,.16f,.18f,.82f),RoomHere=new Color(.04f,.60f,.40f,.95f);private float pixelWorld=.001f,hudUnit=2;
@@ -340,6 +362,11 @@ namespace GravityBox.Venom
             message=Text("Message",hud,TextAnchor.MiddleCenter,Color.white);hintText=Text("Hint",hud,TextAnchor.MiddleCenter,new Color(.62f,.36f,.02f));
             retryBox=Box("Retry button",hud,new Color(.10f,.16f,.18f,.82f));pauseBox=Box("Pause button",hud,new Color(.10f,.16f,.18f,.82f));
             retryText=Text("Retry label",hud,TextAnchor.MiddleCenter,Color.white);pauseText=Text("Pause label",hud,TextAnchor.MiddleCenter,Color.white);
+            if(Follow)
+            {
+                exitArrow=Line("Exit arrow",hud,.01f,3);exitArrow.useWorldSpace=false;exitArrow.numCapVertices=2;exitArrow.startColor=exitArrow.endColor=new Color(.06f,.62f,.44f);
+                exitText=Text("Exit arrow label",hud,TextAnchor.MiddleCenter,new Color(.06f,.50f,.36f));
+            }
             var sequence=game.Definition.SceneSequence;int n=sequence!=null&&sequence.Length>1?sequence.Length:0;
             roomNames=new string[n];roomBoxes=new Transform[n];roomTexts=new TextMesh[n];
             for(int i=0;i<n;i++)
@@ -373,6 +400,22 @@ namespace GravityBox.Venom
             {
                 Button(roomBoxes[i],roomTexts[i],l.Room(i,roomBoxes.Length),roomNames[i]);
                 tintBlock.SetColor("_Color",i+1==game.Definition.Order?RoomHere:RoomIdle);roomBoxes[i].GetComponent<MeshRenderer>().SetPropertyBlock(tintBlock);
+            }
+            if(exitArrow!=null)
+            {
+                // the exit is off the play frame: an arrow on the frame's edge points at it (camera space, like the HUD)
+                Vector3 vp=cam.WorldToViewportPoint(game.Owner.Outlet.position);Vector2 sp=new Vector2(vp.x*width,vp.y*height);
+                Rect inner=Rect.MinMaxRect(l.Frame.xMin+34*l.Unit,l.Frame.yMin+34*l.Unit,l.Frame.xMax-34*l.Unit,l.Frame.yMax-34*l.Unit);
+                bool off=!l.Frame.Contains(sp)&&!game.Owner.Completed&&!game.Owner.Lost;
+                exitArrow.enabled=off;exitText.gameObject.SetActive(off);
+                if(off)
+                {
+                    Vector2 c=inner.center,d=sp-c;float k=Mathf.Min(Mathf.Abs(d.x)>1e-3f?inner.width*.5f/Mathf.Abs(d.x):float.MaxValue,Mathf.Abs(d.y)>1e-3f?inner.height*.5f/Mathf.Abs(d.y):float.MaxValue);
+                    Vector2 dir=d.normalized,side=new Vector2(-dir.y,dir.x),tip=c+d*Mathf.Min(1,k);float a=14*l.Unit;
+                    exitArrow.SetPosition(0,At(tip-dir*a+side*a*.8f));exitArrow.SetPosition(1,At(tip));exitArrow.SetPosition(2,At(tip-dir*a-side*a*.8f));
+                    exitArrow.startWidth=exitArrow.endWidth=4*l.Unit*pixel;
+                    Vector2 at=tip-dir*a*2.2f;Label(exitText,new Rect(at.x-40*l.Unit,at.y-11*l.Unit,80*l.Unit,22*l.Unit),13*l.Unit,"LỐI RA");
+                }
             }
         }
         /// <summary>World-space pull feedback for the current state (also called by the clip recorder per frame).</summary>
