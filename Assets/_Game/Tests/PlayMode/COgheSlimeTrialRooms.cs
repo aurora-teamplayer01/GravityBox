@@ -67,15 +67,71 @@ namespace GravityBox.Tests
             float moved=Local(rig.Focus).y-startFocus;log.AppendLine($"flight: focus moved {moved:F3} m up, lane round-trip error {maxErr:E1} m, body {Body:F3}");
             Assert.Greater(moved,.05f,"the camera followed the body up");Assert.Less(maxErr,1e-4f,"screen→lane stays exact while the camera moves");
             // 4. a second pull from wherever the body landed, through the moved camera: same direction law
+            // (Codex review 27/11: a refused second launch used to be only logged; it must fail the test)
             yield return Settle();int before=slime.Launches;yield return Pull(140,.8f);for(int k=0;k<2;k++)Tick();
-            if(slime.Launches==before+1){var v2=slime.History[slime.History.Count-1].Velocity;Assert.AreEqual(140,Mathf.Atan2(v2.y,v2.x)*Mathf.Rad2Deg,1.5f,"direction after the camera moved");log.AppendLine($"second launch {slime.History[slime.History.Count-1]}");}
-            else log.AppendLine($"second launch refused (anchored={slime.Anchored}) {State()}");
+            Assert.AreEqual(before+1,slime.Launches,$"the second launch is taken (anchored={slime.Anchored}, cancel={slime.LastCancel}) {State()}");
+            var v2=slime.History[slime.History.Count-1].Velocity;Assert.AreEqual(140,Mathf.Atan2(v2.y,v2.x)*Mathf.Rad2Deg,1.5f,"direction after the camera moved");log.AppendLine($"second launch {slime.History[slime.History.Count-1]}");
             // 5. THỬ LẠI snaps the camera back to the start (no slow pan from the old spot)
             yield return Ticks(1);Assert.IsTrue(slime.PressHud(COgheSlimeControl.Layout(new Rect(0,0,width,height)).Retry.center));
             FrameNow(1/60f);bottom=LaneAt(new Vector2(f.center.x,f.yMin));log.AppendLine($"after retry: frame bottom y {bottom.y:F3}");
             Assert.AreEqual(slime.RoomMin.y,bottom.y,.05f,"retry snaps the camera to the start");
             File.WriteAllText($"{Out}/follow-camera.txt",log.ToString());
         }
+
+        /// <summary>Codex review 27/11: every scripted press goes through S(), which snaps the camera first, so no other test
+        /// starts a pull while the camera is still easing after a landing. This one never snaps: it launches, waits for the
+        /// first frame the body grips again (the camera is still catching up), and takes the press and release points from
+        /// the camera exactly as the player saw it. The pull must start, the camera must hold still for the whole hold, the
+        /// launch must be taken and its direction must match the drag; then the camera must follow again.</summary>
+        private IEnumerator PullWhileEasing(int fps)
+        {
+            Time.captureFramerate=fps;ticksPerFrame=Mathf.RoundToInt(1/(Dt*fps));
+            try
+            {
+                yield return Load("S4");yield return Settle();var rig=game.CameraRig;var cam=game.Owner.View;var log=new StringBuilder($"{fps} fps, {ticksPerFrame} ticks per frame\n");
+                // first leg of line A (floor → R1): the launch itself is the usual pointer path
+                yield return Pull(S4LineA[0].x,S4LineA[0].y);for(int k=0;k<2;k++)Tick();Assert.AreEqual(1,slime.Launches,"the first launch was taken: "+State());
+                // run rendered frames (LateUpdate eases the camera by 1/fps each) until the body grips again after being airborne
+                bool airborne=false,landed=false;Vector3 last=rig.Focus;float step=0;int frame=0;
+                for(;frame<fps*8&&!landed;frame++)
+                {
+                    for(int k=0;k<ticksPerFrame;k++)Tick();yield return null;
+                    step=(rig.Focus-last).magnitude;last=rig.Focus;
+                    if(!slime.Anchored)airborne=true;else if(airborne)landed=true;
+                }
+                Assert.IsTrue(landed,"the body landed within 8 s: "+State());
+                log.AppendLine($"landed after {frame} frames at {Body:F3}; the camera moved {step*1000:F1} mm in the last frame");
+                Assert.Greater(step,.001f,"the camera is still easing at the moment the body grips again (otherwise this test proves nothing)");
+                // the player's press and release points, from the camera as it is now: no Frame(snap), no Settle
+                Assert.IsTrue(slime.ToLane(COgheSlimeControl.Layout(new Rect(0,0,width,height)).Play.center,out var a),"the play area's centre maps to the lane");
+                Vector3 b=a+game.Root.TransformDirection(PullFor(S4LineA[1].x,S4LineA[1].y));
+                Vector3 sa=cam.WorldToScreenPoint(a),sb=cam.WorldToScreenPoint(b);Vector2 pa=sa,pb=sb;
+                int launches=slime.Launches;Vector3 focus=rig.Focus,before=Body;
+                game.BeginPointer(pa);Assert.IsTrue(slime.Pulling,"a pull can start while the camera is easing: "+State());
+                int frames=Mathf.Max(1,16/ticksPerFrame),perFrame=16/frames;float drift=0;
+                for(int k=1;k<=frames;k++)
+                {
+                    for(int t=0;t<perFrame;t++)Tick();game.MovePointer(Vector2.Lerp(pa,pb,k/(float)frames));yield return null;
+                    drift=Mathf.Max(drift,(rig.Focus-focus).magnitude);
+                }
+                log.AppendLine($"hold: {frames} frames, camera drift {drift:E1} m, body moved {(Body-before).magnitude*1000:F1} mm");
+                game.EndPointer(pb);for(int k=0;k<2;k++)Tick();
+                Assert.Less(drift,1e-5f,"the camera holds still for the whole pull, even when the press came while it was easing");
+                Assert.AreEqual(launches+1,slime.Launches,$"the launch is taken (anchored={slime.Anchored}, cancel={slime.LastCancel}): {State()}");
+                var v=slime.History[slime.History.Count-1].Velocity;float angle=Mathf.Atan2(v.y,v.x)*Mathf.Rad2Deg;
+                log.AppendLine($"launch {slime.History[slime.History.Count-1]} direction {angle:F1}° (asked {S4LineA[1].x}°)");
+                Assert.AreEqual(S4LineA[1].x,angle,1.5f,"the direction follows the drag through the camera as the player saw it");
+                // and the follow resumes once the pull is over
+                Vector3 at=rig.Focus;float moved=0;
+                for(int k=0;k<fps;k++){for(int t=0;t<ticksPerFrame;t++)Tick();yield return null;moved=Mathf.Max(moved,(rig.Focus-at).magnitude);}
+                log.AppendLine($"after the release the camera moved {moved:F3} m within 1 s");
+                Assert.Greater(moved,.01f,"the camera follows the body again after the pull");
+                File.WriteAllText($"{Out}/follow-pull-easing-{fps}.txt",log.ToString());
+            }
+            finally{Time.captureFramerate=0;ticksPerFrame=2;}
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeFollowPullWhileEasing60(){yield return PullWhileEasing(60);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeFollowPullWhileEasing30(){yield return PullWhileEasing(30);}
 
         // ---- S4 · Giếng kính: two climbing lines (found by SlimeSearchS4, search-coghe.slime.s4.txt) ----------------------
         /// <summary>Line A, zigzag across the well: floor → R1 → L1 → R2 → L2 → R3 → exit.</summary>
