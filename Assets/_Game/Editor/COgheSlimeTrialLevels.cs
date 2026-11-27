@@ -16,14 +16,17 @@ namespace GravityBox.Editor
  /// glass rooms played with one verb, pull-and-release (COgheSlimeControl), on branch claude/slime-physics-trial. They stay
  /// OUT of SpatialOrder, saves and progress: own scenes, definitions (ProgressKey coghe.slime.trial) and meshes under
  /// <see cref="SlimeFolder"/>, a scene sequence of their own (S1 → S2 → S3). Design: Docs/LevelDesign/COghe/SlimeTrial.
- /// Every room is a side-on glass box 60 × 80 × 20 cm (portrait), the lane plane z = 0, bare glass (it grips) unless a
+ /// S1–S3 are side-on glass boxes 60 × 80 × 20 cm (portrait), S4–S8 set their own size; the lane plane z = 0, bare glass (it grips) unless a
  /// visible lavender coating says otherwise. No floor tape, no soft edges (archived-level rules do not apply).
  /// </summary>
  public static partial class VenomCampaignBuilder
  {
   public const string SlimeFolder="Assets/_Game/Venom/SlimeTrial";
   static readonly Vector3 SlimeMin=new Vector3(-.30f,-.30f,-.10f),SlimeMax=new Vector3(.30f,.50f,.10f);
-  sealed class SlimeLevel{public string Key,Title,Goal;public bool Hint;public Action<ExpansionContext,COgheSlimeControl> Build;}
+  /// <summary>The room being built (box-local): S1–S3 use the 60 × 80 × 20 cm <see cref="SlimeMin"/>/<see cref="SlimeMax"/>;
+  /// S4–S8 set their own size per level (<see cref="SlimeLevel.Min"/>/<see cref="SlimeLevel.Max"/>).</summary>
+  static Vector3 slimeMin=SlimeMin,slimeMax=SlimeMax;
+  sealed class SlimeLevel{public string Key,Title,Goal;public bool Hint;public Action<ExpansionContext,COgheSlimeControl> Build;public Vector3 Min=SlimeMin,Max=SlimeMax;}
   static SlimeLevel[] SlimeLevels()=>new[]{
    new SlimeLevel{Key="S1",Title="S1 · Nhà tù kính",Goal="Bật slime tới lỗ thông gió trên cao.",Hint=true,Build=SlimeS1},
    new SlimeLevel{Key="S2",Title="S2 · Hành lang laser",Goal="Laser chặn lối ra. Nút dưới sàn tắt laser.",Build=SlimeS2},
@@ -63,7 +66,7 @@ namespace GravityBox.Editor
   /// <summary>A quad printed on the back glass (presentation): x/y box-local rectangle.</summary>
   static Transform BackPrint(Transform parent,string name,Vector2 min,Vector2 max,Material material,float depth=.004f)
   {
-   var q=MechanismVisual(parent,name,new Vector3((min.x+max.x)*.5f,(min.y+max.y)*.5f,SlimeMax.z-depth),new Vector3(max.x-min.x,max.y-min.y,1),material,PrimitiveType.Quad);
+   var q=MechanismVisual(parent,name,new Vector3((min.x+max.x)*.5f,(min.y+max.y)*.5f,slimeMax.z-depth),new Vector3(max.x-min.x,max.y-min.y,1),material,PrimitiveType.Quad);
    if(parent.lossyScale!=Vector3.one){q.position=parent.root.TransformPoint(q.localPosition);}
    q.GetComponent<Renderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;return q;
   }
@@ -76,7 +79,7 @@ namespace GravityBox.Editor
 
   static void BuildSlime(SlimeLevel d,int order,string[] names)
   {
-   meshSerial=(990+order)*1000;var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+   meshSerial=(990+order)*1000;slimeMin=d.Min;slimeMax=d.Max;var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
    var owner=new GameObject("COghe Slime Trial · "+d.Title).AddComponent<VenomLevelController>();
    owner.MatterProfile=AssetDatabase.LoadAssetAtPath<VenomProfile>(Folder+"/Matter.asset");owner.ControlMode=VenomControlMode.TouchSurface;
    owner.RotationProfile=AssetDatabase.LoadAssetAtPath<RotationSettings>("Assets/_Game/PhysicsLab/Profiles/Hand rotation.asset");owner.IndicatorMaterial=mint;owner.ApertureRadius=.046f;
@@ -89,7 +92,7 @@ namespace GravityBox.Editor
    var pivot=new GameObject("Fixed chamber",typeof(Rigidbody),typeof(BoxRotationController));pivot.transform.SetParent(owner.Apparatus,false);pivot.GetComponent<Rigidbody>().isKinematic=true;pivot.GetComponent<Rigidbody>().useGravity=false;owner.Rotation=pivot.GetComponent<BoxRotationController>();
    var c=new ExpansionContext{Number=900+order,Owner=owner,Game=game,Definition=def,Root=pivot.transform};
    var control=owner.gameObject.AddComponent<COgheSlimeControl>();
-   control.RoomMin=SlimeMin;control.RoomMax=SlimeMax;control.Lane=0;control.Goal=d.Goal;control.Hint=d.Hint;control.Ink=SlimeInk();control.Font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+   control.RoomMin=slimeMin;control.RoomMax=slimeMax;control.Lane=0;control.Goal=d.Goal;control.Hint=d.Hint;control.Ink=SlimeInk();control.Font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
    d.Build(c,control);
    var floor=c.Surfaces[0];
    owner.Spawn=new GameObject("Spawn").transform;owner.Spawn.SetParent(c.Root,false);owner.Spawn.localPosition=c.Spawn;
@@ -99,8 +102,8 @@ namespace GravityBox.Editor
    var exitMint=SlimeMaterial("Exit mint",new Color(.30f,.85f,.66f),true);
    var duct=MechanismVisual(c.Root,"Exit duct",c.Exit+c.Outward*.018f,new Vector3(.104f,.018f,.104f),exitMint,PrimitiveType.Cylinder);duct.localRotation=Quaternion.FromToRotation(Vector3.up,c.Outward);
    var mark=new GameObject("Exit mark",typeof(LineRenderer)).GetComponent<LineRenderer>();mark.transform.SetParent(c.Root,false);mark.useWorldSpace=false;mark.sharedMaterial=exitMint;mark.startWidth=mark.endWidth=.004f;mark.positionCount=33;
-   for(int i=0;i<=32;i++){float a=Mathf.PI*.5f+i*Mathf.PI/32;float sx=c.Outward.x>0?1:-1;mark.SetPosition(i,new Vector3(c.Exit.x+sx*Mathf.Cos(a)*owner.ApertureRadius,c.Exit.y+Mathf.Sin(a)*owner.ApertureRadius,SlimeMax.z-.003f));}
-   var label=new GameObject("Exit label",typeof(TextMesh)).GetComponent<TextMesh>();label.transform.SetParent(c.Root,false);label.transform.localPosition=c.Exit-c.Outward*.07f+Vector3.up*(owner.ApertureRadius+.025f)+Vector3.forward*(SlimeMax.z-.004f);
+   for(int i=0;i<=32;i++){float a=Mathf.PI*.5f+i*Mathf.PI/32;float sx=c.Outward.x>0?1:-1;mark.SetPosition(i,new Vector3(c.Exit.x+sx*Mathf.Cos(a)*owner.ApertureRadius,c.Exit.y+Mathf.Sin(a)*owner.ApertureRadius,slimeMax.z-.003f));}
+   var label=new GameObject("Exit label",typeof(TextMesh)).GetComponent<TextMesh>();label.transform.SetParent(c.Root,false);label.transform.localPosition=c.Exit-c.Outward*.07f+Vector3.up*(owner.ApertureRadius+.025f)+Vector3.forward*(slimeMax.z-.004f);
    label.text="LỐI RA";label.fontSize=64;label.characterSize=.005f;label.anchor=TextAnchor.MiddleCenter;label.color=new Color(.10f,.55f,.40f);label.font=control.Font;label.GetComponent<MeshRenderer>().sharedMaterial=control.Font.material;
    game.Surfaces=c.Surfaces.ToArray();game.Props=c.Props.ToArray();owner.CrawlFaces=Enumerable.Repeat(floor.Shape,6).ToArray();foreach(var prop in c.Props)prop.transform.SetParent(owner.Apparatus,true);
    var camera=new GameObject("Camera",typeof(Camera),typeof(AudioListener)).GetComponent<Camera>();camera.transform.SetParent(owner.transform,false);camera.tag="MainCamera";camera.orthographic=true;camera.nearClipPlane=.005f;camera.farClipPlane=15;camera.clearFlags=CameraClearFlags.SolidColor;camera.transform.rotation=Quaternion.Euler(def.CameraEuler);camera.transform.position=-camera.transform.forward*3;owner.View=camera;
@@ -113,7 +116,7 @@ namespace GravityBox.Editor
   /// <summary>Floor and five bare glass panes; the exit vent is cut in the pane facing <see cref="ExpansionContext.Outward"/>.</summary>
   static List<VenomSurfacePatch> SlimeShell(ExpansionContext c)
   {
-   Vector3 min=SlimeMin,max=SlimeMax,mid=(min+max)*.5f,size=max-min;
+   Vector3 min=slimeMin,max=slimeMax,mid=(min+max)*.5f,size=max-min;
    Panel(c.Root,"Laboratory floor",new Vector3(mid.x,min.y,mid.z),Vector3.up,new Vector2(size.x,size.z),stone,false,Vector2.zero,0,c.Surfaces);
    var pos=new[]{new Vector3(mid.x,max.y,mid.z),new Vector3(mid.x,mid.y,min.z),new Vector3(mid.x,mid.y,max.z),new Vector3(min.x,mid.y,mid.z),new Vector3(max.x,mid.y,mid.z)};
    var normal=new[]{Vector3.down,Vector3.forward,Vector3.back,Vector3.right,Vector3.left};
@@ -137,8 +140,9 @@ namespace GravityBox.Editor
    // seen edge-on from the side camera: the coating is also printed as a lavender band on the back glass beside it
    var band=SlimeSprite("Coating band",new Color(.55f,.45f,.85f,.55f));var root=pane.transform.parent;
    Vector2 lo=new Vector2(Mathf.Min(a.x,b.x),Mathf.Min(a.y,b.y)),hi=new Vector2(Mathf.Max(a.x,b.x),Mathf.Max(a.y,b.y));
-   if(hi.x-lo.x<.001f){float side=lo.x<0?1:-1;lo.x=Mathf.Min(lo.x,lo.x+side*.014f);hi.x=Mathf.Max(hi.x,hi.x+side*.014f);}
-   if(hi.y-lo.y<.001f){float side=lo.y<.1f?1:-1;lo.y=Mathf.Min(lo.y,lo.y+side*.014f);hi.y=Mathf.Max(hi.y,hi.y+side*.014f);}
+   Vector3 roomMid=(slimeMin+slimeMax)*.5f;   // S1–S3: x 0, y .10
+   if(hi.x-lo.x<.001f){float side=lo.x<roomMid.x?1:-1;lo.x=Mathf.Min(lo.x,lo.x+side*.014f);hi.x=Mathf.Max(hi.x,hi.x+side*.014f);}
+   if(hi.y-lo.y<.001f){float side=lo.y<roomMid.y?1:-1;lo.y=Mathf.Min(lo.y,lo.y+side*.014f);hi.y=Mathf.Max(hi.y,hi.y+side*.014f);}
    BackPrint(root,"Coating band (back glass)",lo,hi,band);
   }
   static void SlimeAllSlick(List<VenomSurfacePatch> faces){foreach(var f in faces)f.Slippery=true;}
@@ -196,7 +200,7 @@ namespace GravityBox.Editor
     new COgheSlimeFan.Zone{Centre=new Vector3(.10f,.455f,0),HalfSize=new Vector3(.14f,.045f,.10f),Accel=new Vector3(14,9.81f,0),HoldVertical=true,VerticalSpeed=0,Gain=8,Flow=Vector3.right}};  // lid x -.04….24, y .41….50
    // the fan: a housing ring in the duct's left mouth, four blades, spinning on the x axis
    // the giant fan faces the camera from the back glass, under the chimney (a side camera sees a duct fan edge-on)
-   var steel=SlimeMaterial("Fan steel",new Color(.70f,.74f,.78f));Vector3 hubAt=new Vector3(-.005f,-.17f,SlimeMax.z-.02f);
+   var steel=SlimeMaterial("Fan steel",new Color(.70f,.74f,.78f));Vector3 hubAt=new Vector3(-.005f,-.17f,slimeMax.z-.02f);
    var housing=MechanismVisual(c.Root,"Fan housing",hubAt+Vector3.forward*.008f,new Vector3(.17f,.006f,.17f),steel,PrimitiveType.Cylinder);housing.localRotation=Quaternion.Euler(90,0,0);
    var blades=new GameObject("Fan blades").transform;blades.SetParent(c.Root,false);blades.localPosition=hubAt;fan.Blades=blades;fan.SpinAxis=Vector3.forward;
    var bladeMat=SlimeMaterial("Fan blade",new Color(.20f,.55f,.70f));
