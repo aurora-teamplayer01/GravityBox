@@ -169,25 +169,28 @@ namespace GravityBox.Tests
             var noWind=new List<Outcome>();yield return Stage("ledge 1 straight up, shaft B off",new[]{a[0]},Range(60,120,10).ToArray(),F(.8f,1f),o=>o.Body.y>.9f,noWind,report);
             File.WriteAllText($"{Out}/search-coghe.slime.s7.txt",report.ToString());
         }
+        public static bool SkipS8Low=true;
         [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS8()
         {
             yield return Load("S8");ticksPerFrame=16;var report=new StringBuilder();
-            var low=new List<Shot>();
+            var low=new List<Shot>();if(SkipS8Low){report.AppendLine("LOW skipped (proven in an earlier run)");goto Up;}
             yield return Chain("S8",low,report,"LOW 0 ram the crate",Range(-10,20,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0));
             // the rammed crate is latched on its pad: hop over it (the laser is off), then flat through the slit
             yield return Chain("S8",low,report,"LOW 1 over the crate",Range(25,75,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.0f&&o.Body.y<-.2f);
             yield return Chain("S8",low,report,"LOW 2 through the slit",Range(-5,15,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.43f);
             if(low.Count==3)yield return Chain("S8",low,report,"LOW 3 -> exit",Range(-10,30,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"LOW: {string.Join(", ",low)}");
+            Up:
             var up=new List<Shot>();
             yield return Chain("S8",up,report,"UP 0 floor -> L1",Range(95,150,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.08f&&o.Body.y<.32f);
-            yield return Chain("S8",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.42f&&o.Body.y<.66f&&o.Bounces>=1);
+            yield return Chain("S8",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.33f&&o.Body.y<.66f&&o.Bounces>=1);
             yield return Chain("S8",up,report,"UP 2 L2 -> gallery",Range(20,80,10).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>-.44f);
             yield return Chain("S8",up,report,"UP 3 gallery -> over the chamber wall",Range(10,80,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.42f);
             if(up.Count==4)yield return Chain("S8",up,report,"UP 4 -> exit",Range(-10,40,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"UP: {string.Join(", ",up)}");
             // shortcuts: L1 straight up the wall (no bank) and L1 straight onto the gallery
-            var run=new List<Outcome>();if(up.Count>0)yield return Stage("SHORTCUT? L1 up the wall / onto the gallery",new[]{up[0]},Range(60,100,4).ToArray(),Range(.6f,1f,.1f).ToArray(),o=>!o.Lost&&(o.Body.x<-.74f&&o.Body.y>.42f&&o.Bounces==0||o.Body.y>.84f),run,report);
+            var floorL2=new List<Outcome>();yield return Stage("SHORTCUT? floor straight onto L2 (no bounce)",new Shot[0],Range(92,130,2).ToArray(),Range(.8f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.33f&&o.Bounces==0,floorL2,report);
+            var run=new List<Outcome>();if(up.Count>0)yield return Stage("SHORTCUT? L1 up the wall / onto the gallery",new[]{up[0]},Range(60,100,4).ToArray(),Range(.6f,1f,.1f).ToArray(),o=>!o.Lost&&(o.Body.x<-.74f&&o.Body.y>.33f&&o.Bounces==0||o.Body.y>.84f),run,report);
             File.WriteAllText($"{Out}/search-coghe.slime.s8.txt",report.ToString());
         }
 
