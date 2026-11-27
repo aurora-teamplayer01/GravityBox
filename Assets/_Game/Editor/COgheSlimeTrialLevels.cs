@@ -38,6 +38,8 @@ namespace GravityBox.Editor
    new SlimeLevel{Key="S7",Title="S7 · Tháp quạt",Goal="Gió nâng slime đang bay. Thùng bật quạt.",Build=SlimeS7,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.80f,.10f),Follow=true},
    new SlimeLevel{Key="S8",Title="S8 · Phòng máy",Goal="Leo trên (bám, nảy) hay chui dưới (khe).",Build=SlimeS8,Min=new Vector3(-.80f,-.30f,-.10f),Max=new Vector3(.80f,1.10f,.10f),Follow=true}};
   public static string SlimeScenePath(string key)=>$"{SlimeFolder}/COgheSlime{key}.unity";
+  /// <summary>Every Slime Trial room's scene, in picker order (S1–S8): the trial's Android build.</summary>
+  public static string[] SlimeScenePaths()=>SlimeLevels().Select(l=>SlimeScenePath(l.Key)).ToArray();
 
   [MenuItem("Gravity Box/COghe/Slime Trial/Generate levels")]
   public static void GenerateSlimeTrial()

@@ -22,7 +22,7 @@ namespace GravityBox.Editor
 
         /// <summary>Slime Trial S1–S3 only (branch claude/slime-physics-trial): its own app id, installs beside the game.</summary>
         [MenuItem("Gravity Box/COghe/Slime Trial/Build Android test APK")]
-        public static void BuildSlimeTrial() => BuildScenes(new[]{VenomCampaignBuilder.SlimeScenePath("S1"),VenomCampaignBuilder.SlimeScenePath("S2"),VenomCampaignBuilder.SlimeScenePath("S3")},
+        public static void BuildSlimeTrial() => BuildScenes(VenomCampaignBuilder.SlimeScenePaths(),   // S1–S8, S1 first (the boot scene)
             "Builds/SlimeTrial/Android/COghe-SlimeTrial.apk","com.gravityboxlab.venom.slimetrial","Slime Trial");
 
         [MenuItem("Gravity Box/COghe/NewGraphic/Build Android A-B test APK")]
