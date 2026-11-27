@@ -85,6 +85,21 @@ Cùng luật S1–S3: một thao tác (kéo lùi–thả), hộp kính nhìn nga
 | Probe (Explicit, `COgheSlimeTrialProbes.cs`) | Khe: thân chui khe 3,5 cm ở mọi lực 10–100 % (dẹp còn 3,3 cm), không dội ngược. Nảy: bounciness 0,9 → thân nảy lại ≈ 0,64–0,68; 0,6 → ≈ 0,43–0,46. |
 | Giới hạn năng lượng | Cú mạnh nhất (3,4 m/s) nâng tâm tối đa 0,59 m; ở khoảng ngang d: ≈ 0,59 − 0,42·d². Nảy không thêm năng lượng. Mọi ngưỡng "không đi tắt" dựa trên số này và được search kiểm. |
 
-### Kiểm chứng S4–S8
+### Kiểm chứng S4–S8 (Mac M-series, Unity 6000.3.19f1 batch; suite đầy đủ ở `4bf7c3e0`, sửa test cuối `9fff6795`)
 
-(điền ở commit cuối, xem bên dưới)
+| Bộ | Commit | Kết quả |
+| --- | --- | --- |
+| EditMode đầy đủ | `4bf7c3e0` | 18/18 đạt |
+| PlayMode đầy đủ (cả repo, gồm 71 test Slime Trial không Explicit) | `4bf7c3e0` | 1161 ca: 1081 đạt, 79 bỏ qua (Explicit), **1 lỗi**: `SlimeS7NeedsTheWind` (giả định sai trong test: một cú ném rơi lại bệ 1, đẩy thùng 1 lên nút, quạt B chạy; đúng luật chơi). 84,6 phút. Thư mục `Artifacts/COghePlaytestRefinement` tạo trước: test hoa đạt. `SlimeWanderS2` đạt. |
+| Sửa test S7 (đo độ cao khi quạt B còn tắt) + chạy lại 6 test S7 | `9fff6795` | 6/6 đạt (chuỗi 60/30 fps load + THỬ LẠI, không gió, wander S7). Log lặp lại đúng nguyên nhân: 100°/100 % cao nhất 0,947 m khi B tắt, rồi đẩy thùng khi đáp. Suite đầy đủ **không** chạy lại sau `9fff6795` (chỉ đổi file test S7). |
+| APK Android S1–S8 | build từ bản sao không dấu cách tại `4bf7c3e0` | `~/.buzz/OUTBOX/SlimeTrial/COghe-SlimeTrial-4bf7c3e0.apk`, 47 799 802 byte, sha256 `9859cc0a462d6432e21231127750a47aff1e39e94089a2774c204bbe2e0829ad`. Chỉ smoke trên emulator (AVD riêng, swiftshader): S1 mở, ◀ quay vòng S1 → S8 → S7 … S4, 2 cú bật ở S4, DỪNG/TIẾP, THỬ LẠI; logcat của app 0 exception. Chưa ai cầm máy chơi. |
+| Lô S4–S8 (solve 60/30 fps từ load + sau THỬ LẠI cho S4 A/B, S5, S6 nảy 1/2 lần, S7, S8 dưới/trên; S4 hụt trượt xuống; wander S4–S8; layout 720×1280/1612 cả 8 màn; camera; nút chọn màn bằng chuột/chạm/phím thật; 5 clip) | `1378fa33` | 45/48; 3 lỗi đã sửa ở `212ceed9`: clip S8, S5 sau THỬ LẠI 60 fps (cú cuối dội lại từ mép khe 3, đổi sang −5°/50 %), test "không gió" S7 (giả định sai: cú 80° rơi lên thùng 1) |
+| Lại 7 ca đó + clip S5/S8 | `212ceed9` | 7/7 đạt |
+| 42 test cũ + S4 (S1–S4) | `224942b6` | 42/42 đạt (`SlimeWanderS2` seed 22 lần này đạt; đỏ ở `5490af41`, luật không đổi: coi là lúc có lúc không) |
+| Wander (cú ngẫu nhiên) | `1378fa33` | S4 40 cú / S5 40 / S6 40 (10 thắng) / S7 40 / S8 60: 0 kẹt, 0 hạt ra ngoài hộp, 0 NaN |
+| Search chống đi tắt S8 | `ae7030a9`–`1378fa33` | sàn → L2 thẳng 0/60; L1 dọc tường hoặc lên sàn trên 0/55 |
+| Người chơi thật, thiết bị thật | — | **chưa chạy** |
+
+Clip (tự chạy lại bằng test, không phải người chơi; `~/.buzz/OUTBOX/SlimeTrial/clips5/`): `slime-S4-1378fa33`, `slime-S5-212ceed9`,
+`slime-S6-1378fa33`, `slime-S7-1378fa33`, `slime-S8-212ceed9` (mp4, không metadata). Code S4/S6/S7 không đổi giữa `1378fa33` và `212ceed9`.
+APK: xem post cuối trong thread (build từ bản sao không dấu cách tại `4bf7c3e0`; chỉ chạy smoke trên emulator).
