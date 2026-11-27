@@ -172,9 +172,13 @@ namespace GravityBox.Tests
             foreach(var v in new[]{new Vector2(90,1f),new Vector2(95,.9f),new Vector2(100,1f),new Vector2(110,1f)})
             {
                 game.ResetLevel();yield return Ticks(.6f);maxY=float.MinValue;yield return Shoot(new Shot(S7Chain[0].x,S7Chain[0].y));
-                Assert.Greater(Body.y,.37f,"on ledge 1: "+State());float before=maxY;maxY=float.MinValue;
-                yield return Shoot(new Shot(v.x,v.y));log.AppendLine($"ledge 1, shaft B off, {v}: highest {maxY:F3} -> {State()}");
-                Assert.IsFalse(fans[1].Running,"shaft B still off");Assert.Less(maxY,1.0f+.045f,"no launch reaches ledge 2 without wind");
+                Assert.Greater(Body.y,.37f,"on ledge 1: "+State());
+                // the height that counts is reached while shaft B is off: a throw that falls back onto ledge 1 may push
+                // crate 1 onto its pad and start shaft B (legal play; full PlayMode at 4bf7c3e0 saw it), which then lifts it
+                float noWind=float.MinValue;perTick=()=>{if(!fans[1].Running)noWind=Mathf.Max(noWind,Body.y);};
+                try{yield return Shoot(new Shot(v.x,v.y));}finally{perTick=null;}
+                log.AppendLine($"ledge 1, shaft B off, {v}: highest while B off {noWind:F3}, B now {(fans[1].Running?"on (crate pushed on landing)":"off")} -> {State()}");
+                Assert.Less(noWind,1.0f+.045f,"no launch reaches ledge 2 without wind");
             }
             yield return Shoot(new Shot(S7Chain[1].x,S7Chain[1].y));Assert.IsTrue(fans[1].Running||game.Owner.Lost,"the ram starts shaft B");
             game.ResetLevel();yield return Ticks(.6f);Assert.IsFalse(fans[1].Running||fans[2].Running,"THỬ LẠI stops shafts B and C");
