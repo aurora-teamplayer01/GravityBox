@@ -9,7 +9,9 @@ namespace GravityBox.Venom
     /// Ramming the crate onto <see cref="Pad"/> stops the fan: no wind, the shutter opens the duct.</summary>
     public sealed class COgheSlimeFan : COgheMechanism
     {
-        [System.Serializable] public struct Zone{public Vector3 Centre,HalfSize,Accel;public bool HoldVertical;public float VerticalSpeed,Gain;public Vector3 Flow;}
+        /// <summary><see cref="Centring"/> (S7, 0 in S3): the zone damps the body's sideways (box x) speed at this rate per
+        /// second, so an updraft column holds a light body inside it instead of letting it drift out.</summary>
+        [System.Serializable] public struct Zone{public Vector3 Centre,HalfSize,Accel;public bool HoldVertical;public float VerticalSpeed,Gain;public Vector3 Flow;public float Centring;}
         public COgheSlimePad Pad;
         public Zone[] Zones=System.Array.Empty<Zone>();
         public GameObject Guard;
@@ -47,6 +49,7 @@ namespace GravityBox.Venom
                         if(Mathf.Abs(p.x)>z.HalfSize.x||Mathf.Abs(p.y)>z.HalfSize.y||Mathf.Abs(p.z)>z.HalfSize.z)continue;
                         Vector3 a=z.Accel;
                         if(z.HoldVertical){float vy=root.InverseTransformDirection(body.linearVelocity).y;a.y+=Mathf.Clamp((z.VerticalSpeed-vy)*z.Gain,-12,12);}
+                        if(z.Centring>0){float vx=root.InverseTransformDirection(body.linearVelocity).x;a.x+=Mathf.Clamp(-vx*z.Centring,-12,12);}
                         body.AddForce(root.TransformDirection(a),ForceMode.Acceleration);any=true;break;
                     }
                 }

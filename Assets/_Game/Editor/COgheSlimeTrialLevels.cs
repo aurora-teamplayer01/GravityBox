@@ -276,7 +276,7 @@ namespace GravityBox.Editor
   // banked body lands and slides on into the vent (a body at rest there may launch after 1 s, the resting rule).
   static void SlimeS6(ExpansionContext c,COgheSlimeControl control)
   {
-   c.Spawn=new Vector3(-.48f,.545f,0);c.Exit=new Vector3(-.60f,-.245f,0);c.Outward=Vector3.left;SlimeShell(c);   // the vent at floor level: a body sliding home leaves through it
+   c.Spawn=new Vector3(-.48f,.545f,0);c.Exit=new Vector3(-.60f,-.235f,0);c.Outward=Vector3.left;SlimeShell(c);   // the vent near floor level: a body sliding home leaves through it (−.245 left glass so thin under the hole that a fast exit pushed a particle through it: wander)
    SlimeCoating(c.Surfaces[0],new Vector3(-.60f,slimeMin.y,slimeMin.z),new Vector3(.00f,slimeMin.y,slimeMax.z));   // slick floor left of the post: a banked body slides into the pocket (search v1: 20/306 banks stopped on bare floor inside it)
    NextPlinth(c,"Spawn ledge",new Vector3(-.47f,.25f,0),new Vector3(.26f,.50f,.20f));   // x −.60…−.34, y .00….50: bare top, slick sides and underside
    SlimeBounceBand(c,"Divider post",new Vector3(.02f,.225f,0),new Vector3(.04f,.65f,.20f));   // x .00….04, y −.10….55
@@ -313,7 +313,7 @@ namespace GravityBox.Editor
    var fan=new GameObject(name,typeof(COgheSlimeFan)).GetComponent<COgheSlimeFan>();fan.transform.SetParent(c.Root,false);fan.Pad=pad;fan.RunsWhenLoaded=pad!=null;
    float lidY0=y1-.06f,lidY1=y1+.03f;
    fan.Zones=new[]{
-    new COgheSlimeFan.Zone{Centre=new Vector3((x.x+x.y)*.5f,(y0+y1)*.5f,0),HalfSize=new Vector3((x.y-x.x)*.5f,(y1-y0)*.5f,.10f),Accel=new Vector3(0,9.81f,0),HoldVertical=true,VerticalSpeed=1.0f,Gain=10,Flow=Vector3.up},
+    new COgheSlimeFan.Zone{Centre=new Vector3((x.x+x.y)*.5f,(y0+y1)*.5f,0),HalfSize=new Vector3((x.y-x.x)*.5f,(y1-y0)*.5f,.10f),Accel=new Vector3(0,9.81f,0),HoldVertical=true,VerticalSpeed=1.0f,Gain=10,Flow=Vector3.up,Centring=6},   // holds a light body in the column (v4 search: sideways drift left it patchy)
     new COgheSlimeFan.Zone{Centre=new Vector3((lid.x+lid.y)*.5f,(lidY0+lidY1)*.5f,0),HalfSize=new Vector3((lid.y-lid.x)*.5f,(lidY1-lidY0)*.5f,.10f),Accel=new Vector3(14*side,9.81f,0),HoldVertical=true,VerticalSpeed=0,Gain=8,Flow=Vector3.right*side}};
    var steel=SlimeMaterial("Fan steel",new Color(.70f,.74f,.78f));Vector3 hubAt=new Vector3((x.x+x.y)*.5f,y0+.03f,slimeMax.z-.02f);
    var housing=MechanismVisual(c.Root,name+" housing",hubAt+Vector3.forward*.008f,new Vector3(.12f,.006f,.12f),steel,PrimitiveType.Cylinder);housing.localRotation=Quaternion.Euler(90,0,0);
@@ -344,6 +344,7 @@ namespace GravityBox.Editor
    SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.16f,.34f,.38f,.64f);   // left: L1, L2 (a bank from L1 returns to the wall ~.2 m higher; L2 stays ≥ .59 m over a floor body's centre)
    SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-.78f,.36f,0),new Vector3(.04f,.04f,.20f)));   // x −.80…−.76, y .34….38: no straight wall run L1 → L2
    SlimeWallBands(panes[4],slimeMax.x,-.12f,slimeMax.y);   // exit chamber: a body dropped from the gallery slides down to the floor (v3: it stuck at .63 m)
+   SlimeCoating(panes[0],new Vector3(-.44f,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));   // roof over the gallery and the chamber: a high throw slides off instead of sticking (v4: 28/72)
    var block=NextPlinth(c,"Machine block",new Vector3(-.04f,.445f,0),new Vector3(.80f,.79f,.20f));   // x −.44….36, y .05….84: no launch from L1 reaches its top
    SlimeBounceFace(c,block.First(f=>f.Normal.x<-.9f),"Machine block green face",new Vector2(-.44f,.05f),new Vector2(-.44f,.84f));
    const float slit=.035f;float wallTop=.90f;
