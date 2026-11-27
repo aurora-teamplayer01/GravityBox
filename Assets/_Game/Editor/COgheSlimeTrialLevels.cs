@@ -270,10 +270,12 @@ namespace GravityBox.Editor
   // slime starts on a high ledge (top left); the exit is in the pocket UNDER that ledge (left wall, low), so no throw can
   // fly into it from the ledge: it must turn back. Single bank: off the green divider post. Double bank: off the green
   // ceiling band, then the post. A throw that lands on the floor is a correction (a flat shot enters the pocket); the
-  // post stops 20 cm over the floor, so the right half is never a dead end.
+  // post stops 20 cm over the floor, so the right half is never a dead end. The floor left of the post is lavender: a
+  // banked body lands and slides on into the vent (a body at rest there may launch after 1 s, the resting rule).
   static void SlimeS6(ExpansionContext c,COgheSlimeControl control)
   {
-   c.Spawn=new Vector3(-.48f,.545f,0);c.Exit=new Vector3(-.60f,-.21f,0);c.Outward=Vector3.left;SlimeShell(c);
+   c.Spawn=new Vector3(-.48f,.545f,0);c.Exit=new Vector3(-.60f,-.245f,0);c.Outward=Vector3.left;SlimeShell(c);   // the vent at floor level: a body sliding home leaves through it
+   SlimeCoating(c.Surfaces[0],new Vector3(-.60f,slimeMin.y,slimeMin.z),new Vector3(.00f,slimeMin.y,slimeMax.z));   // slick floor left of the post: a banked body slides into the pocket (search v1: 20/306 banks stopped on bare floor inside it)
    NextPlinth(c,"Spawn ledge",new Vector3(-.47f,.25f,0),new Vector3(.26f,.50f,.20f));   // x −.60…−.34, y .00….50: bare top, slick sides and underside
    SlimeBounceBand(c,"Divider post",new Vector3(.02f,.225f,0),new Vector3(.04f,.65f,.20f));   // x .00….04, y −.10….55
    SlimeBounceBand(c,"Ceiling band",new Vector3(-.20f,.885f,0),new Vector3(.80f,.03f,.20f));  // x −.60….20, y .87….90
@@ -293,9 +295,11 @@ namespace GravityBox.Editor
    NextPlinth(c,"Ledge 3",new Vector3(.16f,1.58f,0),new Vector3(.28f,.04f,.20f));   // x .02….30, top 1.60
    var crateA=SlimeCrate(c,"Crate 1",new Vector3(.17f,.417f,0),Vector3.right,.05f,.07f);var padA=SlimePad(c,"Shaft B pad",crateA,new Vector3(.22f,.3825f,0));
    var crateB=SlimeCrate(c,"Crate 2",new Vector3(-.17f,1.037f,0),Vector3.left,.05f,.07f);var padB=SlimePad(c,"Shaft C pad",crateB,new Vector3(-.22f,1.0025f,0));
-   SlimeShaft(c,"Shaft A",null,new Vector2(-.22f,-.06f),-.22f,.46f,new Vector2(-.22f,-.02f),1);
-   SlimeShaft(c,"Shaft B",padA,new Vector2(.02f,.18f),.45f,1.10f,new Vector2(-.02f,.18f),-1);
-   SlimeShaft(c,"Shaft C",padB,new Vector2(-.20f,-.04f),1.05f,1.64f,new Vector2(-.20f,.02f),1);
+   // shaft A hugs the left wall: a throw into it meets slick glass inside the wind instead of crossing it (v1, a free
+   // 16 cm column, was crossed in 0.1 s: 0/126 throws lifted); B and C rise over their ledges: a launch straight up rides them
+   SlimeShaft(c,"Shaft A",null,new Vector2(-.30f,-.12f),-.25f,.46f,new Vector2(-.30f,-.02f),1);
+   SlimeShaft(c,"Shaft B",padA,new Vector2(-.02f,.20f),.45f,1.10f,new Vector2(-.02f,.20f),-1);
+   SlimeShaft(c,"Shaft C",padB,new Vector2(-.26f,-.02f),1.05f,1.64f,new Vector2(-.26f,.02f),1);
   }
   /// <summary>An updraft column x0…x1, y0…y1 (holds 1 m/s up) under a lid of wind (x range <paramref name="lid"/>, 9 cm
   /// tall, pushing toward <paramref name="side"/>), driven by a fan on the back glass at its foot. Runs while
