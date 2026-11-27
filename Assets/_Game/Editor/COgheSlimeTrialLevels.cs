@@ -26,11 +26,13 @@ namespace GravityBox.Editor
   /// <summary>The room being built (box-local): S1–S3 use the 60 × 80 × 20 cm <see cref="SlimeMin"/>/<see cref="SlimeMax"/>;
   /// S4–S8 set their own size per level (<see cref="SlimeLevel.Min"/>/<see cref="SlimeLevel.Max"/>).</summary>
   static Vector3 slimeMin=SlimeMin,slimeMax=SlimeMax;
-  sealed class SlimeLevel{public string Key,Title,Goal;public bool Hint;public Action<ExpansionContext,COgheSlimeControl> Build;public Vector3 Min=SlimeMin,Max=SlimeMax;}
+  sealed class SlimeLevel{public string Key,Title,Goal;public bool Hint;public Action<ExpansionContext,COgheSlimeControl> Build;public Vector3 Min=SlimeMin,Max=SlimeMax;public bool Follow;}
   static SlimeLevel[] SlimeLevels()=>new[]{
    new SlimeLevel{Key="S1",Title="S1 · Nhà tù kính",Goal="Bật slime tới lỗ thông gió trên cao.",Hint=true,Build=SlimeS1},
    new SlimeLevel{Key="S2",Title="S2 · Hành lang laser",Goal="Laser chặn lối ra. Nút dưới sàn tắt laser.",Build=SlimeS2},
-   new SlimeLevel{Key="S3",Title="S3 · Quạt khổng lồ",Goal="Quạt chặn ống dưới vách. Ra lỗ bên phải.",Build=SlimeS3}};
+   new SlimeLevel{Key="S3",Title="S3 · Quạt khổng lồ",Goal="Quạt chặn ống dưới vách. Ra lỗ bên phải.",Build=SlimeS3},
+   // S4–S8 (Mrk 26/11/2026: "thể hiện nhiều hơn tính chất và đặc tính slime"; larger boxes, the camera follows the body)
+   new SlimeLevel{Key="S4",Title="S4 · Giếng kính",Goal="Leo lên lỗ trên cao. Kính trần thì bám, dải tím thì trượt.",Build=SlimeS4,Min=new Vector3(-.30f,-.30f,-.10f),Max=new Vector3(.30f,1.50f,.10f),Follow=true}};
   public static string SlimeScenePath(string key)=>$"{SlimeFolder}/COgheSlime{key}.unity";
 
   [MenuItem("Gravity Box/COghe/Slime Trial/Generate levels")]
@@ -92,7 +94,7 @@ namespace GravityBox.Editor
    var pivot=new GameObject("Fixed chamber",typeof(Rigidbody),typeof(BoxRotationController));pivot.transform.SetParent(owner.Apparatus,false);pivot.GetComponent<Rigidbody>().isKinematic=true;pivot.GetComponent<Rigidbody>().useGravity=false;owner.Rotation=pivot.GetComponent<BoxRotationController>();
    var c=new ExpansionContext{Number=900+order,Owner=owner,Game=game,Definition=def,Root=pivot.transform};
    var control=owner.gameObject.AddComponent<COgheSlimeControl>();
-   control.RoomMin=slimeMin;control.RoomMax=slimeMax;control.Lane=0;control.Goal=d.Goal;control.Hint=d.Hint;control.Ink=SlimeInk();control.Font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+   control.RoomMin=slimeMin;control.RoomMax=slimeMax;control.Lane=0;control.Goal=d.Goal;control.Hint=d.Hint;control.Follow=d.Follow;control.Ink=SlimeInk();control.Font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
    d.Build(c,control);
    var floor=c.Surfaces[0];
    owner.Spawn=new GameObject("Spawn").transform;owner.Spawn.SetParent(c.Root,false);owner.Spawn.localPosition=c.Spawn;
@@ -216,6 +218,27 @@ namespace GravityBox.Editor
    for(int i=0;i<8;i++){var s=MechanismVisual(c.Root,"Wind streak",new Vector3(-.03f+(i%3)*.03f,0,-.06f+(i%4)*.04f),new Vector3(.05f,.003f,.003f),air);streaks.Add(s);zones.Add(0);}
    for(int i=0;i<6;i++){var s=MechanismVisual(c.Root,"Wind streak",new Vector3(0,.43f+(i%3)*.025f,-.06f+(i%4)*.04f),new Vector3(.05f,.003f,.003f),air);streaks.Add(s);zones.Add(1);}
    fan.Streaks=streaks.ToArray();fan.StreakZones=zones.ToArray();
+  }
+
+  /// <summary>Coats a whole wall pane lavender between <paramref name="y0"/> and <paramref name="y1"/> except the bare (gripping)
+  /// patches <paramref name="bare"/> (pairs of box-local y).</summary>
+  static void SlimeWallBands(VenomSurfacePatch pane,float x,float y0,float y1,params float[] bare)
+  {
+   float y=y0;
+   for(int i=0;i+1<bare.Length;i+=2){if(bare[i]>y+.001f)SlimeCoating(pane,new Vector3(x,y,slimeMin.z),new Vector3(x,bare[i],slimeMax.z));y=bare[i+1];}
+   if(y1>y+.001f)SlimeCoating(pane,new Vector3(x,y,slimeMin.z),new Vector3(x,y1,slimeMax.z));
+  }
+
+  // S4 · Giếng kính — STICK. A 60 × 180 cm glass well; the camera follows the body up and down. Both walls are lavender
+  // (slick) except staggered bare patches, 20 cm tall, alternating right/left every 25 cm: the body climbs by hopping
+  // across the well from patch to patch (each hop ≈ 53 cm across, 25 cm up). A short hop hits slick glass and slides down
+  // onto the patch below on that wall (or the floor): a miss costs height, never the level. The roof is bare glass too.
+  // The exit is high in the left wall, beside the top patch.
+  static void SlimeS4(ExpansionContext c,COgheSlimeControl control)
+  {
+   c.Spawn=new Vector3(0,-.255f,0);c.Exit=new Vector3(-.30f,1.34f,0);c.Outward=Vector3.left;var panes=SlimeShell(c);
+   SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,slimeMax.y,.00f,.20f,.50f,.70f,1.00f,1.20f);   // right: R1 R2 R3
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.25f,.45f,.75f,.95f,1.22f,1.50f);    // left: L1 L2, the exit patch
   }
 
   /// <summary>A crate on a floor rail (no handle, no taps): only a ram along the rail moves it; the far end is a latch.</summary>
