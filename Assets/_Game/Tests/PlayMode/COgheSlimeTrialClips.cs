@@ -118,9 +118,6 @@ namespace GravityBox.Tests
         {
             yield return StartClip("S6","S6");
             Caption("Bệ cao bên trái. Lỗ thoát nằm DƯỚI chính bệ này");yield return Ticks(1.4f);
-            Caption("Ném thẳng ra không quay lại được: rơi xuống sàn");yield return ClipLaunch(new Vector2(-20,.2f));
-            Caption("Sửa: từ sàn ném ngang trái, trượt vào hốc");yield return ClipLaunch(new Vector2(180,.2f));yield return Ticks(1.0f);
-            Assert.IsTrue(game.Owner.Completed,"the correction wins");Caption($"Thoát sau {slime.Launches} cú. THỬ LẠI: thử nảy");yield return Ticks(.8f);yield return ClipRetry();
             Caption("Nảy 1 lần: ném vào cột xanh, dội ngược về hốc");yield return ClipLaunch(S6SingleBank[0],2f);yield return Ticks(1.0f);
             Assert.IsTrue(game.Owner.Completed,"the single bank wins");Caption($"1 cú, {slime.Bounces} lần nảy. THỬ LẠI");yield return Ticks(.8f);yield return ClipRetry();
             Caption("Nảy 2 lần: dải xanh tường trái, rồi cột xanh");yield return ClipLaunch(S6DoubleBank[0],2.4f);yield return Ticks(1.0f);

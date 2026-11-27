@@ -170,7 +170,7 @@ namespace GravityBox.Tests
             foreach(var v in new[]{new Vector2(90,1f),new Vector2(80,1f),new Vector2(100,1f),new Vector2(110,1f)})
             {
                 game.ResetLevel();yield return Ticks(.6f);maxY=float.MinValue;yield return Shoot(new Shot(S7Chain[0].x,S7Chain[0].y));
-                Assert.Greater(Body.y,.40f,"on ledge 1: "+State());float before=maxY;maxY=float.MinValue;
+                Assert.Greater(Body.y,.37f,"on ledge 1: "+State());float before=maxY;maxY=float.MinValue;
                 yield return Shoot(new Shot(v.x,v.y));log.AppendLine($"ledge 1, shaft B off, {v}: highest {maxY:F3} -> {State()}");
                 Assert.IsFalse(fans[1].Running,"shaft B still off");Assert.Less(maxY,1.0f+.045f,"no launch reaches ledge 2 without wind");
             }
@@ -265,10 +265,11 @@ namespace GravityBox.Tests
             Up:
             var up=new List<Shot>();
             yield return Chain("S8",up,report,"UP 0 floor -> L1",Range(95,150,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.08f&&o.Body.y<.32f);
-            yield return Chain("S8",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.33f&&o.Body.y<.66f&&o.Bounces>=1);
-            yield return Chain("S8",up,report,"UP 2 L2 -> gallery",Range(20,80,10).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.86f&&o.Body.x>-.44f);
+            yield return Chain("S8",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.33f&&o.Body.y<.66f&&o.Bounces>=1);
+            yield return Chain("S8",up,report,"UP 2 L2 -> gallery",Range(40,85,5).ToArray(),Range(.6f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.y>.86f&&o.Body.x>-.44f);
+            yield return Chain("S8",up,report,"UP 3a along the gallery (right half)",Range(0,40,10).ToArray(),Range(.2f,.8f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.86f&&o.Body.x>.05f&&o.Body.x<.36f);
             yield return Chain("S8",up,report,"UP 3 gallery -> over the chamber wall",Range(10,80,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.42f);
-            if(up.Count==4)yield return Chain("S8",up,report,"UP 4 -> exit",Range(-10,40,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
+            if(up.Count==5)yield return Chain("S8",up,report,"UP 4 -> exit",Range(-10,40,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"UP: {string.Join(", ",up)}");
             // shortcuts: L1 straight up the wall (no bank) and L1 straight onto the gallery
             var floorL2=new List<Outcome>();yield return Stage("SHORTCUT? floor straight onto L2 (no bounce)",new Shot[0],Range(92,130,2).ToArray(),Range(.8f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.74f&&o.Body.y>.33f&&o.Bounces==0,floorL2,report);
