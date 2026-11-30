@@ -1,4 +1,4 @@
-# COghe — Hồ sơ `T4` — `Nảy` (đàn hồi) — **không giao, chỉ có bản chẩn đoán**
+# COghe — Hồ sơ `T4` — `Nảy` (đàn hồi) — **chưa đạt (việc còn chặn), chỉ có bản chẩn đoán**
 
 Nguồn chuẩn: [quy trình và quy tắc level](../../../../COGHE_LEVEL_DESIGN_RULES.md), [bộ Tap Slime 5](../README.md).
 
@@ -32,6 +32,8 @@ về sàn đầu bằng mặt trần của sàn đầu phía trước máng (z <
 ## 4. Kết luận và đề xuất
 
 Nảy vật lý có thật và lặp lại được khi thân vào máng theo cùng một cách. Nhưng chỗ nó nảy lại phụ thuộc vào cách thân đi tới, và mặt trơn
-(cần để nảy) là nơi thân không có lực bò. Tao không dựng được một màn chắc chắn trong vòng này. Đề xuất: dùng cách dự phòng Codex đã nêu,
-một điểm neo kéo–bật do level đặt sẵn (bám, kéo căng, thả). Đó là runtime, thuộc phần Codex. Không khuyên đổi luật "mặt trơn không có lực bò",
+(cần để nảy) là nơi thân không có lực bò. Tao không dựng được một màn chắc chắn trong vòng này. Đề xuất: thử cách dự phòng trong kế hoạch,
+một điểm neo căng–bật do level đặt sẵn (bám, kéo căng, thả). Đó là runtime, thuộc phần Codex. Codex 30/11: hướng này **chưa có runtime và chưa có
+ai đang dựng**; nó là ứng viên cần prototype ở vòng T4 sau (giữ thao tác chạm, thấy thân căng rồi thả, có đường huỷ/phục hồi, Retry sạch,
+đối chứng không đàn hồi), và cũng chưa tự giải lỗi chọn đường khi chạm lỗ sớm. Không khuyên đổi luật "mặt trơn không có lực bò",
 vì các màn kính dựa vào luật đó.

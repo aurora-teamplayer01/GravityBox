@@ -45,7 +45,7 @@ Nguồn chuẩn: [quy trình và quy tắc level](../../../../COGHE_LEVEL_DESIGN
 ## 5. Vì sao bố cục như vậy (đo trong scene này, probe 30/11/2026)
 
 1. Lỗ thoát không nhận một nửa: nửa đầu tiên chui ra → `MergeFailure`, thua. Nên kệ là chỗ hai nửa nhập lại.
-2. **Thân đang bám mà nằm trong gió thì bay, bất kể khối lượng.** Khi có ≥2 hạt bám, lực bò triệt trọng lực (`VenomCampaignMotion`, `acceleration=Vector3.up*9.81f`) và gió cộng thêm lực nâng. Bản đầu (gió chạm sàn trần): cả thân nhấp nhô, kẹt không bò ra được (Wander hỏng). Đây là tương tác giữa runtime chung và gió của Codex; tao không sửa runtime, chỉ đổi bố cục: trong gió không có mặt nào bám được trừ kệ, và gió dừng 8,5 cm trên đáy giếng.
+2. **Trong bố cục cũ (gió chạm sàn trần), cả thân đang bám bị gió nhấc lên rồi nhấp nhô.** Khi có ≥2 hạt bám, lực bò bù trọng lực (`VenomCampaignMotion`, `acceleration=Vector3.up*9.81f`) nhưng vẫn còn phanh vận tốc, lực dính và giới hạn lực (Codex review 30/11). Đo được: cả thân 32 hạt nhấp nhô, kẹt không bò ra (Wander hỏng). Đây là kết quả của bố cục đó, chưa phải luật chung. Tao không sửa runtime, chỉ đổi bố cục: trong gió không có mặt nào bám được trừ kệ, và gió dừng 8,5 cm trên đáy giếng.
 3. Bộ tìm đường không tự bước khỏi mép: nửa thân chạm kệ từ sàn chỉ đi tới "điểm gần nhất" rồi đứng. Dốc trơn là cách vào gió: chạm dốc, thân trượt, hết bám thì gió nâng.
 4. Nửa thân được nâng đi thẳng lên (không có lực ngang trong không khí), nên kệ phải nằm ngay trên mép dốc.
 5. Ở mép, cả thân (một phần trên sàn đầu, một phần trong gió) chồm lên khoảng 9–10 cm trước khi trượt: hạt cao nhất −0,064 đến −0,087 trong các test; đáy kệ −0,02.
@@ -70,7 +70,7 @@ Nguồn chuẩn: [quy trình và quy tắc level](../../../../COGHE_LEVEL_DESIGN
 | `RandomTapsSweep` (COGHE_PROBE_LEVELS=70, 3 lượt) | Explicit | 0 ra ngoài hộp, 0 kẹt, 0 thua khác |
 | Clip | `TapSlimeFilm` (TAPSLIME_KEYS=T3) | `500214e1`, phát lại tự động |
 
-Chưa làm: chơi tay, điện thoại, đo FPS. Mảnh 3/4 lên được nghĩa là Q → nửa → Q → phần tư rồi gộp nửa + phần tư cũng là một cách giải (vẫn cần Q), không phải đường tắt.
+Chưa làm: chơi tay, điện thoại, đo FPS. Mảnh 3/4 trong fixture lên được, nên chuỗi Q → nửa → Q → phần tư → gộp nửa + phần tư **có thể** cũng lên kệ. Đây là khả năng chưa kiểm chứng: chưa có lời giải toàn trình bằng chạm cho chuỗi đó (Codex review 30/11).
 
 ## 10. Kết luận
 

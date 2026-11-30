@@ -11,7 +11,7 @@ Luật chọn màn: đặc tính phải **đổi cách giải**, và mỗi màn 
 | [T1](T1/README.md) | `coghe.spatial.plus.t1` | Bám: kính trong bám, lớp tím tuột | 68 (sau F3, ngoài 65) | Prototype, test Editor/Mac batch đạt |
 | [T2](T2/README.md) | `coghe.spatial.plus.t2` | Dẹp: chui khe 3,5 cm | 69 (ngoài 65) | Prototype, test Editor/Mac batch đạt |
 | [T3](T3/README.md) | `coghe.spatial.plus.t3` | Nhẹ: gió nâng nửa thân của Q, cả thân chìm | 70 (ngoài 65) | Prototype, test Editor/Mac batch đạt (`4ec017f9`). Dùng `COgheSlimeBodyDraft` (Codex `3c3aa518`) |
-| [T4](T4/README.md) | — | Đàn hồi | **không giao** | Nảy có thật (8 cm so với 0,3 cm) nhưng chưa thành màn chắc chắn. Bản chẩn đoán `ced00d05`, gỡ ở `7ad9c47d` |
+| [T4](T4/README.md) | — | Đàn hồi | **chưa đạt** | Việc còn chặn, vẫn trong phạm vi năm màn. Nảy có thật (8 cm so với 0,3 cm) nhưng chưa thành màn chắc chắn. Bản chẩn đoán `ced00d05`, gỡ khỏi thứ tự ở `7ad9c47d`. Hướng neo căng–bật mới là ứng viên cần prototype; chưa có runtime |
 | [T5](T5/README.md) | `coghe.spatial.plus.t5` | Tổng hợp: dẹp qua khe (T2) rồi bám kính (T1) | 71 (ngoài 65) | Prototype, test Editor/Mac batch đạt (`e6ddaf2e`) |
 
 ## Cách vào màn 68–71 trong bản build thử
@@ -40,5 +40,5 @@ T1 và T2 không đặt hai component đó. T3 đặt `COgheSlimeBodyDraft` bằ
 `CohesiveOrganism`, bộ tìm đường hay cơ quan dùng chung. Khe của T2 dựa trên probe của Codex (30/11, `/tmp/coghe-slit-probe3.xml`, 6/6):
 khe 3,5 cm, vách 4 cm, đi và về ở 60/30 fps, khe 5 cm qua, hầm 24 cm qua ở 60 fps; 32/32 hạt, `FreedNodes`=0.
 
-Phát hiện khi dựng T3 (đo trong scene, chi tiết ở [T3](T3/README.md) mục 5): thân đang bám mà có hạt trong gió thì bay bất kể khối
-lượng, vì lực bò triệt trọng lực khi bám; bộ tìm đường không tự bước khỏi mép; nửa thân được nâng đi thẳng đứng.
+Phát hiện khi dựng T3 (đo trong scene, chi tiết ở [T3](T3/README.md) mục 5): trong bố cục gió chạm sàn trần, cả thân đang bám bị nhấc
+rồi nhấp nhô và kẹt (kết quả của bố cục đó, chưa phải luật chung); bộ tìm đường không tự bước khỏi mép; nửa thân được nâng đi thẳng đứng.

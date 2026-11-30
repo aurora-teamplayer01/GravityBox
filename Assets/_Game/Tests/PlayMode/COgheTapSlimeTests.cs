@@ -225,6 +225,44 @@ namespace GravityBox.Tests
    Assert.IsFalse(game.Owner.Completed);Assert.IsFalse(game.Owner.Lost,game.Failure);
   }
   Vector3 W3(float x,float y,float z)=>game.Root.TransformPoint(new Vector3(x,y,z));
+  // T3, what a player tries first after Q (Codex review 30/11): the first half is tapped straight at the shelf, then sent
+  // down the slide and left hanging under the shelf; the second half is tapped straight at the exit, then sent down the
+  // slide too. Then the shelf, a merge and the exit: a win by taps from these detours.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3HalvesTryTheShelfAndExitFirstThenSolve()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t3-detours.txt";File.WriteAllText(log,"");
+   yield return LoadPlus("T3");yield return Wait(.5f);
+   var s=new GravityBox.Venom.ChapterProof.COgheSpatialNextScenario(game,Tap,Until);var q=game.Owner.Apparatus.GetComponentInChildren<COgheQuantumSplitter>();
+   yield return s.Split(q,game.Motion.Selected);int first=q.LastRight,second=q.LastLeft;
+   float Y(int part)=>Local(game.Motion.Centre(part)).y;
+   yield return s.Command(first,W3(.09f,.0f,.18f));for(int i=0;i<10/Dt;i++){Tick();if(i%240==0)yield return null;}
+   File.AppendAllText(log,$"first half tapped at the shelf: {Local(game.Motion.Centre(first)):F3} {game.Activity}\n");
+   Assert.Less(Y(first),-.08f,"from the deck a tap on the shelf does not lift a half");
+   yield return s.Command(first,W3(.13f,-.2175f,.20f));
+   yield return Until(20,()=>Y(first)>-.08f,"down the slide: the half rises under the shelf");
+   for(int i=0;i<2/Dt;i++)Tick();
+   File.AppendAllText(log,$"first half left under the shelf: {Local(game.Motion.Centre(first)):F3} grips {GroupGrips(first)}\n");
+   yield return s.Walk(second,W3(-.20f,-.19f,-.10f),"The second half steps out in front of Q");
+   game.SelectFragment(second);yield return Tap(game.Owner.Outlet.position);for(int i=0;i<10/Dt;i++){Tick();if(i%240==0)yield return null;}
+   File.AppendAllText(log,$"second half tapped at the exit: {Local(game.Motion.Centre(second)):F3} {game.Activity}; first {Local(game.Motion.Centre(first)):F3}\n");
+   Assert.IsFalse(game.Owner.Completed);Assert.IsFalse(game.Owner.Lost,game.Failure);
+   if(game.Matter.TotalFragmentCount>1)
+   {
+    yield return s.Walk(second,W3(.03f,-.19f,.12f),"and walks to the lip");
+    yield return s.Command(second,W3(.13f,-.2175f,.12f));
+    yield return Until(20,()=>Y(second)>-.08f||game.Matter.TotalFragmentCount==1,"down the slide: the second half rises too");
+   }
+   for(int i=0;i<2/Dt;i++)Tick();
+   File.AppendAllText(log,$"both up: fragments {game.Matter.TotalFragmentCount}, first {Local(game.Motion.Centre(first)):F3}, second {Local(game.Motion.Centre(second)):F3}\n");
+   var anchors=new System.Collections.Generic.List<int>();var seen=new System.Collections.Generic.HashSet<int>();
+   for(int i=0;i<32;i++)if(!game.Matter.Escaped[i]&&seen.Add(game.Matter.Groups[i]))anchors.Add(i);
+   foreach(int a in anchors){yield return s.Command(a,W3(.14f,.0f,.14f));yield return Until(20,()=>Y(a)>-.005f||game.Matter.TotalFragmentCount==1&&Y(a)>-.005f,"onto the shelf");}
+   if(game.Matter.TotalFragmentCount>1)yield return s.Merge(W3(.14f,.0f,.14f));
+   yield return s.Exit();
+   File.AppendAllText(log,$"won: {game.Owner.Completed}\n");
+   Assert.AreEqual(32,game.Matter.EscapedCount);
+  }
+
   // T3 recovery: the whole body sent down the slide (through the wind's middle and both its edges, z −.06 and .27) lands
   // on the well's floor below the wind and walks back up to the start every time; then the level is solved.
   [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3WholeBodyWalksOutOfTheWind()
