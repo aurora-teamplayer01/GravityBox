@@ -297,7 +297,9 @@ namespace GravityBox.Tests
     for(int i=0;i<120;i++){game.CameraRig.Orbit(-720f*4f/240f,720);for(int k=0;k<4;k++)Tick();FilmFrame($"{dir}/f{frame++:00000}.jpg");if(i%8==0)yield return null;}
     for(int i=0;i<120;i++){game.CameraRig.Orbit(720f*4f/240f,720);for(int k=0;k<4;k++)Tick();FilmFrame($"{dir}/f{frame++:00000}.jpg");if(i%8==0)yield return null;}
     // the control the player meets first: the exit tapped from the start
-    Mark("control");yield return Tap(game.Owner.Outlet.position);yield return Run(key=="T1"?10f:8f,null);
+    // T3: the whole body sent down the slide instead (the exit tap only walks it to the lip): it sinks through the wind
+    var control=key=="T3"?game.Root.TransformPoint(new Vector3(.13f,-.2175f,.10f)):game.Owner.Outlet.position;
+    Mark("control");yield return Tap(control);yield return Run(key=="T1"?10f:8f,null);
     Assert.IsFalse(game.Owner.Completed,key+": the control must not win");
     IEnumerator Film(float seconds,System.Func<bool> done,string reason)
     {
