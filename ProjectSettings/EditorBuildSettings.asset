@@ -707,5 +707,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Venom/SpatialCampaign/COgheSpatialPlusF3.unity
     guid: f23b79e90e9e649cda1c33f9ed16e0d9
+  - enabled: 1
+    path: Assets/_Game/Venom/SpatialCampaign/COgheSpatialPlusT1.unity
+    guid: ceb943972c589407da3c2f78a0b14b0a
+  - enabled: 1
+    path: Assets/_Game/Venom/SpatialCampaign/COgheSpatialPlusT2.unity
+    guid: f5da1d1f43af046939d62011ff98fb55
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

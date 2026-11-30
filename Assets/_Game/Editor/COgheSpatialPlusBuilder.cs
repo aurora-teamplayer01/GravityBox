@@ -93,7 +93,10 @@ namespace GravityBox.Editor
    NewPlus("G11","Bánh răng và dây đu","Lắp bánh răng, chạy máy đẩy bến đáp vào, rồi đu dây sang.",PlusG11),
    NewPlus("F1","Bi giữ cửa","Thả viên bi xuống nút để nó giữ cửa thay mình.",PlusF1),
    NewPlus("F2","Bánh răng thả bi","Lắp bánh răng cho máy thả bi, bi lăn đổ cột thành bậc.",PlusF2),
-   NewPlus("F3","Kính vỡ, đối trọng","Bi và COghe cùng đứng mới đủ nặng làm vỡ kính.",PlusF3)}).ToArray();
+   NewPlus("F3","Kính vỡ, đối trọng","Bi và COghe cùng đứng mới đủ nặng làm vỡ kính.",PlusF3),
+   // Tap Slime 5 (Mrk 30/11/2026): one slime trait per level, old tap controls. Docs/LevelDesign/COghe/TapSlime5.
+   NewPlus("T1","Bám kính, tuột tím","Kính trong thì bám được; lớp tím thì tuột.",PlusT1),
+   NewPlus("T2","Chui khe","Khe thấp hơn thân: COghe dẹp người chui qua, thùng cứng thì không.",PlusT2)}).ToArray();
 
   // Design notes (root-local): numbered steps, labels and routes, projected onto renders for the design plates.
   static readonly List<string> plusNotes=new List<string>();

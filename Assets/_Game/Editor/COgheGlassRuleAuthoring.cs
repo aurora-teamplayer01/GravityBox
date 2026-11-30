@@ -42,7 +42,7 @@ namespace GravityBox.Editor
             foreach (var pane in patches.Where(p => p.ExteriorGlass))
             {
                 pane.Selectable = true;
-                if (key.StartsWith("G", StringComparison.Ordinal)) continue; // approved explicit coatings
+                if (key.StartsWith("G", StringComparison.Ordinal) || key.StartsWith("T", StringComparison.Ordinal)) continue; // approved explicit coatings (G: glass levels; T: Tap Slime 5)
                 if (opening) { pane.Slippery = false; pane.HasSlipRegion = false; pane.SlipRegions = Array.Empty<Rect>(); continue; }
                 var rects = new List<Rect>();
                 var normal = root.InverseTransformDirection(pane.Normal);

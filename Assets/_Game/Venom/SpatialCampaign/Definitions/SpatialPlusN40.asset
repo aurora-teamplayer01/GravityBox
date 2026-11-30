@@ -20,6 +20,7 @@ MonoBehaviour:
   Boss: 1
   Passive: 0
   ViewOnly: 1
+  PreferGripForExit: 0
   CameraEuler: {x: 44, y: 20, z: 0}
   ViewRadius: 0.48
   CameraZones: []
@@ -92,4 +93,6 @@ MonoBehaviour:
   - COgheSpatialPlusN50
   - COgheSpatialPlusF2
   - COgheSpatialPlusF3
+  - COgheSpatialPlusT1
+  - COgheSpatialPlusT2
   ProgressKey: coghe.spatial.pilot

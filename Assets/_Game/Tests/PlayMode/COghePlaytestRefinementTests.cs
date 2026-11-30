@@ -192,7 +192,7 @@ namespace GravityBox.Tests
   }
   [UnityTest] public IEnumerator RefinedCatalogMovesF1WithoutLosingEarnedMilestones()
   {
-   Assert.AreEqual(67,ui.Catalog.Levels.Length);Assert.AreEqual("coghe.spatial.plus.f1",ui.Catalog.Levels[14].Id);
+   Assert.AreEqual(69,ui.Catalog.Levels.Length);   // + Tap Slime T1, T2 after F3 (30/11/2026)Assert.AreEqual("coghe.spatial.plus.f1",ui.Catalog.Levels[14].Id);
    Assert.IsFalse(ui.Catalog.Levels.Any(l=>l.Id=="coghe.spatial.plus.n29"));
    foreach(int n in new[]{10,21,32,43,54,65})Assert.IsTrue(ui.Catalog.Levels[n-1].Boss);
    COgheShop.ResetForTests(new COgheShop.State{Migrated=true,PacingRevision=2});

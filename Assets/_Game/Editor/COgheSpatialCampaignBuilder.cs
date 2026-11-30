@@ -39,7 +39,9 @@ namespace GravityBox.Editor
    // Chapter 6: rotate a loaded carrier, then motor load and linked engines.
    "N46","N45","N49","N32","G10","N34","K09","29","G11","N19","N50",
    // 21/10: F1 moves from 66 to 15 and replaces N29. F2/F3 now occupy 66/67; six boss positions stay fixed.
-   "F2","F3"};
+   "F2","F3",
+   // Prototypes (Tap Slime 5, 30/11/2026): outside the curriculum and the six chapters, after F2/F3; stable IDs.
+   "T1","T2"};
   public static string SpatialContentPath(string key)=>char.IsDigit(key[0])?$"{SpatialFolder}/COgheSpatial{key}.unity":$"{SpatialFolder}/COgheSpatialPlus{key}.unity";
   public static string SpatialContentPath(int n)=>SpatialContentPath(n.ToString("00"));
   public static int SpatialPosition(string key){int i=Array.IndexOf(SpatialOrder,key);if(i<0)throw new ArgumentException("Not in the Spatial order: "+key);return i+1;}
