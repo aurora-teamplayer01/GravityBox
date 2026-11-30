@@ -12,6 +12,7 @@ namespace GravityBox.Venom
         private Vector3 focus;
         private Vector3 viewOffset;
         private bool initialized;
+        private float padding=.036f;
         public float OrbitYaw {get;private set;}
         public float ZoomScale {get;private set;}=1;
         public void Orbit(float pixels,float viewportWidth)
@@ -61,7 +62,8 @@ namespace GravityBox.Venom
             if(!found)bounds=new Bounds(Vector3.zero,Vector3.one*game.Definition.ViewRadius*1.3f);
             bounds.Encapsulate(game.Root.InverseTransformPoint(game.Owner.Outlet.position));
             var graphics=game.GetComponent<COgheGraphicProfile>();
-            bounds.Expand(graphics!=null&&graphics.ActiveNew?graphics.FramingPadding:.036f); // Presentation shell clearance, sampled once.
+            padding=graphics!=null&&graphics.ActiveNew?graphics.FramingPadding:.036f;
+            bounds.Expand(padding); // Presentation shell clearance, sampled once.
             OverviewBounds=bounds;
             spherical=game.Surfaces.Length==1&&game.Surfaces[0].SphereRadius>0;
             Reset();
@@ -91,6 +93,7 @@ namespace GravityBox.Venom
         // selectors and above the rotation legend/fragment/action controls.
         public Rect UsableRect(int width,int height,Rect safeArea)
         {
+            if(game.Slime!=null)return game.Slime.FramingRect(safeArea);
             if(game.ProductUI!=null)
             {
                 float unit=Mathf.Min(safeArea.width/360f,safeArea.height/640f);
@@ -114,6 +117,23 @@ namespace GravityBox.Venom
             }
             float scale=Mathf.Min(width/540f,height/960f);
             return p.y>165*scale&&p.y<height-(ShowZones?244:195)*scale;
+        }
+        /// <summary>Slime Trial S4–S8 follow camera (<see cref="COgheSlimeControl.Follow"/>); a spotlight or zoom still wins.</summary>
+        public bool Following=>game.Slime!=null&&game.Slime.Follow&&!Spotlight.HasValue&&!game.Zoom&&Zone<0;
+        /// <summary>The world focus the camera is easing toward / holds (tests: clamp and freeze).</summary>
+        public Vector3 Focus=>focus;
+        private Vector3 ClampToRoom(Vector3 target,float halfWidth,float halfHeight,Vector3 right,Vector3 up)
+        {
+            float r0=float.MaxValue,r1=float.MinValue,u0=float.MaxValue,u1=float.MinValue;
+            for(int i=0;i<8;i++)
+            {
+                Vector3 p=game.Root.TransformPoint(Corner(OverviewBounds,i));float r=Vector3.Dot(p,right),u=Vector3.Dot(p,up);
+                r0=Mathf.Min(r0,r);r1=Mathf.Max(r1,r);u0=Mathf.Min(u0,u);u1=Mathf.Max(u1,u);
+            }
+            float tr=Vector3.Dot(target,right),tu=Vector3.Dot(target,up);
+            float cr=r1-r0<=2*halfWidth?(r0+r1)*.5f:Mathf.Clamp(tr,r0+halfWidth,r1-halfWidth);
+            float cu=u1-u0<=2*halfHeight?(u0+u1)*.5f:Mathf.Clamp(tu,u0+halfHeight,u1-halfHeight);
+            return target+right*(cr-tr)+up*(cu-tu);
         }
         /// <summary>World point to close in on (null: the usual framing), and its half-extent in metres.</summary>
         public Vector3? Spotlight;public float SpotlightHalf=.10f;
@@ -139,6 +159,19 @@ namespace GravityBox.Venom
                 target=game.Motion.Centre(game.Motion.Selected);
                 halfWidth=.145f;halfHeight=.18f;
             }
+            else if(Following)
+            {
+                // Slime Trial S4–S8: a window of the S1–S3 room size (same slime size on screen) around the body plus a
+                // look-ahead; clamped to the room below, once the frame size is known.
+                target=game.Root.TransformPoint(game.Slime.FollowPoint());halfWidth=halfHeight=0;
+                var window=new Bounds(Vector3.zero,COgheSlimeControl.FollowWindow);window.Expand(padding);
+                for(int i=0;i<8;i++)
+                {
+                    Vector3 delta=game.Root.TransformVector(Corner(window,i));
+                    halfWidth=Mathf.Max(halfWidth,Mathf.Abs(Vector3.Dot(delta,right)));
+                    halfHeight=Mathf.Max(halfHeight,Mathf.Abs(Vector3.Dot(delta,up)));
+                }
+            }
             else
             {
                 Bounds bounds=Zone>=0?game.Definition.CameraZones[Zone].LocalBounds:OverviewBounds;
@@ -156,6 +189,14 @@ namespace GravityBox.Venom
             float targetSize=Mathf.Max(halfWidth/(camera.aspect*usable.width/width),halfHeight/(usable.height/height));
             if(game.Definition.ViewOnly&&!game.Home&&!Spotlight.HasValue)targetSize*=ZoomScale;
             float blend=1-Mathf.Exp(-Mathf.Max(0,dt)*10);
+            if(Following)
+            {
+                // the frame never leaves the room: clamp the target so the play frame (usable rect) stays inside the room's
+                // projected bounds on both screen axes (a room narrower than the frame is centred on that axis)
+                target=ClampToRoom(target,targetSize*camera.aspect*usable.width/width,targetSize*usable.height/height,right,up);
+                // aiming must not drift: while a pull is held the camera holds still (snaps included; load/retry reset it)
+                if(game.Slime.Pulling&&initialized)target=focus;
+            }
             if(snap||!initialized){focus=target;camera.orthographicSize=targetSize;initialized=true;}
             else
             {
