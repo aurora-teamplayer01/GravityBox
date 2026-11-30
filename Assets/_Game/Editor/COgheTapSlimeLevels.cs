@@ -1,4 +1,5 @@
 using System;
+using GravityBox.Venom;
 using UnityEngine;
 
 namespace GravityBox.Editor
@@ -49,6 +50,51 @@ namespace GravityBox.Editor
   // As Codex's slit probe: every face slick, and route planning never tries to climb it.
   static void TapSlimePartition(ExpansionContext c,string name,Vector3 centre,Vector3 size)
   {int first=c.Surfaces.Count;ChapterParapet(c,name,centre,size);for(int i=first;i<c.Surfaces.Count;i++)c.Surfaces[i].NoSlickClimb=true;}
+
+  // T3 · Nhẹ (light). COghe starts on a bare deck 11 cm high (machine Q stands on it). From the deck's lip a lavender
+  // slide drops into a well; an updraft (COgheSlimeBodyDraft, Codex 3c3aa518: lift by fragment mass^(2/3)) fills the well
+  // from 8.5 cm above its floor up to a bare shelf hung on the back glass right above the lip (underside 17 cm above the
+  // deck); the exit is in the back glass above the shelf. In the wind nothing can be gripped but the shelf.
+  //  - the whole body (0.86 N on 0.94 N) slides down through the wind to the bare well floor, below the wind, climbs the
+  //    bare end of the pier (a deck-high strip 16 cm wide along the front glass beside the slide, out of the wind) and
+  //    walks back (a 10 cm pier peeled a body climbing at its corner, probe 30/11);
+  //  - a half from Q (exactly 16 particles; 0.54 N on 0.47 N) is lifted off the lip straight up against the shelf's
+  //    underside, grips it and, tapped there, crawls on top.
+  // The exit only takes one whole body (VenomCampaign.EvaluateExit), so both halves ride up and merge on the shelf.
+  // Measured in this scene (probes 30/11/2026): wherever a body grips inside the wind it floats whatever its mass (the
+  // drive cancels gravity while it grips; the wind adds lift): a whole body on a bare floor in the wind was trapped
+  // bobbing, and at the lip it rears up ~9 cm before sliding. A route never steps off a ledge, and a lifted half rises
+  // straight up (no air control). Hence the slide, the wind stopping above the well's floor and the shelf over the lip.
+  internal const float TapSlimeT3Deck=-.19f,TapSlimeT3Lip=.10f,TapSlimeT3Foot=.22f,TapSlimeT3Pier=-.14f;
+  internal static readonly Vector3 TapSlimeT3WindCentre=new Vector3(.25f,-.11f,.125f),TapSlimeT3WindSize=new Vector3(.30f,.21f,.33f);
+  internal static readonly Vector3 TapSlimeT3ShelfCentre=new Vector3(.14f,-.01f,.179f),TapSlimeT3ShelfSize=new Vector3(.16f,.02f,.238f);
+  internal static float TapSlimeT3SlideY(float x)=>TapSlimeT3Deck-(x-TapSlimeT3Lip)*(TapSlimeT3Deck+.30f)/(TapSlimeT3Foot-TapSlimeT3Lip);
+  static void PlusT3(ExpansionContext c)
+  {
+   c.Exit=new Vector3(.14f,.05f,.30f);c.Outward=Vector3.forward;c.Spawn=new Vector3(-.20f,TapSlimeT3Deck+.05f,-.20f);NextShell(c,.10f,false);
+   float coat=TapSlimeT3Deck+.12f;   // 12 cm above the deck and the pier; around the wind every pane is slick to the roof
+   Tape(c,1,-.40f,.08f,-.30f,coat);Tape(c,1,.08f,.40f,-.30f,.10f);
+   Tape(c,2,-.40f,.06f,-.30f,coat);Tape(c,2,.06f,.22f,-.30f,-.02f);Tape(c,2,.22f,.40f,-.30f,.10f);   // bare above the shelf: the exit's glass
+   Tape(c,3,-.30f,.30f,-.30f,coat);Tape(c,4,-.30f,.30f,-.30f,.10f);
+   ViewBlock(c,"Start deck",new Vector3((-.40f+TapSlimeT3Lip)*.5f,(-.30f+TapSlimeT3Deck)*.5f,0),new Vector3(TapSlimeT3Lip+.40f,TapSlimeT3Deck+.30f,.596f));
+   int pier=c.Surfaces.Count;
+   ViewBlock(c,"Pier",new Vector3((TapSlimeT3Lip+TapSlimeT3Foot)*.5f,(-.30f+TapSlimeT3Deck)*.5f,(TapSlimeT3Pier-.30f)*.5f),new Vector3(TapSlimeT3Foot-TapSlimeT3Lip,TapSlimeT3Deck+.30f,TapSlimeT3Pier+.298f));   // bare: its end, out of the wind, is the well's way back up
+   // its back face meets the slide: a climb there straddles slick and peeled (probe), so routes climb the end only
+   for(int i=pier;i<c.Surfaces.Count;i++)if(Vector3.Dot(c.Surfaces[i].Normal,c.Root.forward)>.9f){c.Surfaces[i].Slippery=true;c.Surfaces[i].NoSlickClimb=true;}
+   var slideNormal=new Vector3(TapSlimeT3Deck+.30f,TapSlimeT3Foot-TapSlimeT3Lip,0).normalized;
+   float slideLength=new Vector2(TapSlimeT3Foot-TapSlimeT3Lip,TapSlimeT3Deck+.30f).magnitude,wide=.30f-TapSlimeT3Pier;
+   var slide=Panel(c.Root,"Wind slide",new Vector3((TapSlimeT3Lip+TapSlimeT3Foot)*.5f,(TapSlimeT3Deck-.30f)*.5f,(TapSlimeT3Pier+.30f)*.5f),slideNormal,new Vector2(wide-.002f,slideLength),stone,false,Vector2.zero,0,c.Surfaces);
+   slide.Slippery=true;slide.NoSlickClimb=true;   // the space under it is closed by the deck, the pier and the back glass
+   NextQuantum(c,new Vector3(-.20f,TapSlimeT3Deck,.06f));
+   ViewBlock(c,"Wind shelf",TapSlimeT3ShelfCentre,TapSlimeT3ShelfSize);   // every face bare: its underside and lips are where a half grips
+   var draft=new GameObject("Updraft",typeof(COgheSlimeBodyDraft)).GetComponent<COgheSlimeBodyDraft>();draft.transform.SetParent(c.Root,false);
+   draft.transform.localPosition=TapSlimeT3WindCentre;draft.Size=TapSlimeT3WindSize;   // −.215 (8.5 cm above the well floor) to 1.5 cm above the underside; 10 cm clear of the pier (a body climbing its end peeled at 4)
+   // Presentation only (no collider): a vent of satin slats on the well's floor.
+   var vent=SpatialMaterial("Updraft vent",new Color(.78f,.86f,.90f));
+   for(int i=0;i<6;i++)MechanismVisual(c.Root,"Updraft vent slat",new Vector3(.31f,-.2992f,-.02f+i*.06f),new Vector3(.16f,.0015f,.012f),vent);
+   MechanismVisual(c.Root,"Updraft vent frame",new Vector3(.31f,-.2996f,.125f),new Vector3(.175f,.0008f,.33f),SpatialMaterial("Updraft vent frame",new Color(.62f,.70f,.76f)));
+   PlusStep(1,new Vector3(-.20f,TapSlimeT3Deck+.10f,.06f));PlusStep(2,new Vector3(.13f,TapSlimeT3SlideY(.13f),.20f));PlusStep(3,new Vector3(.09f,.0f,.18f));PlusStep(4,new Vector3(.18f,.0f,.10f));PlusStep(5,c.Exit);
+  }
 
   /// <summary>Batch entry (round 1): builds T1 and T2 only, applies the play order to every definition, renumbers plaques
   /// and refreshes the product catalog. Use with -coghe-plus-levels T1,T2.</summary>

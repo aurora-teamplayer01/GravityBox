@@ -149,12 +149,144 @@ namespace GravityBox.Tests
    Assert.Less(Vector3.Distance(doorAt,door.transform.position),.0005f,"The door crate is fixed");
    Object.Destroy(crate);
   }
+  // ---- T3 (light) ----
+  COgheSlimeBodyDraft T3Wind=>game.Owner.Apparatus.GetComponentInChildren<COgheSlimeBodyDraft>();
+  int GroupCount(int anchor){int n=0;for(int i=0;i<32;i++)if(!game.Matter.Escaped[i]&&game.Matter.Groups[i]==game.Matter.Groups[anchor])n++;return n;}
+  int GroupGrips(int anchor){int n=0;for(int i=0;i<32;i++)if(!game.Matter.Escaped[i]&&game.Matter.Groups[i]==game.Matter.Groups[anchor]&&game.Motion.HasGrip(i))n++;return n;}
+  float GroupTop(int anchor){float top=-1;for(int i=0;i<32;i++)if(!game.Matter.Escaped[i]&&game.Matter.Groups[i]==game.Matter.Groups[anchor])top=Mathf.Max(top,Local(game.Matter.Bodies[i].position).y);return top;}
+  string T3Snap(int anchor)=>$"t={game.Matter.SimulationTime:F2} n={GroupCount(anchor)} c={Local(game.Motion.Centre(anchor)):F3} top={GroupTop(anchor):F3} grips={GroupGrips(anchor)} immersed={T3Wind.ImmersedParticles} F={T3Wind.AppliedForce.y:F3} escaped={game.Matter.EscapedCount} act={game.Activity}";
+  [UnityTest,Timeout(900000)] public IEnumerator SpatialPlusT3Solve(){yield return SolvePlus("T3");}
+  [UnityTest,Timeout(1800000)] public IEnumerator SpatialPlusT3Wander(){yield return WanderPlus("T3");}
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3SolveAtFrameRate(){yield return GlassCrawlSolveAtFrameRate("T3");}
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3SolveAt30Fps(){yield return GlassCrawlSolveAtFrameRate("T3",30);}
+  float T3Highest(){float top=-1;for(int i=0;i<32;i++)if(!game.Matter.Escaped[i])top=Mathf.Max(top,Local(game.Matter.Bodies[i].position).y);return top;}
+  // The wind is the scene's own mechanism, found by the game loop (game.Mechanisms, collected once in InitializeMechanisms),
+  // not a component added by a test: during a real tap solve it carries tissue, Retry clears it, and it acts again after.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3WindRunsThroughTheGameLoop()
+  {
+   Directory.CreateDirectory(TapSlimeLog);
+   yield return LoadPlus("T3");yield return Wait(.5f);
+   var wind=T3Wind;Assert.IsNotNull(wind,"T3 has an updraft");
+   Assert.AreEqual(1,game.Owner.Apparatus.GetComponentsInChildren<COgheSlimeBodyDraft>(true).Length);
+   Assert.GreaterOrEqual(System.Array.IndexOf(game.Mechanisms,wind),0,"The updraft is in game.Mechanisms");
+   Assert.IsFalse(game.Definition.CanRotate,"The wind blows along Root's up: the box must not turn");
+   Assert.Less(Vector3.Angle(wind.transform.up,game.Root.up),.01f);
+   int peak=0;float force=0;trace=()=>{peak=Mathf.Max(peak,wind.ImmersedParticles);force=Mathf.Max(force,wind.AppliedForce.y);};
+   yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
+   trace=null;
+   Assert.AreEqual(32,game.Matter.EscapedCount);Assert.IsFalse(game.Owner.Lost);
+   Assert.Greater(peak,0,"Tissue was immersed during the tap solve");Assert.Greater(force,.2f,"and lifted");
+   game.ResetLevel();
+   Assert.AreEqual(Vector3.zero,wind.AppliedForce,"Retry clears the applied force");Assert.AreEqual(0,wind.ImmersedParticles);
+   yield return Wait(1);Assert.AreEqual(0,wind.ImmersedParticles,"Nothing is in the wind at the start");
+   yield return Tap(W3(.13f,-.2175f,.10f));Assert.IsNotNull(game.Motion.Get(0),"The tap after Retry gives an order");
+   int after=0;for(int i=0;i<20/Dt&&after<1;i++){Tick();after=Mathf.Max(after,wind.ImmersedParticles);if(i%240==0)yield return null;}
+   File.WriteAllText(TapSlimeLog+"/t3-game-loop.txt",$"solve: peak immersed {peak}, peak lift {force:F3} N; after Retry the whole body walked in: immersed {after}, lift {wind.AppliedForce.y:F3} N\n");
+   Assert.Greater(after,0,"After Retry the wind acts on the whole body again (it slides through it)");
+  }
+  // T3 control: the whole body (Q never used) tapped to the shelf, the exit and the glass around them never gets up: no
+  // particle comes near the shelf's underside (17 cm above the deck), no win. The first tap is the exit: the premature exit.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3WholeBodyStaysDown()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t3-whole.txt";File.WriteAllText(log,"");
+   yield return LoadPlus("T3");yield return Wait(.5f);
+   var targets=new[]{game.Owner.Outlet.position,W3(.09f,.0f,.18f),W3(.18f,.0f,.10f),W3(.13f,-.2175f,.20f),W3(.14f,.0f,.14f),W3(.06f,-.02f,.25f),W3(.30f,.0f,.30f),game.Owner.Outlet.position};
+   float highest=-1;
+   foreach(var t in targets)
+   {
+    yield return Tap(t);
+    for(int i=0;i<12/Dt&&!game.Owner.Completed&&!game.Owner.Lost;i++){Tick();highest=Mathf.Max(highest,T3Highest());if(i%240==0)yield return null;}
+    File.AppendAllText(log,$"tap {Local(t):F2}: body {Local(game.Motion.Centre(0)):F3} highest particle so far {highest:F3} activity {game.Activity}\n");
+    Assert.IsFalse(game.Owner.Completed,"won without Q");Assert.IsFalse(game.Owner.Lost,game.Failure);
+    Assert.AreEqual(1,game.Matter.TotalFragmentCount);
+   }
+   Assert.Less(highest,-.02f-.03f,"The whole body never comes within 3 cm of the shelf's underside (−.02)");
+  }
+  // T3 control (fixture: the body cut 24/8 by Matter.Partition and the pieces placed 15 cm apart, as Codex's force fixture):
+  // a three-quarter piece is about neutral in this wind (+0.003 N in the 1-D model). Recorded, then the quarter is sent too.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3ThreeQuarterPieceFixture()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t3-three-quarter.txt";File.WriteAllText(log,"");
+   yield return LoadPlus("T3");yield return Wait(.5f);
+   var order=Enumerable.Range(0,32).OrderBy(i=>game.Matter.Bodies[i].position.x).ToArray();var small=new bool[32];foreach(int i in order.Take(8))small[i]=true;
+   var big=new bool[32];for(int i=0;i<32;i++)big[i]=!small[i];
+   game.Matter.Partition(game.Matter.Groups[0],big);Assert.AreEqual(2,game.Matter.TotalFragmentCount);
+   foreach(int i in order.Take(8))game.Matter.Bodies[i].position+=game.Root.right*-.15f;Physics.SyncTransforms();
+   int large=order[31],quarter=order[0];Assert.AreEqual(24,GroupCount(large));Assert.AreEqual(8,GroupCount(quarter));
+   yield return Wait(.5f);
+   var s=new GravityBox.Venom.ChapterProof.COgheSpatialNextScenario(game,Tap,Until);
+   yield return s.Command(large,W3(.13f,-.2175f,.15f));
+   float top=-1,centre=-1;
+   for(int i=0;i<25/Dt;i++){Tick();top=Mathf.Max(top,GroupTop(large));centre=Mathf.Max(centre,Local(game.Motion.Centre(large)).y);if(i%120==0)File.AppendAllText(log,T3Snap(large)+"\n");if(i%240==0)yield return null;}
+   File.AppendAllText(log,$"3/4 piece sent down the slide: highest particle {top:F3}, highest centre {centre:F3}, on/under the shelf {top>-.03f}, ends {Local(game.Motion.Centre(large)):F3}\n");
+   yield return s.Command(quarter,W3(.13f,-.2175f,.22f));
+   float qc=-1;for(int i=0;i<25/Dt&&qc<=-.06f;i++){Tick();qc=Mathf.Max(qc,Local(game.Motion.Centre(quarter)).y);if(i%240==0)yield return null;}
+   File.AppendAllText(log,$"quarter sent down the slide: highest centre {qc:F3} (under the shelf > −.06: {qc>-.06f}), now {Local(game.Motion.Centre(quarter)):F3}; completed {game.Owner.Completed}\n");
+   Assert.IsFalse(game.Owner.Completed);Assert.IsFalse(game.Owner.Lost,game.Failure);
+  }
+  Vector3 W3(float x,float y,float z)=>game.Root.TransformPoint(new Vector3(x,y,z));
+  // T3 recovery: the whole body sent down the slide (through the wind's middle and both its edges, z −.06 and .27) lands
+  // on the well's floor below the wind and walks back up to the start every time; then the level is solved.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT3WholeBodyWalksOutOfTheWind()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t3-out-of-wind.txt";File.WriteAllText(log,"");
+   yield return LoadPlus("T3");yield return Wait(.5f);var home=game.Motion.Centre(0);var wind=T3Wind;
+   foreach(float z in new[]{.10f,-.06f,.27f})
+   {
+    var into=W3(.13f,-.2175f,z);
+    yield return Tap(into);
+    int immersed=0;float top=-1;for(int i=0;i<10/Dt;i++){Tick();immersed=Mathf.Max(immersed,wind.ImmersedParticles);top=Mathf.Max(top,T3Highest());if(i%240==0)yield return null;}
+    var at=Local(game.Motion.Centre(0));
+    yield return Tap(home+Vector3.down*.025f);
+    yield return Until(25,()=>Vector3.Distance(game.Motion.Centre(0),home)<.07f,"Back up from the well to the start");
+    File.AppendAllText(log,$"slide at z {z:F2}: body {at:F3} (well floor −.30), immersed up to {immersed}, highest particle {top:F3}; back home\n");
+    Assert.Greater(immersed,0,"The slide took COghe through the wind");Assert.Less(at.y,-.25f,"and it lies on the well's floor");
+   }
+   yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
+   Assert.AreEqual(32,game.Matter.EscapedCount);Assert.IsFalse(game.Owner.Lost);
+  }
+
+  // Probe (Explicit): what the real scene does with the whole body and with a Q half sent to the exit. Log only.
+  [UnityTest,Explicit,Timeout(900000)] public IEnumerator TapSlimeT3Probe()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t3-probe.txt";File.WriteAllText(log,"");
+   float Slide(float x)=>-.19f-(x-.10f)*.11f/.12f;
+   void Run(float seconds,int part,System.Func<bool> stop=null){for(int i=0;i<seconds/Dt&&!(stop!=null&&stop())&&!game.Owner.Lost;i++){Tick();if(i%60==0)File.AppendAllText(log,T3Snap(part)+"\n");}}
+   yield return LoadPlus("T3");yield return Wait(.5f);var home=game.Motion.Centre(0);
+   File.AppendAllText(log,$"registered={System.Array.IndexOf(game.Mechanisms,T3Wind)>=0}\n-- whole body: the slide\n");
+   yield return Tap(W3(.13f,Slide(.13f),.10f));Run(10,0);
+   File.AppendAllText(log,$"-- whole: home\n");yield return Tap(home+Vector3.down*.025f);
+   {var o=game.Motion.Get(0);File.AppendAllText(log,o==null?"no order\n":$"path {string.Join(" > ",o.Path)}\n");}
+   for(int i=0;i<25/Dt&&Vector3.Distance(game.Motion.Centre(0),home)>=.07f&&!game.Owner.Lost;i++){Tick();if(i%30==0){var o=game.Motion.Get(0);File.AppendAllText(log,T3Snap(0)+(o!=null?$" cursor {o.Cursor}/{o.Path.Count} await {o.AwaitingContact}":" no order")+"\n");}}
+   File.AppendAllText(log,"-- reload, Q split\n");
+   yield return LoadPlus("T3");yield return Wait(.5f);
+   var s=new GravityBox.Venom.ChapterProof.COgheSpatialNextScenario(game,Tap,Until);var q=game.Owner.Apparatus.GetComponentInChildren<COgheQuantumSplitter>();
+   yield return s.Split(q,game.Motion.Selected);int first=q.LastRight,second=q.LastLeft;
+   File.AppendAllText(log,$"split {GroupCount(first)}/{GroupCount(second)} first@{Local(game.Motion.Centre(first)):F3} second@{Local(game.Motion.Centre(second)):F3}\n");
+   foreach(var (part,z,shelf) in new[]{(first,.20f,new Vector3(.09f,.0f,.18f)),(second,.12f,new Vector3(.18f,.0f,.10f))})
+   {
+    if(game.Matter.TotalFragmentCount==1)break;
+    if(part==second){File.AppendAllText(log,"-- second: in front of Q first\n");yield return s.Walk(part,W3(-.20f,-.19f,-.10f),"In front of Q");}
+    File.AppendAllText(log,$"-- part {part}: the slide\n");
+    yield return s.Command(part,W3(.13f,Slide(.13f),z));Run(12,part,()=>Local(game.Motion.Centre(part)).y>-.08f||game.Matter.TotalFragmentCount==1);
+    Run(1.5f,part);
+    File.AppendAllText(log,$"-- part {part}: the shelf\n");
+    yield return s.Command(part,W3(shelf.x,shelf.y,shelf.z));Run(15,part,()=>Local(game.Motion.Centre(part)).y>.0f||game.Matter.TotalFragmentCount==1);
+    Run(1,part);
+   }
+   File.AppendAllText(log,$"-- merge (frags {game.Matter.TotalFragmentCount})\n");
+   if(game.Matter.TotalFragmentCount>1)yield return s.Merge(W3(.14f,.0f,.14f));
+   File.AppendAllText(log,$"-- merged={game.Matter.TotalFragmentCount==1} {T3Snap(0)}; exit\n");
+   yield return s.Exit();
+   File.AppendAllText(log,$"completed={game.Owner.Completed} lost={game.Owner.Lost} failure={game.Failure} escaped={game.Matter.EscapedCount}\n");
+  }
+
   // Review clips (Explicit; env TAPSLIME_FILM, TAPSLIME_KEYS): a turn round the box, the control the player meets first, then the
   // reference solution by taps. A JPG every 4 physics ticks (30 a second of game time) and marks.tsv (frame, step) per level.
   [UnityTest,Explicit,Timeout(3600000)] public IEnumerator TapSlimeFilm()
   {
    string root=System.Environment.GetEnvironmentVariable("TAPSLIME_FILM")??"Artifacts/TapSlime/Film";
-   foreach(var key in (System.Environment.GetEnvironmentVariable("TAPSLIME_KEYS")??"T1,T2").Split(','))
+   foreach(var key in (System.Environment.GetEnvironmentVariable("TAPSLIME_KEYS")??"T1,T2,T3").Split(','))
    {
     yield return LoadPlus(key);yield return Wait(.5f);
     string dir=$"{root}/{key}";Directory.CreateDirectory(dir);int frame=0;var marks=new System.Text.StringBuilder();string last="";
