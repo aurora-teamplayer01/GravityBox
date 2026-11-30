@@ -11,19 +11,25 @@ Luật chọn màn: đặc tính phải **đổi cách giải**, và mỗi màn 
 | [T1](T1/README.md) | `coghe.spatial.plus.t1` | Bám: kính trong bám, lớp tím tuột | 68 (sau F3, ngoài 65) | Prototype, test Editor/Mac batch đạt |
 | [T2](T2/README.md) | `coghe.spatial.plus.t2` | Dẹp: chui khe 3,5 cm | 69 (ngoài 65) | Prototype, test Editor/Mac batch đạt |
 | [T3](T3/README.md) | `coghe.spatial.plus.t3` | Nhẹ: gió nâng nửa thân của Q, cả thân chìm | 70 (ngoài 65) | Prototype, test Editor/Mac batch đạt (`4ec017f9`). Dùng `COgheSlimeBodyDraft` (Codex `3c3aa518`) |
-| T4 | — | Đàn hồi | — | Đang dựng (vòng 2). Runtime `COgheSlimeBodyElastic` có từ `3c3aa518` |
-| T5 | — | Tổng hợp | — | Đang dựng (vòng 2) |
+| [T4](T4/README.md) | — | Đàn hồi | **không giao** | Nảy có thật (8 cm so với 0,3 cm) nhưng chưa thành màn chắc chắn. Bản chẩn đoán `ced00d05`, gỡ ở `7ad9c47d` |
+| [T5](T5/README.md) | `coghe.spatial.plus.t5` | Tổng hợp: dẹp qua khe (T2) rồi bám kính (T1) | 71 (ngoài 65) | Prototype, test Editor/Mac batch đạt (`e6ddaf2e`) |
+
+## Cách vào màn 68–71 trong bản build thử
+
+Bản build thử (Android `COgheAndroidBuilder.BuildSpatial`, có `COGHE_TEST_TOOLS`): mở app, vào một màn bất kỳ, bấm nút Tạm dừng →
+**Test levels** (Levels (test)) → cuộn xuống cuối → chạm **68** (T1), **69** (T2), **70** (T3), **71** (T5). Bản store (`COGHE_STORE=1`) không có bảng này;
+ở đó các màn nằm sau F3 và phải đi hết 67 màn mới tới.
 
 ## Tích hợp
 
 - Code: `Assets/_Game/Editor/COgheTapSlimeLevels.cs` (`PlusT1`, `PlusT2`, batch `GenerateTapSlimeLevels`),
   route `Assets/_Game/Venom/Runtime/ChapterProof/COgheTapSlimeRoutes.cs`, test `Assets/_Game/Tests/PlayMode/COgheTapSlimeTests.cs`.
 - Đăng ký: cuối `PlusLevels` (sau F3, luật 6.4.3), cuối `SpatialOrder` sau dấu `// Prototypes` nên
-  `Tools/check-coghe-curriculum.py` vẫn đếm 67 và không đổi chuỗi học. Catalog sản phẩm 67 → 69 (vòng 1) → 70 (T3); ba test đếm số màn sửa theo. Vòng 2 sửa luôn lỗi vòng 1: chú thích `//` chèn giữa dòng đã nuốt mất assert vị trí F1 và assert `ProgressKey` ở hai test đếm.
+  `Tools/check-coghe-curriculum.py` vẫn đếm 67 và không đổi chuỗi học. Catalog sản phẩm 67 → 69 (vòng 1) → 70 (T3) → 71 (T5); ba test đếm số màn sửa theo. Vòng 2 sửa luôn lỗi vòng 1: chú thích `//` chèn giữa dòng đã nuốt mất assert vị trí F1 và assert `ProgressKey` ở hai test đếm.
   `COgheGlassRuleAuthoring.Configure` bỏ qua khoá `T` như khoá `G` (lớp phủ do builder khai báo, không sinh tự động).
-  `COgheSpatialPlusScenario` chuyển T1–T3 sang `COgheTapSlimeRoutes` (vòng 2 truyền thêm hàm chạm `tap`).
+  `COgheSpatialPlusScenario` chuyển T1–T3, T5 sang `COgheTapSlimeRoutes` (vòng 2 truyền thêm hàm chạm `tap`).
 - Save: ID ổn định mới, 67 vị trí cũ không đổi, không cần revision trong `COgheProgressionMilestones`.
-- Dựng lại: Unity batch `-executeMethod GravityBox.Editor.VenomCampaignBuilder.GenerateTapSlimeLevels -coghe-plus-levels T1,T2,T3`
+- Dựng lại: Unity batch `-executeMethod GravityBox.Editor.VenomCampaignBuilder.GenerateTapSlimeLevels -coghe-plus-levels T1,T2,T3,T5`
   (dựng hai scene, `ApplySpatialOrder`, `RenumberSpatialPlaques`, `COgheProductUIBuilder.Prepare`). Bắt buộc có `-coghe-plus-levels`.
 - `Tools/verify-coghe-expansion.sh` chạy toàn bộ PlayMode, không có danh sách test để đăng ký thêm.
 
