@@ -65,7 +65,14 @@ namespace GravityBox.Editor
      string path=SlimeCompareDefinitionPath(keys[i]);var def=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(path);
      if(def==null)throw new FileNotFoundException("Slime Compare needs this definition (generate the Slime Trial and the Spatial campaign first)",path);
      int order=def.Order;string title=def.Title,progress=def.ProgressKey;var sequence=def.SceneSequence;
-     undo.Add(()=>{def.Order=order;def.Title=title;def.ProgressKey=progress;def.SceneSequence=sequence;EditorUtility.SetDirty(def);});
+     // BuildPlayer can unload the original asset instance. Resolve it by path again
+     // so restoring the authoring data also works after an iOS export.
+     undo.Add(()=>{
+      var restored=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(path);
+      if(restored==null)throw new FileNotFoundException("Cannot restore Slime Compare definition",path);
+      restored.Order=order;restored.Title=title;restored.ProgressKey=progress;restored.SceneSequence=sequence;
+      EditorUtility.SetDirty(restored);
+     });
      string tail=title.Contains(" · ")?title.Substring(title.IndexOf(" · ")+3):title;
      def.Order=i+1;def.Title=keys[i]+" · "+tail;def.SceneSequence=names;
      if(keys[i][0]!='S')def.ProgressKey=COgheSlimeControl.CompareProgressKey;

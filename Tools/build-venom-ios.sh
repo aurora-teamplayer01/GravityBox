@@ -7,12 +7,16 @@ python3 "$COGHE_ROOT/Tools/setup-google-sdks.py"
 mkdir -p "$COGHE_ROOT/Artifacts/COgheIOS"
 COGHE_IOS_OUTPUT="$COGHE_ROOT/Builds/Venom/iOS"
 COGHE_IOS_METHOD=GravityBox.Editor.COgheIOSBuilder.Build
+COGHE_IOS_BUNDLE=com.gravityboxlab.venom
 COGHE_IOS_NATIVE_ONLY=0
 for arg in "$@"; do
   case "$arg" in
     --spatial) COGHE_IOS_OUTPUT="$COGHE_ROOT/Builds/SpatialLab/iOS"; COGHE_IOS_METHOD=GravityBox.Editor.COgheIOSBuilder.BuildSpatial ;;
+    --spatial-comparison) COGHE_IOS_OUTPUT="$COGHE_ROOT/Builds/SpatialLab/iOS"; COGHE_IOS_METHOD=GravityBox.Editor.COgheIOSBuilder.BuildSpatialComparison; COGHE_IOS_BUNDLE=com.gravityboxlab.venom.classictrial ;;
+    --slime-trial) COGHE_IOS_OUTPUT="$COGHE_ROOT/Builds/SlimeTrial/iOS"; COGHE_IOS_METHOD=GravityBox.Editor.COgheIOSBuilder.BuildSlimeTrial; COGHE_IOS_BUNDLE=com.gravityboxlab.venom.slimetrial ;;
+    --slime-compare) COGHE_IOS_OUTPUT="$COGHE_ROOT/Builds/SlimeTrial/iOS"; COGHE_IOS_METHOD=GravityBox.Editor.COgheIOSBuilder.BuildSlimeCompare; COGHE_IOS_BUNDLE=com.gravityboxlab.venom.slimetrial ;;
     --native-only) COGHE_IOS_NATIVE_ONLY=1 ;;
-    *) echo "Usage: bash Tools/build-venom-ios.sh [--spatial] [--native-only]" >&2; exit 2 ;;
+    *) echo "Usage: bash Tools/build-venom-ios.sh [--spatial|--spatial-comparison|--slime-trial|--slime-compare] [--native-only]" >&2; exit 2 ;;
   esac
 done
 if [[ "$COGHE_IOS_NATIVE_ONLY" == 0 ]]; then
@@ -57,8 +61,20 @@ fi
 echo "COGHE IOS BUILD SUCCESS"
 
 if [[ -n "${COGHE_IOS_DEVICE:-}" ]]; then
+  COGHE_IOS_APP="$(python3 - "${COGHE_IOS_OUTPUT}-DerivedData/Build/Products/Release-iphoneos" "$COGHE_IOS_BUNDLE" <<'PY'
+import pathlib, plistlib, sys
+apps=[]
+for path in pathlib.Path(sys.argv[1]).glob('*.app'):
+    with (path/'Info.plist').open('rb') as source:
+        if plistlib.load(source).get('CFBundleIdentifier') == sys.argv[2]:
+            apps.append(path)
+if len(apps) != 1:
+    raise SystemExit(f'Expected one built app for {sys.argv[2]}, found {len(apps)}')
+print(apps[0])
+PY
+)"
   xcrun devicectl device install app --device "$COGHE_IOS_DEVICE" \
-    "${COGHE_IOS_OUTPUT}-DerivedData/Build/Products/Release-iphoneos/COghe.app"
+    "$COGHE_IOS_APP"
   xcrun devicectl device process launch --device "$COGHE_IOS_DEVICE" \
-    --terminate-existing com.gravityboxlab.venom
+    --terminate-existing "$COGHE_IOS_BUNDLE"
 fi

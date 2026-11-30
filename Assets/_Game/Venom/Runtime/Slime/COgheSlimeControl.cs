@@ -140,7 +140,8 @@ namespace GravityBox.Venom
         public bool EndPull(Vector2 screen)
         {
             if(!Pulling)return false;
-            if(!AllowsPointer(screen)){CancelPull("released outside the play area","Thả ngoài vùng chơi: huỷ");return false;}
+            // Only the initial press is restricted to the play area. Keep ownership through
+            // release, including over the HUD/safe-area edges, using the same capped pull.
             MovePull(screen);if(!Pulling)return false;
             Pulling=false;
             if(PullVector.magnitude<DeadZone){Cancels++;LastCancel="pull below the dead zone";Show("Kéo xa hơn một chút để bật");return false;}

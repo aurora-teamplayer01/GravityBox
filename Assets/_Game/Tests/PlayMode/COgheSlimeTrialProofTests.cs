@@ -127,6 +127,57 @@ namespace GravityBox.Tests
             File.AppendAllText($"{Out}/framerate.txt",$"{DateTime.UtcNow:HH:mm} v60={velocity[0]:F4} v30={velocity[1]:F4} p60={after[0]:F4} p30={after[1]:F4}\n");
         }
 
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeOutsideReleaseKeepsDrag()
+        {
+            foreach(string room in new[]{"S1","S4"})
+            {
+                yield return Load(room);yield return Settle();
+                var l=COgheSlimeControl.Layout(new Rect(0,0,width,height));
+                var start=l.Play.center;
+                foreach(var end in new[]{new Vector2(-30,start.y),new Vector2(width+30,start.y),
+                    new Vector2(start.x,height+30),new Vector2(start.x,-30),l.Pause.center,l.Retry.center,l.Room(2,3).center,start+Vector2.down*100})
+                {
+                    game.ResetLevel();yield return Ticks(.6f);yield return Settle();
+                    Assert.IsTrue(slime.Anchored);
+                    // Starting outside remains invalid, even if the finger subsequently enters the room.
+                    game.BeginPointer(l.Pause.center);game.MovePointer(start);game.EndPointer(start);
+                    Assert.IsFalse(slime.Pulling);Assert.AreEqual(0,slime.Launches);
+                    game.BeginPointer(start);game.MovePointer(new Vector2(-30,start.y));
+                    Assert.IsTrue(slime.Pulling,"leaving the play area retains the gesture");
+                    game.MovePointer(end);var velocity=slime.PreviewVelocity;
+                    Assert.Greater(velocity.magnitude,0);Assert.LessOrEqual(velocity.magnitude,COgheSlimeControl.MaxSpeed+.001f);
+                    game.EndPointer(end);Tick();Tick();
+                    Assert.AreEqual(1,slime.Launches,$"{room}: release at {end} launches");
+                    Assert.AreEqual(0,slime.Cancels);Assert.IsFalse(slime.Pulling);
+                    Assert.Less(Vector3.Distance(velocity,slime.History[0].Velocity),.001f);
+                    Assert.IsFalse(game.Owner.Paused);Assert.AreEqual("COgheSlime"+room,SceneManager.GetActiveScene().name);
+                }
+            }
+        }
+
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeOutsideReleaseRealTouch()
+        {
+            yield return Load("S1");yield return Settle();var touch=InputSystem.AddDevice<Touchscreen>();
+            try
+            {
+                var l=COgheSlimeControl.Layout(new Rect(0,0,width,height));
+                foreach(var end in new[]{l.Pause.center,l.Retry.center,l.Room(2,3).center})
+                {
+                    game.ResetLevel();yield return Ticks(.6f);yield return Settle();
+                    InputSystem.QueueStateEvent(touch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Began,position=l.Play.center});yield return null;
+                    Assert.IsTrue(slime.Pulling);
+                    InputSystem.QueueStateEvent(touch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Moved,position=end});yield return null;
+                    Assert.IsTrue(slime.Pulling);
+                    InputSystem.QueueStateEvent(touch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Ended,position=end});yield return null;
+                    yield return null;Tick();Tick();
+                    Assert.AreEqual(1,slime.Launches,"release over HUD launches exactly once");
+                    Assert.IsFalse(game.Owner.Paused);Assert.AreEqual("COgheSlimeS1",SceneManager.GetActiveScene().name);
+                    Assert.AreEqual(0,slime.Cancels);
+                }
+            }
+            finally{InputSystem.RemoveDevice(touch);}
+        }
+
         // ---- cancel cases ----------------------------------------------------------------------------------------------
         [UnityTest,Timeout(900000)] public IEnumerator SlimeCancelCases()
         {
@@ -142,9 +193,6 @@ namespace GravityBox.Tests
             game.Owner.TogglePause();yield return null;yield return null;
             Assert.IsFalse(slime.Pulling,"pause cancels the pull");game.EndPointer(S(W(-.25f,-.20f)));game.Owner.TogglePause();yield return Ticks(.3f);
             Assert.AreEqual(0,slime.Launches,"no launch after a paused drag");log.AppendLine($"pause mid-drag: cancel '{slime.LastCancel}'");
-            // 4. release outside the play area (over the button strip) cancels
-            game.BeginPointer(S(a));game.MovePointer(S(a+Vector3.down*.1f));game.MovePointer(new Vector2(width*.5f,4));game.EndPointer(new Vector2(width*.5f,4));yield return Ticks(.2f);
-            Assert.AreEqual(0,slime.Launches,"release outside the play area: no launch");StringAssert.Contains("outside",slime.LastCancel);log.AppendLine($"release outside: cancel '{slime.LastCancel}'");
             // 5. a press on a HUD button never starts a pull
             game.BeginPointer(l.Pause.center);Assert.IsFalse(slime.Pulling,"a press on DỪNG is not a pull");game.EndPointer(l.Pause.center);
             // 6. app focus loss mid-drag cancels

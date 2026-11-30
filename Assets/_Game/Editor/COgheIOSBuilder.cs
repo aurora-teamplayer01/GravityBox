@@ -23,7 +23,25 @@ namespace GravityBox.Editor
         [MenuItem("Gravity Box/COghe/Spatial pilot/Build iPhone-iPad Xcode project · 50 levels")]
         public static void BuildSpatial() => BuildScenes(VenomCampaignBuilder.SpatialScenePaths(), "Builds/SpatialLab/iOS");
 
-        private static void BuildScenes(string[] scenes, string output)
+        [MenuItem("Gravity Box/COghe/Spatial pilot/Build iPhone-iPad comparison app")]
+        public static void BuildSpatialComparison() => BuildScenes(VenomCampaignBuilder.SpatialScenePaths(),
+            "Builds/SpatialLab/iOS", BundleId+".classictrial", "Alien Pet Classic");
+
+        [MenuItem("Gravity Box/COghe/Slime Trial/Build iPhone-iPad Xcode project")]
+        public static void BuildSlimeTrial() => BuildScenes(VenomCampaignBuilder.SlimeScenePaths(),
+            "Builds/SlimeTrial/iOS", BundleId+".slimetrial", "Slime Trial");
+
+        // Reuse the installed iOS trial identity so the comparison build does not consume
+        // another free-provisioning slot or overwrite the main Alien Pet app.
+        [MenuItem("Gravity Box/COghe/Slime Trial/Build iPhone-iPad compare app")]
+        public static void BuildSlimeCompare()
+        {
+            var restore=VenomCampaignBuilder.ApplySlimeCompareOrder();
+            try { BuildScenes(VenomCampaignBuilder.SlimeCompareScenePaths(), "Builds/SlimeTrial/iOS", BundleId+".slimetrial", "Slime Compare"); }
+            finally { restore(); }
+        }
+
+        private static void BuildScenes(string[] scenes, string output, string bundleId=BundleId, string displayName=GravityBox.Venom.AlienPetBrand.DisplayName)
         {
             if(!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.iOS,BuildTarget.iOS))
                 throw new InvalidOperationException("Install iOS Build Support for this Unity version first.");
@@ -42,8 +60,8 @@ namespace GravityBox.Editor
             string originalAdsId=adsId?.stringValue;
             try
             {
-                PlayerSettings.productName=GravityBox.Venom.AlienPetBrand.DisplayName;
-                PlayerSettings.SetApplicationIdentifier(platform,BundleId);
+                PlayerSettings.productName=displayName;
+                PlayerSettings.SetApplicationIdentifier(platform,bundleId);
                 PlayerSettings.iOS.sdkVersion=iOSSdkVersion.DeviceSDK;
                 PlayerSettings.SetScriptingBackend(platform,ScriptingImplementation.IL2CPP);
                 PlayerSettings.SetIl2CppCompilerConfiguration(platform,Il2CppCompilerConfiguration.Release);

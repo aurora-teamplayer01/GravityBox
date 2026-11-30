@@ -17,12 +17,29 @@ không mở khóa, không Personality/Intelligence/ProductUI/quảng cáo (defin
 | Khi nào được bật | Chỉ khi thân đang bám (≥ 2 hạt có grip: sàn, kính trần, thùng). Thả khi đang bay: từ chối, thân rung nhẹ, thông báo “Đang bay: chạm vào bề mặt rồi mới bật được”. |
 | Bám (Stick) | Dùng nguyên cơ chế bám có sẵn của Motion: chạm kính trần/sàn là dính, kể cả tường và trần; lớp phủ tím (trơn) không bám. Khi chạm đất thêm bộ giảm chấn 0,2 s để lún rồi đứng, không trượt. |
 | Phản hồi trước khi thả | Dây kéo tới ngón tay, mũi tên hướng bật (dày theo lực), số %, chuỗi chấm quỹ đạo theo trọng lực thật dừng ở vật cản đầu tiên, thân slime kéo giãn về phía ngón tay. Quỹ đạo **không** vẽ gió của quạt (S3). |
-| Huỷ | Thả ngoài vùng chơi, DỪNG, mất focus/app pause, THỬ LẠI, đổi màn, touch bị huỷ: xoá sạch trạng thái kéo, không bật. |
+| Kéo ra ngoài (30/11/2026) | Bắt đầu trong vùng chơi thì giữ cú kéo đến khi thả, kể cả ngoài vùng chơi hoặc trên hàng nút. Hướng/lực theo vị trí thả, vẫn giới hạn lực tối đa. Thả trên nút không kích hoạt nút; bắt đầu chạm trên nút không tạo cú kéo. |
+| Huỷ | DỪNG, mất focus/app pause, THỬ LẠI, đổi màn, touch bị huỷ: xoá sạch trạng thái kéo, không bật. Kéo quá ngắn vẫn không bật. |
 | Không phụ thuộc FPS | Input chỉ ghi vector kéo; cú bật áp vào bước vật lý cố định kế tiếp (120 Hz). Test: vận tốc bật ở 60 và 30 fps trùng tới 1e-4 m/s. |
 | Thất bại | Chạm laser (S2), văng ra ngoài hộp/xuyên kính, NaN → thông báo + THỬ LẠI. THỬ LẠI khôi phục thùng, nút, laser, quạt, cửa chớp, thân và trạng thái kéo. |
 
 ## Cách chạy
 
+- iPhone/iPad: `bash Tools/build-venom-ios.sh --slime-trial` xuất riêng S1–S8 vào
+  `Builds/SlimeTrial/iOS`. Cung cấp `COGHE_IOS_TEAM` và `COGHE_IOS_DEVICE` theo
+  [hướng dẫn iOS](../../../COGHE_IOS_PLAYTEST.md) để ký, cài và mở trên thiết bị.
+  App tên **Slime Trial**, bundle `com.gravityboxlab.venom.slimetrial`, cài song song
+  với Alien Pet để giữ dữ liệu game chính. Có thể chọn các màn trên HUD.
+- Slime Compare trên iPhone (30/11/2026): `bash Tools/build-venom-ios.sh --slime-compare`
+  dùng đúng thứ tự build so sánh Android: S1–S8, rồi T1/T2/T3/T5 (12 scene).
+  Tên app **Slime Compare**, giữ bundle iOS `com.gravityboxlab.venom.slimetrial`
+  để cập nhật app Slime Trial đã cài, không chiếm thêm suất ký miễn phí.
+  Builder khôi phục definition sau khi export; không sinh lại level.
+  Không dùng `--native-only` khi đổi giữa Trial và Compare vì dùng chung thư mục xuất.
+- So sánh với điều khiển cũ trên iPhone: dùng `bash Tools/build-venom-ios.sh --spatial-comparison`
+  (cùng biến team/device). Xuất campaign Spatial có sẵn, tên **Alien Pet Classic**,
+  bundle `com.gravityboxlab.venom.classictrial`. App so sánh có tiến trình riêng, không
+  sao chép hay ghi đè save của Alien Pet hoặc Slime Trial. Export dùng thư mục
+  `Builds/SpatialLab/iOS`, vì vậy không dùng `--native-only` khi đổi giữa hai catalog/bundle.
 - Chơi trong Editor: mở `Assets/_Game/Venom/SlimeTrial/COgheSlimeS1.unity` (S2, S3 tương tự), bấm Play. Chuột: nhấn-kéo-thả.
   Phím: `R` thử lại, `P` dừng, `1`/`2`/`3` đổi màn. Mac build chưa làm.
 - Sinh lại scene (đã commit sẵn, chỉ cần khi sửa builder):
@@ -103,3 +120,15 @@ Cùng luật S1–S3: một thao tác (kéo lùi–thả), hộp kính nhìn nga
 Clip (tự chạy lại bằng test, không phải người chơi; `~/.buzz/OUTBOX/SlimeTrial/clips5/`): `slime-S4-1378fa33`, `slime-S5-212ceed9`,
 `slime-S6-1378fa33`, `slime-S7-1378fa33`, `slime-S8-212ceed9` (mp4, không metadata). Code S4/S6/S7 không đổi giữa `1378fa33` và `212ceed9`.
 APK: xem post cuối trong thread (build từ bản sao không dấu cách tại `4bf7c3e0`; chỉ chạy smoke trên emulator).
+
+### Điều khiển kéo ra ngoài vùng chơi — 30/11/2026
+
+Theo yêu cầu người dùng, cú kéo đã bắt đầu hợp lệ không bị huỷ khi thả ngoài vùng chơi.
+Chỉ kiểm tra vùng ở lúc bắt đầu; tiếp tục tính hướng/lực từ vị trí ngón tay và giữ giới hạn lực cũ.
+Áp dụng chung S1–S8; không đổi điều khiển chạm của T1/T2/T3/T5.
+
+Kiểm chứng Editor PlayMode: **5/5 đạt**, kết quả `Artifacts/Tests/slime-drag-outside.xml`.
+Hai test mới kiểm tra ra ngoài bốn cạnh, quay vào, thả trên Pause/Retry/đổi màn
+ở S1 và S4, cùng chuỗi touch Input System thật qua ba nút HUD. Các test hồi quy
+kiểm tra chuột/touch, kéo ngắn, lực tối đa, đang bay, pause/focus/retry và huỷ trước physics tick.
+Đã build Release iOS, cài đè và mở Slime Compare trên iPhone 13 Pro Max ngày 30/11/2026; xác nhận tiến trình đang chạy. Log tại `Artifacts/SlimeTrial/iOS-DragOutside-20261130/`. Chưa kiểm chứng cảm giác kéo bằng tay trên thiết bị; bản này dành cho người dùng test.
