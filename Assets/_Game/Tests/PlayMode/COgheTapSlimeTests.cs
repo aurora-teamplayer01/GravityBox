@@ -281,12 +281,128 @@ namespace GravityBox.Tests
    File.AppendAllText(log,$"completed={game.Owner.Completed} lost={game.Owner.Lost} failure={game.Failure} escaped={game.Matter.EscapedCount}\n");
   }
 
+  // ---- T4 (elastic) ----
+  COgheSlimeBodyElastic T4Skin=>game.Owner.Apparatus.GetComponentInChildren<COgheSlimeBodyElastic>(true);
+  int T4Gripping(string prefix){int n=0;for(int i=0;i<32;i++){if(game.Matter.Escaped[i]||!game.Motion.HasGrip(i)||!game.Motion.Support(i,out var s,out _,out _))continue;var p=s!=null?s.GetComponent<VenomSurfacePatch>():null;if(p!=null&&p.name.StartsWith(prefix))n++;}return n;}
+  [UnityTest,Timeout(900000)] public IEnumerator SpatialPlusT4Solve(){yield return SolvePlus("T4");}
+  [UnityTest,Timeout(1800000)] public IEnumerator SpatialPlusT4Wander(){yield return WanderPlus("T4");}
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT4SolveAtFrameRate(){yield return GlassCrawlSolveAtFrameRate("T4");}
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT4SolveAt30Fps(){yield return GlassCrawlSolveAtFrameRate("T4",30);}
+  Vector3 T4Chute=>W3(-.15f,-.02f-.05f*Mathf.Tan(10*Mathf.Deg2Rad),.10f);
+  bool T4AllElastic(){foreach(var b in game.Matter.Bodies){var m=b.GetComponent<Collider>().sharedMaterial;if(m==null||m.bounciness<.89f)return false;}return true;}
+  // The elastic tissue is the scene's own mechanism, found by the game loop (game.Mechanisms), not a component added by a
+  // test: all 32 colliders are elastic at the start, after a real tap solve and after Retry.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT4ElasticRunsThroughTheGameLoop()
+  {
+   yield return LoadPlus("T4");yield return Wait(.5f);
+   var skin=T4Skin;Assert.IsNotNull(skin);Assert.AreEqual(1,game.Owner.Apparatus.GetComponentsInChildren<COgheSlimeBodyElastic>(true).Length);
+   Assert.GreaterOrEqual(System.Array.IndexOf(game.Mechanisms,skin),0,"The elastic tissue is in game.Mechanisms");
+   Assert.IsTrue(T4AllElastic(),"All 32 colliders elastic at the start");
+   yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
+   Assert.AreEqual(32,game.Matter.EscapedCount);Assert.IsTrue(T4AllElastic(),"still elastic after the solve");
+   game.ResetLevel();yield return Wait(1);
+   Assert.IsTrue(T4AllElastic(),"still elastic after Retry");Assert.AreEqual(0,game.Matter.EscapedCount);
+   yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
+   Assert.AreEqual(32,game.Matter.EscapedCount,"and the level solves again after Retry");
+  }
+  // T4 margin and control (the control is a fixture: the same scene with the elastic tissue disabled, which restores the
+  // tissue's own material): one tap on the chute, at 60 and at 30 fps. Elastic: the rebound grips the overhang's underside
+  // (−.17). Without: it never comes near it and glides on to the pit floor; the far bank and the exit stay out of reach,
+  // and it walks back to the deck up its bare face beside the chute.
+  [UnityTest,Timeout(1800000)] public IEnumerator TapSlimeT4ReboundMarginAndControl()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t4-margin.txt";File.WriteAllText(log,"");
+   foreach(int fps in new[]{60,30})foreach(bool elastic in new[]{true,false})
+   {
+    Time.captureFramerate=fps;int per=fps==60?2:4;
+    try
+    {
+     yield return LoadPlus("T4");yield return Wait(.5f);var home=game.Motion.Centre(0);
+     if(!elastic){T4Skin.enabled=false;Assert.IsFalse(T4AllElastic());}
+     yield return Tap(T4Chute);
+     float top=-1,low=1;int under=0;
+     for(int i=0;i<6/Dt;i++){Tick();if(i%per==per-1)yield return null;float y=Local(game.Motion.Centre(0)).y;if(y<low){low=y;top=-1;}else if(low<-.25f)top=Mathf.Max(top,T3Highest());under=Mathf.Max(under,T4Gripping("Overhang"));}
+     string line=$"fps {fps} elastic {elastic}: lowest centre {low:F3}, highest particle after it {top:F3} (underside -0.170), most gripping the overhang {under}, then {Local(game.Motion.Centre(0)):F3}";
+     if(elastic){Assert.GreaterOrEqual(under,10,line);Assert.Greater(top,-.19f,line);}
+     else
+     {
+      Assert.AreEqual(0,under,line);Assert.Less(top,-.22f,line);
+      foreach(var t in new[]{W3(.32f,-.15f,.10f),game.Owner.Outlet.position,W3(.13f,-.15f,.12f)})
+      {yield return Tap(t);for(int i=0;i<12/Dt;i++){Tick();if(i%per==per-1)yield return null;}Assert.IsFalse(game.Owner.Completed,line);Assert.Less(Local(game.Motion.Centre(0)).y,-.24f,"without elasticity COghe stays in the pit");}
+      yield return Tap(home+Vector3.down*.025f);
+      for(int i=0;i<30/Dt&&Vector3.Distance(game.Motion.Centre(0),home)>.07f;i++){Tick();if(i%per==per-1)yield return null;}
+      line+=$"; tapped bank, exit, overhang: stays in the pit; home {Vector3.Distance(game.Motion.Centre(0),home)<.07f}";
+      Assert.Less(Vector3.Distance(game.Motion.Centre(0),home),.07f,"and walks back to the deck");
+     }
+     File.AppendAllText(log,line+"\n");
+    }
+    finally{Time.captureFramerate=0;}
+   }
+  }
+  // T4 from the start: a tap on the exit (or on the far glass) sends COghe the only way the game finds, down the chute:
+  // the rebound grips the overhang and it goes on to the bank. Not a bypass of the trait: without the elastic tissue the
+  // same taps leave it in the pit (TapSlimeT4ReboundMarginAndControl). A tap on the deck's own glass moves it nowhere.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT4ExitFromTheStart()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t4-exit-first.txt";File.WriteAllText(log,"");
+   yield return LoadPlus("T4");yield return Wait(.5f);
+   foreach(var t in new[]{W3(-.30f,.08f,.30f),W3(-.40f,.0f,-.20f),W3(-.30f,.08f,-.30f)})
+   {
+    yield return Tap(t);
+    for(int i=0;i<8/Dt;i++){Tick();if(i%240==0)yield return null;}
+    File.AppendAllText(log,$"tap {Local(t):F2}: body {Local(game.Motion.Centre(0)):F3} {game.Activity}\n");
+    Assert.IsFalse(game.Owner.Completed);Assert.Greater(Local(game.Motion.Centre(0)).y,-.06f,"a tap on the deck's glass keeps COghe on the deck");
+   }
+   yield return Tap(game.Owner.Outlet.position);
+   bool held=false;
+   for(int i=0;i<30/Dt&&!(Local(game.Motion.Centre(0)).y>-.16f&&Local(game.Motion.Centre(0)).x>.02f&&game.Motion.Get(0)==null);i++){Tick();held|=T4Gripping("Overhang")>=2;if(i%240==0)yield return null;}
+   File.AppendAllText(log,$"exit tap: held the overhang {held}, body {Local(game.Motion.Centre(0)):F3}, completed {game.Owner.Completed}\n");
+   Assert.IsTrue(held,"The exit tap went down the chute and the rebound gripped the overhang");
+   yield return new GravityBox.Venom.ChapterProof.COgheSpatialNextScenario(game,Tap,Until).Exit();
+   Assert.AreEqual(32,game.Matter.EscapedCount);
+  }
+  // T4 recovery: from the overhang (after the rebound) and from the far bank, COghe is called home: it drops to the pit
+  // floor, walks to the bare face beside the chute and climbs back to the deck; then the level solves.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT4BackHomeThenSolve()
+  {
+   yield return LoadPlus("T4");yield return Wait(.5f);var home=game.Motion.Centre(0);
+   yield return Tap(T4Chute);
+   yield return Until(15,()=>T4Gripping("Overhang")>=2,"The rebound grips the overhang");
+   // Let go: it drops to the pit floor (a drop ends the order, as any peel), and is tapped home again from there.
+   for(int attempt=0;attempt<3&&Vector3.Distance(game.Motion.Centre(0),home)>=.07f;attempt++)
+   {
+    yield return Tap(home+Vector3.down*.025f);
+    for(int i=0;i<40/Dt&&Vector3.Distance(game.Motion.Centre(0),home)>=.07f&&(i<1/Dt||game.Motion.Get(0)!=null);i++){Tick();if(i%240==0)yield return null;}
+   }
+   yield return Until(1,()=>Vector3.Distance(game.Motion.Centre(0),home)<.07f,"Back home from the overhang");
+   yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
+   Assert.AreEqual(32,game.Matter.EscapedCount);Assert.IsFalse(game.Owner.Lost);
+  }
+
+  [UnityTest,Explicit,Timeout(3600000)] public IEnumerator TapSlimeT4Reliability()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t4-reliability.txt";File.WriteAllText(log,"");
+   int ok=0,n=0;
+   foreach(var start in new[]{new Vector3(-.35f,-.02f,-.20f),new Vector3(-.30f,-.02f,.10f),new Vector3(-.26f,-.02f,.25f),new Vector3(-.36f,-.02f,.0f)})
+    foreach(float z in new[]{-.05f,.10f,.25f})
+    {
+     yield return LoadPlus("T4");yield return Wait(.5f);
+     yield return Tap(W3(start.x,start.y,start.z));for(int i=0;i<8/Dt;i++){Tick();if(i%240==0)yield return null;}
+     yield return Tap(W3(-.15f,-.02f-.05f*Mathf.Tan(10*Mathf.Deg2Rad),z));
+     float top=-1,low=1;int under=0;
+     for(int i=0;i<8/Dt;i++){Tick();if(i%240==0)yield return null;float y=Local(game.Motion.Centre(0)).y;if(y<low){low=y;top=-1;}else if(low<-.25f)top=Mathf.Max(top,T3Highest());under=Mathf.Max(under,T4Gripping("Overhang"));}
+     n++;bool held=T4Gripping("Overhang")>=2;if(held)ok++;
+     File.AppendAllText(log,$"start {start:F2} chute z {z:F2}: lowest centre {low:F3}, highest after {top:F3}, most on overhang {under}, holding now {held}, body {Local(game.Motion.Centre(0)):F3}\n");
+    }
+   File.AppendAllText(log,$"{ok}/{n} hold the overhang\n");
+  }
+
   // Review clips (Explicit; env TAPSLIME_FILM, TAPSLIME_KEYS): a turn round the box, the control the player meets first, then the
   // reference solution by taps. A JPG every 4 physics ticks (30 a second of game time) and marks.tsv (frame, step) per level.
   [UnityTest,Explicit,Timeout(3600000)] public IEnumerator TapSlimeFilm()
   {
    string root=System.Environment.GetEnvironmentVariable("TAPSLIME_FILM")??"Artifacts/TapSlime/Film";
-   foreach(var key in (System.Environment.GetEnvironmentVariable("TAPSLIME_KEYS")??"T1,T2,T3").Split(','))
+   foreach(var key in (System.Environment.GetEnvironmentVariable("TAPSLIME_KEYS")??"T1,T2,T3,T4").Split(','))
    {
     yield return LoadPlus(key);yield return Wait(.5f);
     string dir=$"{root}/{key}";Directory.CreateDirectory(dir);int frame=0;var marks=new System.Text.StringBuilder();string last="";

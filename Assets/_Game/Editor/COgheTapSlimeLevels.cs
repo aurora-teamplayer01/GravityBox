@@ -96,6 +96,43 @@ namespace GravityBox.Editor
    PlusStep(1,new Vector3(-.20f,TapSlimeT3Deck+.10f,.06f));PlusStep(2,new Vector3(.13f,TapSlimeT3SlideY(.13f),.20f));PlusStep(3,new Vector3(.09f,.0f,.18f));PlusStep(4,new Vector3(.18f,.0f,.10f));PlusStep(5,c.Exit);
   }
 
+  // T4 · Nảy (elastic) — DIAGNOSTIC, taken out of the play order (30/11/2026). A bare deck 28 cm high ends in a short lavender
+  // chute (10°, 8 cm): a body glides off it and falls ~26 cm onto a level lavender pad. With COgheSlimeBodyElastic (Codex
+  // 3c3aa518: restitution .9 on the tissue's colliders) it rebounds into the bare underside of an overhang that leads to the
+  // far bank; without, it rebounds ~0.3 cm and glides on to the pit floor and walks back by the deck's bare face (z < −.14).
+  // Why it is not a level (probes in this scene, numbers in Docs/LevelDesign/COghe/TapSlime5/T4): the rebound is real and
+  // repeatable for one launch, but whether it holds the overhang follows the approach (7/9, 12/12, 11/12 of varied starts on
+  // this layout; 6/12 with walled chute ends; 0/12 with a 20° chute; 5/12 with a tilted pad), a body let go from the overhang
+  // can come to rest on the slick pad with no drive at all, and a shorter pad let a plain body climb the overhang's edge.
+  internal const float TapSlimeT4Deck=-.02f,TapSlimeT4Lip=-.20f,TapSlimeT4Edge=-.12f,TapSlimeT4Pad=-.29f,TapSlimeT4Ladder=-.14f,TapSlimeT4Slope=10;
+  internal const float TapSlimeT4Under=-.17f,TapSlimeT4Bank=.24f,TapSlimeT4PadZ0=-.14f,TapSlimeT4PadZ1=.298f,TapSlimeT4ChuteZ0=-.14f,TapSlimeT4ChuteZ1=.298f;
+  internal static float TapSlimeT4ChuteY(float x)=>TapSlimeT4Deck-(x-TapSlimeT4Lip)*Mathf.Tan(TapSlimeT4Slope*Mathf.Deg2Rad);
+  static void PlusT4(ExpansionContext c)
+  {
+   float bankTop=TapSlimeT4Under+.02f;
+   c.Exit=new Vector3(.40f,bankTop+.05f,0);c.Outward=Vector3.right;c.Spawn=new Vector3(-.30f,TapSlimeT4Deck+.05f,.10f);NextShell(c,.10f,false);
+   foreach(int pane in new[]{1,2})Tape(c,pane,-.40f,.40f,-.30f,.10f);
+   Tape(c,3,-.30f,.30f,-.30f,.10f);Tape(c,4,-.30f,.30f,-.30f,.10f);Tape(c,0,-.40f,.40f,-.30f,.30f);   // every pane and the roof: no glass route anywhere
+   ViewBlock(c,"Start deck",new Vector3((-.40f+TapSlimeT4Lip)*.5f,(-.30f+TapSlimeT4Deck)*.5f,0),new Vector3(TapSlimeT4Lip+.40f,TapSlimeT4Deck+.30f,.596f));   // bare: its face in front of the chute is the pit's way back up
+   float edgeY=TapSlimeT4ChuteY(TapSlimeT4Edge),run=TapSlimeT4Edge-TapSlimeT4Lip,midX=(TapSlimeT4Lip+TapSlimeT4Edge)*.5f;
+   // under the chute and its parapets, z −.14 … .30: a slick block (the ladder is the deck's face at z < −.14)
+   int under=c.Surfaces.Count;
+   ViewBlock(c,"Chute block",new Vector3(midX,(-.30f+edgeY)*.5f,(TapSlimeT4Ladder+.30f)*.5f),new Vector3(run,edgeY+.30f,.298f-TapSlimeT4Ladder));
+   for(int i=under;i<c.Surfaces.Count;i++){c.Surfaces[i].Slippery=true;c.Surfaces[i].NoSlickClimb=true;}
+   var n=new Vector3(Mathf.Sin(TapSlimeT4Slope*Mathf.Deg2Rad),Mathf.Cos(TapSlimeT4Slope*Mathf.Deg2Rad),0);
+   var chute=Panel(c.Root,"Jump chute",new Vector3(midX,(TapSlimeT4Deck+edgeY)*.5f+.0005f,(TapSlimeT4ChuteZ0+TapSlimeT4ChuteZ1)*.5f),n,new Vector2(run/Mathf.Cos(TapSlimeT4Slope*Mathf.Deg2Rad),TapSlimeT4ChuteZ1-TapSlimeT4ChuteZ0-.002f),stone,false,Vector2.zero,0,c.Surfaces);
+   chute.Slippery=true;chute.NoSlickClimb=true;   // Panel turns a near-level face (|n.y|>.9) about Vector3.forward: x runs down the chute
+   int pad=c.Surfaces.Count;
+   ViewBlock(c,"Bounce pad",new Vector3(.01f,(TapSlimeT4Pad-.30f)*.5f,(TapSlimeT4PadZ0+TapSlimeT4PadZ1)*.5f),new Vector3(.26f,TapSlimeT4Pad+.30f,TapSlimeT4PadZ1-TapSlimeT4PadZ0));   // in front of it (z < −.14) the bare corridor leads back to the ladder
+   for(int i=pad;i<c.Surfaces.Count;i++){c.Surfaces[i].Slippery=true;c.Surfaces[i].NoSlickClimb=true;}
+   int bank=c.Surfaces.Count;
+   ViewBlock(c,"Far bank",new Vector3((TapSlimeT4Bank+.40f)*.5f,(-.30f+bankTop)*.5f,0),new Vector3(.40f-TapSlimeT4Bank,bankTop+.30f,.596f));
+   for(int i=bank;i<c.Surfaces.Count;i++)if(Vector3.Dot(c.Surfaces[i].Normal,-c.Root.right)>.9f){c.Surfaces[i].Slippery=true;c.Surfaces[i].NoSlickClimb=true;}
+   ViewBlock(c,"Overhang",new Vector3((.02f+TapSlimeT4Bank)*.5f,TapSlimeT4Under+.01f,(TapSlimeT4PadZ0+TapSlimeT4PadZ1)*.5f),new Vector3(TapSlimeT4Bank-.02f,.02f,TapSlimeT4PadZ1-TapSlimeT4PadZ0));   // bare: the rebound meets its underside
+   var skin=new GameObject("Elastic tissue",typeof(COgheSlimeBodyElastic)).GetComponent<COgheSlimeBodyElastic>();skin.transform.SetParent(c.Root,false);
+   PlusStep(1,new Vector3(-.15f,TapSlimeT4ChuteY(-.15f),.10f));PlusStep(2,new Vector3(.06f,TapSlimeT4Under,.10f));PlusStep(3,new Vector3(.32f,bankTop,.10f));PlusStep(4,c.Exit);
+  }
+
   /// <summary>Batch entry (round 1): builds T1 and T2 only, applies the play order to every definition, renumbers plaques
   /// and refreshes the product catalog. Use with -coghe-plus-levels T1,T2.</summary>
   public static void GenerateTapSlimeLevels()
