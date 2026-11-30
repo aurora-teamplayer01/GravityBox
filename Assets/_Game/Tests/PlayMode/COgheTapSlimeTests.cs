@@ -324,6 +324,18 @@ namespace GravityBox.Tests
   [UnityTest,Timeout(1800000)] public IEnumerator SpatialPlusT5Wander(){yield return WanderPlus("T5");}
   [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5SolveAtFrameRate(){yield return GlassCrawlSolveAtFrameRate("T5");}
   [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5SolveAt30Fps(){yield return GlassCrawlSolveAtFrameRate("T5",30);}
+  // Gripping the bare back glass of the RIGHT room (x > .14, beyond the partition's 12 cm coating): Codex review 30/11
+  // (TapSlimeGripsBare(2) also counted the left room's back glass).
+  bool T5GripsRightBackGlass()
+  {
+   for(int i=0;i<32;i++)
+   {
+    if(!game.Motion.HasGrip(i)||!game.Motion.Support(i,out var s,out var point,out _))continue;
+    var patch=s!=null?s.GetComponent<VenomSurfacePatch>():null;
+    if(patch!=null&&patch.name=="Outer pane 2"&&Local(point).x>.14f)return true;
+   }
+   return false;
+  }
   float T5SlitPeak(){float peak=-1;foreach(var b in game.Matter.Bodies){var p=Local(b.position);if(Mathf.Abs(p.x)<.02f)peak=Mathf.Max(peak,p.y+.30f+game.Matter.Profile.ParticleRadius);}return peak;}
   // T5 from the start: the exit tapped first sends COghe through the slit and up the coated right glass, where it slides back
   // (no win, as in T1). Then taps high on the left room's glass, on the roof over the partition and on the far glass: any
@@ -335,16 +347,16 @@ namespace GravityBox.Tests
    yield return LoadPlus("T5");yield return Wait(.5f);
    float peak=-1;bool clung=false;
    yield return Tap(game.Owner.Outlet.position);
-   for(int i=0;i<15/Dt;i++){Tick();if(i%240==0)yield return null;peak=Mathf.Max(peak,T5SlitPeak());clung|=TapSlimeGripsBare(2);}
-   File.AppendAllText(log,$"exit tap first: body {Local(game.Motion.Centre(0)):F3} {game.Activity}, completed {game.Owner.Completed}, gripped the back glass {clung}\n");
+   for(int i=0;i<15/Dt;i++){Tick();if(i%240==0)yield return null;peak=Mathf.Max(peak,T5SlitPeak());clung|=T5GripsRightBackGlass();}
+   File.AppendAllText(log,$"exit tap first: body {Local(game.Motion.Centre(0)):F3} {game.Activity}, completed {game.Owner.Completed}, gripped the right room's back glass {clung}\n");
    Assert.IsFalse(game.Owner.Completed,"the exit tap from the start must not win");
    foreach(var t in new[]{W3(-.30f,.05f,.30f),W3(-.40f,.0f,.0f),W3(.0f,.10f,.10f),W3(-.10f,.10f,-.10f),W3(.40f,.0f,.20f),W3(.20f,.05f,.30f),game.Owner.Outlet.position})
    {
     yield return Tap(t);
-    for(int i=0;i<12/Dt&&!game.Owner.Completed&&!game.Owner.Lost;i++){Tick();if(i%240==0)yield return null;peak=Mathf.Max(peak,T5SlitPeak());clung|=TapSlimeGripsBare(2);}
-    File.AppendAllText(log,$"tap {Local(t):F2}: body {Local(game.Motion.Centre(0)):F3} {game.Activity}; gripped the back glass {clung}; slit peak {peak:F4}; completed {game.Owner.Completed}\n");
+    for(int i=0;i<12/Dt&&!game.Owner.Completed&&!game.Owner.Lost;i++){Tick();if(i%240==0)yield return null;peak=Mathf.Max(peak,T5SlitPeak());clung|=T5GripsRightBackGlass();}
+    File.AppendAllText(log,$"tap {Local(t):F2}: body {Local(game.Motion.Centre(0)):F3} {game.Activity}; gripped the right room's back glass {clung}; slit peak {peak:F4}; completed {game.Owner.Completed}\n");
     Assert.IsFalse(game.Owner.Lost,game.Failure);
-    if(game.Owner.Completed){Assert.IsTrue(clung,"a win must have gripped the bare back glass");break;}
+    if(game.Owner.Completed){Assert.IsTrue(clung,"a win must have gripped the bare back glass of the right room");break;}
    }
    Assert.LessOrEqual(peak,.035f+.004f,"Tissue in the partition's plane only ever passes through the slit");
    if(!game.Owner.Completed)yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
@@ -375,6 +387,7 @@ namespace GravityBox.Tests
    yield return Tap(W3(.40f,-.03f,.12f));
    for(int i=0;i<25/Dt&&!game.Owner.Completed;i++){Tick();if(i%240==0)yield return null;}
    bool right=Local(game.Motion.Centre(0)).x>.05f;
+   Assert.IsTrue(right,"precondition: without cling COghe still squeezes into the right room (Codex review 30/11)");
    yield return Tap(game.Owner.Outlet.position);
    for(int i=0;i<25/Dt&&!game.Owner.Completed;i++){Tick();if(i%240==0)yield return null;}
    float top=TapSlimeHighest(p=>true);

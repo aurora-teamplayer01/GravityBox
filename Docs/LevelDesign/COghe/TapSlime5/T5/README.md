@@ -44,9 +44,9 @@ Nguồn chuẩn: [quy trình và quy tắc level](../../../../COGHE_LEVEL_DESIGN
 | Giải bằng chạm thật + Retry | `SpatialPlusT5Solve` | Đạt |
 | Wander + Retry | `SpatialPlusT5Wander` | Đạt: đi 6, tới 4, về nhà |
 | 60 / 30 fps | `TapSlimeT5SolveAtFrameRate`, `TapSlimeT5SolveAt30Fps` | Đạt |
-| Thoát sớm + không đường thứ ba | `TapSlimeT5NoThirdRouteThenSolve` | Đạt: chạm lỗ trước → chui khe, nằm dưới sàn phòng phải (0,333; −0,285), không thắng. Kính cao phòng trái, trần trên vách: không vòng qua. Mô trong mặt phẳng vách cao nhất 3,51 cm (chỉ trong khe). Chỉ thắng sau khi đã bám kính sau. |
+| Thoát sớm + không thấy đường bỏ qua đặc tính trong các ca đã thử | `TapSlimeT5NoThirdRouteThenSolve` | Đạt ở `e6ddaf2e`: chạm lỗ trước → chui khe, nằm dưới sàn phòng phải (0,333; −0,285), không thắng. Kính cao phòng trái, trần trên vách: không vòng qua; mô trong mặt phẳng vách cao nhất 3,51 cm (chỉ trong khe). Codex review: cờ "đã bám kính sau" ở bản đó tính cả kính sau phòng trái; đã sửa thành kính sau phòng phải (x > 0,14), chạy lại ở commit cuối. |
 | Đối chứng thân cứng (fixture) | `TapSlimeT5RigidBodyCannotPass` | Đạt: mặt phải xa nhất x −0,008 (mặt phải vách +0,020) |
-| Đối chứng không bám (fixture: mọi kính trơn) | `TapSlimeT5FailsWithoutCling` | Đạt: vẫn chui sang phòng phải, không thắng, hạt cao nhất −0,274 |
+| Đối chứng không bám (fixture: mọi kính trơn) | `TapSlimeT5FailsWithoutCling` | Đạt: vẫn chui sang phòng phải (nay là assert tiền đề, theo Codex), không thắng, hạt cao nhất −0,274 |
 | Phục hồi qua khe hai chiều | `TapSlimeT5BackThroughTheSlitThenSolve` | Đạt: `FreedNodes`=0 |
 | `GlassExitTapSweep` (AUDIT_LEVELS=71) | Explicit | 11 điểm xuất phát, 0 thắng |
 | `RandomTapsSweep` (COGHE_PROBE_LEVELS=71, 3 lượt) | Explicit | 0 ra ngoài hộp, 0 kẹt |

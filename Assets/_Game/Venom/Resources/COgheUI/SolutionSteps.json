@@ -1456,6 +1456,32 @@
                     "Kind": "device"
                 }
             ]
+        },
+        {
+            "Id": "coghe.spatial.plus.t1",
+            "Steps": []
+        },
+        {
+            "Id": "coghe.spatial.plus.t2",
+            "Steps": [
+                {
+                    "Path": "A carriage",
+                    "Kind": "rail"
+                }
+            ]
+        },
+        {
+            "Id": "coghe.spatial.plus.t3",
+            "Steps": [
+                {
+                    "Path": "Fixed chamber/Q quantum machine",
+                    "Kind": "device"
+                }
+            ]
+        },
+        {
+            "Id": "coghe.spatial.plus.t5",
+            "Steps": []
         }
     ]
 }
