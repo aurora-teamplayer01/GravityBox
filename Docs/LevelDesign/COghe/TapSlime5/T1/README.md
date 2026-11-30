@@ -52,9 +52,11 @@ Nguồn chuẩn: [quy trình và quy tắc level](../../../../COGHE_LEVEL_DESIGN
 | Đối chứng không bám (fixture: mọi kính trơn) | `TapSlimeT1FailsWithoutCling` | e1adb6bd | Đạt: không thắng, hạt cao nhất −0,277 |
 | Leo rồi gọi về, giải lại | `TapSlimeT1BackDownThenSolve` | 7c4ad15f | Đạt |
 | `GlassExitTapSweep` (AUDIT_LEVELS=68) | Explicit | 7c4ad15f | 10 điểm xuất phát, 0 thắng (`Artifacts/TapSlime/exit-sweep-t1t2.tsv`) |
+| `RandomTapsSweep` (COGHE_PROBE_LEVELS=68, 3 lượt) | Explicit | 09305bb0 | 0 ra ngoài hộp, 0 kẹt (run4, vòng 1) |
+| Chạy lại toàn bộ test T1 (vòng 2, route đổi chữ ký) | | 4ec017f9, e6ddaf2e | Đạt (lượt 28/28 và 36/36) |
 | Clip | `TapSlimeFilm` (Explicit) | 7c4ad15f | `COGHE_TAPSLIME_T1.mp4`, phát lại tự động |
 
-Chưa làm: chơi tay, điện thoại, `RandomTapsSweep`.
+Chưa làm: chơi tay, điện thoại.
 
 ## 10. Kết luận
 

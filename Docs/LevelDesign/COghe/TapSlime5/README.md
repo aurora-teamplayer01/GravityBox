@@ -42,3 +42,12 @@ khe 3,5 cm, vách 4 cm, đi và về ở 60/30 fps, khe 5 cm qua, hầm 24 cm qu
 
 Phát hiện khi dựng T3 (đo trong scene, chi tiết ở [T3](T3/README.md) mục 5): trong bố cục gió chạm sàn trần, cả thân đang bám bị nhấc
 rồi nhấp nhô và kẹt (kết quả của bố cục đó, chưa phải luật chung); bộ tìm đường không tự bước khỏi mép; nửa thân được nâng đi thẳng đứng.
+
+## Bản build giao Mrk (30/11/2026)
+
+- APK Android thử (ARM64, IL2CPP, có `COGHE_TEST_TOOLS`): `~/.buzz/OUTBOX/TapSlime5/COghe-TapSlime5-7e919dc7.apk`, dựng bằng
+  `COgheAndroidBuilder.BuildSpatial` từ bản chép không dấu cách của `7e919dc7` (mọi file tracked trùng hash với commit), 59 528 358 byte,
+  sha256 `ab8a8a22e33f01f9953c74f784c697133384b820bd19d43e546ffc52f33410e9`. Không đưa lên GitHub (repo public).
+- Smoke trên emulator Android 11 (arm64, 1080 × 2340, swiftshader; không phải điện thoại thật): app chạy, qua màn chọn tuổi và đồng ý,
+  bỏ qua intro, vào màn 01. Tạm dừng → Levels (test) có đủ 68–71. 68 (T1) và 71 (T5) giải bằng chạm `adb` thật; 69 và 70 nạp được.
+  Không đo FPS, không đánh giá cảm giác cầm máy.

@@ -52,6 +52,8 @@ Nguồn chuẩn: [quy trình và quy tắc level](../../../../COGHE_LEVEL_DESIGN
 | Hai chiều qua khe | `TapSlimeT2SlitBothWays` | e1adb6bd | Đạt: 32/32 mỗi chiều, `FreedNodes`=0, hạt cao nhất trong khe 3,50 / 3,61 cm |
 | Đối chứng thân cứng (fixture: hộp cứng 7,4 × 6,8 × 7,4 cm, 0,096 kg, đẩy 2× trọng lượng 10 s) | `TapSlimeT2RigidBodyCannotPass` | 7c4ad15f | Đạt: không qua; mặt trước lún 1,2 cm vào mặt vách (collider mặt phẳng mỏng), thùng cửa không nhúc nhích |
 | `GlassExitTapSweep` (AUDIT_LEVELS=69) | Explicit | 7c4ad15f | 13 điểm xuất phát, 0 thắng |
+| `RandomTapsSweep` (COGHE_PROBE_LEVELS=69, 3 lượt) | Explicit | 09305bb0 | 0 ra ngoài hộp, 0 kẹt (run4, vòng 1) |
+| Chạy lại toàn bộ test T2 (vòng 2, route đổi chữ ký) | | 4ec017f9, e6ddaf2e | Đạt (lượt 28/28 và 36/36) |
 | Clip | `TapSlimeFilm` | 7c4ad15f | `COGHE_TAPSLIME_T2.mp4`, phát lại tự động |
 
 Chưa làm: chơi tay, điện thoại, hầm dài / khe trên bậc (chưa đo 30 fps cho hầm).
