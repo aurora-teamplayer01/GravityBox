@@ -45,6 +45,13 @@ namespace GravityBox.Venom.ChapterProof
       if(game.Matter.TotalFragmentCount>1)yield return s.Merge(W(.14f,.0f,.14f));
       break;
      }
+    case "T5":
+     // One tap on the bare right glass beside the exit, on the back glass's side of it (z .12, 12 cm from the hole: coming
+     // from the back corner to T1's spot at z −.12 it crossed the mouth and the exit took it, 30/11/2026): COghe flattens through the 3.5 cm slit, climbs the bare
+     // back glass of the right room and goes along it to the right glass above its coating; the scenario then taps the exit.
+     // (An exit tap from the back glass may take the short, slick way down and up the coated glass: probe 30/11/2026.)
+     yield return s.Go(W(.40f,-.03f,.12f),"Through the slit, up the bare back glass and along to beside the exit");
+     break;
     default:throw new NotImplementedException("Tap Slime route "+key);
    }
   }

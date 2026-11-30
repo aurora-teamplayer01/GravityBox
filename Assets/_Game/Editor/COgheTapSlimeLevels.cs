@@ -24,7 +24,7 @@ namespace GravityBox.Editor
    c.Exit=new Vector3(.40f,-.05f,.0f);c.Outward=Vector3.right;c.Spawn=new Vector3(-.20f,-.25f,-.10f);NextShell(c,.10f,false);
    float top=-.30f+.18f;   // 18 cm: wider than the 12 cm a crawl needs to be stopped, and below the exit's rim (−.096)
    Tape(c,1,-.40f,.40f,-.30f,top);Tape(c,2,-.40f,.40f,-.30f,top);Tape(c,4,-.30f,.30f,-.30f,top);
-   PlusStep(1,new Vector3(-.40f,-.08f,-.10f));PlusStep(2,new Vector3(.0f,.10f,.0f));PlusStep(3,new Vector3(.40f,-.03f,-.12f));PlusStep(4,c.Exit);
+   PlusStep(1,new Vector3(-.40f,-.08f,-.10f));PlusStep(2,new Vector3(.0f,.10f,.0f));PlusStep(3,new Vector3(.40f,-.03f,.12f));PlusStep(4,c.Exit);
   }
 
   // T2 · Dẹp (squeeze): a lavender partition 4 cm thick splits the box from the roof down to 3.5 cm above the floor (the slit
@@ -94,6 +94,29 @@ namespace GravityBox.Editor
    for(int i=0;i<6;i++)MechanismVisual(c.Root,"Updraft vent slat",new Vector3(.31f,-.2992f,-.02f+i*.06f),new Vector3(.16f,.0015f,.012f),vent);
    MechanismVisual(c.Root,"Updraft vent frame",new Vector3(.31f,-.2996f,.125f),new Vector3(.175f,.0008f,.33f),SpatialMaterial("Updraft vent frame",new Color(.62f,.70f,.76f)));
    PlusStep(1,new Vector3(-.20f,TapSlimeT3Deck+.10f,.06f));PlusStep(2,new Vector3(.13f,TapSlimeT3SlideY(.13f),.20f));PlusStep(3,new Vector3(.09f,.0f,.18f));PlusStep(4,new Vector3(.18f,.0f,.10f));PlusStep(5,c.Exit);
+  }
+
+  // T5 · Dẹp rồi bám (combined: T2 then T1). Only configurations that passed in T1 and T2: T2's slick partition (4 cm,
+  // 3.5 cm slit at the floor, its door plugged by a fixed crate, 12 cm coatings on the roof and the front and back glass
+  // either side), and T1's exit high on the right glass (25 cm up) over an 18 cm coating, with the front glass of the right
+  // room coated 18 cm too. The back glass of the right room is bare. COghe must squeeze through the slit (the rigid way is
+  // shut) and then cling: up the bare back glass and along it to the right glass above its coating. An exit tap alone sends
+  // it the shortest way (exit orders accept slick routes): through the slit and up the coated right glass, where it slides
+  // back, as in T1. Without T4 (not reliable, 30/11/2026) this is a sequence, not Codex's two-route room.
+  static void PlusT5(ExpansionContext c)
+  {
+   c.Exit=new Vector3(.40f,-.05f,0);c.Outward=Vector3.right;c.Spawn=new Vector3(-.22f,-.25f,-.05f);NextShell(c,.10f,false);
+   const float slit=.035f,half=.02f,door=.08f,lintel=-.13f;float bottom=-.30f+slit;
+   TapSlimePartition(c,"Partition front",new Vector3(0,(bottom+.10f)*.5f,(-.30f-door)*.5f),new Vector3(2*half,.10f-bottom,.30f-door));
+   TapSlimePartition(c,"Partition back",new Vector3(0,(bottom+.10f)*.5f,(.30f+door)*.5f),new Vector3(2*half,.10f-bottom,.30f-door));
+   TapSlimePartition(c,"Partition lintel",new Vector3(0,(lintel+.10f)*.5f,0),new Vector3(2*half,.10f-lintel,2*door));
+   NextPlinth(c,"Door crate",new Vector3(0,(-.30f+lintel)*.5f,0),new Vector3(.10f,lintel+.30f,2*door));
+   Tape(c,0,-half-TapSlimeCoat,half+TapSlimeCoat,-.30f,.30f);
+   foreach(int pane in new[]{1,2})Tape(c,pane,-half-TapSlimeCoat,half+TapSlimeCoat,-.30f,.10f);
+   foreach(int pane in new[]{0,1,2})Pane(c,pane).NoSlickClimb=true;
+   float top=-.30f+.18f;   // T1: 18 cm, below the exit's rim (−.096)
+   Tape(c,4,-.30f,.30f,-.30f,top);Tape(c,1,half+TapSlimeCoat,.40f,-.30f,top);
+   PlusStep(1,new Vector3(.0f,-.29f,-.18f));PlusStep(2,new Vector3(.30f,-.10f,.30f));PlusStep(3,new Vector3(.40f,-.03f,.12f));PlusStep(4,c.Exit);
   }
 
   // T4 · Nảy (elastic) — DIAGNOSTIC, not registered (30/11/2026; the scene, its tests and probes are at commit ced00d05; to

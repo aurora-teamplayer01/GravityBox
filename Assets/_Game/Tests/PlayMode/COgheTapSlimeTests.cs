@@ -281,12 +281,87 @@ namespace GravityBox.Tests
    File.AppendAllText(log,$"completed={game.Owner.Completed} lost={game.Owner.Lost} failure={game.Failure} escaped={game.Matter.EscapedCount}\n");
   }
 
+  // ---- T5 (squeeze, then cling) ----
+  [UnityTest,Timeout(900000)] public IEnumerator SpatialPlusT5Solve(){yield return SolvePlus("T5");}
+  [UnityTest,Timeout(1800000)] public IEnumerator SpatialPlusT5Wander(){yield return WanderPlus("T5");}
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5SolveAtFrameRate(){yield return GlassCrawlSolveAtFrameRate("T5");}
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5SolveAt30Fps(){yield return GlassCrawlSolveAtFrameRate("T5",30);}
+  float T5SlitPeak(){float peak=-1;foreach(var b in game.Matter.Bodies){var p=Local(b.position);if(Mathf.Abs(p.x)<.02f)peak=Mathf.Max(peak,p.y+.30f+game.Matter.Profile.ParticleRadius);}return peak;}
+  // T5 from the start: the exit tapped first sends COghe through the slit and up the coated right glass, where it slides back
+  // (no win, as in T1). Then taps high on the left room's glass, on the roof over the partition and on the far glass: any
+  // tissue in the partition's plane is in the slit (under 3.5 cm), so nothing goes over or round it; and the level is never
+  // won unless COghe has gripped the bare back glass of the right room first. Then (if not yet won) it solves.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5NoThirdRouteThenSolve()
+  {
+   Directory.CreateDirectory(TapSlimeLog);string log=TapSlimeLog+"/t5-routes.txt";File.WriteAllText(log,"");
+   yield return LoadPlus("T5");yield return Wait(.5f);
+   float peak=-1;bool clung=false;
+   yield return Tap(game.Owner.Outlet.position);
+   for(int i=0;i<15/Dt;i++){Tick();if(i%240==0)yield return null;peak=Mathf.Max(peak,T5SlitPeak());clung|=TapSlimeGripsBare(2);}
+   File.AppendAllText(log,$"exit tap first: body {Local(game.Motion.Centre(0)):F3} {game.Activity}, completed {game.Owner.Completed}, gripped the back glass {clung}\n");
+   Assert.IsFalse(game.Owner.Completed,"the exit tap from the start must not win");
+   foreach(var t in new[]{W3(-.30f,.05f,.30f),W3(-.40f,.0f,.0f),W3(.0f,.10f,.10f),W3(-.10f,.10f,-.10f),W3(.40f,.0f,.20f),W3(.20f,.05f,.30f),game.Owner.Outlet.position})
+   {
+    yield return Tap(t);
+    for(int i=0;i<12/Dt&&!game.Owner.Completed&&!game.Owner.Lost;i++){Tick();if(i%240==0)yield return null;peak=Mathf.Max(peak,T5SlitPeak());clung|=TapSlimeGripsBare(2);}
+    File.AppendAllText(log,$"tap {Local(t):F2}: body {Local(game.Motion.Centre(0)):F3} {game.Activity}; gripped the back glass {clung}; slit peak {peak:F4}; completed {game.Owner.Completed}\n");
+    Assert.IsFalse(game.Owner.Lost,game.Failure);
+    if(game.Owner.Completed){Assert.IsTrue(clung,"a win must have gripped the bare back glass");break;}
+   }
+   Assert.LessOrEqual(peak,.035f+.004f,"Tissue in the partition's plane only ever passes through the slit");
+   if(!game.Owner.Completed)yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
+   Assert.AreEqual(32,game.Matter.EscapedCount);
+  }
+  // T5 control 1 (fixture, as T2): a rigid crate of COghe's size and mass pushed at the slit for 10 s stays in the left room.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5RigidBodyCannotPass()
+  {
+   Directory.CreateDirectory(TapSlimeLog);
+   yield return LoadPlus("T5");yield return Wait(.5f);
+   var crate=GameObject.CreatePrimitive(PrimitiveType.Cube);crate.name="Fixture rigid COghe-sized crate";crate.transform.SetParent(game.Root,false);
+   crate.transform.localScale=new Vector3(.074f,.068f,.074f);crate.transform.localPosition=new Vector3(-.12f,-.30f+.035f,-.19f);
+   var body=crate.AddComponent<Rigidbody>();body.mass=game.Matter.Bodies.Sum(b=>b.mass);body.constraints=RigidbodyConstraints.FreezeRotation;
+   Physics.SyncTransforms();float furthest=-1;
+   for(int i=0;i<10/Dt;i++){body.AddForce(game.Root.right*body.mass*9.81f*2);Tick();furthest=Mathf.Max(furthest,game.Root.InverseTransformPoint(crate.GetComponent<Collider>().bounds.max).x);if(i%240==0)yield return null;}
+   File.WriteAllText(TapSlimeLog+"/t5-rigid.txt",$"rigid crate pushed at the slit: furthest right face x={furthest:F4} (partition right face +0.020)\n");
+   Assert.Less(furthest,.02f,"A rigid body of COghe's size must not get through the slit");
+   Object.Destroy(crate);
+  }
+  // T5 control 2 (fixture, as T1): every pane slick, as a body that cannot grip glass. COghe still squeezes into the right
+  // room, but the exit stays out of reach.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5FailsWithoutCling()
+  {
+   Directory.CreateDirectory(TapSlimeLog);
+   yield return LoadPlus("T5");yield return Wait(.5f);
+   foreach(var f in game.Surfaces)if(f!=null&&f.ExteriorGlass)f.Slippery=true;   // fixture: no bare glass anywhere
+   game.Motion.BuildGraph(true);
+   yield return Tap(W3(.40f,-.03f,.12f));
+   for(int i=0;i<25/Dt&&!game.Owner.Completed;i++){Tick();if(i%240==0)yield return null;}
+   bool right=Local(game.Motion.Centre(0)).x>.05f;
+   yield return Tap(game.Owner.Outlet.position);
+   for(int i=0;i<25/Dt&&!game.Owner.Completed;i++){Tick();if(i%240==0)yield return null;}
+   float top=TapSlimeHighest(p=>true);
+   File.WriteAllText(TapSlimeLog+"/t5-control-cling.txt",$"no cling: squeezed into the right room {right}; completed {game.Owner.Completed}; highest particle {top:F3}; body {Local(game.Motion.Centre(0)):F3}\n");
+   Assert.IsFalse(game.Owner.Completed,"T5 must not be solvable without cling");Assert.Less(top,-.12f,"without cling COghe stays below the coatings' top");
+  }
+  // T5 recovery: through the slit and up the back glass, called back to the start (down, back through the slit), then solved.
+  [UnityTest,Timeout(900000)] public IEnumerator TapSlimeT5BackThroughTheSlitThenSolve()
+  {
+   yield return LoadPlus("T5");yield return Wait(.5f);var home=game.Motion.Centre(0);
+   yield return Tap(W3(.40f,-.03f,.12f));
+   yield return Until(30,()=>Local(game.Motion.Centre(0)).y>-.20f&&Local(game.Motion.Centre(0)).x>.05f,"Through the slit and up the back glass");
+   yield return Tap(home+Vector3.down*.025f);
+   yield return Until(40,()=>Vector3.Distance(game.Motion.Centre(0),home)<.07f,"Back down, back through the slit, home");
+   Assert.AreEqual(0,game.Motion.FreedNodes,"No recovery move may count as squeezing");
+   yield return new GravityBox.Venom.ChapterProof.COgheSpatialScenario(game,Tap,Until).Solve();
+   Assert.AreEqual(32,game.Matter.EscapedCount);Assert.IsFalse(game.Owner.Lost);
+  }
+
   // Review clips (Explicit; env TAPSLIME_FILM, TAPSLIME_KEYS): a turn round the box, the control the player meets first, then the
   // reference solution by taps. A JPG every 4 physics ticks (30 a second of game time) and marks.tsv (frame, step) per level.
   [UnityTest,Explicit,Timeout(3600000)] public IEnumerator TapSlimeFilm()
   {
    string root=System.Environment.GetEnvironmentVariable("TAPSLIME_FILM")??"Artifacts/TapSlime/Film";
-   foreach(var key in (System.Environment.GetEnvironmentVariable("TAPSLIME_KEYS")??"T1,T2,T3").Split(','))
+   foreach(var key in (System.Environment.GetEnvironmentVariable("TAPSLIME_KEYS")??"T1,T2,T3,T5").Split(','))
    {
     yield return LoadPlus(key);yield return Wait(.5f);
     string dir=$"{root}/{key}";Directory.CreateDirectory(dir);int frame=0;var marks=new System.Text.StringBuilder();string last="";
