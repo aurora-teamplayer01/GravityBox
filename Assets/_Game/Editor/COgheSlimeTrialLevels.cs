@@ -41,6 +41,42 @@ namespace GravityBox.Editor
   /// <summary>Every Slime Trial room's scene, in picker order (S1–S8): the trial's Android build.</summary>
   public static string[] SlimeScenePaths()=>SlimeLevels().Select(l=>SlimeScenePath(l.Key)).ToArray();
 
+  // ---- Slime Compare (Mrk 30/11/2026: "để 4 màn mới liền sau các màn với điều khiển mới để tao so sánh") ---------------
+  // One build to play the pull-and-release rooms S1–S8 and then the four Tap Slime rooms T1, T2, T3, T5 (old tap-to-assign
+  // controls) in a row. The rooms keep their own scenes and definitions in the repository; only the build sees the shared order.
+  /// <summary>The Tap Slime rooms that follow S8 in the Slime Compare build (T4 is not a finished level).</summary>
+  public static readonly string[] SlimeCompareTapKeys={"T1","T2","T3","T5"};
+  /// <summary>S1–S8 then T1, T2, T3, T5: the Slime Compare play order.</summary>
+  public static string[] SlimeCompareKeys()=>SlimeLevels().Select(l=>l.Key).Concat(SlimeCompareTapKeys).ToArray();
+  public static string SlimeCompareScenePath(string key)=>key[0]=='S'?SlimeScenePath(key):SpatialContentPath(key);
+  public static string[] SlimeCompareScenePaths()=>SlimeCompareKeys().Select(SlimeCompareScenePath).ToArray();
+  static string SlimeCompareDefinitionPath(string key)=>key[0]=='S'?$"{SlimeFolder}/Definitions/Slime{key}.asset":$"{SpatialFolder}/Definitions/SpatialPlus{key}.asset";
+  /// <summary>Gives the twelve definitions one play order for a build or a test: Order 1–12, the twelve-scene sequence (so the Slime
+  /// picker steps S8 ▶ T1 and the developer HUD lists all twelve), titles "T1 · …". The T rooms take <see cref="COgheSlimeControl.CompareProgressKey"/>:
+  /// it keeps the tap controls (the Slime key would put them under pull-and-release) and the product shell off. Returns the call that
+  /// puts every field back; callers run it in a finally block and the assets are saved both ways.</summary>
+  public static Action ApplySlimeCompareOrder()
+  {
+   var keys=SlimeCompareKeys();var names=SlimeCompareScenePaths().Select(Path.GetFileNameWithoutExtension).ToArray();var undo=new List<Action>();
+   try
+   {
+    for(int i=0;i<keys.Length;i++)
+    {
+     string path=SlimeCompareDefinitionPath(keys[i]);var def=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(path);
+     if(def==null)throw new FileNotFoundException("Slime Compare needs this definition (generate the Slime Trial and the Spatial campaign first)",path);
+     int order=def.Order;string title=def.Title,progress=def.ProgressKey;var sequence=def.SceneSequence;
+     undo.Add(()=>{def.Order=order;def.Title=title;def.ProgressKey=progress;def.SceneSequence=sequence;EditorUtility.SetDirty(def);});
+     string tail=title.Contains(" · ")?title.Substring(title.IndexOf(" · ")+3):title;
+     def.Order=i+1;def.Title=keys[i]+" · "+tail;def.SceneSequence=names;
+     if(keys[i][0]!='S')def.ProgressKey=COgheSlimeControl.CompareProgressKey;
+     EditorUtility.SetDirty(def);
+    }
+    AssetDatabase.SaveAssets();
+   }
+   catch{for(int i=undo.Count-1;i>=0;i--)undo[i]();AssetDatabase.SaveAssets();throw;}
+   return()=>{for(int i=undo.Count-1;i>=0;i--)undo[i]();AssetDatabase.SaveAssets();};
+  }
+
   [MenuItem("Gravity Box/COghe/Slime Trial/Generate levels")]
   public static void GenerateSlimeTrial()
   {

@@ -25,6 +25,16 @@ namespace GravityBox.Editor
         public static void BuildSlimeTrial() => BuildScenes(VenomCampaignBuilder.SlimeScenePaths(),   // S1–S8, S1 first (the boot scene)
             "Builds/SlimeTrial/Android/COghe-SlimeTrial.apk","com.gravityboxlab.venom.slimetrial","Slime Trial");
 
+        /// <summary>Slime Compare (Mrk 30/11/2026): Slime Trial S1–S8 (pull-and-release), then the Tap Slime rooms T1, T2, T3, T5
+        /// (tap-to-assign) in one app, its own app id. The shared order exists only for the build: the definitions are put back after.</summary>
+        [MenuItem("Gravity Box/COghe/Slime Trial/Build Android compare APK (S1-S8 then T1-T5)")]
+        public static void BuildSlimeCompare()
+        {
+            var restore=VenomCampaignBuilder.ApplySlimeCompareOrder();
+            try{BuildScenes(VenomCampaignBuilder.SlimeCompareScenePaths(),"Builds/SlimeCompare/Android/COghe-SlimeCompare.apk","com.gravityboxlab.venom.slimecompare","Slime Compare");}
+            finally{restore();}
+        }
+
         [MenuItem("Gravity Box/COghe/NewGraphic/Build Android A-B test APK")]
         public static void BuildNewGraphic() => BuildScenes(VenomCampaignBuilder.ViewCampaignScenePaths(), "Builds/NewGraphic/Android/COghe-NewGraphic.apk");
 

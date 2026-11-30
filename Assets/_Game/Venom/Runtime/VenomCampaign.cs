@@ -794,6 +794,14 @@ namespace GravityBox.Venom
             var layout=COgheProductUI.LayoutAreaForTests;
             CameraRig.Frame(layout.HasValue?(int)layout.Value.width:Screen.width,layout.HasValue?(int)layout.Value.height:Screen.height,Time.unscaledDeltaTime,false,layout??Screen.safeArea);
         }
+        /// <summary>The developer HUD's number button for level <paramref name="i"/>: "01", "B10" on the boss slots, or in the Slime
+        /// Compare build (rooms S1–S8 then T1…) the room's own name.</summary>
+        private string LevelButtonLabel(int i)
+        {
+            var sequence=Definition.SceneSequence;
+            if(Definition.ProgressKey==COgheSlimeControl.CompareProgressKey&&sequence!=null&&i<=sequence.Length)return COgheSlimeControl.RoomName(sequence[i-1],i);
+            return i%10==0?"B"+i:i.ToString("00");
+        }
         private void OnGUI()
         {
             if(Owner==null||ProductUI!=null||Slime!=null)return;
@@ -806,7 +814,7 @@ namespace GravityBox.Venom
                 body=new GUIStyle(title){fontSize=16,fontStyle=FontStyle.Normal,wordWrap=true};small=new GUIStyle(body){fontSize=13};button=new GUIStyle(GUI.skin.button){fontSize=15};
             }
             GUI.Label(new Rect(15,20,510,38),Home?"NHÀ CỦA SINH VẬT":Definition.Title,title);
-            for(int i=1;i<=PlayableLevelCount;i++)if(GUI.Button(new Rect(20+(i-1)%10*51,67+(i-1)/10*34,47,29),(i%10==0?"B"+i:i.ToString("00")),button))Load(i);
+            for(int i=1;i<=PlayableLevelCount;i++)if(GUI.Button(new Rect(20+(i-1)%10*51,67+(i-1)/10*34,47,29),LevelButtonLabel(i),button))Load(i);
             if(!Definition.Boss&&!Owner.Completed&&!Home)GUI.Label(new Rect(24,143,492,54),Definition.Lesson,small);
             if(CameraRig.ShowZones)
                 for(int i=-1;i<CameraRig.ZoneCount;i++)

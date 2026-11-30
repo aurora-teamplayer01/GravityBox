@@ -20,7 +20,19 @@ namespace GravityBox.Venom
     public sealed class COgheSlimeControl : MonoBehaviour
     {
         public const string ProgressKey="coghe.slime.trial";
+        /// <summary>Slime Compare build (30/11/2026): the Tap Slime rooms (old tap controls) that follow S1–S8 carry this key. It is
+        /// not <see cref="ProgressKey"/>, so they keep the tap controls; it is not the product key either, so they run under the
+        /// developer HUD (numbered level buttons, THỬ LẠI, DỪNG) like the Slime rooms' own bare HUD.</summary>
+        public const string CompareProgressKey="coghe.slime.compare";
         public static bool Applies(VenomCampaign game)=>game!=null&&game.Definition!=null&&game.Definition.ProgressKey==ProgressKey;
+        /// <summary>The label of scene <paramref name="sceneName"/> in a room list: "S4" for COgheSlimeS4, "T1" for COgheSpatialPlusT1, else
+        /// <paramref name="fallback"/> (the position).</summary>
+        public static string RoomName(string sceneName,int fallback)
+        {
+            if(sceneName.StartsWith("COgheSlime",System.StringComparison.Ordinal))return sceneName.Substring("COgheSlime".Length);
+            if(sceneName.StartsWith("COgheSpatialPlus",System.StringComparison.Ordinal))return sceneName.Substring("COgheSpatialPlus".Length);
+            return fallback.ToString();
+        }
 
         // ---- the force law (identical in every room) -------------------------------------------------------------
         /// <summary>Pull shorter than this (metres in the launch plane) cancels: nothing happens on release.</summary>
@@ -407,7 +419,7 @@ namespace GravityBox.Venom
             }
             var sequence=game.Definition.SceneSequence;int n=sequence!=null&&sequence.Length>1?sequence.Length:0;
             roomNames=new string[n];
-            for(int i=0;i<n;i++)roomNames[i]=sequence[i].StartsWith("COgheSlime",System.StringComparison.Ordinal)?sequence[i].Substring("COgheSlime".Length):(i+1).ToString();
+            for(int i=0;i<n;i++)roomNames[i]=RoomName(sequence[i],i+1);
             int buttons=PickerButtons;roomBoxes=new Transform[buttons];roomTexts=new TextMesh[buttons];
             for(int i=0;i<buttons;i++){roomBoxes[i]=Box("Room button "+i,hud,RoomIdle);roomTexts[i]=Text("Room label "+i,hud,TextAnchor.MiddleCenter,Color.white);}
         }
