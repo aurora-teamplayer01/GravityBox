@@ -45,16 +45,6 @@ namespace GravityBox.Venom.ChapterProof
       if(game.Matter.TotalFragmentCount>1)yield return s.Merge(W(.14f,.0f,.14f));
       break;
      }
-    case "T4":
-     {
-      // One tap on the lavender chute: COghe glides off it, falls ~30 cm onto the pad and, being elastic, rebounds into the
-      // overhang's bare underside and grips it. A tap on the far bank: it crawls round the overhang's lip onto it.
-      float Y(int part)=>game.Root.InverseTransformPoint(game.Motion.Centre(part)).y;
-      yield return tap(W(-.15f,-.02f-.05f*Mathf.Tan(10*Mathf.Deg2Rad),.10f));
-      yield return until(15,()=>Y(0)>-.21f&&Y(0)<-.15f&&game.Motion.Get(0)==null,"Off the chute, down onto the pad, and the rebound grips the overhang's underside");
-      yield return s.Go(W(.32f,-.15f,.10f),"Round the overhang's lip onto the far bank");
-      break;
-     }
     default:throw new NotImplementedException("Tap Slime route "+key);
    }
   }

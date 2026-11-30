@@ -37,7 +37,7 @@ namespace GravityBox.Venom.ChapterProof
     case "N41":yield return N41();break;case "N42":yield return N42();break;case "N47":yield return N47();break;case "N49":yield return N49();break;case "N50":yield return N50();break;case "N48":yield return N48();break;case "N46":yield return N46();break;case "N43":yield return N43();break;
     case "G1":yield return G1();break;case "G2":yield return G2();break;case "G3":yield return G3();break;case "G4":yield return G4();break;
     case "G5":yield return G5();break;case "G6":yield return G6();break;case "G7":yield return G7();break;case "G8":yield return G8();break;case "G9":yield return G9();break;case "G10":yield return G10();break;case "G11":yield return G11();break;case "F1":yield return F1();break;case "F2":yield return F2();break;case "F3":yield return F3();break;
-    case "T1":case "T2":case "T3":case "T4":yield return COgheTapSlimeRoutes.Solve(COgheSpatialNextScenario.ContentKey(game),game,until,s,tap);break;
+    case "T1":case "T2":case "T3":yield return COgheTapSlimeRoutes.Solve(COgheSpatialNextScenario.ContentKey(game),game,until,s,tap);break;
     default:throw new NotImplementedException("Spatial Plus route "+COgheSpatialNextScenario.ContentKey(game));
    }
    yield return s.Exit();

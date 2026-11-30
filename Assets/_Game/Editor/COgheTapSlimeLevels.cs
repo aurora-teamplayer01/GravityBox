@@ -96,7 +96,8 @@ namespace GravityBox.Editor
    PlusStep(1,new Vector3(-.20f,TapSlimeT3Deck+.10f,.06f));PlusStep(2,new Vector3(.13f,TapSlimeT3SlideY(.13f),.20f));PlusStep(3,new Vector3(.09f,.0f,.18f));PlusStep(4,new Vector3(.18f,.0f,.10f));PlusStep(5,c.Exit);
   }
 
-  // T4 · Nảy (elastic) — DIAGNOSTIC, taken out of the play order (30/11/2026). A bare deck 28 cm high ends in a short lavender
+  // T4 · Nảy (elastic) — DIAGNOSTIC, not registered (30/11/2026; the scene, its tests and probes are at commit ced00d05; to
+  // rebuild, add NewPlus("T4",…,PlusT4) after T3 in PlusLevels and "T4" to SpatialOrder). A bare deck 28 cm high ends in a short lavender
   // chute (10°, 8 cm): a body glides off it and falls ~26 cm onto a level lavender pad. With COgheSlimeBodyElastic (Codex
   // 3c3aa518: restitution .9 on the tissue's colliders) it rebounds into the bare underside of an overhang that leads to the
   // far bank; without, it rebounds ~0.3 cm and glides on to the pit floor and walks back by the deck's bare face (z < −.14).
