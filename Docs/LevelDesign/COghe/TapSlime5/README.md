@@ -45,9 +45,11 @@ rồi nhấp nhô và kẹt (kết quả của bố cục đó, chưa phải lu�
 
 ## Bản build giao Mrk (30/11/2026)
 
-- APK Android thử (ARM64, IL2CPP, có `COGHE_TEST_TOOLS`): `~/.buzz/OUTBOX/TapSlime5/COghe-TapSlime5-7e919dc7.apk`, dựng bằng
-  `COgheAndroidBuilder.BuildSpatial` từ bản chép không dấu cách của `7e919dc7` (mọi file tracked trùng hash với commit), 59 528 358 byte,
-  sha256 `ab8a8a22e33f01f9953c74f784c697133384b820bd19d43e546ffc52f33410e9`. Không đưa lên GitHub (repo public).
-- Smoke trên emulator Android 11 (arm64, 1080 × 2340, swiftshader; không phải điện thoại thật): app chạy, qua màn chọn tuổi và đồng ý,
-  bỏ qua intro, vào màn 01. Tạm dừng → Levels (test) có đủ 68–71. 68 (T1) và 71 (T5) giải bằng chạm `adb` thật; 69 và 70 nạp được.
-  Không đo FPS, không đánh giá cảm giác cầm máy.
+- APK Android thử (ARM64, IL2CPP, có `COGHE_TEST_TOOLS`): `~/.buzz/OUTBOX/TapSlime5/COghe-TapSlime5-967e6a2f.apk`, dựng bằng
+  `COgheAndroidBuilder.BuildSpatial` từ bản chép không dấu cách của `967e6a2f` (45 161 file tracked trùng hash với commit), 59 528 378 byte,
+  sha256 `d01adb65fc4ee1f038fefed90208d97e448c6d097a281553fe79291c8a7f9b21`. Không đưa lên GitHub (repo public).
+  (Bản `7e919dc7` dựng trước đó đã xoá: thiếu mục Clever book cho 68–71.)
+- Smoke trên emulator Android 11 (arm64, 1080 × 2340, swiftshader; không phải điện thoại thật): app chạy, qua màn chọn tuổi, đồng ý,
+  bỏ qua intro, vào màn 01; Tạm dừng → Levels (test) có đủ 68–71. Cả bốn màn giải bằng chạm `adb` thật: 68 (T1) 2 chạm, 69 (T2) 2 chạm,
+  70 (T3) khoảng 10 chạm, 71 (T5) 2 chạm. Ở 70, bước gọi hai nửa nhập lại trên kệ khó: hai lần chạm đầu không nhập; lần chạm thứ ba,
+  sát lỗ, thì thắng (hai nửa đã nhập rồi ra). Ảnh: `~/.buzz/OUTBOX/TapSlime5/emulator/`. Không đo FPS, không đánh giá cảm giác cầm máy.
