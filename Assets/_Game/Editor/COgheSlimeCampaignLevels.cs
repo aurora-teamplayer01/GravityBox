@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using GravityBox.Venom;
@@ -26,12 +27,12 @@ namespace GravityBox.Editor
    R("S12","S12 · Giếng xuống","Xuống đáy giếng. Bám mảng sáng, nảy dải xanh.",60,160,SlimeS12),
    R("S13","S13 · Nảy rồi chui","Dội vách xanh vào khe thấp.",140,90,SlimeS13),
    R("S14","S14 · Gió ngược","Quạt thổi ngược. Tắt quạt hoặc lao qua.",200,60,SlimeS14),
-   R("S15","S15 · Ba cửa laser","Ba laser, ba thùng. Đi lần lượt.",240,70,SlimeS15),
+   R("S15","S15 · Ba cổng","Laser, rồi hai cửa. Thùng 3 phải húc ngược lại.",240,70,SlimeS15),
    R("S16","S16 · Tháp nảy","Dội hai vách xanh để lên cao.",80,200,SlimeS16),
-   R("S17","S17 · Nhà nhiều tầng","Ba tầng, mỗi tầng một lỗ.",200,160,SlimeS17),
+   R("S17","S17 · Nhà nhiều tầng","Lên ba tầng qua lỗ sàn. Chui dưới cửa hoặc húc thùng.",200,190,SlimeS17),
    R("S18","S18 · Gió và nảy","Gió nâng lên dải xanh, dội vào lỗ.",160,120,SlimeS18),
-   R("S19","S19 · Hai lối lớn","Hai đường: trên (bám, nảy, gió) hay dưới (thùng, cửa, khe).",240,160,SlimeS19),
-   R("S20","S20 · Trung tâm","Đi hết chuỗi. Lỗ thoát ở trên cao.",300,200,SlimeS20,boss:true)};
+   R("S19","S19 · Hai lối lớn","Hai đường: trên (bám, nảy, gió) hay dưới (thùng, cửa, khe).",240,205,SlimeS19),
+   R("S20","S20 · Trung tâm","Khe, thùng mở cửa, bám và nảy lên kệ, gió lên lỗ cao.",300,220,SlimeS20,boss:true)};
   /// <summary>S1 … S20 in play order: the campaign build's scene sequence.</summary>
   public static string[] SlimeCampaignKeys()=>SlimeLevels().Select(l=>l.Key).Concat(SlimeCampaignRooms().Select(l=>l.Key)).ToArray();
   public static string[] SlimeCampaignScenePaths()=>SlimeCampaignKeys().Select(SlimeScenePath).ToArray();
@@ -57,6 +58,48 @@ namespace GravityBox.Editor
    foreach(var r in rooms){string p=SlimeScenePath(r.Key);scenes.RemoveAll(s=>s.path==p);if(File.Exists(p))scenes.Add(new EditorBuildSettingsScene(p,true));}
    EditorBuildSettings.scenes=scenes.ToArray();AssetDatabase.SaveAssets();
    Debug.Log("SLIME CAMPAIGN GENERATED "+string.Join(",",built));
+  }
+
+  // ---- campaign mode (Mrk 02/12/2026: 20 test levels with Home and care) -----------------------------------------------
+  public const string SlimeCatalogPath="Assets/_Game/Venom/Resources/COgheUI/SlimeCatalog.asset";
+  static string SlimeDefinitionPath(string key)=>$"{SlimeFolder}/Definitions/Slime{key}.asset";
+  /// <summary>S10 and S20 close the two chapters (Home opens at the first Boss, as in the old campaign).</summary>
+  public static readonly string[] SlimeCampaignBossKeys={"S10","S20"};
+  /// <summary>Gives S1–S20 the campaign's play order for a build or a test: <see cref="COgheSlimeControl.CampaignProgressKey"/>
+  /// (product shell, Home, care, audio; Codex contract Docs/Verification/COgheSlimeProduct), Order 1–20, the 20-scene
+  /// sequence, Boss only on S10 and S20. The Trial/Compare keys stay in the repository; returns the call that puts every field
+  /// back (callers run it in a finally block; the assets are saved both ways), as <see cref="ApplySlimeCompareOrder"/> does.</summary>
+  public static Action ApplySlimeCampaignOrder()
+  {
+   var keys=SlimeCampaignKeys();var names=SlimeCampaignScenePaths().Select(Path.GetFileNameWithoutExtension).ToArray();var undo=new List<Action>();
+   try
+   {
+    for(int i=0;i<keys.Length;i++)
+    {
+     string path=SlimeDefinitionPath(keys[i]);var def=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(path);
+     if(def==null)throw new FileNotFoundException("The Slime campaign needs this definition (generate S1–S8 and S9–S20 first)",path);
+     int order=def.Order;string title=def.Title,progress=def.ProgressKey;var sequence=def.SceneSequence;bool boss=def.Boss;
+     undo.Add(()=>{def.Order=order;def.Title=title;def.ProgressKey=progress;def.SceneSequence=sequence;def.Boss=boss;EditorUtility.SetDirty(def);});
+     string tail=title.Contains(" · ")?title.Substring(title.IndexOf(" · ")+3):title;
+     def.Order=i+1;def.Title=keys[i]+" · "+tail;def.SceneSequence=names;def.ProgressKey=COgheSlimeControl.CampaignProgressKey;def.Boss=SlimeCampaignBossKeys.Contains(keys[i]);
+     EditorUtility.SetDirty(def);
+    }
+    AssetDatabase.SaveAssets();
+   }
+   catch{for(int i=undo.Count-1;i>=0;i--)undo[i]();AssetDatabase.SaveAssets();throw;}
+   return()=>{for(int i=undo.Count-1;i>=0;i--)undo[i]();AssetDatabase.SaveAssets();};
+  }
+  /// <summary>Writes <c>Resources/COgheUI/SlimeCatalog.asset</c>: the 20 definitions in <see cref="SlimeCampaignKeys"/> order (the
+  /// scene sequence's order). The runtime never falls back to the old Spatial catalog (Codex contract).</summary>
+  [MenuItem("Gravity Box/COghe/Slime Campaign/Write SlimeCatalog")]
+  public static COgheProductCatalog WriteSlimeCatalog()
+  {
+   var levels=SlimeCampaignKeys().Select(k=>{var d=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(SlimeDefinitionPath(k));if(d==null)throw new FileNotFoundException("missing Slime definition",SlimeDefinitionPath(k));return d;}).ToArray();
+   Directory.CreateDirectory(Path.GetDirectoryName(SlimeCatalogPath));
+   var catalog=AssetDatabase.LoadAssetAtPath<COgheProductCatalog>(SlimeCatalogPath);
+   if(catalog==null){catalog=ScriptableObject.CreateInstance<COgheProductCatalog>();catalog.Levels=levels;AssetDatabase.CreateAsset(catalog,SlimeCatalogPath);}
+   else{catalog.Levels=levels;EditorUtility.SetDirty(catalog);}
+   AssetDatabase.SaveAssets();Debug.Log("SLIME CATALOG "+string.Join(",",levels.Select(l=>l.Id)));return catalog;
   }
 
   /// <summary>Placeholder room (an empty shell: spawn low left, vent low right) until the real builder method replaces it.</summary>
