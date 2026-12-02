@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GravityBox.Venom::GravityBox.Venom.VenomCampaignDefinition
   Id: coghe.slime.s17
   Title: "S17 \xB7 Nh\xE0 nhi\u1EC1u t\u1EA7ng"
-  Lesson: "L\xEAn ba t\u1EA7ng qua l\u1ED7 s\xE0n. Chui d\u01B0\u1EDBi c\u1EEDa ho\u1EB7c
-    h\xFAc th\xF9ng."
+  Lesson: "L\xEAn ba t\u1EA7ng. Chui c\u1EEDa ho\u1EB7c h\xFAc th\xF9ng."
   Order: 17
   CanRotate: 0
   Boss: 0

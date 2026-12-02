@@ -102,7 +102,11 @@ namespace GravityBox.Editor
    c.Spawn=new Vector3(-1.05f,-.255f,0);c.Exit=new Vector3(1.20f,-.15f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
    const float slit=.035f;
    SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.16f,.34f,.38f,.64f);   // left wall: L1 .16….34, L2 .38….64 (S8)
-   SlimeAllSlick(NextPlinth(c,"Wall bump",new Vector3(-1.18f,.36f,0),new Vector3(.04f,.04f,.20f)));   // y .34….38: no straight run L1 → L2
+   // v3: a 12 cm ledge in place of S8's 4 cm bump (x −1.20…−1.08, y .34….38, bare top, slick sides and underside). v2's bank
+   // had to meet the L2 band within a few cm over the bump (search 4/156) and the route failed from load at 30 and 60 fps
+   // (passed after THỬ LẠI); the bank now only has to drop onto the ledge. From the floor the ledge top needs a .67 rise
+   // (> .59); from L1 under it a throw leaves the wall and cannot come back to it without the green face.
+   NextPlinth(c,"Wall ledge",new Vector3(-1.14f,.36f,0),new Vector3(.12f,.04f,.20f));
    var block=NextPlinth(c,"Machine block",new Vector3(-.12f,.445f,0),new Vector3(1.44f,.79f,.20f));   // x −.84….60, y .05….84
    SlimeBounceFace(c,block.First(f=>f.Normal.x<-.9f),"Machine block green face",new Vector2(-.84f,.05f),new Vector2(-.84f,.84f));
    var crate=SlimeCrate(c,"Crate",new Vector3(-.60f,-.268f,0),Vector3.right,.06f,.06f);var pad=SlimePad(c,"Door pad",crate,new Vector3(-.54f,-.2975f,0));

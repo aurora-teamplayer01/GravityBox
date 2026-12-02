@@ -24,17 +24,17 @@ namespace GravityBox.Editor
   /// <summary>The twelve new rooms in play order (S9 … S20). Sizes are the plan's W × H in cm; titles and goals are placeholders until a room is real.</summary>
   static SlimeLevel[] SlimeCampaignRooms()=>new[]{
    R("S9","S9 · Hai thùng","Đẩy thùng 1 mở cửa, thùng 2 tắt laser.",120,70,SlimeS9),
-   R("S10","S10 · Kho máy","Chui khe, mở cửa, lên cột gió. Ra lỗ trên cao.",240,150,SlimeS10,boss:true),
+   R("S10","S10 · Kho máy","Chui khe, mở cửa, lên gió ra lỗ cao.",240,150,SlimeS10,boss:true),
    R("S11","S11 · Hành lang gió","Ném lên gió: gió chở qua vách.",200,60,SlimeS11),
    R("S12","S12 · Giếng xuống","Vào miệng kênh dưới bệ: bám hoặc nảy.",60,160,SlimeS12),
    R("S13","S13 · Nảy rồi chui","Dội vách xanh vào khe thấp.",140,90,SlimeS13),
    R("S14","S14 · Gió ngược","Quạt thổi ngược. Tắt quạt hoặc lao qua.",200,60,SlimeS14),
-   R("S15","S15 · Ba cổng","Laser, rồi hai cửa. Thùng 3 phải húc ngược lại.",240,70,SlimeS15),
+   R("S15","S15 · Ba cổng","Ba cổng. Thùng 3 húc ngược lại.",240,70,SlimeS15),
    R("S16","S16 · Tháp nảy","Leo bệ so le quanh cột xanh.",80,200,SlimeS16),
-   R("S17","S17 · Nhà nhiều tầng","Lên ba tầng qua lỗ sàn. Chui dưới cửa hoặc húc thùng.",200,190,SlimeS17),
+   R("S17","S17 · Nhà nhiều tầng","Lên ba tầng. Chui cửa hoặc húc thùng.",200,190,SlimeS17),
    R("S18","S18 · Gió và nảy","Gió đưa lên bệ cao. Dội cột xanh vào hốc.",160,120,SlimeS18),
-   R("S19","S19 · Hai lối lớn","Hai đường: trên (bám, nảy, gió) hay dưới (thùng, cửa, khe).",240,205,SlimeS19),
-   R("S20","S20 · Trung tâm","Khe, thùng mở cửa, bám và nảy lên kệ, gió lên lỗ cao.",300,220,SlimeS20,boss:true,floor:-.80f)};
+   R("S19","S19 · Hai lối lớn","Hai lối: trên (bám, nảy, gió) hay dưới.",240,205,SlimeS19),
+   R("S20","S20 · Trung tâm","Khe, thùng, bám nảy, gió lên lỗ cao.",300,220,SlimeS20,boss:true,floor:-.80f)};
   /// <summary>S1 … S20 in play order: the campaign build's scene sequence.</summary>
   public static string[] SlimeCampaignKeys()=>SlimeLevels().Select(l=>l.Key).Concat(SlimeCampaignRooms().Select(l=>l.Key)).ToArray();
   public static string[] SlimeCampaignScenePaths()=>SlimeCampaignKeys().Select(SlimeScenePath).ToArray();

@@ -37,6 +37,16 @@ namespace GravityBox.Tests
             for(float t=0;t<seconds&&!crate.AtEnd;t+=Dt){crate.ApplyEffort(crate.WorldAxis*.6f);Tick();if(((int)(t/Dt))%ticksPerFrame==0)yield return null;}
         }
 
+        // ---- portrait layout of lane A's rooms (lane B's LayoutCheckCampaign: follow frame, HUD, zoom = S1, exit arrow, picker)
+        public static readonly string[] RoomsA={"S9","S10","S15","S17","S19","S20"};
+        private IEnumerator LayoutsA(int w,int h)
+        {
+            yield return Load("S1",w,h);float s1=game.Owner.View.orthographicSize;
+            foreach(var k in RoomsA)yield return LayoutCheckCampaign(k,w,h,s1);
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeLayoutA720x1280(){yield return LayoutsA(720,1280);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeLayoutA720x1612(){yield return LayoutsA(720,1612);}
+
         // ---- the door (COgheSlimeDoor) ----------------------------------------------------------------------------------
         /// <summary>A closed door stops the body at every power, from the spawn and from the gap in front of it (no particle
         /// ever reaches past its far face while it is closed); ramming crate A opens it.</summary>
@@ -343,13 +353,14 @@ namespace GravityBox.Tests
             yield return Load("S19");ticksPerFrame=16;var report=new StringBuilder();
             var up=new List<Shot>();
             yield return ChainA("S19",up,report,"UP 0 floor -> L1",Range(95,150,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-1.12f&&o.Body.y>.14f&&o.Body.y<.36f);
-            yield return ChainA("S19",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.x<-1.12f&&o.Body.y>.37f&&o.Body.y<.66f&&o.Bounces>=1);
+            yield return ChainA("S19",up,report,"UP 1 L1 -bank-> the ledge or L2",Range(30,85,5).ToArray(),Range(.4f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.x<-1.04f&&o.Body.y>.37f&&o.Body.y<.66f&&o.Bounces>=1);
             yield return ChainA("S19",up,report,"UP 2 L2 -> gallery",Range(40,85,5).ToArray(),Range(.6f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>-.84f);
             if(LastBodyX<.20f)yield return ChainA("S19",up,report,"UP 2b along the gallery (right half)",Range(0,40,10).ToArray(),Range(.2f,.9f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>.20f&&o.Body.x<.60f);
             yield return ChainA("S19",up,report,"UP 3 gallery -> updraft -> chamber",Range(0,70,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.86f);
             if(!LastWon)yield return ChainA("S19",up,report,"UP 4 -> exit",Range(-30,30,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won);
             report.AppendLine($"UP: {string.Join(", ",up)}");
-            var low=new List<Shot>();
+            var low=new List<Shot>();bool lowToo=false;   // v3 changed only the left wall; LOW (v2: 5 shots, 4/4 proofs) is re-proved by its tests
+            if(lowToo){
             yield return ChainA("S19",low,report,"LOW 0 ram the crate (door opens)",Range(-10,20,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0));
             if(low.Count==0)
             {
@@ -360,17 +371,36 @@ namespace GravityBox.Tests
             if(!(LastBodyX>.47f))yield return ChainA("S19",low,report,"LOW 2 through the doorway",Range(-10,20,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.47f&&o.Body.y<-.2f);
             yield return ChainA("S19",low,report,"LOW 3 through the slit",Range(-10,15,5).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.86f);
             if(!LastWon)yield return ChainA("S19",low,report,"LOW 4 -> exit",Range(-30,30,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won);
-            report.AppendLine($"LOW: {string.Join(", ",low)}");
+            report.AppendLine($"LOW: {string.Join(", ",low)}");}
             // shortcuts (each table should have 0 successes)
             var t=new List<Outcome>();
-            yield return Stage("SHORTCUT? floor straight onto L2 (no bounce)",new Shot[0],Range(92,140,4).ToArray(),F(.8f,.9f,1f),o=>!o.Lost&&o.Body.x<-1.12f&&o.Body.y>.36f&&o.Bounces==0,t,report);
-            if(up.Count>0){t=new List<Outcome>();yield return Stage("SHORTCUT? L1 up the wall or onto the gallery (no bounce)",up.Take(1).ToList(),Range(40,100,5).ToArray(),F(.7f,.85f,1f),o=>!o.Lost&&o.Bounces==0&&(o.Body.x<-1.12f&&o.Body.y>.36f||o.Body.y>.86f&&o.Body.x>-.84f),t,report);}
+            yield return Stage("SHORTCUT? floor onto the ledge or L2 (bounce or not)",new Shot[0],Range(40,140,4).ToArray(),F(.8f,.9f,1f),o=>!o.Lost&&o.Body.x<-1.04f&&o.Body.y>.36f,t,report);
+            if(up.Count>0){t=new List<Outcome>();yield return Stage("SHORTCUT? L1 onto the ledge, L2 or the gallery (no bounce)",up.Take(1).ToList(),Range(40,140,5).ToArray(),F(.7f,.85f,1f),o=>!o.Lost&&o.Bounces==0&&(o.Body.x<-1.04f&&o.Body.y>.36f||o.Body.y>.86f&&o.Body.x>-.84f),t,report);}
             if(up.Count>2){t=new List<Outcome>();yield return Stage("SHORTCUT? gallery -> chamber without the wind",up.Take(3).ToList(),Range(0,90,10).ToArray(),F(.6f,.8f,1f),o=>(o.Won||o.Body.x>.86f)&&o.Carried<.05f,t,report);}
             File.WriteAllText($"{Out}/search-coghe.slime.s19.txt",report.ToString());
         }
 
         // ---- S20 · Trung tâm (Boss 2) --------------------------------------------------------------------------------------
-        public static readonly Vector2[] S20Chain={new Vector2(0,.6f)};
+        /// <summary>Slit, ram (door opens), over the crate, through the doorway, under the pillar into the gap, onto L1 (the
+        /// pillar's face), bank off the green shelf face onto L2, from L2 over the shelf's edge into the updraft: the lid sets the
+        /// body on the top ledge and into the vent (search v1/v4/v5 03/12: 22/45, 40/40, 9/48, 45/45, 51/72, 4/60, 8/91, 9/154).</summary>
+        public static readonly Vector2[] S20Chain={new Vector2(5,.6f),new Vector2(10,.2f),new Vector2(70,.9f),new Vector2(20,.3f),new Vector2(5,.6f),new Vector2(100,.9f),new Vector2(50,.9f),new Vector2(75,.9f)};
+        private IEnumerator SolveS20(int fps,bool retry)
+        {
+            if(retry)yield return SolveAfterRetry("S20","boss 2",S20Chain,fps);else yield return SolveAt("S20","boss 2",S20Chain,fps);
+            Assert.AreEqual("1",Pads(),"the crate is on its pad");Assert.IsFalse(Mech<COgheSlimeDoor>().Closed,"the door is open");
+            Assert.Greater(Mech<COgheSlimeFan>().Carried,.3f,"the updraft carried the body");Assert.Greater(slime.Bounces,0,"it banked off the green face");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS20Solves60(){yield return SolveS20(60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS20Solves30(){yield return SolveS20(30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS20SolvesAfterRetry60(){yield return SolveS20(60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS20SolvesAfterRetry30(){yield return SolveS20(30,true);}
+        /// <summary>Random launches: 0 stuck, 0 out of the box; every win opened the door and rode the updraft.</summary>
+        [UnityTest,Timeout(3600000)] public IEnumerator SlimeWanderS20()
+        {
+            var door=default(COgheSlimeDoor);var fan=default(COgheSlimeFan);
+            yield return Wander("S20",2020,60,()=>{door=door??Mech<COgheSlimeDoor>();fan=fan??Mech<COgheSlimeFan>();return door.Opened>0&&fan.Carried>.3f?null:$"door opened {door.Opened}, carried {fan.Carried:F2}";});
+        }
         /// <summary>Diagnosis (search v2: L1 -> L2 bank 0/77): where a throw from L1 comes back to the shelf's face.</summary>
         [UnityTest,Explicit,Timeout(3600000)] public IEnumerator SlimeProbeS20Bank()
         {
@@ -390,12 +420,13 @@ namespace GravityBox.Tests
         {
             // v5: the room is .50 lower (floor −.80; heights below are v4's minus .50). v4 (S8's layout: bands on the pillar's right face, the shelf's face green, the target the shelf top). Zones 1–2 are
             // unchanged since v1 (search 03/12: 22/45, 40/40, 9/48, 45/45): their four shots are the prefix.
-            yield return Load("S20");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>{new Shot(5,.6f),new Shot(10,.2f),new Shot(70,.9f),new Shot(20,.3f)};
-            report.AppendLine($"prefix from search v1: {string.Join(", ",a)}");
-            yield return ChainA("S20",a,report,"3b under the pillar into the gap",Range(-5,30,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.42f&&o.Body.x<.60f&&o.Body.y<-.7f);
-            yield return ChainA("S20",a,report,"4 onto L1 (the pillar's face)",Range(85,130,5).ToArray(),Range(.5f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<.48f&&o.Body.y>-.36f&&o.Body.y<-.14f);
-            yield return ChainA("S20",a,report,"5 L1 -bank-> L2",Range(20,80,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<.48f&&o.Body.y>-.14f&&o.Body.y<.16f&&o.Bounces>=1);
-            yield return ChainA("S20",a,report,"6 L2 -> the shelf top",Range(20,85,5).ToArray(),Range(.5f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.y>.35f&&o.Body.x>.62f);
+            yield return Load("S20");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>{new Shot(5,.6f),new Shot(10,.2f),new Shot(70,.9f),new Shot(20,.3f),new Shot(5,.6f),new Shot(100,.9f),new Shot(50,.9f)};
+            // v5 starts at stage 6 with v4's prefix (3b 51/72, L1 4/60, bank 8/91: the room only moved down .50)
+            report.AppendLine($"prefix from search v1 + v4: {string.Join(", ",a)}");bool full=false;
+            if(full)yield return ChainA("S20",a,report,"3b under the pillar into the gap",Range(-5,30,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.42f&&o.Body.x<.60f&&o.Body.y<-.7f);
+            if(full)yield return ChainA("S20",a,report,"4 onto L1 (the pillar's face)",Range(85,130,5).ToArray(),Range(.5f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<.48f&&o.Body.y>-.36f&&o.Body.y<-.14f);
+            if(full)yield return ChainA("S20",a,report,"5 L1 -bank-> L2",Range(20,80,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<.48f&&o.Body.y>-.14f&&o.Body.y<.16f&&o.Bounces>=1);
+            yield return ChainA("S20",a,report,"6 L2 -> the shelf top (or straight into the updraft)",Range(20,85,5).ToArray(),Range(.5f,1f,.05f).ToArray(),o=>o.Won||!o.Lost&&(o.Body.y>.35f&&o.Body.x>.62f||o.Carried>.3f&&o.Body.y>.35f));
             yield return ChainA("S20",a,report,"7 shelf -> updraft -> top ledge",Range(0,120,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won||!o.Lost&&o.Body.y>1.14f&&o.Body.x>1.18f);
             if(!LastWon)yield return ChainA("S20",a,report,"8 -> exit",Range(-20,40,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won);
             report.AppendLine($"CHAIN: {string.Join(", ",a)}");

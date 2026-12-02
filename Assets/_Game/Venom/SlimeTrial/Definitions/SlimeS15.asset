@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GravityBox.Venom::GravityBox.Venom.VenomCampaignDefinition
   Id: coghe.slime.s15
   Title: "S15 \xB7 Ba c\u1ED5ng"
-  Lesson: "Laser, r\u1ED3i hai c\u1EEDa. Th\xF9ng 3 ph\u1EA3i h\xFAc ng\u01B0\u1EE3c
-    l\u1EA1i."
+  Lesson: "Ba c\u1ED5ng. Th\xF9ng 3 h\xFAc ng\u01B0\u1EE3c l\u1EA1i."
   Order: 15
   CanRotate: 0
   Boss: 0
