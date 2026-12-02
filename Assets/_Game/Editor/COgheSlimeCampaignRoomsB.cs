@@ -114,29 +114,31 @@ namespace GravityBox.Editor
    SlimeWindLook(c,fan,"Headwind",new Vector2(x0,x1),new Vector2(slimeMin.y,slimeMax.y),-1);
   }
 
-  // S16 · Tháp nảy — ELASTIC climb. An 80 × 200 cm tower, the camera follows up. A thick green bounce spine (x −.10….10,
-  // y .05…1.30) splits it into two shafts. Each shaft is a staircase of bare ledges, 30 cm a step, alternating between the
-  // outer wall and the spine (left: wall .00, spine .30, wall .60, spine .90, wall 1.20; right: wall .05, spine .35,
-  // wall .65, spine .95, wall 1.25; 14 cm deep). The outer walls, the roof and every ledge's side and underside are slick.
-  // The green spine is the backstop: a throw that overshoots a spine ledge hits the spine and drops back; a hard throw
-  // from a wall ledge into the spine above the spine ledge banks back to the next wall ledge, skipping a step (the elastic line). Two lines:
-  // the left or the right staircase; they meet over the spine, where the exit is high in the left wall. A miss lands on a
-  // lower ledge or the floor (the spine stops 35 cm over the floor: from the floor both shafts can be entered).
-  // v1 (2 cm spine, ledges only on the walls, 35 cm steps): banks 5–9 of 182; v2 (30 cm steps): 7/8/5 of 182; v3 (spine
-  // 12 cm from the ledges): 7/10 of 182, all at 95–100 % power: with the next ledge overhead the throw must start flat
-  // and loses its height. v4: the staircase alternates sides, so no ledge is overhead.
+  // S16 · Tháp nảy — ELASTIC climb. An 80 × 200 cm tower, the camera follows up. A green bounce spine (x −.02….02,
+  // y .05…1.30) splits it into two 38 cm shafts. Each shaft is a staircase of bare ledges, 30 cm a step, alternating
+  // between the outer wall and the spine and meeting edge to edge (left: wall .00, spine .30, wall .60, spine .90, wall
+  // 1.20; right: wall .05, spine .35, wall .65, spine .95, wall 1.25; each 19 cm deep, so no ledge is over another).
+  // The outer walls, the roof and every ledge's side and underside are slick. The green spine is the backstop: a throw
+  // that overshoots a spine ledge hits the spine and comes back; a hard throw from a wall ledge into the spine above the
+  // spine ledge banks back onto the next wall ledge, skipping a step (the elastic line). Two lines: the left or the right
+  // staircase; they meet over the spine, where the exit is high in the left wall. A miss lands on a lower ledge or the
+  // floor (the spine stops 35 cm over the floor: from the floor both shafts can be entered).
+  // History (search-coghe.slime.s16.txt): v1–v3 had every ledge on the outer wall, the next one overhead, and a bank off
+  // the spine as the only way up: 5–10 of 182 throws per step, all at 95–100 % power (the throw must start flat to get
+  // out from under the ledge above). v4 alternated the ledges but 14 cm deep with a 20 cm spine: 7, 9, 5 of 225 per step
+  // (robust 4, 4, 2). v5: thin spine, 19 cm ledges.
   static void SlimeS16(ExpansionContext c,COgheSlimeControl control)
   {
    c.Spawn=new Vector3(0,-.255f,0);c.Exit=new Vector3(-.40f,1.45f,0);c.Outward=Vector3.left;var panes=SlimeShell(c);SlimeOutletBacking(c);
    SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y);SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,slimeMax.y);
    SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));
-   SlimeBounceBand(c,"Spine",new Vector3(0,.675f,0),new Vector3(.20f,1.25f,.20f));   // x −.10….10, y .05…1.30
+   SlimeBounceBand(c,"Spine",new Vector3(0,.675f,0),new Vector3(.04f,1.25f,.20f));   // x −.02….02, y .05…1.30
    float[] left={.00f,.30f,.60f,.90f,1.20f},right={.05f,.35f,.65f,.95f,1.25f};
    for(int k=0;k<5;k++)
    {
-    bool wall=k%2==0;float x=wall?.33f:.17f;   // wall ledges x .26….40, spine ledges x .10….24 (mirrored on the left)
-    NextPlinth(c,$"Left {(wall?"wall":"spine")} ledge {left[k]:0.00}",new Vector3(-x,left[k]-.02f,0),new Vector3(.14f,.04f,.20f));
-    NextPlinth(c,$"Right {(wall?"wall":"spine")} ledge {right[k]:0.00}",new Vector3(x,right[k]-.02f,0),new Vector3(.14f,.04f,.20f));
+    bool wall=k%2==0;float x=wall?.305f:.115f;   // wall ledges x .21….40, spine ledges x .02….21 (mirrored on the left)
+    NextPlinth(c,$"Left {(wall?"wall":"spine")} ledge {left[k]:0.00}",new Vector3(-x,left[k]-.02f,0),new Vector3(.19f,.04f,.20f));
+    NextPlinth(c,$"Right {(wall?"wall":"spine")} ledge {right[k]:0.00}",new Vector3(x,right[k]-.02f,0),new Vector3(.19f,.04f,.20f));
    }
   }
 
@@ -159,18 +161,19 @@ namespace GravityBox.Editor
    SlimeBounceBand(c,"Green post",new Vector3(-.30f,.485f,0),new Vector3(.04f,.47f,.20f)); // x −.32…−.28, y .25….72
    SlimeLiftAndCarry(c,"Wind",null,new Vector2(.60f,slimeMax.x),-.25f,.80f,new Vector2(-.27f,slimeMax.x),new Vector2(.80f,.88f),-1);
   }
-  /// <summary>Collider-only backing behind the outlet pane (outside the box, an opening the size of the vent, 7.2 cm square). The pane
+  /// <summary>Collider-only backing in and behind the outlet pane (from 4 mm into its 8 mm thickness, so the room's
+  /// inside does not change; an opening the size of the vent, 7.2 cm square). The pane
   /// with the vent is an 8 mm mesh of thin triangles fanned round the hole; hard throws into it pushed particles through
   /// it next to the vent (16 "out of the box" failures in run4: S13, S14, S16, S18, all on that pane). Nothing inside
   /// the box changes; it has no surface patch, so it gives no grip.</summary>
   static void SlimeOutletBacking(ExpansionContext c)
   {
-   float side=Mathf.Sign(c.Outward.x),wall=side>0?slimeMax.x:slimeMin.x,x0=wall+side*.009f,x1=wall+side*.07f,h=.036f,ye=c.Exit.y;
+   float side=Mathf.Sign(c.Outward.x),wall=side>0?slimeMax.x:slimeMin.x,x0=wall+side*.004f,x1=wall+side*.07f,h=.036f,ye=c.Exit.y;
    var root=new GameObject("Outlet backing (collider only)").transform;root.SetParent(c.Root,false);
    void Box(float y0,float y1,float z0,float z1)
    {
     var g=new GameObject("Backing",typeof(BoxCollider));g.transform.SetParent(root,false);g.transform.localPosition=new Vector3((x0+x1)*.5f,(y0+y1)*.5f,(z0+z1)*.5f);
-    var b=g.GetComponent<BoxCollider>();b.size=new Vector3(Mathf.Abs(x1-x0),y1-y0,z1-z0);b.sharedMaterial=contact;
+    var b=g.GetComponent<BoxCollider>();b.size=new Vector3(Mathf.Abs(x1-x0),y1-y0,z1-z0);b.sharedMaterial=contact;b.contactOffset=.0003f;
    }
    float ylo=slimeMin.y-.02f,yhi=slimeMax.y+.02f,zlo=slimeMin.z-.02f,zhi=slimeMax.z+.02f;
    Box(ylo,ye-h,zlo,zhi);Box(ye+h,yhi,zlo,zhi);Box(ye-h,ye+h,zlo,-h);Box(ye-h,ye+h,h,zhi);

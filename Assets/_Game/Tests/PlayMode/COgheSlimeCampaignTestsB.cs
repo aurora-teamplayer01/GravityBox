@@ -281,9 +281,9 @@ namespace GravityBox.Tests
             EndClip("S14 · Gió ngược: tắt quạt, hoặc ném xuyên gió");
         }
 
-        // ---- S16 · Tháp nảy (v4: a staircase alternating wall ledge / spine ledge) -------------------------------------
+        // ---- S16 · Tháp nảy (v5: a staircase alternating wall ledge / spine ledge) -------------------------------------
         public static readonly float[] S16Left={.00f,.30f,.60f,.90f,1.20f},S16Right={.05f,.35f,.65f,.95f,1.25f};
-        private static Func<Outcome,bool> OnS16Ledge(bool left,float top)=>o=>!o.Lost&&!o.Won&&(left?o.Body.x<-.09f:o.Body.x>.09f)&&o.Body.y>top&&o.Body.y<top+.12f;
+        private static Func<Outcome,bool> OnS16Ledge(bool left,float top)=>o=>!o.Lost&&!o.Won&&(left?o.Body.x<-.01f:o.Body.x>.01f)&&o.Body.y>top&&o.Body.y<top+.12f;
         private IEnumerator S16Line(bool left,StringBuilder report,List<Shot> a)
         {
             float[] tops=left?S16Left:S16Right;string side=left?"L":"R";Func<float,float> m=x=>left?x:180-x;
