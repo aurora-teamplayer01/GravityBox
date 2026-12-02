@@ -39,6 +39,7 @@ namespace GravityBox.Venom
         public Transform Root=>Owner.Rotation.transform;
         public VenomCampaignMotion Motion {get;private set;}
         public VenomCampaignSave Progress {get;private set;}
+        public VenomCampaignSave LegacyProgress {get;private set;}
         public bool Zoom;
         public VenomCampaignCamera CameraRig {get;private set;}
         public bool InTube {get;private set;}
@@ -104,6 +105,9 @@ namespace GravityBox.Venom
         {
             dayLab=GetComponent<COgheDayLabPresentation>();
             Owner=owner;Progress=VenomCampaignSave.Read(Definition.ProgressKey);
+            if(COgheSlimeControl.IsCampaign(this))LegacyProgress=VenomCampaignSave.Read(COgheProductCatalog.ProgressKey);
+            if(LegacyProgress!=null&&!Progress.HomeUnlocked&&LegacyProgress.HomeUnlocked)
+            {Progress.HomeUnlocked=true;Progress.Write();}
             Onboarding=GetComponent<COgheOnboarding>();
             owner.InitializeCampaignMatter();
             Motion=new VenomCampaignMotion(this);
@@ -133,7 +137,7 @@ namespace GravityBox.Venom
             if(Motion!=null)
             {
                 bool product=COgheProductMode.Applies(this);
-                Motion.SpeedScale=product?COgheAbilities.SpeedScale:1;
+                Motion.SpeedScale=product&&!COgheSlimeControl.IsCampaign(this)?COgheAbilities.SpeedScale:1;
                 COgheEnergy.ApplyRests(Motion,product?COgheEnergy.State:COgheHunger.Fed);   // hungry: stops for breath
             }
             if(Owner==null||Matter==null)return;
@@ -531,7 +535,7 @@ namespace GravityBox.Venom
                 }
             }
             if(Matter.EscapedCount==32)
-            {if(Slime==null)Progress.Win(Definition);Owner.SetCampaignOutcome(true);if(Slime!=null)Owner.Celebration.Reset();/* the trial keeps its room and HUD on screen */advanceAt=Matter.SimulationTime+VenomCelebration.Duration;}
+            {if(Slime==null||COgheSlimeControl.IsCampaign(this))Progress.Win(Definition);Owner.SetCampaignOutcome(true);if(Slime!=null&&!COgheSlimeControl.IsCampaign(this))Owner.Celebration.Reset();/* the trial keeps its room and HUD on screen */advanceAt=Matter.SimulationTime+VenomCelebration.Duration;}
         }
         public bool ExitAssisting(int particle)
             =>ExitAssisting(particle,FinalExitAvailable);
@@ -602,13 +606,13 @@ namespace GravityBox.Venom
             SceneManager.LoadScene(prefix+number.ToString("00"));
         }
         private bool PlayArea(Vector2 p)
-        {return Slime!=null?Slime.AllowsPointer(p):ProductUI!=null?ProductUI.AllowsWorldPointer(p):CameraRig.AllowsPointer(p,Screen.width,Screen.height);}
+        {return Slime!=null&&!Home?Slime.AllowsPointer(p):ProductUI!=null?ProductUI.AllowsWorldPointer(p):CameraRig.AllowsPointer(p,Screen.width,Screen.height);}
         public void CancelPointer()=>ResetPointerInput();
-        public void BeginPointer(Vector2 p){if(!Owner.CanControl||InputLocked||!PlayArea(p))return;if(Slime!=null){LastInputTime=Matter.SimulationTime;pointerDown=Slime.BeginPull(p);pointerMoved=true;return;}ProductUI?.OnGameplayInteraction();LastInputTime=Matter.SimulationTime;pointerDown=true;pointerMoved=false;pointerConsumed=false;pointerOnBody=OnBody(p);pointerDownAt=Matter.SimulationTime;pointerStart=pointerPrevious=p;}
+        public void BeginPointer(Vector2 p){if(!Owner.CanControl||InputLocked||!PlayArea(p))return;if(Slime!=null&&!Home){ProductUI?.OnGameplayInteraction();Personality?.NoteDirectInput();LastInputTime=Matter.SimulationTime;pointerDown=Slime.BeginPull(p);pointerMoved=true;return;}ProductUI?.OnGameplayInteraction();LastInputTime=Matter.SimulationTime;pointerDown=true;pointerMoved=false;pointerConsumed=false;pointerOnBody=OnBody(p);pointerDownAt=Matter.SimulationTime;pointerStart=pointerPrevious=p;}
         public void MovePointer(Vector2 p)
         {
             if(!pointerDown)return;
-            if(Slime!=null){Slime.MovePull(p);return;}
+            if(Slime!=null&&!Home){Slime.MovePull(p);return;}
             if(!pointerMoved&&(p-pointerStart).magnitude>10*Screen.width/540f){pointerMoved=true;if(Definition.CanRotate&&!Cutting)Owner.Rotation.BeginDrag();}
             if(pointerMoved&&(Home&&ProductUI!=null||Definition.ViewOnly||Definition.CanRotate&&!Cutting))Personality?.NoteCameraMove();   // a selfie (Emotion)
             if(pointerMoved&&Home&&ProductUI!=null)ProductUI.OrbitHome(p.x-pointerPrevious.x);   // Home turns like a level
@@ -616,7 +620,7 @@ namespace GravityBox.Venom
             else if(pointerMoved&&Definition.CanRotate&&!Cutting)Owner.Rotation.Drag((p-pointerPrevious)/Mathf.Min(Screen.width,Screen.height),Owner.View.transform.up,Owner.View.transform.right);
             pointerPrevious=p;
         }
-        public void EndPointer(Vector2 p){if(Slime!=null){if(pointerDown)Slime.EndPull(p);pointerDown=false;return;}MovePointer(p);if(pointerDown&&!pointerMoved&&!pointerConsumed){Personality?.NoteTap();TouchPoint(p);}pointerDown=false;Owner.Rotation.EndDrag();}
+        public void EndPointer(Vector2 p){if(Slime!=null&&!Home){if(pointerDown)Slime.EndPull(p);pointerDown=false;return;}MovePointer(p);if(pointerDown&&!pointerMoved&&!pointerConsumed){Personality?.NoteTap();TouchPoint(p);}pointerDown=false;Owner.Rotation.EndDrag();}
         private void Update()
         {
             if(Owner==null)return;
@@ -789,7 +793,7 @@ namespace GravityBox.Venom
         {
             if(Owner==null)return;
             if(ProductUI!=null&&ProductUI.Showcase){ProductUI.FrameShowcase();return;}
-            if(Owner.Completed&&Slime==null){Owner.Celebration.Frame(Screen.width,Screen.height);return;}   // the Slime Trial keeps its room framing and HUD
+            if(Owner.Completed&&(Slime==null||COgheSlimeControl.IsCampaign(this))){Owner.Celebration.Frame(Screen.width,Screen.height);return;}   // the Slime Trial keeps its room framing and HUD
             // Tests that lay the product out as a phone (COgheProductUI.LayoutAreaForTests) frame the camera the same way.
             var layout=COgheProductUI.LayoutAreaForTests;
             CameraRig.Frame(layout.HasValue?(int)layout.Value.width:Screen.width,layout.HasValue?(int)layout.Value.height:Screen.height,Time.unscaledDeltaTime,false,layout??Screen.safeArea);

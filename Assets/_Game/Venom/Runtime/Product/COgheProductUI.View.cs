@@ -74,7 +74,9 @@ namespace GravityBox.Venom
         }
         private void GameView()
         {
-            Top();HintButton();art.Button(pageRoot,"Overview",new Rect(width-72,height-82,48,48),COgheIcon.Overview,()=>{OnGameplayInteraction();Game.CameraRig.Overview();});
+            Top();HintButton();
+            if(Game.Slime!=null)art.Label(pageRoot,"Room goal",Game.Slime.Goal,new Rect(24,82,width-48,32),12,COgheUIArt.Muted);
+            art.Button(pageRoot,"Overview",new Rect(width-72,height-82,48,48),COgheIcon.Overview,()=>{OnGameplayInteraction();Game.CameraRig.Overview();});
             if(Game.CameraRig.ShowZones)
             {
                 float x=24;int count=Game.CameraRig.ZoneCount;
@@ -127,8 +129,9 @@ namespace GravityBox.Venom
             Top(true);float x=width*.5f-148,y=height-152;
             MenuEntry(x,y,"Feed",COgheIcon.Food,()=>ShowPopup(COgheProductPopup.Food));   // the Food tray: steel balls and snacks
             // Ability (the ability cards, Mrk 16/10/2026) where Play was: Play only cuddled COghe, as a tap on COghe does
-            MenuEntry(x+80,y,"Ability",COgheIcon.Cards,()=>ShowPopup(COgheProductPopup.AbilityStats));
-            if(COgheAbilities.Pending()>0)art.Box(pageRoot,"Ability ready",new Rect(x+80+42,y-4,14,14),new Color(.86f,.36f,.3f)).pixelsPerUnitMultiplier=6;
+            if(AbilitiesEnabled)MenuEntry(x+80,y,"Ability",COgheIcon.Cards,()=>ShowPopup(COgheProductPopup.AbilityStats));
+            else MenuEntry(x+80,y,"Play",COgheIcon.Play,Game.GreetHome);
+            if(AbilitiesEnabled&&COgheAbilities.Pending()>0)art.Box(pageRoot,"Ability ready",new Rect(x+80+42,y-4,14,14),new Color(.86f,.36f,.3f)).pixelsPerUnitMultiplier=6;
             MenuEntry(x+160,y,"Items",COgheIcon.Menu,()=>ShowPopup(COgheProductPopup.Collection));
             MenuEntry(x+240,y,"Style",COgheIcon.Sparkles,OpenStyle);
             // the camera's Zoom stays one tap away, floating above the row (Codex: four main actions, not five)
@@ -217,9 +220,18 @@ namespace GravityBox.Venom
             else if(Popup==COgheProductPopup.Help)
             {
                 PopupTitle(panel,w,"How to play");ClosePopup(panel,w,()=>ShowPopup(COgheProductPopup.Pause));
+                if(Game.Slime!=null)
+                {
+                    HelpRow(panel,w,99,COgheIcon.Drag,"Pull and release","Drag back; COghe jumps the other way.");
+                    HelpRow(panel,w,184,COgheIcon.Tap,"Land, then jump","Settle on a surface before jumping again.");
+                    HelpRow(panel,w,269,COgheIcon.Overview,"Look around","Use Overview to see the whole room.");
+                }
+                else
+                {
                 HelpRow(panel,w,99,COgheIcon.Tap,"Tap to guide","Choose a surface or handle.");
                 HelpRow(panel,w,184,COgheIcon.Drag,"Drag to look","See another side of the box.");
                 HelpRow(panel,w,269,COgheIcon.Pinch,"Pinch to zoom","Bring the details closer.");
+                }
                 art.Button(panel,"Got it",new Rect(24,h-80,w-48,56),COgheIcon.Check,()=>ShowPopup(COgheProductPopup.Pause),"Got it",true);
             }
             else

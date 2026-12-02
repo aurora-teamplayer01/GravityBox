@@ -56,7 +56,7 @@ namespace GravityBox.Venom
         // what the renderer saw of the whole body this frame
         private bool grounded; private Vector3 up = Vector3.up, centre, floor; private float speed;
 
-        public static bool Applies(VenomCampaign g) => g != null && g.Definition != null && g.Definition.ProgressKey == "coghe.spatial.pilot";
+        public static bool Applies(VenomCampaign g) => g != null && g.Definition != null && (g.Definition.ProgressKey == "coghe.spatial.pilot" || COgheSlimeControl.IsCampaign(g));
 
         public void Initialize(VenomCampaign owner)
         {
@@ -75,7 +75,13 @@ namespace GravityBox.Venom
             ResetSigh();
         }
 
-        /// <summary>A real tap from the player (touch or mouse, not a script).</summary>
+        /// <summary>A direct pull interrupts decorative acts immediately, before the body launches.</summary>
+        public void NoteDirectInput()
+        {
+            idle=0;tantrumPending=false;
+            if(Act!=COgheAct.None)EndAct();
+        }
+        private bool AvailableTrick(COgheTrick trick)=>COgheSlimeControl.IsCampaign(game)?(int)trick<COgheTricks.Built:COgheTricks.Available(trick);
         public void NoteTap()
         {
             if (!Enabled || game == null || game.Matter == null) return;
@@ -111,7 +117,7 @@ namespace GravityBox.Venom
             bool commanded = game.Feedback != null && game.Feedback.CommandCount != lastCommands;
             if (game.Feedback != null) lastCommands = game.Feedback.CommandCount;
             bool whole = game.Matter.TotalFragmentCount == 1;
-            bool moving = game.Motion.Get(game.Motion.Selected) != null || speed > .03f;
+            bool moving = (game.Slime!=null&&(game.Slime.Pulling||game.Slime.Flying)) || game.Motion.Get(game.Motion.Selected) != null || speed > .03f;
             bool over = game.Owner.Completed || game.Owner.Lost;
             idle = commanded || moving || !grounded ? 0 : idle + dt;
 
@@ -222,7 +228,7 @@ namespace GravityBox.Venom
         /// turns its back and sulks once the level runs again (Emotion). A win clears the count.</summary>
         public void NoteRetry() { if (++retries >= 3) { retries = 0; sulkAfterRetry = true; } }
         /// <summary>The player turned or zoomed the camera: once they stop, COghe strikes a pose for it (Emotion).</summary>
-        public void NoteCameraMove() { if (game != null && game.Matter != null && COgheTricks.Available(COgheTrick.Selfie)) cameraMovedAt = game.Matter.SimulationTime; }
+        public void NoteCameraMove() { if (game != null && game.Matter != null && AvailableTrick(COgheTrick.Selfie)) cameraMovedAt = game.Matter.SimulationTime; }
         private float cameraMovedAt = -1, flashedAt = -1;
         /// <summary>Rock–paper–scissors: which hands are shown (0..2).</summary>
         public int TrickVariant { get; private set; }
@@ -265,7 +271,7 @@ namespace GravityBox.Venom
             if (room == null || bonusPhase != BonusPhase.None) return;
             bool page = game.ProductUI == null || game.ProductUI.Page == COgheProductPage.Home;
             bool free = (home == HomeState.Rest || home == HomeState.User || home == HomeState.Walk || home == HomeState.Play) && (Act == COgheAct.None || Act == COgheAct.Home && home == HomeState.Play);
-            if (page && free && game.BodyHeld >= 2f && COgheTricks.Available(COgheTrick.BreathHeart))
+            if (page && free && game.BodyHeld >= 2f && AvailableTrick(COgheTrick.BreathHeart))
             {
                 game.ConsumePointer(); StopPlaying(); game.Motion.Cancel(0); home = HomeState.Rest; homeTimer = 0; homeNext = 3;
                 PlayTrick(COgheTrick.BreathHeart); return;
@@ -292,7 +298,7 @@ namespace GravityBox.Venom
             }
         }
         private void QueueTrick(COgheTrick trick, float now)
-        { if (!Enabled || !COgheTricks.Available(trick) || now - reactedAt[(int)trick] < 8) return; pendingTrick = trick; pendingTrickAt = now; }
+        { if (!Enabled || !AvailableTrick(trick) || now - reactedAt[(int)trick] < 8) return; pendingTrick = trick; pendingTrickAt = now; }
         // a device finished (a clap), a fall (puffing up), and whatever the player set off, once the body is at rest
         private bool TrickEvents(float now, float dt)
         {
@@ -300,7 +306,7 @@ namespace GravityBox.Venom
             foreach (var m in game.Mechanisms) if (m is COgheTapRail rail) { journeys += rail.CompletedJourneys; if (COgheTricks.Heavy(rail)) heavy += rail.CompletedJourneys; }
             // a heavy job done (a crate pushed, a load hauled): a flex once COghe knows it, else the usual clap
             if (journeysSeen >= 0 && journeys > journeysSeen)
-                QueueTrick(heavy > heavySeen && COgheTricks.Available(COgheTrick.Flex) ? COgheTrick.Flex : COgheTrick.Clap, now);
+                QueueTrick(heavy > heavySeen && AvailableTrick(COgheTrick.Flex) ? COgheTrick.Flex : COgheTrick.Clap, now);
             journeysSeen = journeys; heavySeen = heavy;
             // a fall: dropping fast (a crawl down glass is slower) for a moment, then landing
             Vector3 body = game.Motion.Centre(game.Motion.Selected);   // the simulated body (the skin is not drawn whole mid-fall)
@@ -318,7 +324,7 @@ namespace GravityBox.Venom
             float moving = dt > 0 && lastCentreAt >= 0 ? speed : 0;
             if (slipping >= 3 && slipping > gripping && (moving > .08f || vertical < -.15f) && vertical > -.35f && !game.InTube && !game.Attached) slick += dt;
             else if (slick > 0 && vertical > -.08f && speed < .05f)
-            { if (slick > .25f && COgheTricks.Available(COgheTrick.Skater)) QueueTrick(COgheTrick.Skater, now); slick = 0; }
+            { if (slick > .25f && AvailableTrick(COgheTrick.Skater)) QueueTrick(COgheTrick.Skater, now); slick = 0; }
             if (vertical > -.08f) airborne = 0;
             // the player turned or zoomed the camera and has let go: a selfie, not more than every 20 s
             if (cameraMovedAt >= 0 && now - cameraMovedAt > .6f)
@@ -366,6 +372,7 @@ namespace GravityBox.Venom
 
         private bool Ready(bool quietOnly)
         {
+            if (game.Slime!=null&&!game.Home&&(game.Slime.Pulling||game.Slime.Flying)) return false;
             if (!grounded || speed > .03f || game.Motion.Get(game.Motion.Selected) != null) return false;
             if (game.Attached || game.Cutting || game.InTube || game.Owner.Paused) return false;
             if (Vector3.Dot(up, game.Root.up) < .8f) return false;                // on a wall or a slope: no acts
@@ -378,13 +385,13 @@ namespace GravityBox.Venom
             bool room = life.Clearance(centre, up, .15f) && life.Clearance(centre + up * .05f, Right(), .06f) && life.Clearance(centre + up * .05f, -Right(), .06f);
             bool nearWall = FindWall(.12f, false);
             // beside a crate or a handle, now and then it copies its shape (Emotion; no random draw unless it can)
-            if (idle < IdleBeforeDoze && COgheTricks.Available(COgheTrick.Mimic) && FindMimicTarget(out var thing, out bool box) && rnd.NextDouble() < .5)
+            if (idle < IdleBeforeDoze && AvailableTrick(COgheTrick.Mimic) && FindMimicTarget(out var thing, out bool box) && rnd.NextDouble() < .5)
             { MimicTarget = thing; MimicBox = box; mimicSet = true; PlayTrick(COgheTrick.Mimic); nextActAt = idle + 8f + (float)rnd.NextDouble() * 6f; return; }
             // an idle trick (groove, sneeze) instead of the usual act, once COghe knows one
-            int idleTricks = (COgheTricks.Available(COgheTrick.Groove) ? 1 : 0) + (COgheTricks.Available(COgheTrick.Sneeze) ? 1 : 0);
+            int idleTricks = (AvailableTrick(COgheTrick.Groove) ? 1 : 0) + (AvailableTrick(COgheTrick.Sneeze) ? 1 : 0);
             if (idle < IdleBeforeDoze && room && idleTricks > 0 && rnd.NextDouble() < .35)
             {
-                var pick = !COgheTricks.Available(COgheTrick.Sneeze) ? COgheTrick.Groove : !COgheTricks.Available(COgheTrick.Groove) ? COgheTrick.Sneeze
+                var pick = !AvailableTrick(COgheTrick.Sneeze) ? COgheTrick.Groove : !AvailableTrick(COgheTrick.Groove) ? COgheTrick.Sneeze
                     : rnd.Next(2) == 0 ? COgheTrick.Groove : COgheTrick.Sneeze;
                 PlayTrick(pick); nextActAt = idle + 8f + (float)rnd.NextDouble() * 6f; return;
             }

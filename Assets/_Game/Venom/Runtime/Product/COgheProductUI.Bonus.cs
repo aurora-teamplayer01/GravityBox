@@ -106,7 +106,7 @@ namespace GravityBox.Venom
         {
             Popup = COgheProductPopup.None;
             bool fromVictory = bonusFromVictory; EndBonusSession();
-            int card = COgheAbilities.Pending();   // the ability card this Understand COghe earned
+            int card = AbilitiesEnabled ? COgheAbilities.Pending() : 0;   // the ability card this Understand COghe earned
             if (card > 0) { OpenAbilityPick(card, fromVictory); return; }
             if (fromVictory) ContinueAfterBonus(); else Rebuild();
         }

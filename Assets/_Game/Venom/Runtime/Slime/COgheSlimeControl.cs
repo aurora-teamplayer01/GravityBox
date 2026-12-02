@@ -20,11 +20,13 @@ namespace GravityBox.Venom
     public sealed class COgheSlimeControl : MonoBehaviour
     {
         public const string ProgressKey="coghe.slime.trial";
+        public const string CampaignProgressKey="coghe.slime.campaign";
+        public static bool IsCampaign(VenomCampaign game)=>game!=null&&game.Definition!=null&&game.Definition.ProgressKey==CampaignProgressKey;
         /// <summary>Slime Compare build (30/11/2026): the Tap Slime rooms (old tap controls) that follow S1–S8 carry this key. It is
         /// not <see cref="ProgressKey"/>, so they keep the tap controls; it is not the product key either, so they run under the
         /// developer HUD (numbered level buttons, THỬ LẠI, DỪNG) like the Slime rooms' own bare HUD.</summary>
         public const string CompareProgressKey="coghe.slime.compare";
-        public static bool Applies(VenomCampaign game)=>game!=null&&game.Definition!=null&&game.Definition.ProgressKey==ProgressKey;
+        public static bool Applies(VenomCampaign game)=>game!=null&&game.Definition!=null&&(game.Definition.ProgressKey==ProgressKey||IsCampaign(game));
         /// <summary>The label of scene <paramref name="sceneName"/> in a room list: "S4" for COgheSlimeS4, "T1" for COgheSpatialPlusT1, else
         /// <paramref name="fallback"/> (the position).</summary>
         public static string RoomName(string sceneName,int fallback)
@@ -102,7 +104,7 @@ namespace GravityBox.Venom
         public string LastCancel {get;private set;}
         /// <summary>The ghost-finger hint: once per app session, off after the first launch (Docs: same text for everyone).</summary>
         public static bool HintDone;
-        public bool HintVisible=>Hint&&!HintDone&&game!=null&&!game.Owner.Completed&&!game.Owner.Lost;
+        public bool HintVisible=>Hint&&!HintDone&&game!=null&&!game.Home&&!game.Owner.Completed&&!game.Owner.Lost;
         public string Toast {get;private set;}
         private float toastUntil;
         private VenomCampaign game;
@@ -121,6 +123,8 @@ namespace GravityBox.Venom
         // ---- the one input API (VenomCampaign's pointer path, the HUD and the tests all come through here) --------
         public bool AllowsPointer(Vector2 screen)
         {
+            if(game.Home)return false;
+            if(game.ProductUI!=null)return game.ProductUI.AllowsWorldPointer(screen);
             var layout=Layout(Area());
             return layout.Play.Contains(screen)&&!layout.Retry.Contains(screen)&&!layout.Pause.Contains(screen)&&!layout.Rooms.Contains(screen);
         }
@@ -188,7 +192,7 @@ namespace GravityBox.Venom
         }
         public void Step(float dt)
         {
-            if(game.Owner.Completed||game.Owner.Lost)return;
+            if(game.Home||game.Owner.Completed||game.Owner.Lost)return;
             float now=game.Matter.SimulationTime;TrackVent();CollectGroup();if(group.Count==0)return;
             int grips=0;Vector3 c=Vector3.zero,v=Vector3.zero;
             foreach(int i in group){if(game.Motion.HasGrip(i))grips++;c+=game.Matter.Bodies[i].position;v+=game.Matter.Bodies[i].linearVelocity;}
@@ -329,7 +333,7 @@ namespace GravityBox.Venom
         /// <summary>A press on a HUD button (any state: paused and failed included). True when a button took it.</summary>
         public bool PressHud(Vector2 screen)
         {
-            if(game==null)return false;var l=Layout(Area());
+            if(game==null||game.Home||game.ProductUI!=null)return false;var l=Layout(Area());
             if(l.Retry.Contains(screen)){CancelPull("retry");game.ResetLevel();return true;}
             int buttons=PickerButtons;
             for(int i=0;i<buttons;i++)if(l.Room(i,buttons).Contains(screen))
@@ -414,8 +418,9 @@ namespace GravityBox.Venom
             retryText=Text("Retry label",hud,TextAnchor.MiddleCenter,Color.white);pauseText=Text("Pause label",hud,TextAnchor.MiddleCenter,Color.white);
             if(Follow)
             {
-                exitArrow=Line("Exit arrow",hud,.01f,3);exitArrow.useWorldSpace=false;exitArrow.numCapVertices=2;exitArrow.startColor=exitArrow.endColor=new Color(.06f,.62f,.44f);
-                exitText=Text("Exit arrow label",hud,TextAnchor.MiddleCenter,new Color(.06f,.50f,.36f));
+                var navigation=new GameObject("Slime navigation").transform;navigation.SetParent(game.Owner.View.transform,false);
+                exitArrow=Line("Exit arrow",navigation,.01f,3);exitArrow.useWorldSpace=false;exitArrow.numCapVertices=2;exitArrow.startColor=exitArrow.endColor=new Color(.06f,.62f,.44f);
+                exitText=Text("Exit arrow label",navigation,TextAnchor.MiddleCenter,new Color(.06f,.50f,.36f));
             }
             var sequence=game.Definition.SceneSequence;int n=sequence!=null&&sequence.Length>1?sequence.Length:0;
             roomNames=new string[n];
@@ -423,7 +428,7 @@ namespace GravityBox.Venom
             int buttons=PickerButtons;roomBoxes=new Transform[buttons];roomTexts=new TextMesh[buttons];
             for(int i=0;i<buttons;i++){roomBoxes[i]=Box("Room button "+i,hud,RoomIdle);roomTexts[i]=Text("Room label "+i,hud,TextAnchor.MiddleCenter,Color.white);}
         }
-        private void LateUpdate(){if(game!=null){var a=Area();PlaceHud(a,Screen.width,Screen.height);Present(Time.unscaledTime);}}
+        private void LateUpdate(){if(game!=null){var a=Area();PlaceHud(a,Screen.width,Screen.height);hud.gameObject.SetActive(!game.Home&&game.ProductUI==null);Present(Time.unscaledTime);}}
         /// <summary>Lays the camera-space HUD out for a <paramref name="width"/>×<paramref name="height"/> target (the clip
         /// recorder calls this before rendering to its own texture).</summary>
         public void PlaceHud(Rect area,int width,int height)
@@ -454,7 +459,7 @@ namespace GravityBox.Venom
                 // the exit is off the play frame: an arrow on the frame's edge points at it (camera space, like the HUD)
                 Vector3 vp=cam.WorldToViewportPoint(game.Owner.Outlet.position);Vector2 sp=new Vector2(vp.x*width,vp.y*height);
                 Rect inner=Rect.MinMaxRect(l.Frame.xMin+34*l.Unit,l.Frame.yMin+34*l.Unit,l.Frame.xMax-34*l.Unit,l.Frame.yMax-34*l.Unit);
-                bool off=!l.Frame.Contains(sp)&&!game.Owner.Completed&&!game.Owner.Lost;
+                bool off=!game.Home&&!game.Owner.Paused&&!l.Frame.Contains(sp)&&!game.Owner.Completed&&!game.Owner.Lost;
                 exitArrow.enabled=off;exitText.gameObject.SetActive(off);
                 if(off)
                 {
@@ -470,7 +475,7 @@ namespace GravityBox.Venom
         public void Present(float clock)
         {
             if(game==null||band==null)return;
-            bool show=Pulling&&game.Owner.CanControl;Vector3 c=Centre();bool anchored=Anchored;
+            bool show=!game.Home&&Pulling&&game.Owner.CanControl;Vector3 c=Centre();bool anchored=Anchored;
             Color tint=anchored?Ready:Blocked;
             band.enabled=show;ring.enabled=show;
             if(show)

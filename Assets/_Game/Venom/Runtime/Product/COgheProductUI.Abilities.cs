@@ -55,6 +55,7 @@ namespace GravityBox.Venom
         /// level afterwards (straight from the victory's bonus).</summary>
         private void OpenAbilityPick(int chapter, bool continueAfter)
         {
+            if (!AbilitiesEnabled) return;
             abilityChapter = chapter; abilityContinue = continueAfter; abilitySelected = -1; abilityChosen = false;
             COgheAnalytics.Log("ability_offer", "chapter", chapter);
             ShowPopup(COgheProductPopup.AbilityPick);
@@ -62,6 +63,7 @@ namespace GravityBox.Venom
         // An app closed during the choice resumes the earned card before loading the next puzzle, even before Home unlocks.
         private bool ResumeAbilityPick()
         {
+            if (!AbilitiesEnabled) return false;
             int pending = COgheAbilities.Pending();
             if (pending == 0) return false;
             bonusNext = ResumeLevel;

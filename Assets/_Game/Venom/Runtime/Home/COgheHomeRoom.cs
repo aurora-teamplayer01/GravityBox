@@ -146,6 +146,15 @@ namespace GravityBox.Venom
             var progress = game != null ? game.Progress : null; if (progress == null) return false;
             if (COgheShop.Current.ReachedBeforePacing.Contains(level)) return true;
             if (catalog == null) catalog = Resources.Load<COgheProductCatalog>("COgheUI/Catalog");
+            if (level < 1) return false;
+            if (COgheSlimeControl.IsCampaign(game))
+            {
+                // Already earned furniture and colours stay available; new milestones use the Slime catalog IDs.
+                if(game.LegacyProgress!=null&&catalog!=null&&level<=catalog.Levels.Length&&catalog.Levels[level-1]!=null
+                    &&game.LegacyProgress.Completed.Contains(catalog.Levels[level-1].Id))return true;
+                var current=game.ProductUI!=null?game.ProductUI.Catalog:Resources.Load<COgheProductCatalog>("COgheUI/SlimeCatalog");
+                return current!=null&&level<=current.Levels.Length&&current.Levels[level-1]!=null&&progress.Completed.Contains(current.Levels[level-1].Id);
+            }
             if (catalog != null && level <= catalog.Levels.Length && catalog.Levels[level - 1] != null) return progress.Completed.Contains(catalog.Levels[level - 1].Id);
             return progress.Completed.Count >= level;
         }

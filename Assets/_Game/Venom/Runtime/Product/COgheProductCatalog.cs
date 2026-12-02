@@ -26,7 +26,7 @@ namespace GravityBox.Venom
         private static void ResetStatics() { OverrideForTests = null; SessionStarted = false; ReplayIntroOnLoad = false; }
         public static bool Applies(VenomCampaign game)
         {
-            if (game == null || game.Definition == null || game.Definition.ProgressKey != COgheProductCatalog.ProgressKey) return false;
+            if (game == null || game.Definition == null || (game.Definition.ProgressKey != COgheProductCatalog.ProgressKey && !COgheSlimeControl.IsCampaign(game))) return false;
             if (OverrideForTests.HasValue) return OverrideForTests.Value;
             if (!VenomCampaignSave.PersistenceEnabled || Application.isBatchMode) return false;
             foreach (string arg in Environment.GetCommandLineArgs())

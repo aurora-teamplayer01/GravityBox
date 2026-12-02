@@ -93,7 +93,7 @@ namespace GravityBox.Venom
         // selectors and above the rotation legend/fragment/action controls.
         public Rect UsableRect(int width,int height,Rect safeArea)
         {
-            if(game.Slime!=null)return game.Slime.FramingRect(safeArea);
+            if(game.Slime!=null&&!game.Home&&game.ProductUI==null)return game.Slime.FramingRect(safeArea);
             if(game.ProductUI!=null)
             {
                 float unit=Mathf.Min(safeArea.width/360f,safeArea.height/640f);
@@ -119,7 +119,7 @@ namespace GravityBox.Venom
             return p.y>165*scale&&p.y<height-(ShowZones?244:195)*scale;
         }
         /// <summary>Slime Trial S4–S8 follow camera (<see cref="COgheSlimeControl.Follow"/>); a spotlight or zoom still wins.</summary>
-        public bool Following=>game.Slime!=null&&game.Slime.Follow&&!Spotlight.HasValue&&!game.Zoom&&Zone<0;
+        public bool Following=>!game.Home&&game.Slime!=null&&game.Slime.Follow&&!Spotlight.HasValue&&!game.Zoom&&Zone<0;
         /// <summary>The world focus the camera is easing toward / holds (tests: clamp and freeze).</summary>
         public Vector3 Focus=>focus;
         private Vector3 ClampToRoom(Vector3 target,float halfWidth,float halfHeight,Vector3 right,Vector3 up)

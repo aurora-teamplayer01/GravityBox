@@ -213,11 +213,11 @@ namespace GravityBox.Venom
             // a little show on the spot: half the time one of its Emotion tricks, once it has some (no extra random draw
             // before then, so a player without tricks sees the same Home as before)
             int known = 0;
-            foreach (var t in HomeTricks) if (COgheTricks.Available(t)) known++;
+            foreach (var t in HomeTricks) if (AvailableTrick(t)) known++;
             if (known > 0 && rnd.Next(2) == 0)
             {
                 int pick = rnd.Next(known);
-                foreach (var t in HomeTricks) if (COgheTricks.Available(t) && pick-- == 0) { PlayTrick(t); return; }
+                foreach (var t in HomeTricks) if (AvailableTrick(t) && pick-- == 0) { PlayTrick(t); return; }
             }
             COgheAct act = rnd.Next(3) == 0 ? COgheAct.Wave : rnd.Next(2) == 0 ? COgheAct.Shape : COgheAct.Melt;
             if (act == COgheAct.Shape) Shape = PickShape();
@@ -725,7 +725,7 @@ namespace GravityBox.Venom
             lastMeal = food.Balls.Count <= 1;
             // now and then, once it knows the yuck face (Emotion): it pulls a face at the ball, shakes its head, then gulps it
             // down anyway (no random draw before then, so Home is unchanged without it)
-            yuck = !lastMeal && COgheTricks.Available(COgheTrick.YuckFace) && (YuckForTests || rnd.Next(4) == 0);
+            yuck = !lastMeal && AvailableTrick(COgheTrick.YuckFace) && (YuckForTests || rnd.Next(4) == 0);
             if (yuck) TrickPlays[(int)COgheTrick.YuckFace]++;
             Begin(COgheAct.Home, yuck ? COgheTricks.Length(COgheTrick.YuckFace) : lastMeal ? 1.75f : 1.35f);
             Pose = default; Pose.Turn = Quaternion.identity; Pose.Squash = 1; Pose.Axis = up; Pose.Bubble = -1;

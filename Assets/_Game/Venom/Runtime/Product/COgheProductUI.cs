@@ -32,6 +32,7 @@ namespace GravityBox.Venom
         public bool BlockWorldInput => Page!=COgheProductPage.Game && Page!=COgheProductPage.Home || Popup!=COgheProductPopup.None || BoxWalking;
         public bool Showcase => Page==COgheProductPage.MainMenu || Page==COgheProductPage.Home || Page==COgheProductPage.Style;
         public RectTransform SafeRoot => safe;
+        public bool AbilitiesEnabled => !COgheSlimeControl.IsCampaign(Game);
         public int ResumeLevel => Catalog.NextIncomplete(Game.Progress);
         private COgheUIArt art;
         private Canvas canvas;
@@ -54,7 +55,7 @@ namespace GravityBox.Venom
 
         public void Initialize(VenomCampaign game)
         {
-            Game=game;Catalog=Resources.Load<COgheProductCatalog>("COgheUI/Catalog");
+            Game=game;Catalog=Resources.Load<COgheProductCatalog>(COgheSlimeControl.IsCampaign(game)?"COgheUI/SlimeCatalog":"COgheUI/Catalog");
             if(Catalog==null || Catalog.Levels.Length==0)throw new InvalidOperationException("Build COghe Product UI assets before playing.");
             art=new COgheUIArt();
             tissueRenderers=game.Matter.GetComponentsInChildren<Renderer>();tissueShadows=new UnityEngine.Rendering.ShadowCastingMode[tissueRenderers.Length];
@@ -64,7 +65,7 @@ namespace GravityBox.Venom
             go.transform.SetParent(transform,false);canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=100;
             var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;
             safe=art.Rect(go.transform,"Safe area",new Rect());
-            COgheAbilityFx.Create(this);
+            if(AbilitiesEnabled)COgheAbilityFx.Create(this);
             EnsureInput();
             Page=COgheProductPage.Game;
         }
@@ -76,7 +77,7 @@ namespace GravityBox.Venom
         }
         private void Start()
         {
-            EnsureInput();started=true;Layout();Guide=COgheGuide.Create(this,Game,safe,art);
+            EnsureInput();started=true;Layout();if(Game.Slime==null)Guide=COgheGuide.Create(this,Game,safe,art);
             COgheStyle.Current.ApplyTo(Game);   // COghe's own look, everywhere it appears
             COgheShop.Migrate(Game);            // a player from before the shop keeps every item already earned
             COgheShop.MigrateInkGift(StyleUnlocked);

@@ -33,7 +33,7 @@ namespace GravityBox.Venom
         public static int? LevelForTests;
         /// <summary>Tests: run the ability outside the product (the solve tests' scenes).</summary>
         public static bool ForceForTests;
-        public static bool Applies(VenomCampaign game) => ForceForTests || COgheProductMode.Applies(game);
+        public static bool Applies(VenomCampaign game) => !COgheSlimeControl.IsCampaign(game) && (ForceForTests || COgheProductMode.Applies(game));
         public int Remembered => Mathf.Clamp(LevelForTests ?? COgheAbilities.StepsRemembered, 0, COgheAbilities.Max);
         /// <summary>Solution steps done, in order.</summary>
         public int Progress { get; private set; }

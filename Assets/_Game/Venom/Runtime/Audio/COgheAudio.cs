@@ -68,7 +68,7 @@ namespace GravityBox.Venom
         private bool[] overloaded = new bool[0];
         private COgheSwingTransfer.SwingPhase[] swingPhase;
         private string[] failures;
-        private int fragments, commands, escaped;
+        private int fragments, commands, escaped, slimeLaunches, slimeLandings, slimeBounces, slimeRefusals;
         private bool attached, completed, lost, falling;
         private float lastSim, quietUntil, idleSince, nextIdle, nextFar, fallSpeed, motorLevel, slideLevel, crawlLevel, duckUntil, motorPan, slidePan;
         private Vector3 lastCentre;
@@ -123,7 +123,7 @@ namespace GravityBox.Venom
             Mix(ours);
         }
 
-        private bool Ours() => game != null && game.Definition != null && game.Definition.ProgressKey == CatalogKey && game.Matter != null && game.Owner != null;
+        private bool Ours() => game != null && game.Definition != null && (game.Definition.ProgressKey == CatalogKey || COgheSlimeControl.IsCampaign(game)) && game.Matter != null && game.Owner != null;
 
         // ---- binding ----------------------------------------------------------------------------------------------------
         private void Bind()
@@ -174,6 +174,7 @@ namespace GravityBox.Venom
             for (int i = 0; i < tasks.Length; i++) { operating[i] = tasks[i].Phase == COgheTapRail.TaskPhase.Operating; journeys[i] = tasks[i].CompletedJourneys; failures[i] = tasks[i].LastFailure; }
             fragments = game.Matter.TotalFragmentCount; escaped = game.Matter.EscapedCount;
             commands = game.Feedback != null ? game.Feedback.CommandCount : 0;
+            slimeLaunches=game.Slime?.Launches??0;slimeLandings=game.Slime?.Landings??0;slimeBounces=game.Slime?.Bounces??0;slimeRefusals=game.Slime?.Refusals??0;
             attached = game.Attached; completed = game.Owner.Completed; lost = game.Owner.Lost;
             falling = false; haveCentre = false; lastSim = Now; motorLevel = slideLevel = crawlLevel = 0;
         }
@@ -188,6 +189,16 @@ namespace GravityBox.Venom
             lastSim = now;
             bool quiet = now < quietUntil;
 
+            // Direct actions read successful physics transitions, not pointer release guesses.
+            if(game.Slime!=null&&!game.Home)
+            {
+                var s=game.Slime;
+                if(s.Launches>slimeLaunches){Play("creature_whoosh",.65f,BodyPan(),.08f);idleSince=now;}
+                if(s.Landings>slimeLandings)Play("creature_land",.55f,BodyPan(),.10f);
+                if(s.Bounces>slimeBounces)Play("creature_pop",.55f,BodyPan(),.10f);
+                if(s.Refusals>slimeRefusals)Play("creature_hm",.45f,BodyPan(),.35f);
+                slimeLaunches=s.Launches;slimeLandings=s.Landings;slimeBounces=s.Bounces;slimeRefusals=s.Refusals;
+            }
             // creature
             int commandCount = game.Feedback != null ? game.Feedback.CommandCount : 0;
             if (commandCount != commands) { commands = commandCount; idleSince = now; if (!quiet) PlayAny(.55f, BodyPan(), "creature_ack_1", "creature_ack_2", "creature_ack_3"); }
@@ -206,7 +217,7 @@ namespace GravityBox.Venom
             // body falling and landing, from the selected body's centre
             Vector3 centre = game.Root.InverseTransformPoint(game.Motion.Centre(game.Motion.Selected));
             bool valid = !(float.IsNaN(centre.x) || float.IsNaN(centre.y) || float.IsNaN(centre.z)); // NaN once everything is out
-            if (valid && haveCentre)
+            if (valid && haveCentre && (game.Slime==null||game.Home))
             {
                 Vector3 v = (centre - lastCentre) / dt;
                 bool carried = AnyTubeTravelling() || AnySwinging() || AnyLiftMoving();
