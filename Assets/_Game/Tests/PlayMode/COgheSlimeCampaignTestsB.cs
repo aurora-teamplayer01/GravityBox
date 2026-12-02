@@ -327,5 +327,19 @@ namespace GravityBox.Tests
             if(under.Count>0){var bad=new List<Outcome>();yield return Stage("SHORTCUT? floor under the pocket -> pocket/shelf",new[]{under[0].Shot},Range(60,180,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.44f&&o.Body.y>.28f&&o.Carried<.05f,bad,report);}
             File.WriteAllText($"{Out}/search-coghe.slime.s18.txt",report.ToString());
         }
+
+        /// <summary>The way (search v2): into the column, the conveyor drops the body on the high shelf; a throw down-right into
+        /// the green post comes back left under the shelf into the pocket; a soft push left into the vent.</summary>
+        public static readonly Vector2[] S18Way={new Vector2(45,.5f),new Vector2(-35,.9f),new Vector2(180,.15f)};
+        private IEnumerator SolveS18(int fps,bool retry)
+        {
+            if(retry)yield return SolveAfterRetry("S18","wind, bank",S18Way,fps);else yield return SolveAt("S18","wind, bank",S18Way,fps);
+            Assert.Greater(Carried(),.5f,"the wind lifted and carried the body: "+State());Assert.GreaterOrEqual(slime.Bounces,1,"banked off the green post: "+State());
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS18Way60(){yield return SolveS18(60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS18Way30(){yield return SolveS18(30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS18WayAfterRetry60(){yield return SolveS18(60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS18WayAfterRetry30(){yield return SolveS18(30,true);}
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS18(){yield return Wander("S18",181,40);}
     }
 }
