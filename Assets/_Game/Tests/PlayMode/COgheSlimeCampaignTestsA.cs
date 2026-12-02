@@ -307,9 +307,9 @@ namespace GravityBox.Tests
         }
 
         // ---- S19 · Hai lối lớn ---------------------------------------------------------------------------------------------
-        /// <summary>Upper way: floor onto L1, bank off the green face onto L2, onto the gallery, along it, into the updraft (its
-        /// lid sets the body over the chamber wall), into the vent (search v2 + s19up 03/12: 6/96, 4/156, 4/90, 15/54, 20/72, 6/35).</summary>
-        public static readonly Vector2[] S19Upper={new Vector2(100,.9f),new Vector2(50,.95f),new Vector2(70,.95f),new Vector2(45,.9f),new Vector2(30,.7f),new Vector2(30,.7f)};
+        /// <summary>Upper way (v3): floor onto L1, bank off the green face onto the wall ledge, onto the gallery, along it, into the
+        /// updraft (its lid sets the body over the chamber wall), into the vent (search v3 03/12: 6/96, 6/156, 6/90, 2/40, 22/72, 7/35).</summary>
+        public static readonly Vector2[] S19Upper={new Vector2(100,.9f),new Vector2(40,.95f),new Vector2(75,.95f),new Vector2(30,.9f),new Vector2(50,.7f),new Vector2(20,.7f)};
         /// <summary>Lower way: ram the crate (door opens), over it, through the doorway, through the slit, into the vent (search v2
         /// 03/12: 31/36, 30/56, 6/36, 44/60, 5/35).</summary>
         public static readonly Vector2[] S19Lower={new Vector2(10,.4f),new Vector2(70,.5f),new Vector2(0,.9f),new Vector2(10,.4f),new Vector2(20,.7f)};
@@ -437,5 +437,25 @@ namespace GravityBox.Tests
             if(a.Count>8){t=new List<Outcome>();yield return Stage("SHORTCUT? shelf -> top ledge without the wind",a.Take(8).ToList(),Range(40,140,10).ToArray(),F(.7f,.85f,1f),o=>(o.Won||o.Body.y>1.14f)&&o.Carried<.05f,t,report);}
             File.WriteAllText($"{Out}/search-coghe.slime.s20.txt",report.ToString());
         }
+            // ---- clips (Explicit): one per lane A room, the proven route through the pointer path (COgheSlimeTrialClips) ---------
+        private IEnumerator ClipRoute(string key,string header,Vector2[] shots,string[] captions,string first)
+        {
+            yield return StartClip(key,key);Caption(first);yield return Ticks(1.2f);
+            for(int i=0;i<shots.Length&&!game.Owner.Completed;i++){Caption(captions[i]);yield return ClipLaunch(shots[i]);Assert.IsFalse(game.Owner.Lost,$"{key} clip lost at shot {i}: {State()}");}
+            yield return Ticks(1.4f);Assert.IsTrue(game.Owner.Completed,$"{key} clip ends with the win: {State()}");
+            Caption($"Thoát. {slime.Launches} cú bật.");yield return Ticks(1.2f);EndClip(header);
+        }
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS9()=>ClipRoute("S9","S9 · Hai thùng: thùng A mở cửa, thùng B tắt laser",S9Chain,
+            new[]{"Húc thùng A lên nút: cửa xám mở","Nhảy qua thùng A, qua cửa","Húc thùng B: laser tắt","Nhảy qua thùng B","Bật vào lỗ thoát"},"Cửa xám kín trần, nối dây vàng với nút dưới thùng A");
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS10()=>ClipRoute("S10","S10 · Kho máy (Boss 1): khe, thùng + cửa, cột gió",S10Chain,
+            new[]{"Ném thấp, dẹp người chui qua khe","Húc thùng lên nút: cửa mở","Qua thùng, qua cửa","Tới sàn dưới cột gió","Bật thẳng lên: gió + nắp đưa vào lỗ cao"},"Ba vùng, mỗi vùng dễ hơn màn gốc");
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS15()=>ClipRoute("S15","S15 · Ba cổng: laser, rồi hai cửa; thùng 3 húc ngược",S15Chain,
+            new[]{"Húc thùng 1: laser tắt","Qua thùng 1, qua chỗ laser","Húc thùng 2: cửa 2 mở","Qua thùng 2","Qua cửa 2","Nhảy qua thùng 3 sang phía bên kia","Húc ngược thùng 3 sang trái: cửa 3 mở","Qua cửa 3","Bật vào lỗ thoát"},"Hành lang ba cổng. Thùng 3 có nút ở bên trái nó");
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS17()=>ClipRoute("S17","S17 · Nhà nhiều tầng: lối chui dưới cửa đóng",S17Squeeze.Concat(S17SqueezeFinish).ToArray(),
+            new[]{"Chui khe dưới vách (tầng 1)","Bám tường phải","Leo lên qua lỗ A","Lên tấm A (tầng 2)","Nhảy qua thùng, KHÔNG húc","Chui dẹp dưới cửa đóng (khe 3,5 cm)","Bám tường trái","Leo lên qua lỗ B (tầng 3)","Vào lỗ thoát"},"Ba tầng. Tầng 2: húc thùng mở cửa, hoặc chui dưới cửa");
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS19()=>ClipRoute("S19","S19 · Hai lối lớn: lối dưới (thùng, cửa, khe)",S19Lower,
+            new[]{"Húc thùng trong hành lang: cửa cuối mở","Qua thùng","Qua cửa","Chui khe vào buồng thoát","Vào lỗ thoát"},"Lối trên: bám, nảy, gió. Lối dưới: thùng, cửa, khe");
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS20()=>ClipRoute("S20","S20 · Trung tâm (Boss 2): khe, thùng + cửa, bám + nảy, gió",S20Chain,
+            new[]{"Chui khe","Húc thùng: cửa mở","Qua thùng","Qua cửa","Chui dưới cột kính vào khe","Bám L1 trên cột","Ném vào mặt xanh, nảy về L2","Qua mép kệ vào cột gió: nắp đưa lên lỗ"},"Bốn vùng, một chuỗi");
     }
 }

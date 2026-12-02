@@ -103,3 +103,30 @@ Cùng luật S1–S3: một thao tác (kéo lùi–thả), hộp kính nhìn nga
 Clip (tự chạy lại bằng test, không phải người chơi; `~/.buzz/OUTBOX/SlimeTrial/clips5/`): `slime-S4-1378fa33`, `slime-S5-212ceed9`,
 `slime-S6-1378fa33`, `slime-S7-1378fa33`, `slime-S8-212ceed9` (mp4, không metadata). Code S4/S6/S7 không đổi giữa `1378fa33` và `212ceed9`.
 APK: xem post cuối trong thread (build từ bản sao không dấu cách tại `4bf7c3e0`; chỉ chạy smoke trên emulator).
+
+## S9–S20: campaign 20 màn (Mrk 02/12/2026, "Tạo thêm 12 levels để đủ 20 levels test")
+
+Kế hoạch: `~/.buzz/PLANS/SLIME_S9_S20_PLAN.md`. Lane A (S9, S10, S15, S17, S19, S20, cửa, campaign, build) và lane B (S11–S14, S16, S18), ghép ở nhánh `claude/slime-s9-s20`. Hồ sơ từng màn: [S9](S9.md) … [S20](S20.md).
+
+| # | Màn | Cơ chế chính | Hồ sơ |
+| --- | --- | --- | --- |
+| 9 | Hai thùng | thùng A mở cửa, thùng B tắt laser (thứ tự) | [S9](S9.md) |
+| 10 | Kho máy (**Boss 1**) | khe → thùng + cửa → cột gió | [S10](S10.md) |
+| 11 | Hành lang gió | gió ngang chở qua vách trơn | [S11](S11.md) |
+| 12 | Giếng xuống | xuống giếng: bám hoặc nảy vào miệng kênh | [S12](S12.md) |
+| 13 | Nảy rồi chui | nảy vách xanh vào khe 3,5 cm | [S13](S13.md) |
+| 14 | Gió ngược | tắt quạt bằng thùng hoặc lao xuyên gió | [S14](S14.md) |
+| 15 | Ba cổng | laser + hai cửa, thùng 3 húc ngược | [S15](S15.md) |
+| 16 | Tháp nảy | cầu thang so le quanh cột xanh | [S16](S16.md) |
+| 17 | Nhà nhiều tầng | ba tầng qua lỗ sàn; chui dưới cửa hoặc húc thùng | [S17](S17.md) |
+| 18 | Gió và nảy | cột gió + băng gió lên bệ cao, nảy vào hốc | [S18](S18.md) |
+| 19 | Hai lối lớn | lối trên (bám, nảy lên bệ, gió) / lối dưới (thùng, cửa, khe) | [S19](S19.md) |
+| 20 | Trung tâm (**Boss 2**) | khe → thùng + cửa → bám + nảy → gió | [S20](S20.md) |
+
+### Phần mới dùng chung
+
+- Cửa `COgheSlimeDoor` (`Runtime/Slime/COgheSlimeDoor.cs`, helper `SlimeDoor`): cửa xám do nút thùng điều khiển. Mặc định đóng, mở khi nút có thùng (`OpensWhenLoaded=false` thì ngược lại). Mở thì bỏ collider ngay, không đẩy thân. Đóng thì chờ khi còn hạt trong khung cửa. THỬ LẠI trả về trạng thái đầu.
+- Build campaign: `VenomCampaignBuilder.ApplySlimeCampaignOrder` (Order 1–20, `ProgressKey=coghe.slime.campaign`, Boss S10/S20, danh sách 20 scene; có undo) và `WriteSlimeCatalog` (`Resources/COgheUI/SlimeCatalog.asset`). Thứ tự này chỉ áp lúc build (`COgheAndroidBuilder.BuildSlimeCampaign`) hoặc trong test; trong repo các definition vẫn mang key trial.
+- `R(..., floor)`: sàn phòng có thể thấp hơn −0,30. Lý do: `VenomCampaign` cho thua mọi hạt cách gốc hộp quá 2,2 m ("ra ngoài vỏ hộp"). S20 dùng sàn −0,80.
+- Câu mục tiêu nên dưới khoảng 42 ký tự: dài hơn thì bị cắt ở 720 px. Layout test không đo chữ.
+- Layout dọc 720×1280 và 720×1612: `SlimeLayoutA…` (6 màn lane A) và `SlimeLayoutB…` (6 màn lane B).

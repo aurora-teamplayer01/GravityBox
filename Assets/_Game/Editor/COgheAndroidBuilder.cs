@@ -35,6 +35,23 @@ namespace GravityBox.Editor
             finally{restore();}
         }
 
+
+        /// <summary>Slime campaign (Mrk 02/12/2026): S1–S20 with the product shell, Home and care (Codex, Docs/Verification/
+        /// COgheSlimeProduct), S1 the boot scene, its own app id. The campaign order (key coghe.slime.campaign, Boss S10/S20,
+        /// the 20-scene sequence) exists only for the build: the definitions are put back after. The build carries
+        /// Resources/COgheUI/SlimeCatalog.asset (written here, from the same 20 definitions).</summary>
+        [MenuItem("Gravity Box/COghe/Slime Campaign/Build Android APK (S1-S20)")]
+        public static void BuildSlimeCampaign()
+        {
+            var restore=VenomCampaignBuilder.ApplySlimeCampaignOrder();
+            try
+            {
+                VenomCampaignBuilder.WriteSlimeCatalog();
+                BuildScenes(VenomCampaignBuilder.SlimeCampaignScenePaths(),"Builds/SlimeCampaign/Android/COghe-SlimeCampaign.apk","com.gravityboxlab.venom.slimecampaign","COghe Slime 20");
+            }
+            finally{restore();}
+        }
+
         [MenuItem("Gravity Box/COghe/NewGraphic/Build Android A-B test APK")]
         public static void BuildNewGraphic() => BuildScenes(VenomCampaignBuilder.ViewCampaignScenePaths(), "Builds/NewGraphic/Android/COghe-NewGraphic.apk");
 
