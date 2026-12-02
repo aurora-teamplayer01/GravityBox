@@ -115,23 +115,29 @@ namespace GravityBox.Editor
   }
 
   // S16 · Tháp nảy — ELASTIC climb. An 80 × 200 cm tower, the camera follows up. A thick green bounce spine (x −.10….10,
-  // y .05…1.30) splits it into two shafts. In each shaft bare ledges stick out of the outer wall (x .22….40 from the
-  // centre), 30 cm apart (left tops .00, .30, .60, .90, 1.20; right .05, .35, .65, .95, 1.25); the outer walls, the roof
-  // and every ledge's side and underside are slick. From a ledge the next one is right overhead: a throw straight up hits
-  // its slick underside. The way up is a bank: throw up toward the spine (12 cm from the ledge's edge), it bounces the body
-  // back over the ledge above (S6's limit still holds: a bounce adds no energy). Two lines: the left shaft or the right
-  // shaft; they meet over the spine, where the exit is high in the left wall. A miss bounces or slides down to a lower
-  // ledge or the floor (the spine stops 35 cm over the floor: from the floor both shafts can be entered).
-  // v1: 2 cm spine, 35 cm steps: 5–9 of 182 throws per bank. v2: 30 cm steps: 7/8/5 of 182, all at 95–100 % power (the
-  // spine 20 cm from the ledges made each bank a long trip). v3: the spine 12 cm from the ledges, the steps 10 cm lower.
+  // y .05…1.30) splits it into two shafts. Each shaft is a staircase of bare ledges, 30 cm a step, alternating between the
+  // outer wall and the spine (left: wall .00, spine .30, wall .60, spine .90, wall 1.20; right: wall .05, spine .35,
+  // wall .65, spine .95, wall 1.25; 14 cm deep). The outer walls, the roof and every ledge's side and underside are slick.
+  // The green spine is the backstop: a throw that overshoots a spine ledge hits the spine and drops back; a hard throw
+  // from a wall ledge into the spine above the spine ledge banks back to the next wall ledge, skipping a step (the elastic line). Two lines:
+  // the left or the right staircase; they meet over the spine, where the exit is high in the left wall. A miss lands on a
+  // lower ledge or the floor (the spine stops 35 cm over the floor: from the floor both shafts can be entered).
+  // v1 (2 cm spine, ledges only on the walls, 35 cm steps): banks 5–9 of 182; v2 (30 cm steps): 7/8/5 of 182; v3 (spine
+  // 12 cm from the ledges): 7/10 of 182, all at 95–100 % power: with the next ledge overhead the throw must start flat
+  // and loses its height. v4: the staircase alternates sides, so no ledge is overhead.
   static void SlimeS16(ExpansionContext c,COgheSlimeControl control)
   {
    c.Spawn=new Vector3(0,-.255f,0);c.Exit=new Vector3(-.40f,1.45f,0);c.Outward=Vector3.left;var panes=SlimeShell(c);SlimeOutletBacking(c);
    SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y);SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,slimeMax.y);
    SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));
    SlimeBounceBand(c,"Spine",new Vector3(0,.675f,0),new Vector3(.20f,1.25f,.20f));   // x −.10….10, y .05…1.30
-   foreach(float top in new[]{.00f,.30f,.60f,.90f,1.20f})NextPlinth(c,$"Left ledge {top:0.00}",new Vector3(-.31f,top-.02f,0),new Vector3(.18f,.04f,.20f));   // x −.40…−.22
-   foreach(float top in new[]{.05f,.35f,.65f,.95f,1.25f})NextPlinth(c,$"Right ledge {top:0.00}",new Vector3(.31f,top-.02f,0),new Vector3(.18f,.04f,.20f));  // x .22….40
+   float[] left={.00f,.30f,.60f,.90f,1.20f},right={.05f,.35f,.65f,.95f,1.25f};
+   for(int k=0;k<5;k++)
+   {
+    bool wall=k%2==0;float x=wall?.33f:.17f;   // wall ledges x .26….40, spine ledges x .10….24 (mirrored on the left)
+    NextPlinth(c,$"Left {(wall?"wall":"spine")} ledge {left[k]:0.00}",new Vector3(-x,left[k]-.02f,0),new Vector3(.14f,.04f,.20f));
+    NextPlinth(c,$"Right {(wall?"wall":"spine")} ledge {right[k]:0.00}",new Vector3(x,right[k]-.02f,0),new Vector3(.14f,.04f,.20f));
+   }
   }
 
   // S18 · Gió và nảy — WIND + BANK. 160 × 120 cm, the camera follows both ways. The exit is high in the left wall, in a
@@ -153,13 +159,13 @@ namespace GravityBox.Editor
    SlimeBounceBand(c,"Green post",new Vector3(-.30f,.485f,0),new Vector3(.04f,.47f,.20f)); // x −.32…−.28, y .25….72
    SlimeLiftAndCarry(c,"Wind",null,new Vector2(.60f,slimeMax.x),-.25f,.80f,new Vector2(-.27f,slimeMax.x),new Vector2(.80f,.88f),-1);
   }
-  /// <summary>Collider-only backing behind the outlet pane (outside the box, a 10 × 10 cm opening round the vent). The pane
+  /// <summary>Collider-only backing behind the outlet pane (outside the box, an opening the size of the vent, 7.2 cm square). The pane
   /// with the vent is an 8 mm mesh of thin triangles fanned round the hole; hard throws into it pushed particles through
   /// it next to the vent (16 "out of the box" failures in run4: S13, S14, S16, S18, all on that pane). Nothing inside
   /// the box changes; it has no surface patch, so it gives no grip.</summary>
   static void SlimeOutletBacking(ExpansionContext c)
   {
-   float side=Mathf.Sign(c.Outward.x),wall=side>0?slimeMax.x:slimeMin.x,x0=wall+side*.009f,x1=wall+side*.07f,h=.05f,ye=c.Exit.y;
+   float side=Mathf.Sign(c.Outward.x),wall=side>0?slimeMax.x:slimeMin.x,x0=wall+side*.009f,x1=wall+side*.07f,h=.036f,ye=c.Exit.y;
    var root=new GameObject("Outlet backing (collider only)").transform;root.SetParent(c.Root,false);
    void Box(float y0,float y1,float z0,float z1)
    {

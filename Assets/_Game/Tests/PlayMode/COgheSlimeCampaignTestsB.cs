@@ -281,15 +281,15 @@ namespace GravityBox.Tests
             EndClip("S14 · Gió ngược: tắt quạt, hoặc ném xuyên gió");
         }
 
-        // ---- S16 · Tháp nảy ----------------------------------------------------------------------------------------------
+        // ---- S16 · Tháp nảy (v4: a staircase alternating wall ledge / spine ledge) -------------------------------------
         public static readonly float[] S16Left={.00f,.30f,.60f,.90f,1.20f},S16Right={.05f,.35f,.65f,.95f,1.25f};
-        private static Func<Outcome,bool> OnS16Ledge(bool left,float top)=>o=>!o.Lost&&!o.Won&&(left?o.Body.x<-.21f:o.Body.x>.21f)&&o.Body.y>top&&o.Body.y<top+.12f;
+        private static Func<Outcome,bool> OnS16Ledge(bool left,float top)=>o=>!o.Lost&&!o.Won&&(left?o.Body.x<-.09f:o.Body.x>.09f)&&o.Body.y>top&&o.Body.y<top+.12f;
         private IEnumerator S16Line(bool left,StringBuilder report,List<Shot> a)
         {
             float[] tops=left?S16Left:S16Right;string side=left?"L":"R";Func<float,float> m=x=>left?x:180-x;
-            float[] up=Range(.4f,1f,.05f).ToArray();
-            yield return Chain("S16",a,report,$"{side}0 floor -> {side}1",Range(95,150,5).Select(m).ToArray(),Range(.4f,1f,.1f).ToArray(),OnS16Ledge(left,tops[0]));
-            for(int k=1;k<tops.Length&&a.Count==k;k++)yield return Chain("S16",a,report,$"{side}{k} -> {side}{k+1} (bank off the spine)",Range(20,85,5).Select(m).ToArray(),up,o=>OnS16Ledge(left,tops[k])(o)&&o.Bounces>=1);
+            float[] p=Range(.2f,1f,.1f).ToArray();
+            yield return Chain("S16",a,report,$"{side}0 floor -> {side}1",Range(95,150,5).Select(m).ToArray(),p,OnS16Ledge(left,tops[0]));
+            for(int k=1;k<tops.Length&&a.Count==k;k++)yield return Chain("S16",a,report,$"{side}{k} -> {side}{k+1} (one step)",Range(30,150,5).Select(m).ToArray(),p,OnS16Ledge(left,tops[k]));
             if(a.Count==tops.Length)yield return Chain("S16",a,report,$"{side}{tops.Length} -> exit",Range(60,175,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"LINE {side}: {string.Join(", ",a)}");
         }
@@ -298,11 +298,14 @@ namespace GravityBox.Tests
             yield return Load("S16");ticksPerFrame=16;var report=new StringBuilder();
             var l=new List<Shot>();yield return S16Line(true,report,l);
             var r=new List<Shot>();yield return S16Line(false,report,r);
-            // no shortcut: from ledge 1 (either shaft) nothing reaches ledge 2 without a bounce
             foreach(var (line,left) in new[]{(l,true),(r,false)})
             {
-                if(line.Count<1)continue;float[] tops=left?S16Left:S16Right;var bad=new List<Outcome>();
-                yield return Stage($"SHORTCUT? {(left?"L1 -> L2":"R1 -> R2")} without a bounce",new[]{line[0]},Range(0,180,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>OnS16Ledge(left,tops[1])(o)&&o.Bounces==0||o.Won,bad,report);
+                if(line.Count<1)continue;float[] tops=left?S16Left:S16Right;string side=left?"L":"R";Func<float,float> m=x=>left?x:180-x;
+                // the elastic line: from the first wall ledge, a hard throw into the spine above the spine ledge banks back onto
+                // the next wall ledge, skipping the spine ledge
+                var bank=new List<Outcome>();yield return Stage($"BANK {side}1 -> {side}3 (skip the spine ledge off the spine)",line.Take(1).ToArray(),Range(30,150,5).Select(m).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>OnS16Ledge(left,tops[2])(o)&&o.Bounces>=1,bank,report);
+                // no big shortcut: from the first ledge nothing climbs three steps in one throw
+                var skip=new List<Outcome>();yield return Stage($"SHORTCUT? {side}1 -> {side}4 or higher in one throw",line.Take(1).ToArray(),Range(30,150,5).Select(m).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&(o.Won||o.Body.y>tops[3]),skip,report);
             }
             File.WriteAllText($"{Out}/search-coghe.slime.s16.txt",report.ToString());
         }
