@@ -26,14 +26,21 @@ namespace GravityBox.Tests
                 Assert.IsTrue(EditorBuildSettings.scenes.Any(s=>s.path==p&&s.enabled),"in EditorBuildSettings: "+p);
             }
         }
+        /// <summary>The catalog is written by the build (<c>BuildSlimeCampaign</c>), not kept in the repository: Codex's product
+        /// tests make a temporary one when it is missing. This test writes it the same way and removes it again if it made it.</summary>
         [Test] public void CatalogFollowsTheSceneSequence()
         {
-            var catalog=AssetDatabase.LoadAssetAtPath<COgheProductCatalog>(VenomCampaignBuilder.SlimeCatalogPath);
-            Assert.IsNotNull(catalog,"Resources/COgheUI/SlimeCatalog.asset exists");
-            var keys=VenomCampaignBuilder.SlimeCampaignKeys();
-            CollectionAssert.AreEqual(keys.Select(Def).ToArray(),catalog.Levels,"catalog = the 20 definitions in play order");
-            var names=VenomCampaignBuilder.SlimeCampaignScenePaths().Select(Path.GetFileNameWithoutExtension).ToArray();
-            CollectionAssert.AreEqual(names,catalog.Levels.Select(d=>"COgheSlime"+d.Id.Substring("coghe.slime.".Length).ToUpperInvariant()).ToArray(),"catalog order = scene sequence order");
+            bool made=AssetDatabase.LoadAssetAtPath<COgheProductCatalog>(VenomCampaignBuilder.SlimeCatalogPath)==null;
+            try
+            {
+                var catalog=VenomCampaignBuilder.WriteSlimeCatalog();
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<COgheProductCatalog>(VenomCampaignBuilder.SlimeCatalogPath),"Resources/COgheUI/SlimeCatalog.asset written");
+                var keys=VenomCampaignBuilder.SlimeCampaignKeys();
+                CollectionAssert.AreEqual(keys.Select(Def).ToArray(),catalog.Levels,"catalog = the 20 definitions in play order");
+                var names=VenomCampaignBuilder.SlimeCampaignScenePaths().Select(Path.GetFileNameWithoutExtension).ToArray();
+                CollectionAssert.AreEqual(names,catalog.Levels.Select(d=>"COgheSlime"+d.Id.Substring("coghe.slime.".Length).ToUpperInvariant()).ToArray(),"catalog order = scene sequence order");
+            }
+            finally{if(made)AssetDatabase.DeleteAsset(VenomCampaignBuilder.SlimeCatalogPath);}
         }
         [Test] public void CampaignOrderAppliesAndUndoes()
         {
