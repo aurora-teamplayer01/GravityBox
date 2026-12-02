@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: GravityBox.Venom::GravityBox.Venom.VenomCampaignDefinition
   Id: coghe.slime.s12
   Title: "S12 \xB7 Gi\u1EBFng xu\u1ED1ng"
-  Lesson: "Xu\u1ED1ng \u0111\xE1y gi\u1EBFng. B\xE1m m\u1EA3ng s\xE1ng, n\u1EA3y
-    d\u1EA3i xanh."
+  Lesson: "V\xE0o mi\u1EC7ng k\xEAnh d\u01B0\u1EDBi b\u1EC7: b\xE1m t\u01B0\u1EDDng
+    ho\u1EB7c d\u1ED9i d\u1EA3i xanh."
   Order: 12
   CanRotate: 0
   Boss: 0

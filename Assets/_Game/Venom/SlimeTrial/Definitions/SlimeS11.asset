@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GravityBox.Venom::GravityBox.Venom.VenomCampaignDefinition
   Id: coghe.slime.s11
   Title: "S11 \xB7 H\xE0nh lang gi\xF3"
-  Lesson: "Gi\xF3 ngang \u0111\u01B0a slime qua v\u1EF1c tr\u01A1n."
+  Lesson: "N\xE9m l\xEAn gi\xF3: gi\xF3 ch\u1EDF qua v\xE1ch."
   Order: 11
   CanRotate: 0
   Boss: 0

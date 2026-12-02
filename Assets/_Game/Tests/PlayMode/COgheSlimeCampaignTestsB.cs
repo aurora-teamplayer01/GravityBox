@@ -195,6 +195,17 @@ namespace GravityBox.Tests
             Assert.Less(low,-.2f,"it went down to the floor first");
         }
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS12(){yield return Wander("S12",121,40);}
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS12()
+        {
+            yield return StartClip("S12","S12");
+            Caption("Xuất phát trên cao. Lỗ thoát ở đáy kênh hẹp bên phải; miệng kênh ngay DƯỚI bệ");yield return Ticks(1.4f);
+            Caption("Cách 1: thả sang trái, bám mảng kính trần");yield return ClipLaunch(S12Stick[0],1.6f);
+            Caption("Ném sang phải vào miệng kênh, trượt tới lỗ");yield return ClipLaunch(S12Stick[1],2.2f);yield return Ticks(.8f);
+            Assert.IsTrue(game.Owner.Completed,"the stick line wins in the clip");Caption($"{slime.Launches} cú. THỬ LẠI: cách 2");yield return Ticks(.8f);yield return ClipRetry();
+            Caption("Cách 2: một cú sang trái vào dải xanh, dội về miệng kênh");yield return ClipLaunch(S12Bank[0],2.6f);yield return Ticks(.8f);
+            Assert.IsTrue(game.Owner.Completed,"the bank line wins in the clip");Caption($"1 cú, {slime.Bounces} lần nảy.");yield return Ticks(1.0f);
+            EndClip("S12 · Giếng xuống: bám mảng trần hoặc dội dải xanh vào miệng kênh");
+        }
 
         // ---- S13 · Nảy rồi chui (search-coghe.slime.s13.txt) -------------------------------------------------------------
         /// <summary>One throw: right into the green wall, back left along the lavender floor, through the slit, out the vent.</summary>
@@ -310,6 +321,33 @@ namespace GravityBox.Tests
             File.WriteAllText($"{Out}/search-coghe.slime.s16.txt",report.ToString());
         }
 
+        /// <summary>The two staircases (search v5): floor, five ledges, exit.</summary>
+        public static readonly Vector2[] S16LeftLine={new Vector2(110,.8f),new Vector2(75,.8f),new Vector2(105,.8f),new Vector2(75,.8f),new Vector2(105,.8f),new Vector2(100,.4f)};
+        public static readonly Vector2[] S16RightLine={new Vector2(75,.9f),new Vector2(105,.8f),new Vector2(75,.8f),new Vector2(105,.8f),new Vector2(75,.8f),new Vector2(130,.9f)};
+        private IEnumerator SolveS16(bool left,int fps,bool retry)
+        {
+            var shots=left?S16LeftLine:S16RightLine;string label=left?"left staircase":"right staircase";
+            if(retry)yield return SolveAfterRetry("S16",label,shots,fps);else yield return SolveAt("S16",label,shots,fps);
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16Left60(){yield return SolveS16(true,60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16Left30(){yield return SolveS16(true,30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16LeftAfterRetry60(){yield return SolveS16(true,60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16LeftAfterRetry30(){yield return SolveS16(true,30,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16Right60(){yield return SolveS16(false,60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16Right30(){yield return SolveS16(false,30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16RightAfterRetry60(){yield return SolveS16(false,60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS16RightAfterRetry30(){yield return SolveS16(false,30,true);}
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS16(){yield return Wander("S16",161,40);}
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS16()
+        {
+            yield return StartClip("S16","S16");
+            Caption("Tháp 2 m. Cột xanh ở giữa; bệ trần so le: tường, cột, tường…");yield return Ticks(1.4f);
+            for(int i=0;i<5;i++){Caption(i==0?"Từ sàn lên bệ đầu (trái)":$"Bậc {i+1}: ném lên, lệch về bệ kia; cột xanh chặn nếu quá tay");yield return ClipLaunch(S16LeftLine[i],1.8f);}
+            Caption("Bệ cao nhất: nhảy nhẹ vào lỗ trên tường trái");yield return ClipLaunch(S16LeftLine[5],1.8f);yield return Ticks(.8f);
+            Assert.IsTrue(game.Owner.Completed,"the left staircase wins in the clip");Caption($"{slime.Launches} cú. Bên phải cũng có một cầu thang.");yield return Ticks(1.2f);
+            EndClip("S16 · Tháp nảy: cầu thang so le quanh cột xanh");
+        }
+
         // ---- S18 · Gió và nảy --------------------------------------------------------------------------------------------
         private static bool InS18Pocket(Outcome o)=>o.Won||!o.Lost&&o.Body.x<-.49f&&o.Body.y>.30f&&o.Body.y<.62f;
         [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS18()
@@ -344,5 +382,15 @@ namespace GravityBox.Tests
         [UnityTest,Timeout(900000)] public IEnumerator SlimeS18WayAfterRetry60(){yield return SolveS18(60,true);}
         [UnityTest,Timeout(900000)] public IEnumerator SlimeS18WayAfterRetry30(){yield return SolveS18(30,true);}
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS18(){yield return Wander("S18",181,40);}
+        [UnityTest,Explicit,Timeout(1800000)] public IEnumerator SlimeClipS18()
+        {
+            yield return StartClip("S18","S18");
+            Caption("Lỗ thoát trong hốc, dưới bệ cao bên trái. Từ sàn không ném tới");yield return Ticks(1.4f);
+            Caption("Nhảy vào cột gió bên phải: gió nâng lên, băng gió chở sang trái");yield return ClipLaunch(S18Way[0],4.6f);
+            Caption("Trên bệ cao. Ném chéo xuống vào cột xanh: dội về, chui dưới bệ vào hốc");yield return ClipLaunch(S18Way[1],2.4f);
+            Caption("Đẩy nhẹ sang trái vào lỗ");yield return ClipLaunch(S18Way[2],1.8f);yield return Ticks(.8f);
+            Assert.IsTrue(game.Owner.Completed,"the way wins in the clip");Caption($"{slime.Launches} cú, gió chở {Carried():0.0} s, {slime.Bounces} lần nảy.");yield return Ticks(1.2f);
+            EndClip("S18 · Gió và nảy: gió đưa lên bệ cao, dội cột xanh vào hốc");
+        }
     }
 }
