@@ -117,33 +117,44 @@ namespace GravityBox.Editor
 
   // S20 · Trung tâm (Boss 2) — everything in one chain, zone by zone. 300 × 220 cm (the plan's 300 × 200 plus 20 cm: the top
   // ledge must sit more than one launch (.59 m) over the shelf and the lid needs 12 cm under the roof, as in S7), the camera
-  // follows both ways. Zone 1: a slit (S5). Zone 2: a crate opens the full-height door (S9). Zone 3: the machine shelf
-  // (x .62…1.50, top .90) faces left with S8's wall: bare patch L1, a slick bump, bare patch L2; a green post 36 cm to its
-  // left turns a throw from L1 back onto L2 (S8's bank, mirrored). Zone 4: from the shelf top the updraft (x .66….86) and
-  // its lid carry the body to the top ledge by the high vent (S7/S10). No laser: every miss lands on a floor or the shelf.
-  // Energy law: floor → L2 needs .645, L1 → shelf top .60 at d ≈ 0, shelf → top ledge .75: none without its mechanism.
+  // follows both ways. Zone 1: a slit (S5). Zone 2: a crate opens the full-height door (S9). Zone 3: S8's upper way, closer:
+  // a glass pillar (x .36….40, y .05….84, the floor passes under it) whose right face is S8's wall (bare L1 .16….34, a slick
+  // bump, bare L2 .38….64), 22 cm (S8: 36) from the machine shelf's green left face (x .62); stick to L1, bank off the green
+  // face back onto L2, hop onto the shelf top (.84). Zone 4: from the shelf top the updraft (x .66….86) and its lid carry
+  // the body to the top ledge by the high vent (S7/S10). No laser: every miss lands on a floor or the shelf.
+  // History: v1 put the bands on the shelf's face and a green post 36 cm to its left (the body met the post at its apex and
+  // came back under L2, 0/77; probe-s20-bank.txt); v2b moved the post to 22 cm (bank 8/91) but the target, the top of the
+  // body's own wall, cannot be reached by a launch from that wall (0/54 at .90, 0/60 at .84): v4 is S8's layout, wall then
+  // green face then the target behind it.
+  // Energy law (centre rise ≤ .59 − .42·d²): floor → L2 .635, L1 → shelf top .69, floor → shelf top 1.12, shelf → top ledge
+  // .81: none without its mechanism.
+  // v5: the room is lowered by .50 (floor −.80, roof 1.40): at floor −.30 the vent (1.50, 1.70) lay 2.27 m from the box
+  // origin and VenomCampaign failed every exit as "ra ngoài vỏ hộp" (its 2.2 m bound). All heights below are floor-relative.
   static void SlimeS20(ExpansionContext c,COgheSlimeControl control)
   {
-   c.Spawn=new Vector3(-1.35f,-.255f,0);c.Exit=new Vector3(1.50f,1.70f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
+   float f=slimeMin.y+.30f;   // −.50: S20's heights were designed with the floor at −.30
+   Vector3 P(float x,float y)=>new Vector3(x,y+f,0);
+   c.Spawn=P(-1.35f,-.255f);c.Exit=P(1.50f,1.70f);c.Outward=Vector3.right;var panes=SlimeShell(c);
    const float slit=.035f;float roof=slimeMax.y;
    // zone 1: the slit wall, floor slit to the roof
    SlimeAllSlick(NextPlinth(c,"Slit wall",new Vector3(-.90f,(slimeMin.y+slit+roof)*.5f,0),new Vector3(.04f,roof-slimeMin.y-slit,.20f)));
    var lip=SlimeSprite("Slit lip",new Color(.42f,.36f,.70f,.85f));BackPrint(c.Root,"Slit lip (back glass)",new Vector2(-.93f,slimeMin.y+slit),new Vector2(-.87f,slimeMin.y+slit+.006f),lip,.003f);
    // zone 2: one crate, the door
-   var crate=SlimeCrate(c,"Crate",new Vector3(-.65f,-.268f,0),Vector3.right,.06f,.06f);var pad=SlimePad(c,"Door pad",crate,new Vector3(-.59f,-.2975f,0));
+   var crate=SlimeCrate(c,"Crate",P(-.65f,-.268f),Vector3.right,.06f,.06f);var pad=SlimePad(c,"Door pad",crate,P(-.59f,-.2975f));
    SlimeDoor(c,"Door",pad,new Vector3(-.25f,(slimeMin.y+roof)*.5f,0),new Vector3(.03f,roof-slimeMin.y,.20f));
-   // zone 3: the machine shelf; its left face is S8's left wall (L1 .16….34, bump .34….38, L2 .38….64), the green post
-   var shelf=NextPlinth(c,"Machine shelf",new Vector3(1.06f,.30f,0),new Vector3(.88f,1.20f,.20f));   // x .62…1.50, y −.30….90
-   var face=shelf.First(f=>f.Normal.x<-.9f);face.Slippery=false;SlimeWallBands(face,.62f,slimeMin.y,.90f,.16f,.34f,.38f,.64f);
-   SlimeAllSlick(NextPlinth(c,"Shelf bump",new Vector3(.60f,.36f,0),new Vector3(.04f,.04f,.20f)));   // x .58….62, y .34….38
-   // v2: x .36….40 (v1 .22….26, 36 cm from the face as S8's block: from L1 the body met the post at its apex and came back
-   // to the face at .04….29, under L2, 0/77; probe-s20-bank.txt). 22 cm: it meets the post rising and returns higher.
-   SlimeBounceBand(c,"Bank post",new Vector3(.38f,.445f,0),new Vector3(.04f,.79f,.20f));   // y .05….84 (the floor passes under it)
+   // zone 3: the pillar (S8's wall), the shelf (its green face, its top the target)
+   var pillar=NextPlinth(c,"Glass pillar",P(.38f,.445f),new Vector3(.04f,.79f,.20f));   // x .36….40, y .05….84
+   var wall=pillar.First(w=>w.Normal.x>.9f);wall.Slippery=false;SlimeWallBands(wall,.40f,.05f+f,.84f+f,.16f+f,.34f+f,.38f+f,.64f+f);
+   SlimeAllSlick(NextPlinth(c,"Pillar bump",P(.42f,.36f),new Vector3(.04f,.04f,.20f)));   // x .40….44, y .34….38
+   NextPlinth(c,"Shelf base",P(1.06f,-.125f),new Vector3(.88f,.35f,.20f));   // x .62…1.50, y −.30….05 (slick sides)
+   var shelf=NextPlinth(c,"Machine shelf",P(1.06f,.445f),new Vector3(.88f,.79f,.20f));   // x .62…1.50, y .05….84
+   SlimeBounceFace(c,shelf.First(w=>w.Normal.x<-.9f),"Machine shelf green face",new Vector2(.62f,.05f+f),new Vector2(.62f,.84f+f));
    // zone 4: the updraft from the shelf top, the lid, the top ledge by the vent; slick walls and roof up there
-   SlimeShaft(c,"Shaft",null,new Vector2(.66f,.86f),.92f,1.75f,new Vector2(.66f,1.24f),1);
-   NextPlinth(c,"Top ledge",new Vector3(1.35f,1.63f,0),new Vector3(.30f,.04f,.20f));   // x 1.20…1.50, top 1.65
-   SlimeWallBands(panes[4],slimeMax.x,.90f,1.60f);
+   SlimeShaft(c,"Shaft",null,new Vector2(.66f,.86f),.86f+f,1.75f+f,new Vector2(.66f+0,1.24f),1);
+   NextPlinth(c,"Top ledge",P(1.35f,1.63f),new Vector3(.30f,.04f,.20f));   // x 1.20…1.50, top 1.65
+   SlimeWallBands(panes[4],slimeMax.x,.90f+f,1.60f+f);
    SlimeCoating(panes[0],new Vector3(-.25f,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));
   }
+
  }
 }
