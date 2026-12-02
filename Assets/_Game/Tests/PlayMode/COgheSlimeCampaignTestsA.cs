@@ -16,6 +16,17 @@ namespace GravityBox.Tests
     /// from the Explicit searches in this file (reports in Artifacts/SlimeTrial/search-coghe.slime.s*.txt).</summary>
     public sealed partial class COgheSlimeTrialTests
     {
+        /// <summary>Box-local x of the body after the last stage's chosen shot (lane A searches use it to skip a step).</summary>
+        private float LastBodyX=>lastChosen!=null?lastChosen.Body.x:float.NaN;private Outcome lastChosen;
+        /// <summary>The last chosen shot won (the chain needs no exit stage).</summary>
+        private bool LastWon=>lastChosen!=null&&lastChosen.Won;
+        /// <summary><see cref="Chain"/> that also remembers the chosen outcome (<see cref="LastBodyX"/>).</summary>
+        private IEnumerator ChainA(string room,List<Shot> chain,StringBuilder report,string name,float[] angles,float[] powers,Func<Outcome,bool> ok)
+        {
+            var found=new List<Outcome>();yield return Stage(name,chain,angles,powers,ok,found,report);
+            if(found.Count>0){chain.Add(found[0].Shot);lastChosen=found[0];report.AppendLine($"  -> chosen {found[0].Shot} body {found[0].Body:F3}");}else{lastChosen=null;report.AppendLine("  -> NONE");}
+            File.WriteAllText($"{Out}/search-coghe.slime.{room.ToLowerInvariant()}.txt",report.ToString());
+        }
         private T Mech<T>() where T:Component=>game.Owner.Apparatus.GetComponentInChildren<T>(true);
         private T[] Mechs<T>() where T:Component=>game.Owner.Apparatus.GetComponentsInChildren<T>(true);
         private string Pads()=>string.Concat(Mechs<COgheSlimePad>().Select(p=>p.Loaded?"1":"0"));
@@ -182,6 +193,204 @@ namespace GravityBox.Tests
                 yield return Stage("SHORTCUT? zone 3 floor -> top ledge / exit without the wind",a.Take(3).ToList(),Range(20,90,5).ToArray(),F(.7f,.85f,1f),o=>(o.Won||o.Body.y>.86f)&&o.Carried<.05f,noWind,report);
             }
             File.WriteAllText($"{Out}/search-coghe.slime.s10.txt",report.ToString());
+        }
+
+        // ---- S15 · Ba cổng -----------------------------------------------------------------------------------------------
+        /// <summary>Ram crate 1 (laser off), over it (past the laser), ram crate 2 (door 2 opens), over it, through door 2, over
+        /// crate 3 to its far side, ram it back leftward (door 3 opens), through door 3, into the vent (search 03/12: 25/25,
+        /// 18/48, 25/25, 9/48, 71/90, 29/48, 25/25, 62/64, 18/90).</summary>
+        public static readonly Vector2[] S15Chain={new Vector2(10,.3f),new Vector2(60,.8f),new Vector2(10,.3f),new Vector2(70,.9f),new Vector2(30,.3f),new Vector2(70,.9f),new Vector2(180,.3f),new Vector2(20,.4f),new Vector2(40,.6f)};
+        private IEnumerator SolveS15(int fps,bool retry)
+        {
+            if(retry)yield return SolveAfterRetry("S15","three gates",S15Chain,fps);else yield return SolveAt("S15","three gates",S15Chain,fps);
+            Assert.AreEqual("111",Pads(),"three crates on their pads");Assert.IsFalse(Mech<COgheSlimeLaser>().On,"laser off");
+            Assert.IsTrue(Mechs<COgheSlimeDoor>().All(d=>!d.Closed),"both doors open");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS15Solves60(){yield return SolveS15(60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS15Solves30(){yield return SolveS15(30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS15SolvesAfterRetry60(){yield return SolveS15(60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS15SolvesAfterRetry30(){yield return SolveS15(30,true);}
+        /// <summary>Random launches: 0 stuck, 0 out of the box; every win went through both doors after they opened.</summary>
+        [UnityTest,Timeout(3600000)] public IEnumerator SlimeWanderS15()
+        {
+            yield return Wander("S15",1515,60,()=>{var d=Mechs<COgheSlimeDoor>();return d.All(x=>x.Opened>0)?null:$"won with doors opened {string.Join("/",d.Select(x=>x.Opened))}";});
+        }
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS15()
+        {
+            yield return Load("S15");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>();
+            float[] ramA=Range(-5,15,5).ToArray(),ramP=Range(.2f,.6f,.1f).ToArray(),hopA=Range(30,80,10).ToArray(),hopP=Range(.3f,1f,.1f).ToArray();
+            yield return ChainA("S15",a,report,"0 ram crate 1 (laser off)",ramA,ramP,o=>!o.Lost&&o.Pad(0));
+            yield return ChainA("S15",a,report,"1 over crate 1",hopA,hopP,o=>!o.Lost&&o.Body.x>-.84f&&o.Body.x<-.52f&&o.Body.y<-.2f);
+            if(!(LastBodyX>-.66f))yield return ChainA("S15",a,report,"1b past the laser",Range(-5,40,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>-.66f&&o.Body.x<-.52f&&o.Body.y<-.2f);
+            yield return ChainA("S15",a,report,"2 ram crate 2 (door 2 opens)",ramA,ramP,o=>!o.Lost&&o.Pad(1));
+            yield return ChainA("S15",a,report,"3 over crate 2",hopA,hopP,o=>!o.Lost&&o.Body.x>-.34f&&o.Body.x<.24f&&o.Body.y<-.2f);
+            if(!(LastBodyX>-.07f))yield return ChainA("S15",a,report,"3b through door 2",Range(-5,40,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>-.07f&&o.Body.x<.24f&&o.Body.y<-.2f);
+            yield return ChainA("S15",a,report,"4 over crate 3 (to its far side)",hopA,hopP,o=>!o.Lost&&!o.Pad(2)&&o.Body.x>.36f&&o.Body.x<.56f&&o.Body.y<-.2f);
+            yield return ChainA("S15",a,report,"5 ram crate 3 back (door 3 opens)",Range(165,185,5).ToArray(),ramP,o=>!o.Lost&&o.Pad(2));
+            yield return ChainA("S15",a,report,"6 through door 3",Range(-10,60,10).ToArray(),hopP,o=>o.Won||!o.Lost&&o.Body.x>.62f);
+            if(!LastWon)yield return ChainA("S15",a,report,"7 -> exit",Range(0,80,10).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won);
+            report.AppendLine($"CHAIN: {string.Join(", ",a)}");
+            File.WriteAllText($"{Out}/search-coghe.slime.s15.txt",report.ToString());
+        }
+
+        // ---- S17 · Nhà nhiều tầng ----------------------------------------------------------------------------------------
+        /// <summary>Way 1 (ram): through the slit, onto the right wall, up through hole A, onto slab A, ram the crate leftward
+        /// (door opens), over the crate, through the doorway, onto the left wall, up through hole B, across storey 3, exit
+        /// (v2 search 03/12: 16/50, 22/56, 21/63, 27/42, 30/30, 11/48, 47/54, 22/80, 18/56, 66/99).</summary>
+        public static readonly Vector2[] S17Ram={new Vector2(10,.7f),new Vector2(50,.7f),new Vector2(90,.9f),new Vector2(140,.2f),new Vector2(185,.2f),new Vector2(120,.9f),new Vector2(175,.5f),new Vector2(140,.9f),new Vector2(90,.9f),new Vector2(92,.3f)};
+        /// <summary>Way 2 (squeeze), to the branch's end: over the crate without ramming it, under the shut door (v2 search: 26/48, 34/50).</summary>
+        public static readonly Vector2[] S17Squeeze={new Vector2(10,.7f),new Vector2(50,.7f),new Vector2(90,.9f),new Vector2(140,.2f),new Vector2(120,.6f),new Vector2(185,.5f)};
+        /// <summary>After the squeeze: the ram way's last three shots (left wall, up through hole B, exit).</summary>
+        public static readonly Vector2[] S17SqueezeFinish={new Vector2(140,.9f),new Vector2(90,.9f),new Vector2(92,.3f)};
+        private IEnumerator SolveS17(int fps,bool retry)
+        {
+            if(retry)yield return SolveAfterRetry("S17","ram way",S17Ram,fps);else yield return SolveAt("S17","ram way",S17Ram,fps);
+            Assert.AreEqual("1",Pads());Assert.IsFalse(Mech<COgheSlimeDoor>().Closed);Assert.Greater(maxY,.88f,"it climbed to storey 3");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS17Solves60(){yield return SolveS17(60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS17Solves30(){yield return SolveS17(30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS17SolvesAfterRetry60(){yield return SolveS17(60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS17SolvesAfterRetry30(){yield return SolveS17(30,true);}
+        /// <summary>The branch: the other way through storey 2 is to squeeze under the shut door (crate never rammed).</summary>
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS17SqueezeUnderTheShutDoor()
+        {
+            yield return Load("S17");var door=Mech<COgheSlimeDoor>();var trace=new StringBuilder();float flat=9;
+            perTick=()=>{var b=Body;if(b.x>-.23f&&b.x<-.17f&&b.y>.29f&&b.y<.40f)flat=Mathf.Min(flat,BodyHeight());};
+            try{foreach(var v in S17Squeeze){var o=new Outcome();yield return Shoot(new Shot(v.x,v.y),o);trace.Append($"\n  {v} -> {State()}");Assert.IsTrue(o.Taken,"taken"+trace);Assert.IsFalse(game.Owner.Lost,"lost"+trace);}}
+            finally{perTick=null;}
+            Assert.IsTrue(door.Closed,"the door never opened"+trace);Assert.AreEqual("0",Pads(),"the crate was never rammed"+trace);
+            Assert.Less(Body.x,-.24f,"on the far side of the door (storey 2)"+trace);Assert.Greater(Body.y,.29f);Assert.Less(Body.y,.40f);
+            Assert.Less(flat,.045f,$"it squeezed (lowest height under the door {flat*100:F1} cm)");
+            File.AppendAllText($"{Out}/solves.txt",$"{DateTime.UtcNow:HH:mm} S17 squeeze under the shut door, lowest {flat*100:F1} cm{trace}\n");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS17SqueezeWaySolves()
+        {
+            yield return Load("S17");var door=Mech<COgheSlimeDoor>();var trace=new StringBuilder();
+            foreach(var v in S17Squeeze.Concat(S17SqueezeFinish)){var o=new Outcome();yield return Shoot(new Shot(v.x,v.y),o);trace.Append($"\n  {v} -> {State()}");Assert.IsTrue(o.Taken,"taken"+trace);Assert.IsFalse(game.Owner.Lost,"lost"+trace);if(game.Owner.Completed)break;}
+            Assert.IsTrue(game.Owner.Completed,"squeeze way reached the exit"+trace);Assert.AreEqual("0",Pads(),"the crate was never rammed"+trace);Assert.AreEqual(0,door.Opened,"the door never opened"+trace);
+            File.AppendAllText($"{Out}/solves.txt",$"{DateTime.UtcNow:HH:mm} S17 squeeze way solves{trace}\n");
+        }
+        [UnityTest,Timeout(3600000)] public IEnumerator SlimeWanderS17(){yield return Wander("S17",1717,60,()=>maxY>.88f?null:$"won below storey 3 (highest {maxY:F2})");}
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS17()
+        {
+            // v2 geometry: storeys 55 cm, slit wall x .40, door x −.20 (slit under it), exit high in the left wall (y 1.20)
+            yield return Load("S17");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>();
+            bool OnSlabA(Outcome o)=>!o.Lost&&o.Body.y>.30f&&o.Body.y<.38f;
+            yield return ChainA("S17",a,report,"0 through the slit (storey 1)",Range(-5,15,5).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.45f&&o.Body.y<-.2f);
+            yield return ChainA("S17",a,report,"1 onto the right wall (storey 1)",Range(20,80,10).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.90f&&o.Body.y>-.20f&&o.Body.y<.24f);
+            yield return ChainA("S17",a,report,"2 up the right wall, through hole A (storey 2)",Range(84,100,2).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.30f&&o.Body.y<.84f);
+            if(!(lastChosen!=null&&OnSlabA(lastChosen)))yield return ChainA("S17",a,report,"2b onto slab A (storey 2 floor)",Range(110,170,10).ToArray(),Range(.1f,.6f,.1f).ToArray(),o=>OnSlabA(o)&&o.Body.x>.50f);
+            int branch=a.Count;
+            var w=new List<Shot>(a);
+            yield return ChainA("S17",w,report,"W1 ram the crate leftward (door opens)",Range(170,190,5).ToArray(),Range(.1f,.6f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0));
+            yield return ChainA("S17",w,report,"W1 over the crate",Range(110,160,10).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>OnSlabA(o)&&o.Body.x<.34f);
+            if(!(LastBodyX<-.24f))yield return ChainA("S17",w,report,"W1 through the open doorway",Range(170,195,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>OnSlabA(o)&&o.Body.x<-.24f);
+            yield return ChainA("S17",w,report,"W1 onto the left wall (storey 2)",Range(130,175,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-.90f&&o.Body.y>.32f&&o.Body.y<.84f);
+            yield return ChainA("S17",w,report,"W1 up the left wall, through hole B",Range(84,98,2).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.y>.90f&&o.Body.x<-.85f);
+            if(!LastWon)yield return ChainA("S17",w,report,"W1 -> exit (up the wall)",Range(80,100,2).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won);
+            report.AppendLine($"WAY RAM: {string.Join(", ",w)}");
+            var q=new List<Shot>(a.Take(branch));
+            yield return ChainA("S17",q,report,"W2 over the crate without ramming",Range(110,160,10).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>OnSlabA(o)&&!o.Pad(0)&&o.Body.x<.34f&&o.Body.x>-.17f);
+            yield return ChainA("S17",q,report,"W2 squeeze under the shut door",Range(170,190,5).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>OnSlabA(o)&&!o.Pad(0)&&o.Body.x<-.24f);
+            report.AppendLine($"WAY SQUEEZE (to the left part of storey 2): {string.Join(", ",q)}");
+            File.WriteAllText($"{Out}/search-coghe.slime.s17.txt",report.ToString());
+        }
+
+        // ---- S19 · Hai lối lớn ---------------------------------------------------------------------------------------------
+        public static readonly Vector2[] S19Upper={new Vector2(120,.6f)};
+        /// <summary>Lower way: ram the crate (door opens), over it, through the doorway, through the slit, into the vent (search v2
+        /// 03/12: 31/36, 30/56, 6/36, 44/60, 5/35).</summary>
+        public static readonly Vector2[] S19Lower={new Vector2(10,.4f),new Vector2(70,.5f),new Vector2(0,.9f),new Vector2(10,.4f),new Vector2(20,.7f)};
+        private IEnumerator SolveS19(bool upper,int fps,bool retry)
+        {
+            var shots=upper?S19Upper:S19Lower;string label=upper?"upper (stick + bounce + wind)":"lower (crate + door + slit)";
+            if(retry)yield return SolveAfterRetry("S19",label,shots,fps);else yield return SolveAt("S19",label,shots,fps);
+            if(upper){Assert.Greater(Mech<COgheSlimeFan>().Carried,.3f,"the updraft carried the body");Assert.Greater(maxY,.84f,"over the gallery");}
+            else{Assert.AreEqual("1",Pads(),"the crate is on its pad");Assert.IsFalse(Mech<COgheSlimeDoor>().Closed,"the door is open");Assert.Less(maxY,.05f,"stayed in the corridor");}
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS19Lower60(){yield return SolveS19(false,60,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS19Lower30(){yield return SolveS19(false,30,false);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS19LowerAfterRetry60(){yield return SolveS19(false,60,true);}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS19LowerAfterRetry30(){yield return SolveS19(false,30,true);}
+        /// <summary>v2 search 03/12 stopped at "along the gallery": its bar (y > .86) was over the body on the gallery (.855–.86).
+        /// This resumes the upper way from the gallery (prefix UP 0–2: 6/96, 4/156, 4/90).</summary>
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS19Up()
+        {
+            yield return Load("S19");ticksPerFrame=16;var report=new StringBuilder();var up=new List<Shot>{new Shot(100,.9f),new Shot(50,.95f),new Shot(70,.95f)};
+            report.AppendLine($"prefix from search v2: {string.Join(", ",up)}");
+            yield return ChainA("S19up",up,report,"UP 2b along the gallery (right half)",Range(10,50,5).ToArray(),Range(.5f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>.15f&&o.Body.x<.60f);
+            yield return ChainA("S19up",up,report,"UP 3 gallery -> updraft -> chamber",Range(0,70,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.86f);
+            if(!LastWon)yield return ChainA("S19up",up,report,"UP 4 -> exit",Range(-30,30,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won);
+            report.AppendLine($"WAY UP: {string.Join(", ",up)}");
+            var t=new List<Outcome>();if(up.Count>3)yield return Stage("SHORTCUT? right half of the gallery -> chamber without the wind",up.Take(4).ToList(),Range(0,90,10).ToArray(),F(.6f,.8f,1f),o=>(o.Won||o.Body.x>.86f)&&o.Carried<.05f,t,report);
+            File.WriteAllText($"{Out}/search-coghe.slime.s19up.txt",report.ToString());
+        }
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS19()
+        {
+            yield return Load("S19");ticksPerFrame=16;var report=new StringBuilder();
+            var up=new List<Shot>();
+            yield return ChainA("S19",up,report,"UP 0 floor -> L1",Range(95,150,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x<-1.12f&&o.Body.y>.14f&&o.Body.y<.36f);
+            yield return ChainA("S19",up,report,"UP 1 L1 -bank-> L2",Range(30,85,5).ToArray(),Range(.4f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.x<-1.12f&&o.Body.y>.37f&&o.Body.y<.66f&&o.Bounces>=1);
+            yield return ChainA("S19",up,report,"UP 2 L2 -> gallery",Range(40,85,5).ToArray(),Range(.6f,1f,.05f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>-.84f);
+            if(LastBodyX<.20f)yield return ChainA("S19",up,report,"UP 2b along the gallery (right half)",Range(0,40,10).ToArray(),Range(.2f,.9f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.84f&&o.Body.x>.20f&&o.Body.x<.60f);
+            yield return ChainA("S19",up,report,"UP 3 gallery -> updraft -> chamber",Range(0,70,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.86f);
+            if(!LastWon)yield return ChainA("S19",up,report,"UP 4 -> exit",Range(-30,30,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won);
+            report.AppendLine($"UP: {string.Join(", ",up)}");
+            var low=new List<Shot>();
+            yield return ChainA("S19",low,report,"LOW 0 ram the crate (door opens)",Range(-10,20,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0));
+            if(low.Count==0)
+            {
+                yield return ChainA("S19",low,report,"LOW 0a into the corridor, left of the crate",Range(-10,20,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>-.84f&&o.Body.x<-.66f&&o.Body.y<-.2f);
+                yield return ChainA("S19",low,report,"LOW 0b ram the crate",Range(-10,20,10).ToArray(),Range(.1f,.6f,.1f).ToArray(),o=>!o.Lost&&o.Pad(0));
+            }
+            yield return ChainA("S19",low,report,"LOW 1 over the crate",Range(20,80,10).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>-.53f&&o.Body.y<-.2f);
+            if(!(LastBodyX>.47f))yield return ChainA("S19",low,report,"LOW 2 through the doorway",Range(-10,20,10).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.47f&&o.Body.y<-.2f);
+            yield return ChainA("S19",low,report,"LOW 3 through the slit",Range(-10,15,5).ToArray(),Range(.1f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x>.86f);
+            if(!LastWon)yield return ChainA("S19",low,report,"LOW 4 -> exit",Range(-30,30,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won);
+            report.AppendLine($"LOW: {string.Join(", ",low)}");
+            // shortcuts (each table should have 0 successes)
+            var t=new List<Outcome>();
+            yield return Stage("SHORTCUT? floor straight onto L2 (no bounce)",new Shot[0],Range(92,140,4).ToArray(),F(.8f,.9f,1f),o=>!o.Lost&&o.Body.x<-1.12f&&o.Body.y>.36f&&o.Bounces==0,t,report);
+            if(up.Count>0){t=new List<Outcome>();yield return Stage("SHORTCUT? L1 up the wall or onto the gallery (no bounce)",up.Take(1).ToList(),Range(40,100,5).ToArray(),F(.7f,.85f,1f),o=>!o.Lost&&o.Bounces==0&&(o.Body.x<-1.12f&&o.Body.y>.36f||o.Body.y>.86f&&o.Body.x>-.84f),t,report);}
+            if(up.Count>2){t=new List<Outcome>();yield return Stage("SHORTCUT? gallery -> chamber without the wind",up.Take(3).ToList(),Range(0,90,10).ToArray(),F(.6f,.8f,1f),o=>(o.Won||o.Body.x>.86f)&&o.Carried<.05f,t,report);}
+            File.WriteAllText($"{Out}/search-coghe.slime.s19.txt",report.ToString());
+        }
+
+        // ---- S20 · Trung tâm (Boss 2) --------------------------------------------------------------------------------------
+        public static readonly Vector2[] S20Chain={new Vector2(0,.6f)};
+        /// <summary>Diagnosis (search v2: L1 -> L2 bank 0/77): where a throw from L1 comes back to the shelf's face.</summary>
+        [UnityTest,Explicit,Timeout(3600000)] public IEnumerator SlimeProbeS20Bank()
+        {
+            yield return Load("S20");ticksPerFrame=16;var sb=new StringBuilder();
+            var prefix=new List<Shot>{new Shot(5,.6f),new Shot(10,.2f),new Shot(70,.9f),new Shot(20,.3f),new Shot(10,.4f),new Shot(75,.9f)};
+            foreach(var v in new[]{new Vector2(110,.95f),new Vector2(120,1f),new Vector2(125,.95f),new Vector2(130,.9f),new Vector2(130,1f),new Vector2(140,.95f)})
+            {
+                var o=new Outcome();yield return Replay(prefix,null,o);var start=Body;
+                float minX=9,top=-9,backY=float.NaN,backT=0,t=0;var path=new StringBuilder();int k=0;
+                perTick=()=>{t+=Dt;var b=Body;minX=Mathf.Min(minX,b.x);top=Mathf.Max(top,b.y);if(minX<.45f&&b.x>.55f&&float.IsNaN(backY)){backY=b.y;backT=t;}if(++k%30==0)path.Append($" ({b.x:F2},{b.y:F2})");};
+                var c=new Outcome();yield return Shoot(new Shot(v.x,v.y),c);perTick=null;
+                sb.AppendLine($"{v.x}°/{v.y}: start {start:F3} minX {minX:F3} top {top:F3} back at face y {backY:F3} t {backT:F2} bounces {slime.Bounces} end {Body:F3}\n   path{path}");
+            }
+            File.WriteAllText($"{Out}/probe-s20-bank.txt",sb.ToString());
+        }
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS20()
+        {
+            // v1 (search 03/12, 17:00Z): stages 0–3 found 5°/.6, 10°/.2, 70°/.9, 20°/.3 (body x −.065); from there L1 was 0/48: the
+            // bank post (x .22….26, bottom .05) is in the way. The prefix is kept and the body walks under the post first (S8's stance).
+            yield return Load("S20");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>{new Shot(5,.6f),new Shot(10,.2f),new Shot(70,.9f),new Shot(20,.3f)};
+            report.AppendLine($"prefix from search v1: {string.Join(", ",a)}");
+            yield return ChainA("S20",a,report,"3b under the post to the shelf's foot",Range(-5,30,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.44f&&o.Body.x<.57f&&o.Body.y<-.2f);
+            yield return ChainA("S20",a,report,"4 onto L1 (the shelf's face)",Range(55,100,5).ToArray(),Range(.5f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.54f&&o.Body.y>.14f&&o.Body.y<.36f);
+            yield return ChainA("S20",a,report,"5 L1 -bank-> L2",Range(100,160,5).ToArray(),Range(.4f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.x>.54f&&o.Body.y>.36f&&o.Body.y<.66f&&o.Bounces>=1);
+            yield return ChainA("S20",a,report,"6 L2 -> the shelf top",Range(70,110,5).ToArray(),Range(.5f,1f,.1f).ToArray(),o=>!o.Lost&&o.Body.y>.91f&&o.Body.x>.62f);
+            yield return ChainA("S20",a,report,"7 shelf -> updraft -> top ledge",Range(60,120,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won||!o.Lost&&o.Body.y>1.64f&&o.Body.x>1.18f);
+            if(!LastWon)yield return ChainA("S20",a,report,"8 -> exit",Range(-20,40,10).ToArray(),Range(.1f,.9f,.2f).ToArray(),o=>o.Won);
+            report.AppendLine($"CHAIN: {string.Join(", ",a)}");
+            var t=new List<Outcome>();
+            if(a.Count>4){yield return Stage("SHORTCUT? zone 3 floor straight onto L2 or the shelf (no bounce)",a.Take(4).ToList(),Range(20,90,5).ToArray(),F(.8f,.9f,1f),o=>!o.Lost&&o.Bounces==0&&(o.Body.x>.54f&&o.Body.y>.36f),t,report);}
+            if(a.Count>5){t=new List<Outcome>();yield return Stage("SHORTCUT? L1 up the face or onto the shelf (no bounce)",a.Take(5).ToList(),Range(70,110,5).ToArray(),F(.7f,.85f,1f),o=>!o.Lost&&o.Bounces==0&&o.Body.y>.36f,t,report);}
+            if(a.Count>7){t=new List<Outcome>();yield return Stage("SHORTCUT? shelf -> top ledge without the wind",a.Take(7).ToList(),Range(40,140,10).ToArray(),F(.7f,.85f,1f),o=>(o.Won||o.Body.y>1.64f)&&o.Carried<.05f,t,report);}
+            File.WriteAllText($"{Out}/search-coghe.slime.s20.txt",report.ToString());
         }
     }
 }
