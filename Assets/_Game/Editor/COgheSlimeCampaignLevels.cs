@@ -25,14 +25,14 @@ namespace GravityBox.Editor
   static SlimeLevel[] SlimeCampaignRooms()=>new[]{
    R("S9","S9 · Hai thùng","Đẩy thùng 1 mở cửa, thùng 2 tắt laser.",120,70,SlimeS9),
    R("S10","S10 · Kho máy","Chui khe, mở cửa, lên cột gió. Ra lỗ trên cao.",240,150,SlimeS10,boss:true),
-   R("S11","S11 · Hành lang gió","Gió ngang đưa slime qua vực trơn.",200,60,SlimeS11),
-   R("S12","S12 · Giếng xuống","Xuống đáy giếng. Bám mảng sáng, nảy dải xanh.",60,160,SlimeS12),
+   R("S11","S11 · Hành lang gió","Ném lên gió: gió chở qua vách.",200,60,SlimeS11),
+   R("S12","S12 · Giếng xuống","Vào miệng kênh dưới bệ: bám hoặc nảy.",60,160,SlimeS12),
    R("S13","S13 · Nảy rồi chui","Dội vách xanh vào khe thấp.",140,90,SlimeS13),
    R("S14","S14 · Gió ngược","Quạt thổi ngược. Tắt quạt hoặc lao qua.",200,60,SlimeS14),
    R("S15","S15 · Ba cổng","Laser, rồi hai cửa. Thùng 3 phải húc ngược lại.",240,70,SlimeS15),
-   R("S16","S16 · Tháp nảy","Dội hai vách xanh để lên cao.",80,200,SlimeS16),
+   R("S16","S16 · Tháp nảy","Leo bệ so le quanh cột xanh.",80,200,SlimeS16),
    R("S17","S17 · Nhà nhiều tầng","Lên ba tầng qua lỗ sàn. Chui dưới cửa hoặc húc thùng.",200,190,SlimeS17),
-   R("S18","S18 · Gió và nảy","Gió nâng lên dải xanh, dội vào lỗ.",160,120,SlimeS18),
+   R("S18","S18 · Gió và nảy","Gió đưa lên bệ cao. Dội cột xanh vào hốc.",160,120,SlimeS18),
    R("S19","S19 · Hai lối lớn","Hai đường: trên (bám, nảy, gió) hay dưới (thùng, cửa, khe).",240,205,SlimeS19),
    R("S20","S20 · Trung tâm","Khe, thùng mở cửa, bám và nảy lên kệ, gió lên lỗ cao.",300,220,SlimeS20,boss:true,floor:-.80f)};
   /// <summary>S1 … S20 in play order: the campaign build's scene sequence.</summary>

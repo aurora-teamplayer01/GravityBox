@@ -253,6 +253,10 @@ namespace GravityBox.Venom
                 // tissue leaving through the vent: a fast entry can carry a particle through the bore before the exit
                 // logic records its escape (it then fails the level as "out of the box"; found by the S2 search)
                 if(outside&&ExitingThroughVent(i))continue;
+                // trailing tissue the exit assist is capturing: once the body has started out, VenomCampaign turns off
+                // these particles' colliders and pulls them to the bore, so they may cross the glass beside the hole
+                // (lane B, S13 wander and searches: a win in progress failed as "out of the box" with 10–16 escaped)
+                if(outside&&game.ExitAssisting(i)&&game.Matter.Bodies[i].TryGetComponent<Collider>(out var shape)&&!shape.enabled)continue;
                 if(outside)
                 {Debug.LogWarning($"SLIME OUT OF BOX particle {i} at {p:F3}");game.Fail("Slime văng ra ngoài hộp. Thử lại.");return;}
             }
