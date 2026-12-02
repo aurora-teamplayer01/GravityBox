@@ -403,6 +403,30 @@ namespace GravityBox.Editor
    foreach(float y in new[]{y0+.007f,y1-.007f})MechanismVisual(c.Root,"Laser emitter",new Vector3(x,y,0),new Vector3(.03f,.014f,.19f),metal);
    return laser;
   }
+  /// <summary>Slime campaign (S9 onward): a full-depth shutter (box-local <paramref name="centre"/>/<paramref name="size"/>) that
+  /// is closed until <paramref name="pad"/> is loaded (<paramref name="opensWhenLoaded"/> false: open until it is). Grey and
+  /// slick like S3's guard (<paramref name="slick"/> false: bare glass that grips). The colliders vanish at once when it opens;
+  /// the visible leaf slides up into a housing at its top. A thin amber cable on the back glass ties it to its pad.</summary>
+  static COgheSlimeDoor SlimeDoor(ExpansionContext c,string name,COgheSlimePad pad,Vector3 centre,Vector3 size,bool slick=true,bool opensWhenLoaded=true)
+  {
+   var faces=NextPlinth(c,name+" shutter",centre,size,slick);if(slick)SlimeAllSlick(faces);
+   var shutter=new GameObject(name+" shutter (closed)").transform;shutter.SetParent(c.Root,false);
+   foreach(var f in faces){f.transform.SetParent(shutter,true);var r=f.GetComponent<Renderer>();if(r!=null)r.enabled=false;slimeOwnLook.Add(f);}
+   var door=new GameObject(name,typeof(COgheSlimeDoor)).GetComponent<COgheSlimeDoor>();door.transform.SetParent(c.Root,false);
+   door.Pad=pad;door.OpensWhenLoaded=opensWhenLoaded;door.Shutter=shutter.gameObject;door.Centre=centre;door.HalfSize=size*.5f;
+   var grey=SlimeMaterial(slick?"Fan guard grey":"Door glass",slick?new Color(.42f,.47f,.50f):new Color(.80f,.90f,.92f));
+   var leaf=MechanismVisual(c.Root,name+" leaf",centre,new Vector3(size.x,size.y,size.z*.95f),grey);door.Leaf=leaf;door.OpenScale=Mathf.Clamp(.03f/Mathf.Max(.03f,size.y),.02f,.5f);
+   int slats=Mathf.Max(2,Mathf.RoundToInt(size.y/.05f));
+   for(int i=0;i<slats;i++)MechanismVisual(leaf,"Door slat",new Vector3(0,-.5f+(i+.5f)/slats,-.52f),new Vector3(1.15f,.006f/size.y,.02f),metal);
+   MechanismVisual(c.Root,name+" housing",new Vector3(centre.x,centre.y+size.y*.5f-.008f,0),new Vector3(size.x+.016f,.016f,.19f),metal);
+   if(pad!=null)
+   {
+    var cable=SlimeSprite("Door cable",new Color(.95f,.62f,.18f,.70f));float x0=Mathf.Min(pad.transform.localPosition.x,centre.x),x1=Mathf.Max(pad.transform.localPosition.x,centre.x);
+    BackPrint(c.Root,name+" cable (back glass)",new Vector2(x0,slimeMin.y+.003f),new Vector2(x1,slimeMin.y+.007f),cable,.003f);
+    BackPrint(c.Root,name+" cable riser (back glass)",new Vector2(centre.x-.002f,slimeMin.y+.003f),new Vector2(centre.x+.002f,centre.y-size.y*.5f+.02f),cable,.003f);
+   }
+   return door;
+  }
 
   // ---- bounce bands (S6, S8) ---------------------------------------------------------------------------------------
   static readonly HashSet<VenomSurfacePatch> slimeOwnLook=new HashSet<VenomSurfacePatch>();

@@ -53,7 +53,8 @@ namespace GravityBox.Editor
    }
    finally{authoredMeshFolder=old;}
    var scenes=EditorBuildSettings.scenes.ToList();
-   foreach(var r in rooms){string p=SlimeScenePath(r.Key);if(!scenes.Any(s=>s.path==p))scenes.Add(new EditorBuildSettingsScene(p,true));}
+   // only rooms whose scene exists (a missing one would be listed with an empty guid); an entry is re-added so its guid is current
+   foreach(var r in rooms){string p=SlimeScenePath(r.Key);scenes.RemoveAll(s=>s.path==p);if(File.Exists(p))scenes.Add(new EditorBuildSettingsScene(p,true));}
    EditorBuildSettings.scenes=scenes.ToArray();AssetDatabase.SaveAssets();
    Debug.Log("SLIME CAMPAIGN GENERATED "+string.Join(",",built));
   }
