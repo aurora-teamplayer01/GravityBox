@@ -152,7 +152,10 @@ namespace GravityBox.Editor
    label.text="LỐI RA";label.fontSize=64;label.characterSize=.005f;label.anchor=TextAnchor.MiddleCenter;label.color=new Color(.10f,.55f,.40f);label.font=control.Font;label.GetComponent<MeshRenderer>().sharedMaterial=control.Font.material;
    game.Surfaces=c.Surfaces.ToArray();game.Props=c.Props.ToArray();owner.CrawlFaces=Enumerable.Repeat(floor.Shape,6).ToArray();foreach(var prop in c.Props)prop.transform.SetParent(owner.Apparatus,true);
    var camera=new GameObject("Camera",typeof(Camera),typeof(AudioListener)).GetComponent<Camera>();camera.transform.SetParent(owner.transform,false);camera.tag="MainCamera";camera.orthographic=true;camera.nearClipPlane=.005f;camera.farClipPlane=15;camera.clearFlags=CameraClearFlags.SolidColor;camera.transform.rotation=Quaternion.Euler(def.CameraEuler);camera.transform.position=-camera.transform.forward*3;owner.View=camera;
-   Lighting();COgheDayLabBuilder.ApplyExpansionLevel(game,$"Meshes/SlimeTrial/{d.Key}");COgheDayLabBuilder.ApplyGlassPreview(game,true);
+   // ApplyExpansionLevel reads a "content number" from the Id's last part, else from Order: S12, S13, S15, S19, S20 … would
+   // get the old campaign's level-specific art (S19 crashed in the Cooperation art). ViewOnly makes it -1 (no content art)
+   // for the call; S1–S8 (orders 1–8 match no content branch) build exactly as before.
+   Lighting();def.ViewOnly=true;try{COgheDayLabBuilder.ApplyExpansionLevel(game,$"Meshes/SlimeTrial/{d.Key}");}finally{def.ViewOnly=false;}COgheDayLabBuilder.ApplyGlassPreview(game,true);
    var ivory=SpatialMaterial("Ivory bodies",new Color(.88f,.87f,.76f));var slipMat=SpatialMaterial("Lavender slippery",new Color(.53f,.48f,.72f));
    foreach(var p in c.Surfaces)if(!p.ExteriorGlass&&p!=floor&&p.GetComponent<Renderer>()!=null&&p.GetComponentInParent<VenomMovableProp>()==null&&!slimeOwnLook.Contains(p))p.GetComponent<Renderer>().sharedMaterial=p.Slippery?slipMat:ivory;
    EditorUtility.SetDirty(def);EditorSceneManager.SaveScene(scene,SlimeScenePath(d.Key));
