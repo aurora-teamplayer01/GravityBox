@@ -743,5 +743,41 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Venom/SpatialCampaign/COgheSpatialPlusT5.unity
     guid: 5553b54a5be304a8b847e7c755078fc2
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS9.unity
+    guid: 1604cd0714b1e42cbbc13ed1dfb4cb00
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS10.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS11.unity
+    guid: 67bc21c43901b4a81a26ba8684fe0490
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS12.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS13.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS14.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS15.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS16.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS17.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS18.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS19.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/_Game/Venom/SlimeTrial/COgheSlimeS20.unity
+    guid: 00000000000000000000000000000000
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
