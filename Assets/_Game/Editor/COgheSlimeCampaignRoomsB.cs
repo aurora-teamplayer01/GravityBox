@@ -62,17 +62,17 @@ namespace GravityBox.Editor
   // Line A (stick): hop left onto the bare patch L (left wall, y .50….70), then a short throw right-down into the mouth.
   // Line B (bank): throw left into the green band above L (y .75….10): the body comes back right under the ledge and falls
   // into the mouth. Everything else is slick (walls, roof, the ledge's sides and underside). A miss falls into the wide
-  // left part: the partition's left face is bare up to .40, so the body climbs it and drops over into the mouth.
+  // left part: a second bare patch low on the left wall (L0, y .05….25) is the way back up (to L, or
+  // straight into the mouth). v2's way back, a bare partition face, failed: 0/136 throws from the face got over it.
   static void SlimeS12(ExpansionContext c,COgheSlimeControl control)
   {
    c.Spawn=new Vector3(.12f,1.045f,0);c.Exit=new Vector3(.30f,-.235f,0);c.Outward=Vector3.right;var panes=SlimeShell(c);
-   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.50f,.70f);   // left wall slick but L (the green band stands in front of it above)
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y,.05f,.25f,.50f,.70f);   // left wall slick but L0 and L (the green band stands in front of it above)
    SlimeWallBands(panes[4],slimeMax.x,-.15f,slimeMax.y);   // right wall slick; bare under −.15 beside the exit
    SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));   // roof
    SlimeCoating(c.Surfaces[0],new Vector3(.12f,slimeMin.y,slimeMin.z),new Vector3(slimeMax.x,slimeMin.y,slimeMax.z));   // channel floor: a body slides to the vent
    NextPlinth(c,"Start ledge",new Vector3(.125f,.98f,0),new Vector3(.35f,.04f,.20f));   // x −.05….30, top 1.00
-   NextPlinth(c,"Partition",new Vector3(.10f,(slimeMin.y+.40f)*.5f,0),new Vector3(.04f,.40f-slimeMin.y,.20f),false);   // x .08….12, y −.30….40: bare (the climb back; v1 bare to .20 only: 0/136 got over)
-   SlimeAllSlick(NextPlinth(c,"Partition cap",new Vector3(.10f,.425f,0),new Vector3(.04f,.05f,.20f)));   // y .40….45
+   SlimeAllSlick(NextPlinth(c,"Partition",new Vector3(.10f,(slimeMin.y+.45f)*.5f,0),new Vector3(.04f,.45f-slimeMin.y,.20f)));   // x .08….12, y −.30….45: slick both faces (a body in the channel slides to its floor)
    SlimeAllSlick(NextPlinth(c,"Channel lid",new Vector3(.26f,.44f,0),new Vector3(.08f,.02f,.20f)));   // x .22….30, y .43….45: the mouth is x .12….22
    SlimeBounceBand(c,"Left wall band",new Vector3(-.2925f,.925f,0),new Vector3(.015f,.35f,.20f));   // x −.30…−.285, y .75…1.10
   }
@@ -80,10 +80,9 @@ namespace GravityBox.Editor
   // S13 · Nảy rồi chui — BANK into SQUEEZE. 140 × 90 cm, the camera follows. The slime starts on a high shelf on the left
   // (x −.70…−.20, top .10). Under the shelf is the exit chamber (exit low in the left wall), closed: its only door is a
   // 3.5 cm slit under the chamber's right wall (x −.24…−.20), facing right. From the shelf no throw can enter it (the
-  // slit looks away from the shelf). The right wall is a green bounce band (and the roof's right half): a throw to the
-  // right comes back left, drops to the floor and slides (the floor is lavender) into the slit. Single bank: off the
-  // right wall. Double bank: roof band, then wall (or wall then roof). A throw that lands on the floor with no bank is a
-  // correction: it slides, rests, and a flat shot left squeezes in.
+  // slit looks away from the shelf). The right wall is a green bounce band: a throw to the right comes back left, drops
+  // to the floor and slides (the floor is lavender) into the slit and on to the vent: one throw, one bank. A throw that
+  // lands on the floor without enough speed to come back is a correction: it rests, and a flat shot left squeezes in.
   static void SlimeS13(ExpansionContext c,COgheSlimeControl control)
   {
    c.Spawn=new Vector3(-.35f,.145f,0);c.Exit=new Vector3(-.70f,-.235f,0);c.Outward=Vector3.left;var panes=SlimeShell(c);
@@ -92,8 +91,7 @@ namespace GravityBox.Editor
    SlimeAllSlick(NextPlinth(c,"Slit wall",new Vector3(-.22f,(slimeMin.y+slit+.00f)*.5f,0),new Vector3(.04f,.00f-slimeMin.y-slit,.20f)));   // x −.24…−.20, y −.265….00
    SlimeCoating(c.Surfaces[0],new Vector3(slimeMin.x,slimeMin.y,slimeMin.z),new Vector3(slimeMax.x,slimeMin.y,slimeMax.z));   // the whole floor is lavender: a banked body slides on into the slit, then the vent
    SlimeBounceBand(c,"Right wall band",new Vector3(.6925f,.15f,0),new Vector3(.015f,.90f,.20f));   // x .685….70, full height
-   SlimeBounceBand(c,"Roof band",new Vector3(.30f,.5925f,0),new Vector3(.80f,.015f,.20f));   // x −.10….70
-   SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(-.10f,slimeMax.y,slimeMax.z));   // roof over the shelf: slick
+   SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));   // slick roof (v1 had a green band on its right half: 0/639 double banks, so it went)
    var lip=SlimeSprite("Slit lip",new Color(.42f,.36f,.70f,.85f));BackPrint(c.Root,"Slit lip (back glass)",new Vector2(-.25f,slimeMin.y+slit),new Vector2(-.19f,slimeMin.y+slit+.006f),lip,.003f);
   }
 
@@ -116,7 +114,64 @@ namespace GravityBox.Editor
    SlimeWindLook(c,fan,"Headwind",new Vector2(x0,x1),new Vector2(slimeMin.y,slimeMax.y),-1);
   }
 
-  static void SlimeS16(ExpansionContext c,COgheSlimeControl control)=>SlimeStubRoom(c);
-  static void SlimeS18(ExpansionContext c,COgheSlimeControl control)=>SlimeStubRoom(c);
+  // S16 · Tháp nảy — ELASTIC climb. An 80 × 200 cm tower, the camera follows up. A green bounce spine (x −.02….02, y .05…1.35)
+  // splits it into two 38 cm shafts. In each shaft bare ledges stick out of the outer wall, 35 cm apart (left tops .15, .50,
+  // .85, 1.20; right .20, .55, .90, 1.25); the outer walls, the roof and every ledge's side and underside are slick. From a
+  // ledge the next one is right overhead: a throw straight up hits its slick underside. The way up is a bank: throw up
+  // toward the spine, it bounces the body back over the ledge above (S6's limit still holds: a bounce adds no energy,
+  // so each step stays 35 cm). Two lines: the left shaft or the right shaft; they meet over the spine, where the exit is
+  // high in the left wall. A miss bounces or slides down to a lower ledge or the floor (the spine stops 35 cm over the
+  // floor: from the floor both shafts can be entered).
+  static void SlimeS16(ExpansionContext c,COgheSlimeControl control)
+  {
+   c.Spawn=new Vector3(0,-.255f,0);c.Exit=new Vector3(-.40f,1.45f,0);c.Outward=Vector3.left;var panes=SlimeShell(c);
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y);SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,slimeMax.y);
+   SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));
+   SlimeBounceBand(c,"Spine",new Vector3(0,.70f,0),new Vector3(.04f,1.30f,.20f));   // x −.02….02, y .05…1.35
+   foreach(float top in new[]{.15f,.50f,.85f,1.20f})NextPlinth(c,$"Left ledge {top:0.00}",new Vector3(-.31f,top-.02f,0),new Vector3(.18f,.04f,.20f));   // x −.40…−.22
+   foreach(float top in new[]{.20f,.55f,.90f,1.25f})NextPlinth(c,$"Right ledge {top:0.00}",new Vector3(.31f,top-.02f,0),new Vector3(.18f,.04f,.20f));  // x .22….40
+  }
+
+  // S18 · Gió và nảy — WIND + BANK. 160 × 120 cm, the camera follows both ways. The exit is high in the left wall, in a
+  // pocket (floor ledge x −.80…−.50, top .30) under a high bare shelf (x −.80…−.45, top .66); the pocket's mouth faces
+  // right. From the floor nothing reaches the pocket (its floor is .60 m over a floor body's centre: past the 0.59 m
+  // energy limit). The wind gives the height: an updraft column against the right wall (x .60….80) lifts an airborne body
+  // to a conveyor under the roof that carries it left at about 1.5 m/s and drops it, past its end (x −.30), onto the high
+  // shelf. From the shelf the pocket is right underneath: a throw right into the green post (x −.22…−.18, y .25….60) comes
+  // back left into the pocket's mouth (the bank). The walls and the roof are slick; the floor is bare. A miss falls to
+  // the floor: back into the column.
+  static void SlimeS18(ExpansionContext c,COgheSlimeControl control)
+  {
+   c.Spawn=new Vector3(.30f,-.255f,0);c.Exit=new Vector3(-.80f,.37f,0);c.Outward=Vector3.left;var panes=SlimeShell(c);
+   SlimeWallBands(panes[3],slimeMin.x,slimeMin.y,slimeMax.y);SlimeWallBands(panes[4],slimeMax.x,slimeMin.y,slimeMax.y);
+   SlimeCoating(panes[0],new Vector3(slimeMin.x,slimeMax.y,slimeMin.z),new Vector3(slimeMax.x,slimeMax.y,slimeMax.z));
+   NextPlinth(c,"High shelf",new Vector3(-.625f,.64f,0),new Vector3(.35f,.04f,.20f));      // x −.80…−.45, top .66
+   NextPlinth(c,"Pocket floor",new Vector3(-.65f,.28f,0),new Vector3(.30f,.04f,.20f));     // x −.80…−.50, top .30
+   SlimeBounceBand(c,"Green post",new Vector3(-.20f,.425f,0),new Vector3(.04f,.35f,.20f)); // x −.22…−.18, y .25….60
+   SlimeLiftAndCarry(c,"Wind",null,new Vector2(.60f,slimeMax.x),-.25f,.74f,new Vector2(-.30f,slimeMax.x),new Vector2(.74f,.86f),-1);
+  }
+  /// <summary>An updraft column (x.x…x.y, y0…y1, holds 1 m/s up, centring) under a sideways conveyor (x range
+  /// <paramref name="belt"/>, y range <paramref name="beltY"/>, holds the height, about 1.5 m/s toward <paramref name="side"/>).
+  /// The conveyor zone is listed first, so it wins where the two overlap. A fan on the back glass at the column's foot.</summary>
+  static COgheSlimeFan SlimeLiftAndCarry(ExpansionContext c,string name,COgheSlimePad pad,Vector2 x,float y0,float y1,Vector2 belt,Vector2 beltY,int side)
+  {
+   var fan=new GameObject(name,typeof(COgheSlimeFan)).GetComponent<COgheSlimeFan>();fan.transform.SetParent(c.Root,false);fan.Pad=pad;fan.RunsWhenLoaded=pad!=null;
+   fan.Zones=new[]{
+    new COgheSlimeFan.Zone{Centre=new Vector3((belt.x+belt.y)*.5f,(beltY.x+beltY.y)*.5f,0),HalfSize=new Vector3((belt.y-belt.x)*.5f,(beltY.y-beltY.x)*.5f,.10f),Accel=new Vector3(6*side,9.81f,0),HoldVertical=true,VerticalSpeed=0,Gain=8,Flow=Vector3.right*side,Centring=4},
+    new COgheSlimeFan.Zone{Centre=new Vector3((x.x+x.y)*.5f,(y0+y1)*.5f,0),HalfSize=new Vector3((x.y-x.x)*.5f,(y1-y0)*.5f,.10f),Accel=new Vector3(0,9.81f,0),HoldVertical=true,VerticalSpeed=1.0f,Gain=10,Flow=Vector3.up,Centring=6}};
+   var steel=SlimeMaterial("Fan steel",new Color(.70f,.74f,.78f));Vector3 hubAt=new Vector3((x.x+x.y)*.5f,y0+.03f,slimeMax.z-.02f);
+   var housing=MechanismVisual(c.Root,name+" housing",hubAt+Vector3.forward*.008f,new Vector3(.12f,.006f,.12f),steel,PrimitiveType.Cylinder);housing.localRotation=Quaternion.Euler(90,0,0);
+   var blades=new GameObject(name+" blades").transform;blades.SetParent(c.Root,false);blades.localPosition=hubAt;fan.Blades=blades;fan.SpinAxis=Vector3.forward;
+   var bladeMat=SlimeMaterial("Fan blade",new Color(.20f,.55f,.70f));
+   for(int i=0;i<4;i++){var b=MechanismVisual(blades,"Fan blade",Vector3.zero,new Vector3(.018f,.05f,.004f),bladeMat);b.localRotation=Quaternion.Euler(0,0,i*90);b.localPosition=b.localRotation*new Vector3(0,.028f,0);b.localRotation*=Quaternion.Euler(0,25,0);}
+   var glow=SlimeSprite("Air glow",new Color(.55f,.80f,1f,.22f));
+   fan.AirGlow=new[]{BackPrint(c.Root,name+" belt (back glass)",new Vector2(belt.x,beltY.x),new Vector2(belt.y,beltY.y),glow).GetComponent<Renderer>(),BackPrint(c.Root,name+" updraft (back glass)",new Vector2(x.x,y0),new Vector2(x.y,beltY.x),glow).GetComponent<Renderer>()};
+   var air=SlimeMaterial("Wind white",new Color(.92f,.97f,1f));var streaks=new List<Transform>();var zones=new List<int>();
+   int n=Mathf.Clamp(Mathf.RoundToInt((belt.y-belt.x)/.12f),4,14);
+   for(int i=0;i<n;i++){var s=MechanismVisual(c.Root,name+" wind streak",new Vector3(0,beltY.x+.02f+(i%3)*(beltY.y-beltY.x-.04f)*.5f,-.06f+(i%4)*.04f),new Vector3(.05f,.003f,.003f),air);streaks.Add(s);zones.Add(0);}
+   for(int i=0;i<6;i++){var s=MechanismVisual(c.Root,name+" wind streak",new Vector3(x.x+.02f+(i%3)*(x.y-x.x-.04f)*.5f,y0,-.06f+(i%4)*.04f),new Vector3(.05f,.003f,.003f),air);streaks.Add(s);zones.Add(1);}
+   fan.Streaks=streaks.ToArray();fan.StreakZones=zones.ToArray();
+   return fan;
+  }
  }
 }
