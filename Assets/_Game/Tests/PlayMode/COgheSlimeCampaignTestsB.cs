@@ -166,11 +166,13 @@ namespace GravityBox.Tests
             File.WriteAllText($"{Out}/search-coghe.slime.s14.txt",report.ToString());
         }
 
-        // ---- S12 · Giếng xuống: lines (search-coghe.slime.s12.txt, v2) ---------------------------------------------------
-        /// <summary>Line A (stick): hop left onto the bare patch L, a throw right-down into the mouth under the ledge, a nudge to the vent.</summary>
-        public static readonly Vector2[] S12Stick={new Vector2(225,.3f),new Vector2(5,.7f),new Vector2(0,.15f)};
-        /// <summary>Line B (bank): one throw left into the green band; it comes back right under the ledge into the mouth; a nudge to the vent.</summary>
-        public static readonly Vector2[] S12Bank={new Vector2(170,.8f),new Vector2(0,.15f)};
+        // ---- S12 · Giếng xuống: lines (search-coghe.slime.s12.txt, v3) ---------------------------------------------------
+        /// <summary>Line A (stick): drop left onto the bare patch L, then a throw right into the mouth under the ledge (the body slides on to the vent).</summary>
+        public static readonly Vector2[] S12Stick={new Vector2(225,.3f),new Vector2(10,.6f)};
+        /// <summary>Line B (bank): one throw left into the green band; it comes back right under the ledge into the mouth and slides to the vent.</summary>
+        public static readonly Vector2[] S12Bank={new Vector2(170,.8f)};
+        /// <summary>The correction: a soft drop into the wide part (floor), up onto L0 (low bare patch, left wall), into the mouth.</summary>
+        public static readonly Vector2[] S12Climb={new Vector2(190,.35f),new Vector2(105,.9f),new Vector2(60,.9f)};
         private IEnumerator SolveS12(bool bank,int fps,bool retry)
         {
             var shots=bank?S12Bank:S12Stick;string label=bank?"bank":"stick";
@@ -185,8 +187,13 @@ namespace GravityBox.Tests
         [UnityTest,Timeout(900000)] public IEnumerator SlimeS12Bank30(){yield return SolveS12(true,30,false);}
         [UnityTest,Timeout(900000)] public IEnumerator SlimeS12BankAfterRetry60(){yield return SolveS12(true,60,true);}
         [UnityTest,Timeout(900000)] public IEnumerator SlimeS12BankAfterRetry30(){yield return SolveS12(true,30,true);}
-        /// <summary>A miss is a correction: a soft drop off the ledge falls into the wide part (anchored on its floor, not lost);
-        /// up the partition's bare face and over into the mouth.</summary>
+        /// <summary>A miss is a correction: the soft drop lands on the wide part's floor (anchored, not lost); from there L0 and the mouth.</summary>
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeS12MissClimbsBack()
+        {
+            float low=9;perTick=()=>{if(!game.Owner.Completed)low=Mathf.Min(low,Body.y);};
+            try{yield return SolveAt("S12","miss, climb back",S12Climb,60);}finally{perTick=null;}
+            Assert.Less(low,-.2f,"it went down to the floor first");
+        }
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeWanderS12(){yield return Wander("S12",121,40);}
 
         // ---- S13 · Nảy rồi chui (search-coghe.slime.s13.txt) -------------------------------------------------------------
@@ -275,7 +282,7 @@ namespace GravityBox.Tests
         }
 
         // ---- S16 · Tháp nảy ----------------------------------------------------------------------------------------------
-        public static readonly float[] S16Left={.15f,.50f,.85f,1.20f},S16Right={.20f,.55f,.90f,1.25f};
+        public static readonly float[] S16Left={.10f,.40f,.70f,1.00f,1.30f},S16Right={.15f,.45f,.75f,1.05f,1.35f};
         private static Func<Outcome,bool> OnS16Ledge(bool left,float top)=>o=>!o.Lost&&!o.Won&&(left?o.Body.x<-.21f:o.Body.x>.21f)&&o.Body.y>top&&o.Body.y<top+.12f;
         private IEnumerator S16Line(bool left,StringBuilder report,List<Shot> a)
         {
@@ -283,7 +290,7 @@ namespace GravityBox.Tests
             float[] up=Range(.4f,1f,.05f).ToArray();
             yield return Chain("S16",a,report,$"{side}0 floor -> {side}1",Range(95,150,5).Select(m).ToArray(),Range(.4f,1f,.1f).ToArray(),OnS16Ledge(left,tops[0]));
             for(int k=1;k<tops.Length&&a.Count==k;k++)yield return Chain("S16",a,report,$"{side}{k} -> {side}{k+1} (bank off the spine)",Range(20,85,5).Select(m).ToArray(),up,o=>OnS16Ledge(left,tops[k])(o)&&o.Bounces>=1);
-            if(a.Count==tops.Length)yield return Chain("S16",a,report,$"{side}4 -> exit",Range(60,175,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>o.Won);
+            if(a.Count==tops.Length)yield return Chain("S16",a,report,$"{side}{tops.Length} -> exit",Range(60,175,5).ToArray(),Range(.3f,1f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"LINE {side}: {string.Join(", ",a)}");
         }
         [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS16()
@@ -306,8 +313,8 @@ namespace GravityBox.Tests
         {
             yield return Load("S18");ticksPerFrame=16;var report=new StringBuilder();var a=new List<Shot>();
             yield return Chain("S18",a,report,"0 floor -> column -> conveyor -> high shelf",Range(0,90,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>o.Won||!o.Lost&&o.Body.x<-.44f&&o.Body.y>.66f);
-            if(a.Count==1)yield return Chain("S18",a,report,"1 shelf -> bank off the green post -> pocket",Range(-70,40,5).ToArray(),Range(.2f,1f,.1f).ToArray(),InS18Pocket);
-            if(a.Count==2)yield return Chain("S18",a,report,"2 pocket -> exit",Range(150,210,10).ToArray(),Range(.05f,.65f,.1f).ToArray(),o=>o.Won);
+            if(a.Count==1)yield return Chain("S18",a,report,"1 shelf -> bank off the green post -> pocket",Range(-70,40,5).ToArray(),Range(.2f,1f,.1f).ToArray(),o=>InS18Pocket(o)&&o.Bounces>=1);
+            if(a.Count==2)yield return Chain("S18",a,report,"2 pocket -> exit",Range(120,240,10).ToArray(),Range(.05f,.65f,.1f).ToArray(),o=>o.Won);
             report.AppendLine($"CHAIN: {string.Join(", ",a)}");
             if(a.Count>0)
             {
