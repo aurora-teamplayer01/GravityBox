@@ -1,0 +1,67 @@
+using System;
+using System.IO;
+using System.Linq;
+using GravityBox.Venom;
+using UnityEditor;
+using UnityEngine;
+
+namespace GravityBox.Editor
+{
+ /// <summary>
+ /// Slime campaign S9–S20 (Mrk 02/12/2026: "Tạo thêm 12 levels để đủ 20 levels test", plan PLANS/SLIME_S9_S20_PLAN.md).
+ /// The rooms are built exactly like S4–S8 (same shell, same pieces, same scene folder <see cref="SlimeFolder"/>), but they are NOT part of
+ /// <see cref="SlimeLevels"/> (that array is the Trial/Compare set S1–S8 and must stay as it is). Each room's builder method lives in
+ /// COgheSlimeCampaignRoomsA.cs (S9, S10, S15, S17, S19, S20) or COgheSlimeCampaignRoomsB.cs (S11, S12, S13, S14, S16, S18).
+ /// Box size W × H cm: x ± W/2, y from −.30 (floor) to H − .30.
+ /// </summary>
+ public static partial class VenomCampaignBuilder
+ {
+  static SlimeLevel R(string key,string title,string goal,float w,float h,Action<ExpansionContext,COgheSlimeControl> build,bool boss=false)=>
+   new SlimeLevel{Key=key,Title=title,Goal=goal,Build=build,Boss=boss,Follow=true,Min=new Vector3(-w*.005f,-.30f,-.10f),Max=new Vector3(w*.005f,h*.01f-.30f,.10f)};
+  /// <summary>The twelve new rooms in play order (S9 … S20). Sizes are the plan's W × H in cm; titles and goals are placeholders until a room is real.</summary>
+  static SlimeLevel[] SlimeCampaignRooms()=>new[]{
+   R("S9","S9 · Hai thùng","Đẩy thùng 1 mở cửa, thùng 2 tắt laser.",120,70,SlimeS9),
+   R("S10","S10 · Kho máy","Chui khe, mở cửa, lên cột gió. Ra lỗ trên cao.",240,150,SlimeS10,boss:true),
+   R("S11","S11 · Hành lang gió","Gió ngang đưa slime qua vực trơn.",200,60,SlimeS11),
+   R("S12","S12 · Giếng xuống","Xuống đáy giếng. Bám mảng sáng, nảy dải xanh.",60,160,SlimeS12),
+   R("S13","S13 · Nảy rồi chui","Dội vách xanh vào khe thấp.",140,90,SlimeS13),
+   R("S14","S14 · Gió ngược","Quạt thổi ngược. Tắt quạt hoặc lao qua.",200,60,SlimeS14),
+   R("S15","S15 · Ba cửa laser","Ba laser, ba thùng. Đi lần lượt.",240,70,SlimeS15),
+   R("S16","S16 · Tháp nảy","Dội hai vách xanh để lên cao.",80,200,SlimeS16),
+   R("S17","S17 · Nhà nhiều tầng","Ba tầng, mỗi tầng một lỗ.",200,160,SlimeS17),
+   R("S18","S18 · Gió và nảy","Gió nâng lên dải xanh, dội vào lỗ.",160,120,SlimeS18),
+   R("S19","S19 · Hai lối lớn","Hai đường: trên (bám, nảy, gió) hay dưới (thùng, cửa, khe).",240,160,SlimeS19),
+   R("S20","S20 · Trung tâm","Đi hết chuỗi. Lỗ thoát ở trên cao.",300,200,SlimeS20,boss:true)};
+  /// <summary>S1 … S20 in play order: the campaign build's scene sequence.</summary>
+  public static string[] SlimeCampaignKeys()=>SlimeLevels().Select(l=>l.Key).Concat(SlimeCampaignRooms().Select(l=>l.Key)).ToArray();
+  public static string[] SlimeCampaignScenePaths()=>SlimeCampaignKeys().Select(SlimeScenePath).ToArray();
+
+  /// <summary>Builds the S9–S20 scenes and definitions (or only the keys named on the command line: <c>-slimeKeys S9,S10</c>), leaving S1–S8 untouched.
+  /// Each scene gets the full 20-name sequence and its play order (9 … 20); S1–S8 keep their own.</summary>
+  [MenuItem("Gravity Box/COghe/Slime Campaign/Generate S9–S20")]
+  public static void GenerateSlimeCampaign()
+  {
+   PrepareCampaign30Assets();
+   foreach(var d in new[]{SlimeFolder,SlimeFolder+"/Definitions",SlimeFolder+"/Meshes"})Directory.CreateDirectory(d);AssetDatabase.Refresh();
+   var args=Environment.GetCommandLineArgs();int at=Array.IndexOf(args,"-slimeKeys");var only=at>=0&&at+1<args.Length?args[at+1].Split(',').Select(k=>k.Trim()).ToArray():null;
+   var rooms=SlimeCampaignRooms();var names=SlimeCampaignKeys().Select(k=>Path.GetFileNameWithoutExtension(SlimeScenePath(k))).ToArray();
+   string old=authoredMeshFolder;var built=new System.Collections.Generic.List<string>();
+   try
+   {
+    authoredMeshFolder=SlimeFolder+"/Meshes";
+    for(int i=0;i<rooms.Length;i++){if(only!=null&&!only.Contains(rooms[i].Key))continue;BuildSlime(rooms[i],9+i,names);built.Add(rooms[i].Key);}
+   }
+   finally{authoredMeshFolder=old;}
+   var scenes=EditorBuildSettings.scenes.ToList();
+   foreach(var r in rooms){string p=SlimeScenePath(r.Key);if(!scenes.Any(s=>s.path==p))scenes.Add(new EditorBuildSettingsScene(p,true));}
+   EditorBuildSettings.scenes=scenes.ToArray();AssetDatabase.SaveAssets();
+   Debug.Log("SLIME CAMPAIGN GENERATED "+string.Join(",",built));
+  }
+
+  /// <summary>Placeholder room (an empty shell: spawn low left, vent low right) until the real builder method replaces it.</summary>
+  static void SlimeStubRoom(ExpansionContext c)
+  {
+   c.Spawn=new Vector3(slimeMin.x+.15f,slimeMin.y+.045f,0);c.Exit=new Vector3(slimeMax.x,slimeMin.y+.09f,0);c.Outward=Vector3.right;SlimeShell(c);
+  }
+ }
+}

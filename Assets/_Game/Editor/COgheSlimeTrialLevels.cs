@@ -26,7 +26,7 @@ namespace GravityBox.Editor
   /// <summary>The room being built (box-local): S1–S3 use the 60 × 80 × 20 cm <see cref="SlimeMin"/>/<see cref="SlimeMax"/>;
   /// S4–S8 set their own size per level (<see cref="SlimeLevel.Min"/>/<see cref="SlimeLevel.Max"/>).</summary>
   static Vector3 slimeMin=SlimeMin,slimeMax=SlimeMax;
-  sealed class SlimeLevel{public string Key,Title,Goal;public bool Hint;public Action<ExpansionContext,COgheSlimeControl> Build;public Vector3 Min=SlimeMin,Max=SlimeMax;public bool Follow;}
+  sealed class SlimeLevel{public string Key,Title,Goal;public bool Hint;public Action<ExpansionContext,COgheSlimeControl> Build;public Vector3 Min=SlimeMin,Max=SlimeMax;public bool Follow,Boss;}
   static SlimeLevel[] SlimeLevels()=>new[]{
    new SlimeLevel{Key="S1",Title="S1 · Nhà tù kính",Goal="Bật slime tới lỗ thông gió trên cao.",Hint=true,Build=SlimeS1},
    new SlimeLevel{Key="S2",Title="S2 · Hành lang laser",Goal="Laser chặn lối ra. Nút dưới sàn tắt laser.",Build=SlimeS2},
@@ -129,7 +129,7 @@ namespace GravityBox.Editor
    owner.RotationProfile=AssetDatabase.LoadAssetAtPath<RotationSettings>("Assets/_Game/PhysicsLab/Profiles/Hand rotation.asset");owner.IndicatorMaterial=mint;owner.ApertureRadius=.046f;
    var game=owner.gameObject.AddComponent<VenomCampaign>();string path=$"{SlimeFolder}/Definitions/Slime{d.Key}.asset";var def=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(path);
    if(def==null){def=ScriptableObject.CreateInstance<VenomCampaignDefinition>();AssetDatabase.CreateAsset(def,path);}
-   def.Id="coghe.slime."+d.Key.ToLowerInvariant();def.Order=order;def.Title=d.Title;def.Lesson=d.Goal;def.ViewOnly=false;def.CanRotate=false;def.Passive=false;def.Boss=false;
+   def.Id="coghe.slime."+d.Key.ToLowerInvariant();def.Order=order;def.Title=d.Title;def.Lesson=d.Goal;def.ViewOnly=false;def.CanRotate=false;def.Passive=false;def.Boss=d.Boss;
    def.ProgressKey=COgheSlimeControl.ProgressKey;def.CameraEuler=new Vector3(6,0,0);def.CameraZones=Array.Empty<VenomCameraZone>();def.InitialCameraZone=-1;def.PreferGripForExit=false;
    def.SceneSequence=names;game.Definition=def;
    owner.Apparatus=new GameObject("Apparatus").transform;owner.Apparatus.SetParent(owner.transform,false);
