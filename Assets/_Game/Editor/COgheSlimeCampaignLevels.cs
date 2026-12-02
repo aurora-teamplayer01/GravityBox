@@ -23,7 +23,7 @@ namespace GravityBox.Editor
    R("S9","S9 · Hai thùng","Đẩy thùng 1 mở cửa, thùng 2 tắt laser.",120,70,SlimeS9),
    R("S10","S10 · Kho máy","Chui khe, mở cửa, lên cột gió. Ra lỗ trên cao.",240,150,SlimeS10,boss:true),
    R("S11","S11 · Hành lang gió","Ném lên gió: gió chở qua vách.",200,60,SlimeS11),
-   R("S12","S12 · Giếng xuống","Vào miệng kênh dưới bệ: bám tường hoặc dội dải xanh.",60,160,SlimeS12),
+   R("S12","S12 · Giếng xuống","Vào miệng kênh dưới bệ: bám hoặc nảy.",60,160,SlimeS12),
    R("S13","S13 · Nảy rồi chui","Dội vách xanh vào khe thấp.",140,90,SlimeS13),
    R("S14","S14 · Gió ngược","Quạt thổi ngược. Tắt quạt hoặc lao qua.",200,60,SlimeS14),
    R("S15","S15 · Ba cửa laser","Ba laser, ba thùng. Đi lần lượt.",240,70,SlimeS15),

@@ -168,7 +168,7 @@ namespace GravityBox.Tests
 
         // ---- S12 · Giếng xuống: lines (search-coghe.slime.s12.txt, v3) ---------------------------------------------------
         /// <summary>Line A (stick): drop left onto the bare patch L, then a throw right into the mouth under the ledge (the body slides on to the vent).</summary>
-        public static readonly Vector2[] S12Stick={new Vector2(225,.3f),new Vector2(10,.6f)};
+        public static readonly Vector2[] S12Stick={new Vector2(225,.4f),new Vector2(10,.6f)};   // 225°/.3 missed L once after a retry (run9)
         /// <summary>Line B (bank): one throw left into the green band; it comes back right under the ledge into the mouth and slides to the vent.</summary>
         public static readonly Vector2[] S12Bank={new Vector2(170,.8f)};
         /// <summary>The correction: a soft drop into the wide part (floor), up onto L0 (low bare patch, left wall), into the mouth.</summary>
@@ -199,12 +199,12 @@ namespace GravityBox.Tests
         {
             yield return StartClip("S12","S12");
             Caption("Xuất phát trên cao. Lỗ thoát ở đáy kênh hẹp bên phải; miệng kênh ngay DƯỚI bệ");yield return Ticks(1.4f);
-            Caption("Cách 1: thả sang trái, bám mảng kính trần");yield return ClipLaunch(S12Stick[0],1.6f);
+            Caption("Cách 1: một cú sang trái vào dải xanh, dội về miệng kênh");yield return ClipLaunch(S12Bank[0],2.6f);yield return Ticks(.8f);
+            Assert.IsTrue(game.Owner.Completed,"the bank line wins in the clip");Caption($"1 cú, {slime.Bounces} lần nảy. THỬ LẠI: cách 2");yield return Ticks(.8f);yield return ClipRetry();
+            Caption("Cách 2: thả sang trái, bám mảng kính trần");yield return ClipLaunch(S12Stick[0],1.8f);
             Caption("Ném sang phải vào miệng kênh, trượt tới lỗ");yield return ClipLaunch(S12Stick[1],2.2f);yield return Ticks(.8f);
-            Assert.IsTrue(game.Owner.Completed,"the stick line wins in the clip");Caption($"{slime.Launches} cú. THỬ LẠI: cách 2");yield return Ticks(.8f);yield return ClipRetry();
-            Caption("Cách 2: một cú sang trái vào dải xanh, dội về miệng kênh");yield return ClipLaunch(S12Bank[0],2.6f);yield return Ticks(.8f);
-            Assert.IsTrue(game.Owner.Completed,"the bank line wins in the clip");Caption($"1 cú, {slime.Bounces} lần nảy.");yield return Ticks(1.0f);
-            EndClip("S12 · Giếng xuống: bám mảng trần hoặc dội dải xanh vào miệng kênh");
+            Assert.IsTrue(game.Owner.Completed,"the stick line wins in the clip");Caption($"{slime.Launches} cú.");yield return Ticks(1.0f);
+            EndClip("S12 · Giếng xuống: dội dải xanh hoặc bám mảng trần vào miệng kênh");
         }
 
         // ---- S13 · Nảy rồi chui (search-coghe.slime.s13.txt) -------------------------------------------------------------
@@ -282,7 +282,7 @@ namespace GravityBox.Tests
         {
             yield return StartClip("S14","S14");
             Caption("Quạt thổi ngược sang trái qua cổng gió giữa hành lang");yield return Ticks(1.2f);
-            Caption("Ném vòng qua: gió thổi bật về");yield return ClipLaunch(new Vector2(45,.8f),1.8f);
+            Caption("Ném vòng qua: gió thổi bật về");yield return ClipLaunch(new Vector2(45,.8f),1.8f);yield return ClipRetry();
             Caption("Cách 1: húc thùng sang trái lên nút → quạt tắt");yield return ClipLaunch(S14Switch[0]);yield return Ticks(.6f);
             Caption("Qua cổng");yield return ClipLaunch(S14Switch[1]);Caption("Vào lỗ thoát");yield return ClipLaunch(S14Switch[2]);
             yield return Ticks(1.0f);Assert.IsTrue(game.Owner.Completed,"way 1 wins in the clip");Caption($"Cách 1: {slime.Launches} cú. THỬ LẠI: cách 2");yield return Ticks(.8f);yield return ClipRetry();
