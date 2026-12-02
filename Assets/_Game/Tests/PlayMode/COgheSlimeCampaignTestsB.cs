@@ -282,7 +282,7 @@ namespace GravityBox.Tests
         }
 
         // ---- S16 · Tháp nảy ----------------------------------------------------------------------------------------------
-        public static readonly float[] S16Left={.10f,.40f,.70f,1.00f,1.30f},S16Right={.15f,.45f,.75f,1.05f,1.35f};
+        public static readonly float[] S16Left={.00f,.30f,.60f,.90f,1.20f},S16Right={.05f,.35f,.65f,.95f,1.25f};
         private static Func<Outcome,bool> OnS16Ledge(bool left,float top)=>o=>!o.Lost&&!o.Won&&(left?o.Body.x<-.21f:o.Body.x>.21f)&&o.Body.y>top&&o.Body.y<top+.12f;
         private IEnumerator S16Line(bool left,StringBuilder report,List<Shot> a)
         {
