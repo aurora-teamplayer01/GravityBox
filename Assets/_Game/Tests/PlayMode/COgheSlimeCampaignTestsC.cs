@@ -407,5 +407,26 @@ namespace GravityBox.Tests
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeCampaignBoss1HomeCareReturnReload60(){yield return HomeAfterBoss1(60);}
         [UnityTest,Timeout(1800000)] public IEnumerator SlimeCampaignBoss1HomeCareReturnReload30(){yield return HomeAfterBoss1(30);}
 #endif
+        // ---- S5 shot 4 margin (task 4): replay shots 1–3 of S5Squeeze, then vary the last throw -----------------------------
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeProbeS5LastShot()
+        {
+            var log=new StringBuilder("S5 last shot from the step after S5Squeeze[0..2], 60 fps: angle/power rep -> result start end\n");
+            float[] angles={-15,-10,-5,0,5};float[] powers={.35f,.5f,.65f,.8f,1f};
+            Time.captureFramerate=60;ticksPerFrame=Mathf.RoundToInt(1/(Dt*60));
+            try
+            {
+                foreach(var a in angles)foreach(var p in powers)for(int rep=0;rep<3;rep++)
+                {
+                    yield return Load("S5");bool ok=true;
+                    for(int k=0;k<3&&ok;k++){var o0=new Outcome();yield return Shoot(new Shot(S5Squeeze[k].x,S5Squeeze[k].y),o0);ok=o0.Taken&&!game.Owner.Lost;}
+                    if(!ok){log.AppendLine($"{a}/{p:0.##} r{rep} -> prefix failed {State()}");continue;}
+                    var start=Body;var o=new Outcome();yield return Shoot(new Shot(a,p),o);yield return Ticks(.6f);
+                    string res=game.Owner.Completed?"WON":game.Owner.Lost?"LOST "+game.Failure:"no exit";
+                    log.AppendLine($"{a}/{p:0.##} r{rep} -> {res} start=({start.x:F3},{start.y:F3}) end=({Body.x:F3},{Body.y:F3}) bounces={slime.Bounces}");
+                    Directory.CreateDirectory(VentOut);File.WriteAllText($"{VentOut}/s5-last-shot.txt",log.ToString());
+                }
+            }
+            finally{Time.captureFramerate=0;ticksPerFrame=2;Directory.CreateDirectory(VentOut);File.WriteAllText($"{VentOut}/s5-last-shot.txt",log.ToString());}
+        }
     }
 }
