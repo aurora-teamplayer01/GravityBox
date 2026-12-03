@@ -168,8 +168,10 @@ namespace GravityBox.Tests
 
         // ---- S5 · Hành lang khe (search-coghe.slime.s5.txt) ----------------------------------------------------------------
         /// <summary>Slit 1 (a soft low throw), the 24 cm tunnel (a firm flat throw), up onto the step, slit 3 straight into
-        /// the exit aiming 5° down (search: −5° wins at every power 30–100 %; 0°/70 % from 4 cm off the wall once came back).</summary>
-        public static readonly Vector2[] S5Squeeze={new Vector2(10,.4f),new Vector2(0,.7f),new Vector2(60,.8f),new Vector2(-5,.5f)};
+        /// the exit aiming 10° down. The original search had −5° winning at every power 30–100 %, but −5°/50 % came back off
+        /// slit 3 in 5 of 33 recorded runs; SlimeProbeS5LastShot (03/12/2026, wins per 15): −15° 14, −10° 15, −5° 13, 0° 11,
+        /// +5° 2. −10° is the middle of the band. The room is unchanged.</summary>
+        public static readonly Vector2[] S5Squeeze={new Vector2(10,.4f),new Vector2(0,.7f),new Vector2(60,.8f),new Vector2(-10,.5f)};
         /// <summary>The solve, plus the squeeze itself: the body is visibly flatter inside each slit than at rest.</summary>
         private IEnumerator SolveS5(int fps,bool retry)
         {
