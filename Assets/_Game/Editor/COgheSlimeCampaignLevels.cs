@@ -81,7 +81,9 @@ namespace GravityBox.Editor
      string path=SlimeDefinitionPath(keys[i]);var def=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(path);
      if(def==null)throw new FileNotFoundException("The Slime campaign needs this definition (generate S1–S8 and S9–S20 first)",path);
      int order=def.Order;string title=def.Title,progress=def.ProgressKey;var sequence=def.SceneSequence;bool boss=def.Boss;
-     undo.Add(()=>{def.Order=order;def.Title=title;def.ProgressKey=progress;def.SceneSequence=sequence;def.Boss=boss;EditorUtility.SetDirty(def);});
+     // reload by path: a player build unloads the assets, so the object captured here is destroyed by the time a build's
+     // finally block runs (2568ae8b APK build: MissingReferenceException in SetDirty, the order was never put back)
+     undo.Add(()=>{var d=AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(path);if(d==null)return;d.Order=order;d.Title=title;d.ProgressKey=progress;d.SceneSequence=sequence;d.Boss=boss;EditorUtility.SetDirty(d);});
      string tail=title.Contains(" · ")?title.Substring(title.IndexOf(" · ")+3):title;
      def.Order=i+1;def.Title=keys[i]+" · "+tail;def.SceneSequence=names;def.ProgressKey=COgheSlimeControl.CampaignProgressKey;def.Boss=SlimeCampaignBossKeys.Contains(keys[i]);
      EditorUtility.SetDirty(def);
