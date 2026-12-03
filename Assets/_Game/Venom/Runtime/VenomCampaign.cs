@@ -528,7 +528,11 @@ namespace GravityBox.Venom
                 // A rotating circular rim can expose tissue already straddling
                 // its entrance plane. The far plane still requires full clearance.
                 bool clearedMouth=p.z>=.004f+r&&p.z<.085f&&radial<Owner.ApertureRadius;
-                if(clearedMouth||inBore[i]&&old.z<.004f+r&&p.z>=.004f+r)
+                // Slime rooms: the controller's own vent crossing (aperture + particle radius, tracked every step before this
+                // check) also counts once the particle has cleared the mouth. A fast particle grazing the rim otherwise stayed
+                // un-escaped and failed as "out of the box" (S13 seed 131). Glass beside the hole never sets it.
+                bool slimeVent=Slime!=null&&p.z>=.004f+r&&Slime.PassedVent(i);
+                if(clearedMouth||inBore[i]&&old.z<.004f+r&&p.z>=.004f+r||slimeVent)
                 {
                     if(Matter.TotalFragmentCount!=1){Fail(MergeFailure);return;}
                     hasExited=true;Matter.RecordEscape(i);

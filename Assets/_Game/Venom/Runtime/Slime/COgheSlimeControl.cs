@@ -265,6 +265,11 @@ namespace GravityBox.Venom
         /// <summary>The particle crossed the vent's plane inside its aperture (Codex review P2-2: not merely "near the
         /// vent"). A particle through the glass beside the hole is not exempt and fails the level.</summary>
         public bool ExitingThroughVent(int particle)=>viaVent[particle]&&game.Owner.Outlet.InverseTransformPoint(game.Matter.Bodies[particle].position).z<.30f;
+        /// <summary>The particle's last crossing of the vent plane was inside the aperture plus its own radius (and it has not
+        /// gone back in). VenomCampaign.EvaluateExit records it as escaped once it clears the mouth: one "through the vent" for
+        /// both the win and the out-of-box check (S13 wander seed 131: a particle that grazed the rim was never escaped and
+        /// failed the level 0.30 m outside; RESEARCH/SLIME_S13_EXIT_ROOT_CAUSE_2026_12_03.md).</summary>
+        public bool PassedVent(int particle)=>viaVent[particle];
         private readonly bool[] viaVent=new bool[CohesiveOrganism.ParticleCount];
         private readonly Vector3[] ventLocal=new Vector3[CohesiveOrganism.ParticleCount];private bool ventTracked;
         private void TrackVent()
