@@ -167,11 +167,41 @@ namespace GravityBox.Tests
         // ---- S10 · Kho máy (Boss 1) ----------------------------------------------------------------------------------------
         /// <summary>Through the slit, ram the crate (door opens), over it and through the doorway, to the floor under the shaft,
         /// straight up: the shaft and its lid carry the body into the vent (search-coghe.slime.s10.txt v1: 22/50, 70/70, 3/56,
-        /// 11/90, 26/40).</summary>
+        /// 11/90, 26/40). The clip (ae717829) used this fixed chain.</summary>
         public static readonly Vector2[] S10Chain={new Vector2(0,.6f),new Vector2(10,.2f),new Vector2(70,.9f),new Vector2(30,.7f),new Vector2(90,.5f)};
+        /// <summary>Shot 3 (over the crate and the doorway, 3/56) stops anywhere from x −.18 to .00, so one fixed shot 4 cannot
+        /// reach the shaft (.55–.75) every time: on 280c54f3, 30°/70 % from −.172 stopped at .546 (missed the wind at 30 fps)
+        /// and 30°/80 % from −.005 at .991. Like a player, the solve aims shot 4 by where the body is (70 % from x ≥ −.11,
+        /// 80 % from further left; measured .60–.73), then leans the jump into the shaft (80° left of .60, 100° right of .74;
+        /// search stage 4: 80°/50 % robust 4, 90°/50 % robust 8). Short hops do not work: 10 % on the floor slides ~.29 m.</summary>
         private IEnumerator SolveS10(int fps,bool retry)
         {
-            if(retry)yield return SolveAfterRetry("S10","boss 1",S10Chain,fps);else yield return SolveAt("S10","boss 1",S10Chain,fps);
+            Time.captureFramerate=fps;ticksPerFrame=Mathf.RoundToInt(1/(Dt*fps));
+            try
+            {
+                yield return Load("S10");var trace=new StringBuilder();
+                if(retry)
+                {
+                    yield return Shoot(new Shot(100,.5f));
+                    Assert.IsTrue(slime.PressHud(COgheSlimeControl.Layout(new Rect(0,0,width,height)).Retry.center),"THỬ LẠI");yield return Ticks(.6f);
+                    Assert.AreEqual(0,slime.Launches);maxY=float.MinValue;
+                }
+                IEnumerator Step(float a,float p,string why)
+                {
+                    var o=new Outcome();yield return Shoot(new Shot(a,p),o);trace.Append($"\n  {why} {a:0.#}°/{p:0.##} -> {State()}");
+                    Assert.IsTrue(o.Taken||game.Owner.Completed,$"S10 {why}: launch not taken{trace}");Assert.IsFalse(game.Owner.Lost,$"S10 {why}: lost ({game.Failure}){trace}");
+                }
+                for(int k=0;k<3;k++)yield return Step(S10Chain[k].x,S10Chain[k].y,$"shot {k+1}");
+                Assert.Greater(Body.x,-.25f,"shot 3 cleared the crate");Assert.IsFalse(Mech<COgheSlimeDoor>().Closed,"the door is open");
+                yield return Step(30,Body.x>=-.11f?.7f:.8f,"shot 4");
+                Assert.That(Body.x,Is.InRange(.50f,.80f),$"shot 4 reached the floor under the shaft{trace}");
+                yield return Step(Body.x<.60f?80:Body.x>.74f?100:90,.5f,"up the shaft");
+                yield return Ticks(.6f);
+                Assert.IsTrue(game.Owner.Completed,$"S10 boss 1{(retry?" after retry":"")} at {fps} fps did not win{trace}");
+                Assert.AreEqual(32,game.Matter.EscapedCount,"every particle went through the vent");
+                File.AppendAllText($"{Out}/solves.txt",$"{DateTime.UtcNow:HH:mm} S10 boss 1{(retry?" AFTER RETRY":"")} {fps}fps launches={slime.Launches}{trace}\n");
+            }
+            finally{Time.captureFramerate=0;ticksPerFrame=2;}
             Assert.AreEqual("1",Pads(),"the crate is on its pad");Assert.IsFalse(Mech<COgheSlimeDoor>().Closed,"the door is open");
             Assert.Greater(Mech<COgheSlimeFan>().Carried,.5f,"the shaft carried the body up");Assert.Greater(maxY,.85f,"it rode up to the top ledge");
         }
