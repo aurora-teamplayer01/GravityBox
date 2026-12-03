@@ -1,0 +1,242 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using GravityBox.Venom;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace GravityBox.Tests
+{
+    /// <summary>Slime campaign close-out (03/12/2026): the vent-exit and Retry regressions Codex asked for
+    /// (RESEARCH/SLIME_EXIT_ASSIST_REVIEW_2026_12_03.md, SLIME_HANDOFF_REVIEW_2026_12_03.md; root cause in
+    /// RESEARCH/SLIME_S13_EXIT_ROOT_CAUSE_2026_12_03.md). The slime's own vent crossing (aperture + particle radius) and the
+    /// exit's escape record used two different apertures: a particle that grazed the rim was "through the vent" for the
+    /// out-of-box check but never escaped, and failed the level 0.30 m outside (S13 wander seed 131). These tests read the
+    /// private vent state by reflection, so they also compile and run on the code before the fix.</summary>
+    public sealed partial class COgheSlimeTrialTests
+    {
+        private const string VentOut="Artifacts/SlimeTrial/vent-exit";
+        /// <summary>System.Random(131) draws 32–37: the S13 wander episode that failed as "out of the box" on 2568ae8b (pm2).</summary>
+        public static readonly Vector2[] S13Seed131Episode={new Vector2(155.5620f,.6212f),new Vector2(11.0482f,.8518f),new Vector2(275.5784f,.4452f),
+            new Vector2(85.6278f,.2763f),new Vector2(107.4424f,.3085f),new Vector2(157.7221f,.8896f)};
+
+        private int CollidersOff()=>game.Matter.Bodies.Count(b=>b.TryGetComponent<Collider>(out var c)&&!c.enabled);
+        private bool OutOfBox=>game.Owner.Lost&&game.Failure!=null&&game.Failure.Contains("ngoài hộp");
+        private static object Hidden(object o,string name)
+        {
+            var f=o.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance);Assert.IsNotNull(f,$"{o.GetType().Name}.{name}");return f.GetValue(o);
+        }
+        private bool[] ViaVent=>(bool[])Hidden(slime,"viaVent");
+        private Vector3[] VentLocal=>(Vector3[])Hidden(slime,"ventLocal");
+        private bool[] InBore=>(bool[])Hidden(game,"inBore");
+        private Vector3[] PreviousOutlet=>(Vector3[])Hidden(game,"previous");
+        private bool HasExited=>(bool)Hidden(game,"hasExited");
+        /// <summary>Test-only placement (like SlimeVentExitVsGlassTunnel): the body keeps its shape, its centre goes to box-local
+        /// (x, y), it settles there. A shortcut to a launch spot, never a solution.</summary>
+        private IEnumerator PlaceBodyAt(float x,float y)
+        {
+            Vector3 delta=W(x,y)-slime.Centre();
+            foreach(var b in game.Matter.Bodies){b.position+=delta;b.linearVelocity=Vector3.zero;b.transform.position=b.position;}
+            Physics.SyncTransforms();game.Motion.Reset();yield return Settle(6);
+        }
+        /// <summary>Outcome of fast shots at a vent. An "out of the box" failure is classed by the failing particle's vent state:
+        /// RIM = it crossed the vent plane inside the aperture + its radius (went through the vent: must never fail); GLASS = it
+        /// did not (tissue through the pane beside the hole: a correct failure, counted, see the S13 note in the root-cause file).</summary>
+        private sealed class VentTally{public int Shots,Won,Glass,Lost,NoExit;public readonly List<string> Rim=new List<string>();public readonly StringBuilder Log=new StringBuilder();
+            public override string ToString()=>$"shots {Shots}: won {Won}, out of box through the vent (RIM) {Rim.Count}, out of box through glass {Glass}, lost otherwise {Lost}, no exit {NoExit}";}
+        private IEnumerator FastEntry(Shot s,VentTally t,string where)
+        {
+            int bad=-1;void Hook(string text,string stack,LogType type){if(text.StartsWith("SLIME OUT OF BOX particle ")){int.TryParse(text.Substring(26).Split(' ')[0],out bad);}}
+            Application.logMessageReceived+=Hook;
+            try
+            {
+                yield return Shoot(s);
+                for(int k=0;k<10&&!game.Owner.Completed&&!game.Owner.Lost&&game.Matter.EscapedCount>0;k++)yield return Ticks(.5f);
+            }
+            finally{Application.logMessageReceived-=Hook;}
+            t.Shots++;string tag;
+            if(game.Owner.Completed){t.Won++;tag="WON";}
+            else if(OutOfBox)
+            {
+                // the level stops stepping once lost, so the failing particle's vent state is the one the check saw
+                bool via=bad>=0&&ViaVent[bad];
+                if(via){t.Rim.Add($"{where} {s}: particle {bad} {State()}");tag=$"OUT-OF-BOX RIM (particle {bad} went through the vent)";}
+                else{t.Glass++;tag=$"OUT-OF-BOX GLASS (particle {bad})";}
+            }
+            else if(game.Owner.Lost){t.Lost++;tag="LOST "+game.Failure;}
+            else{t.NoExit++;tag="no exit";}
+            t.Log.AppendLine($"  {where} {s} -> {tag} {State()}");
+        }
+
+        // ---- (a) a fast entry through the vent is never failed as "out of the box" ----------------------------------------
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeVentFastEntryS1()
+        {
+            Directory.CreateDirectory(VentOut);var t=new VentTally();
+            foreach(var s in new[]{new Shot(65,1f),new Shot(65,.95f),new Shot(62,1f),new Shot(68,1f),new Shot(65,.85f)})
+            {yield return Load("S1");yield return FastEntry(s,t,"S1 start");}
+            File.WriteAllText($"{VentOut}/s1.txt",$"{t}\n{t.Log}");
+            Assert.IsEmpty(t.Rim,"S1: tissue that went through the vent never fails as 'out of the box':\n"+string.Join("\n",t.Rim)+"\n"+t.Log);
+            Assert.AreEqual(0,t.Glass,"S1: no fast direct shot pushes tissue through the glass beside the vent\n"+t.Log);
+            Assert.Greater(t.Won,0,"S1: the strongest direct shots win\n"+t.Log);
+        }
+        [UnityTest,Timeout(3600000)] public IEnumerator SlimeVentFastEntryS9()
+        {
+            Directory.CreateDirectory(VentOut);var t=new VentTally();
+            foreach(var last in new[]{new Shot(40,.6f),new Shot(30,.9f),new Shot(20,1f),new Shot(35,1f)})
+            {
+                yield return Load("S9");ticksPerFrame=8;
+                try{foreach(var v in S9Chain.Take(4)){yield return Shoot(new Shot(v.x,v.y));if(game.Owner.Lost||game.Owner.Completed)break;}}finally{ticksPerFrame=2;}
+                if(game.Owner.Lost||game.Owner.Completed){t.Log.AppendLine($"  prefix ended early (smoke, not counted): {State()}");continue;}
+                yield return FastEntry(last,t,$"S9 chain[0..3] from {Body:F3}");
+            }
+            File.WriteAllText($"{VentOut}/s9.txt",$"{t}\n{t.Log}");
+            Assert.IsEmpty(t.Rim,"S9: tissue that went through the vent never fails as 'out of the box':\n"+string.Join("\n",t.Rim)+"\n"+t.Log);
+            Assert.AreEqual(0,t.Glass,"S9: no fast final hop pushes tissue through the glass beside the vent (v2 vent at −.15)\n"+t.Log);
+        }
+        /// <summary>S13: the seed 131 episode exactly as the diagnosis replayed it (a fresh episode, then Retry and the episode
+        /// again, three times: 2 of the 3 after-Retry runs failed as RIM before the fix), plus a few fast floor shots at the
+        /// vent. GLASS failures are counted, not asserted (S13's vent is 1.9 cm over a slick floor: a geometry issue).</summary>
+        [UnityTest,Timeout(3600000)] public IEnumerator SlimeVentFastEntryS13()
+        {
+            Directory.CreateDirectory(VentOut);var t=new VentTally();
+            IEnumerator Episode(string label)
+            {
+                for(int k=0;k<S13Seed131Episode.Length-1&&!game.Owner.Lost&&!game.Owner.Completed;k++){yield return Settle(6);yield return Shoot(new Shot(S13Seed131Episode[k].x,S13Seed131Episode[k].y));}
+                if(game.Owner.Lost||game.Owner.Completed){t.Log.AppendLine($"  {label}: ended before shot 6: {State()}");yield break;}
+                yield return Settle(6);var v=S13Seed131Episode[5];yield return FastEntry(new Shot(v.x,v.y),t,$"{label} shot 6 from {Body:F3}");
+            }
+            try
+            {
+                for(int r=0;r<3;r++)
+                {
+                    yield return Load("S13");ticksPerFrame=8;yield return Episode($"seed 131 fresh {r}");
+                    game.ResetLevel();maxY=float.MinValue;yield return Ticks(.6f);yield return Episode($"seed 131 after Retry {r}");
+                }
+                foreach(float x in new[]{-.49f,-.33f})foreach(float a in new[]{150f,160f})foreach(float p in new[]{.8f,1f})
+                {yield return Load("S13");ticksPerFrame=8;yield return PlaceBodyAt(x,-.285f);yield return FastEntry(new Shot(a,p),t,$"S13 floor {Body:F3}");}
+            }
+            finally{ticksPerFrame=2;File.WriteAllText($"{VentOut}/s13.txt",$"{t}\n{t.Log}");}
+            Assert.IsEmpty(t.Rim,"S13: tissue that went through the vent never fails as 'out of the box':\n"+string.Join("\n",t.Rim)+"\n"+t.Log);
+        }
+        /// <summary>Explicit: the S13 fast-entry grid of the diagnosis (150 placed shots, 140–176° × .6–1.0), classed RIM/GLASS.</summary>
+        [UnityTest,Explicit,Timeout(7200000)] public IEnumerator SlimeSearchS13FastEntryGrid()
+        {
+            Directory.CreateDirectory(VentOut);var t=new VentTally();
+            try
+            {
+                foreach(float x in new[]{-.49f,-.42f,-.33f})foreach(float a in Range(140,176,4))foreach(float p in Range(.6f,1f,.1f))
+                {yield return Load("S13");ticksPerFrame=8;yield return PlaceBodyAt(x,-.285f);yield return FastEntry(new Shot(a,p),t,$"S13 floor {Body:F3}");}
+            }
+            finally{ticksPerFrame=2;File.WriteAllText($"{VentOut}/s13-grid.txt",$"{t}\n{t.Log}");}
+        }
+
+        // ---- (a') the new escape path, one tick, deterministic: a rim crossing (A ≤ radial < A + r) is an escape -------------
+        private IEnumerator PartialExit(string key)
+        {
+            if(key=="S13"){yield return PlaceBodyAt(-.42f,-.285f);yield return Pull(144f,.7f);}   // 144°/70 % from the chamber floor: a clean entry in the diagnosis grid (2/2)
+            else{yield return Settle();yield return Pull(65,1f);}
+            for(int k=0;k<900&&!game.Owner.Completed&&!game.Owner.Lost;k++){Tick();if(game.Matter.EscapedCount>=8)break;}
+            if(game.Owner.Lost||game.Owner.Completed||game.Matter.EscapedCount<8||!HasExited)Assert.Inconclusive($"{key}: the setup shot did not stop mid-exit: {State()}");
+        }
+        /// <summary>Puts particle <paramref name="k"/> at outlet-local <paramref name="now"/>, as if it came from
+        /// <paramref name="before"/> on the previous tick (both trackers' last positions are written, so the crossing is exactly
+        /// the segment before → now, never an interpolation from wherever the particle really was).</summary>
+        private void MoveAcrossVent(int k,Vector3 before,Vector3 now)
+        {
+            VentLocal[k]=before;PreviousOutlet[k]=before;
+            var b=game.Matter.Bodies[k];b.position=game.Owner.Outlet.TransformPoint(now);b.linearVelocity=Vector3.zero;b.transform.position=b.position;Physics.SyncTransforms();
+        }
+        private int NearestTrailing(Vector3 outletLocal)
+        {
+            Vector3 w=game.Owner.Outlet.TransformPoint(outletLocal);
+            return Enumerable.Range(0,32).Where(i=>!game.Matter.Escaped[i]).OrderBy(i=>(game.Matter.Bodies[i].position-w).sqrMagnitude).First();
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeVentRimCrossingIsAnEscape()
+        {
+            yield return Load("S1");yield return PartialExit("S1");
+            float a=game.Owner.ApertureRadius,r=game.Matter.Profile.ParticleRadius;float radial=a+r*.3f;   // between A and A + r
+            int k=NearestTrailing(new Vector3(radial,0,0));var shape=game.Matter.Bodies[k].GetComponent<Collider>();shape.enabled=false;   // as the exit assist leaves it
+            int before=game.Matter.EscapedCount;
+            MoveAcrossVent(k,new Vector3(radial,0,-.01f),new Vector3(radial,0,.004f+r+.005f));
+            Tick();
+            Assert.IsTrue(ViaVent[k],$"the slime saw particle {k} cross the vent plane at radial {radial:F4} (limit A + r = {a+r:F4})");
+            Assert.IsFalse(InBore[k],$"the exit's own bore test (radial < A = {a:F4}) does not see it");
+            Assert.IsFalse(game.Owner.Lost,"no failure: "+State());
+            Assert.IsTrue(game.Matter.Escaped[k],$"a particle through the vent at the rim (A ≤ radial < A + r) is recorded as escaped (escaped {before} → {game.Matter.EscapedCount})");
+        }
+
+        // ---- (b) partial exit, then Retry (the THỬ LẠI button) = a fresh load ---------------------------------------------
+        private struct Particle{public Vector3 Pos,Vel;public bool Collider,Escaped,Via,Bore;}
+        private Particle[] Capture()
+        {
+            var bore=InBore;var via=ViaVent;var r=new Particle[32];
+            for(int i=0;i<32;i++){var b=game.Matter.Bodies[i];b.TryGetComponent<Collider>(out var c);r[i]=new Particle{Pos=Local(b.position),Vel=b.linearVelocity,Collider=c!=null&&c.enabled,Escaped=game.Matter.Escaped[i],Via=via[i],Bore=bore[i]};}
+            return r;
+        }
+        private IEnumerator RetryAfterPartialExit(string key)
+        {
+            yield return Load(key);var fresh=Capture();
+            yield return PartialExit(key);
+            Assert.Greater(CollidersOff(),0,$"{key}: the exit assist turned trailing colliders off");
+            Assert.IsTrue(slime.PressHud(COgheSlimeControl.Layout(new Rect(0,0,width,height)).Retry.center),"THỬ LẠI");
+            var zero=Capture();
+            for(int i=0;i<32;i++)
+            {
+                Assert.IsTrue(zero[i].Collider,$"{key}: Retry re-enables particle {i}'s collider");Assert.IsFalse(zero[i].Escaped,$"{key}: particle {i} not escaped after Retry");
+                Assert.IsFalse(zero[i].Via,$"{key}: particle {i} vent crossing cleared");Assert.IsFalse(zero[i].Bore,$"{key}: particle {i} bore state cleared");
+            }
+            Assert.IsFalse(HasExited,$"{key}: hasExited cleared");Assert.IsFalse((bool)Hidden(slime,"ventTracked"),$"{key}: the vent tracker restarts");
+            Assert.AreEqual(0,game.Matter.EscapedCount);Assert.AreEqual(0,slime.Launches);Assert.IsFalse(slime.Flying);Assert.IsFalse(slime.Pulling);Assert.IsFalse(game.Owner.Lost||game.Owner.Completed);
+            yield return Ticks(.6f);var retry=Capture();
+            float dp=0,dv=0;for(int i=0;i<32;i++){dp=Mathf.Max(dp,(fresh[i].Pos-retry[i].Pos).magnitude);dv=Mathf.Max(dv,(fresh[i].Vel-retry[i].Vel).magnitude);
+                Assert.AreEqual(fresh[i].Collider,retry[i].Collider,$"{key} {i} collider");Assert.AreEqual(fresh[i].Escaped,retry[i].Escaped);Assert.AreEqual(fresh[i].Via,retry[i].Via);Assert.AreEqual(fresh[i].Bore,retry[i].Bore);}
+            Directory.CreateDirectory(VentOut);
+            File.AppendAllText($"{VentOut}/retry-state.txt",$"{DateTime.UtcNow:HH:mm} {key}: Retry after a partial exit vs a fresh load (both + 0.6 s): max |dpos| {dp:F6} m, max |dvel| {dv:F6} m/s (script-visible state; PhysX internal state is not comparable)\n");
+            Assert.Less(dp,1e-3f,$"{key}: Retry puts the body where a fresh load does");Assert.Less(dv,1e-3f,$"{key}: and at rest like a fresh load");
+        }
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeRetryAfterPartialExitS1(){yield return RetryAfterPartialExit("S1");}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeRetryAfterPartialExitS13(){yield return RetryAfterPartialExit("S13");}
+
+        // ---- (c) glass beside the hole still fails after a partial exit, collider ON --------------------------------------
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeGlassBesideVentFailsAfterPartialExit()
+        {
+            yield return Load("S1");yield return PartialExit("S1");
+            // a trailing particle that has not crossed the vent (none left inside after a fast exit: then the nearest one is
+            // taken and its vent record cleared, as for a particle still in the box)
+            var via=ViaVent;
+            int k=Enumerable.Range(0,32).Where(i=>!game.Matter.Escaped[i]&&!via[i]).DefaultIfEmpty(-1).First();
+            if(k<0){k=NearestTrailing(new Vector3(.10f,0,-.03f));via[k]=false;}
+            var shape=game.Matter.Bodies[k].GetComponent<Collider>();
+            shape.enabled=true;   // a particle the exit assist has NOT decollided
+            // through the pane 10 cm beside the hole (radial .10 > A + r), from just inside to 4 cm outside
+            MoveAcrossVent(k,new Vector3(.10f,0,-.03f),new Vector3(.10f,0,.04f));
+            Assert.IsTrue(game.ExitAssisting(k),"within the assist's capture range after a partial exit");Assert.IsTrue(shape.enabled,"collider on");
+            Tick();
+            Assert.IsFalse(ViaVent[k],"it crossed the vent plane outside the aperture");Assert.IsFalse(game.Matter.Escaped[k],"never an escape");
+            Assert.IsTrue(game.Owner.Lost,"tissue through the glass beside the vent fails, even after part of the body is out: "+State());StringAssert.Contains("ngoài hộp",game.Failure);
+        }
+
+        // ---- (d) the 2.2 m rule as it is today (VenomCampaign.Step: the WORLD position magnitude of every particle) --------
+        private void Put(int i,Vector3 world){var b=game.Matter.Bodies[i];b.position=world;b.linearVelocity=Vector3.zero;b.transform.position=world;Physics.SyncTransforms();}
+        [UnityTest,Timeout(900000)] public IEnumerator SlimeWorldRadius22RuleCountsEscapedParticles()
+        {
+            // an ESCAPED particle (outside the slime's own room check) 2.3 m from the WORLD origin fails the level today
+            yield return Load("S1");yield return Settle();string root=$"S1 box at world {game.Root.position:F3}";
+            game.Matter.RecordEscape(31);Put(31,new Vector3(0,2.3f,0));Tick();
+            Assert.AreEqual(1,game.Matter.EscapedCount);Assert.IsFalse(HasExited,"no exit happened");
+            Assert.IsTrue(game.Owner.Lost,$"current rule: any particle, escaped included, beyond 2.2 m of the world origin fails ({root}): "+State());
+            StringAssert.Contains("Sinh vật đã ra ngoài vỏ hộp",game.Failure);
+            // 2.1 m does not: the rule is a 2.2 m sphere around the world origin, not the room's size
+            yield return Load("S1");yield return Settle();game.Matter.RecordEscape(31);Put(31,new Vector3(0,2.1f,0));Tick();
+            Assert.IsFalse(game.Owner.Lost,"an escaped particle at 2.1 m is inside the 2.2 m sphere: "+State());
+            // a particle that has NOT escaped meets the slime's room check first (same tick, earlier in VenomCampaign.Step)
+            yield return Load("S1");yield return Settle();Put(31,new Vector3(0,2.3f,0));Tick();
+            Assert.IsTrue(game.Owner.Lost);StringAssert.Contains("Slime văng ra ngoài hộp",game.Failure,"the slime's own check comes first for tissue still in the body");
+        }
+    }
+}
