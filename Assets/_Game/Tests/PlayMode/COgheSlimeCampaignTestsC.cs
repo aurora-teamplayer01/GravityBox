@@ -344,11 +344,24 @@ namespace GravityBox.Tests
                     var o=new Outcome();yield return Shoot(new Shot(a,p),o);trace.Append($"\n  {why} {a:0.#}°/{p:0.##} -> {State()}");
                     Assert.IsTrue(o.Taken||game.Owner.Completed,$"S10 {why}: launch not taken (page {game.ProductUI.Page}, popup {game.ProductUI.Popup}){trace}");Assert.IsFalse(game.Owner.Lost,$"S10 {why}: lost ({game.Failure}){trace}");
                 }
-                for(int k=0;k<3;k++)yield return Step(S10Chain[k].x,S10Chain[k].y,$"shot {k+1}");
-                yield return Step(30,Body.x>=-.11f?.7f:.8f,"shot 4");
-                yield return Step(Body.x<.60f?80:Body.x>.74f?100:90,.5f,"up the shaft");
-                for(int k=0;k<120&&!game.Owner.Completed;k++){Tick();if(k%ticksPerFrame==0)yield return null;}
-                Assert.IsTrue(game.Owner.Completed,$"S10 won through the product shell at {fps} fps{trace}");log.AppendLine($"S10 {fps} fps:{trace}");
+                // S10 is only the way in here; its robustness is SolveS10's job. Shot 1 sometimes sticks short (27 grips, x −.57)
+                // and shot 3 then stops at x .29, right of the range shot 4 is aimed for (pm1G, fr1 on 468668d4): like a player,
+                // restart through the shell (Restart → Confirm) and play the chain again, at most 3 attempts.
+                int attempts=0;
+                while(!game.Owner.Completed&&attempts<3)
+                {
+                    if(attempts++>0)
+                    {
+                        game.ProductUI.ShowPopup(COgheProductPopup.Restart);yield return null;Press("Confirm");yield return null;
+                        Assert.AreEqual(COgheProductPage.Game,game.ProductUI.Page,"restart returns to the room");Assert.IsFalse(game.Owner.Paused,"not paused after the restart");
+                        yield return Settle();Assert.AreEqual(0,slime.Launches,"the restart reset the room");trace.Append($"\n  -- restart (attempt {attempts})");
+                    }
+                    for(int k=0;k<3;k++)yield return Step(S10Chain[k].x,S10Chain[k].y,$"shot {k+1}");
+                    yield return Step(30,Body.x>=-.11f?.7f:.8f,"shot 4");
+                    yield return Step(Body.x<.60f?80:Body.x>.74f?100:90,.5f,"up the shaft");
+                    for(int k=0;k<120&&!game.Owner.Completed;k++){Tick();if(k%ticksPerFrame==0)yield return null;}
+                }
+                Assert.IsTrue(game.Owner.Completed,$"S10 won through the product shell at {fps} fps in {attempts} attempts{trace}");log.AppendLine($"S10 {fps} fps, {attempts} attempt(s):{trace}");
                 for(int k=0;k<30&&game.ProductUI.Page!=COgheProductPage.Victory;k++)yield return null;
                 Assert.AreEqual(COgheProductPage.Victory,game.ProductUI.Page,"the victory page");
                 Assert.IsTrue(game.Progress.HomeUnlocked,"Boss 1 unlocks Home");Assert.IsTrue(game.Progress.Completed.Contains(defs[9].Id));
