@@ -238,5 +238,174 @@ namespace GravityBox.Tests
             yield return Load("S1");yield return Settle();Put(31,new Vector3(0,2.3f,0));Tick();
             Assert.IsTrue(game.Owner.Lost);StringAssert.Contains("Slime văng ra ngoài hộp",game.Failure,"the slime's own check comes first for tissue still in the body");
         }
+    
+        // ---- S10 (Boss 1) → Home → care → orbit → S11 → reload: the real 20-level product path -----------------------------
+#if UNITY_EDITOR
+        private const string SlimeCatalogAsset="Assets/_Game/Venom/Resources/COgheUI/SlimeCatalog.asset";
+        private static string SlimeDef(string key)=>$"Assets/_Game/Venom/SlimeTrial/Definitions/Slime{key}.asset";
+        /// <summary>Every PlayerPrefs key the product shell may write during this flow; saved before and put back after.</summary>
+        private static IEnumerable<string> ProductPrefKeys(IEnumerable<string> ids)=>new[]{COgheSlimeControl.CampaignProgressKey,COgheSlimeControl.ProgressKey,COgheSlimeControl.CompareProgressKey,
+            COgheProductCatalog.ProgressKey,"coghe.shop.v1","coghe.home.items.seen","coghe.intro.seen","coghe.style.v1","alienpet.privacy.v1","coghe.entitlements.test.v1","coghe.entitlements.store.v1","coghe.economy.config.v1"}
+            .Concat(ids.Select(id=>"coghe.attempt.v1."+COgheSlimeControl.CampaignProgressKey+"."+id));
+        private sealed class PrefBackup
+        {
+            readonly List<(string key,int kind,string s,int i,float f)> saved=new List<(string,int,string,int,float)>();
+            public PrefBackup(IEnumerable<string> keys)
+            {
+                foreach(var k in keys)
+                {
+                    if(!PlayerPrefs.HasKey(k)){saved.Add((k,0,null,0,0));continue;}
+                    string s=PlayerPrefs.GetString(k,"\u0001");if(s!="\u0001"){saved.Add((k,1,s,0,0));continue;}
+                    int i=PlayerPrefs.GetInt(k,int.MinValue);if(i!=int.MinValue){saved.Add((k,2,null,i,0));continue;}
+                    saved.Add((k,3,null,0,PlayerPrefs.GetFloat(k,0)));
+                }
+                foreach(var e in saved)PlayerPrefs.DeleteKey(e.key);PlayerPrefs.Save();
+            }
+            public void Restore()
+            {
+                foreach(var e in saved){PlayerPrefs.DeleteKey(e.key);if(e.kind==1)PlayerPrefs.SetString(e.key,e.s);else if(e.kind==2)PlayerPrefs.SetInt(e.key,e.i);else if(e.kind==3)PlayerPrefs.SetFloat(e.key,e.f);}
+                PlayerPrefs.Save();
+            }
+        }
+        private static void SetSessionStarted(bool value)=>typeof(COgheProductMode).GetField("SessionStarted",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,value);
+        private static bool SessionStartedNow=>(bool)typeof(COgheProductMode).GetField("SessionStarted",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
+        /// <summary>Loads a campaign scene WITH the product shell (the harness's Load asserts there is none). Physics stays on the
+        /// test's fixed tick, as in the harness and COgheSlimeProductTests.RealLaunch…; the shell's own Update runs per frame.</summary>
+        private IEnumerator LoadProduct(string scene)
+        {
+            void Loaded(UnityEngine.SceneManagement.Scene s,UnityEngine.SceneManagement.LoadSceneMode m){game=UnityEngine.Object.FindFirstObjectByType<VenomCampaign>();game.AutoAdvance=false;game.Owner.enabled=false;game.Owner.Rotation.enabled=false;}
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded+=Loaded;
+            try{yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(scene);}finally{UnityEngine.SceneManagement.SceneManager.sceneLoaded-=Loaded;}
+            yield return null;AttachProduct();
+        }
+        private void AttachProduct()
+        {
+            game=UnityEngine.Object.FindFirstObjectByType<VenomCampaign>();slime=game.Slime;width=Screen.width;height=Screen.height;maxY=float.MinValue;
+            Assert.IsNotNull(game.ProductUI,"the campaign key runs the product shell");Assert.IsNotNull(slime,"direct control");
+        }
+        /// <summary>Waits for a scene change the shell started (VenomCampaign.Load is a synchronous LoadScene) to <paramref name="order"/>.</summary>
+        private IEnumerator AwaitLevel(int order)
+        {
+            for(int k=0;k<240&&(game==null||game.Definition.Order!=order);k++){yield return null;var g=UnityEngine.Object.FindFirstObjectByType<VenomCampaign>();if(g!=null&&g!=game&&g.Definition.Order==order){game=g;game.AutoAdvance=false;game.Owner.enabled=false;game.Owner.Rotation.enabled=false;}}
+            yield return null;AttachProduct();Assert.AreEqual(order,game.Definition.Order,"level loaded");
+        }
+        private IEnumerator AwaitBossIntro()
+        {
+            for(int k=0;k<1200&&(COgheBossIntro.Current!=null||game.ProductUI.Page!=COgheProductPage.Game);k++)yield return null;
+            Assert.IsNull(COgheBossIntro.Current,"the Boss warning handed over");Assert.AreEqual(COgheProductPage.Game,game.ProductUI.Page);Assert.IsFalse(game.Owner.Paused,"not paused after the warning");
+        }
+        private void AssertNoAbilityUi(string where)
+        {
+            var ui=game.ProductUI;Assert.IsFalse(ui.AbilitiesEnabled,where+": abilities off in the campaign");
+            Assert.IsFalse(ui.GetComponentsInChildren<UnityEngine.UI.Button>(true).Any(b=>b.name=="Ability"||b.name=="Ability continue"),where+": no Ability button");
+            Assert.IsFalse(ui.GetComponentsInChildren<Transform>(true).Any(t=>t.name=="Ability ready"),where+": no Ability badge");
+            Assert.AreNotEqual(COgheProductPopup.AbilityPick,ui.Popup);Assert.AreNotEqual(COgheProductPopup.AbilityStats,ui.Popup);
+            Assert.IsNull(game.Intelligence,where+": no Intelligence automation");Assert.AreEqual(1,game.Motion.SpeedScale,where+": no Agility speed scaling");
+        }
+        private void Press(string button)
+        {
+            var b=game.ProductUI.GetComponentsInChildren<UnityEngine.UI.Button>(true).FirstOrDefault(x=>x.name==button&&x.isActiveAndEnabled&&x.interactable);
+            Assert.IsNotNull(b,$"button '{button}' on {game.ProductUI.Page}/{game.ProductUI.Popup}");b.onClick.Invoke();
+        }
+        private IEnumerator HomeAfterBoss1(int fps)
+        {
+            var keys=Enumerable.Range(1,20).Select(i=>"S"+i).ToArray();
+            var defs=keys.Select(k=>UnityEditor.AssetDatabase.LoadAssetAtPath<VenomCampaignDefinition>(SlimeDef(k))).ToArray();
+            for(int i=0;i<20;i++)Assert.IsNotNull(defs[i],keys[i]);
+            var before=defs.Select(d=>(d.Order,d.Title,d.ProgressKey,d.SceneSequence,d.Boss)).ToArray();
+            var prefs=new PrefBackup(ProductPrefKeys(defs.Select(d=>d.Id)));
+            bool madeCatalog=UnityEditor.AssetDatabase.LoadAssetAtPath<COgheProductCatalog>(SlimeCatalogAsset)==null;
+            bool persistenceWas=VenomCampaignSave.PersistenceEnabled,sessionWas=SessionStartedNow;var gateWas=COgheProductUI.PrivacyGateForTests;var seenWas=COgheIntro.SeenOverrideForTests;
+            var log=new StringBuilder();
+            try
+            {
+                // the campaign order a build applies (VenomCampaignBuilder.ApplySlimeCampaignOrder), in memory only (never saved)
+                var names=keys.Select(k=>"COgheSlime"+k).ToArray();
+                for(int i=0;i<20;i++){var d=defs[i];d.Order=i+1;d.ProgressKey=COgheSlimeControl.CampaignProgressKey;d.SceneSequence=names;d.Boss=keys[i]=="S10"||keys[i]=="S20";}
+                // the catalog as VenomCampaignBuilder.WriteSlimeCatalog writes it (the build writes it and removes it again)
+                if(madeCatalog){var catalog=ScriptableObject.CreateInstance<COgheProductCatalog>();catalog.Levels=defs;UnityEditor.AssetDatabase.CreateAsset(catalog,SlimeCatalogAsset);}
+                else CollectionAssert.AreEqual(defs,UnityEditor.AssetDatabase.LoadAssetAtPath<COgheProductCatalog>(SlimeCatalogAsset).Levels,"existing catalog = the 20 rooms in order");
+                // a player who has finished S1–S9 (saved with the campaign key), persistence ON so the reload reads it back
+                var save=new VenomCampaignSave();save.Completed.AddRange(defs.Take(9).Select(d=>d.Id));
+                PlayerPrefs.SetString(COgheSlimeControl.CampaignProgressKey,JsonUtility.ToJson(save));PlayerPrefs.Save();
+                VenomCampaignSave.PersistenceEnabled=true;COgheProductMode.OverrideForTests=true;COgheProductUI.PrivacyGateForTests=false;COgheIntro.SeenOverrideForTests=true;SetSessionStarted(true);
+                var state=new COgheShop.State{Migrated=true,InkGuideStep=4};state.Understood.Add("bonus:1");state.Understood.Add("bonus:practice:1");
+                COgheShop.ResetForTests(state);COgheAds.ResetForTests();COgheEntitlements.ResetForTests();COgheEconomy.ResetForTests();
+                Time.captureFramerate=fps;ticksPerFrame=Mathf.RoundToInt(1/(Dt*fps));
+
+                // ---- S10, Boss 1, through the shell: warning, then the proven chain (SolveS10's aims)
+                yield return LoadProduct("COgheSlimeS10");
+                Assert.AreEqual(10,game.Definition.Order);Assert.IsTrue(game.Definition.Boss);Assert.AreEqual(10,game.ProductUI.ResumeLevel,"progress at S10");
+                Assert.IsFalse(game.Progress.HomeUnlocked,"Home is locked before Boss 1");AssertNoAbilityUi("S10");
+                yield return AwaitBossIntro();
+                var trace=new StringBuilder();
+                IEnumerator Step(float a,float p,string why)
+                {
+                    var o=new Outcome();yield return Shoot(new Shot(a,p),o);trace.Append($"\n  {why} {a:0.#}°/{p:0.##} -> {State()}");
+                    Assert.IsTrue(o.Taken||game.Owner.Completed,$"S10 {why}: launch not taken (page {game.ProductUI.Page}, popup {game.ProductUI.Popup}){trace}");Assert.IsFalse(game.Owner.Lost,$"S10 {why}: lost ({game.Failure}){trace}");
+                }
+                for(int k=0;k<3;k++)yield return Step(S10Chain[k].x,S10Chain[k].y,$"shot {k+1}");
+                yield return Step(30,Body.x>=-.11f?.7f:.8f,"shot 4");
+                yield return Step(Body.x<.60f?80:Body.x>.74f?100:90,.5f,"up the shaft");
+                for(int k=0;k<120&&!game.Owner.Completed;k++){Tick();if(k%ticksPerFrame==0)yield return null;}
+                Assert.IsTrue(game.Owner.Completed,$"S10 won through the product shell at {fps} fps{trace}");log.AppendLine($"S10 {fps} fps:{trace}");
+                for(int k=0;k<30&&game.ProductUI.Page!=COgheProductPage.Victory;k++)yield return null;
+                Assert.AreEqual(COgheProductPage.Victory,game.ProductUI.Page,"the victory page");
+                Assert.IsTrue(game.Progress.HomeUnlocked,"Boss 1 unlocks Home");Assert.IsTrue(game.Progress.Completed.Contains(defs[9].Id));
+                var stored=JsonUtility.FromJson<VenomCampaignSave>(PlayerPrefs.GetString(COgheSlimeControl.CampaignProgressKey,""));
+                Assert.IsTrue(stored.HomeUnlocked&&stored.Completed.Contains(defs[9].Id),"saved under coghe.slime.campaign: S10 done, Home unlocked");
+                AssertNoAbilityUi("victory");
+
+                // ---- Next → the unlock popup → Visit Home
+                game.ProductUI.NextLevel();
+                for(int k=0;k<60&&game.ProductUI.Popup!=COgheProductPopup.Unlocks;k++)yield return null;
+                Assert.AreEqual(COgheProductPopup.Unlocks,game.ProductUI.Popup,"Boss 1 shows what it unlocked (Home)");
+                Press("Visit Home now");yield return null;
+                Assert.IsTrue(game.Home,"Home opened from the unlock");Assert.AreEqual(COgheProductPage.Home,game.ProductUI.Page);Assert.IsNotNull(game.HomeRoom);
+                Assert.IsFalse(game.CameraRig.Following,"Home keeps the old 3D camera, not the follow camera");AssertNoAbilityUi("Home");
+
+                // ---- care: feed and pet change state
+                game.FeedHome();yield return null;Assert.IsTrue(game.HomeFeeding,"feeding started (feed balls)");Assert.IsNotNull(game.HomeFeedBalls);
+                for(int k=0;k<30;k++)yield return null;
+                game.GreetHome();for(int k=0;k<5;k++)yield return null;Assert.Greater(game.Greeting,0f,"petting greets");
+                // ---- orbit the 3D camera with a drag; the drag is never a launch
+                float yaw=game.ProductUI.HomeYaw;var p=new Vector2(Screen.width*.5f,Screen.height*.5f);
+                game.BeginPointer(p);game.MovePointer(p+new Vector2(90,0));game.EndPointer(p+new Vector2(90,0));
+                Assert.AreNotEqual(yaw,game.ProductUI.HomeYaw,"Home keeps its 3D orbit");Assert.AreEqual(0,slime.Launches);Assert.IsFalse(slime.Pulling);
+                for(int k=0;k<30;k++)yield return null;Assert.IsFalse(game.Owner.Lost,"Home runs no room bounds check");
+                log.AppendLine($"Home: feeding={game.HomeFeeding} greeting={game.Greeting:F2} yaw {yaw:F1} -> {game.ProductUI.HomeYaw:F1}");
+
+                // ---- back to direct control: Play resumes at S11
+                Assert.AreEqual(11,game.ProductUI.ResumeLevel);game.ProductUI.Play();
+                yield return AwaitLevel(11);
+                Assert.AreEqual(defs[10].Id,game.Definition.Id,"S11");Assert.AreEqual(COgheSlimeControl.CampaignProgressKey,game.Definition.ProgressKey);
+                Assert.IsFalse(game.Home);Assert.AreEqual(COgheProductPage.Game,game.ProductUI.Page);Assert.IsTrue(game.Progress.HomeUnlocked);AssertNoAbilityUi("S11");
+                yield return Settle();var shot=new Outcome();yield return Shoot(new Shot(60,.5f),shot);Assert.IsTrue(shot.Taken,"S11 takes a pull-and-release launch: "+State());
+
+                // ---- reload the product shell (a new app session) with the same saved prefs
+                SetSessionStarted(false);
+                yield return LoadProduct("COgheSlimeS1");
+                Assert.AreEqual(COgheProductPage.MainMenu,game.ProductUI.Page,"a returning player starts at the menu");
+                Assert.IsTrue(game.Progress.HomeUnlocked,"Home is still unlocked after the reload");Assert.AreEqual(11,game.ProductUI.ResumeLevel,"progress at S11");
+                Assert.AreEqual(10,game.Progress.Completed.Count,"S1–S10 done");AssertNoAbilityUi("menu after reload");
+                Assert.IsTrue(PlayerPrefs.HasKey(COgheSlimeControl.CampaignProgressKey),"the campaign key holds the save");
+                Assert.IsFalse(PlayerPrefs.HasKey(COgheSlimeControl.ProgressKey),"nothing written under the Trial key");Assert.IsFalse(PlayerPrefs.HasKey(COgheSlimeControl.CompareProgressKey),"nothing written under the Compare key");
+                Assert.IsFalse(PlayerPrefs.HasKey(COgheProductCatalog.ProgressKey),"the old Spatial save is not touched");
+                game.ProductUI.Play();yield return AwaitLevel(11);Assert.AreEqual(defs[10].Id,game.Definition.Id,"Play after the reload opens S11");AssertNoAbilityUi("S11 after reload");
+                File.AppendAllText($"{Out}/home-after-boss1.txt",$"{DateTime.UtcNow:HH:mm} {fps} fps PASS\n{log}\n");
+            }
+            finally
+            {
+                Time.captureFramerate=0;ticksPerFrame=2;
+                for(int i=0;i<20;i++){var d=defs[i];(d.Order,d.Title,d.ProgressKey,d.SceneSequence,d.Boss)=before[i];}
+                if(madeCatalog)UnityEditor.AssetDatabase.DeleteAsset(SlimeCatalogAsset);
+                prefs.Restore();
+                VenomCampaignSave.PersistenceEnabled=persistenceWas;COgheIntro.SeenOverrideForTests=seenWas;SetSessionStarted(sessionWas);COgheProductUI.PrivacyGateForTests=gateWas;COgheProductMode.OverrideForTests=null;
+                COgheShop.ResetForTests();
+            }
+        }
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeCampaignBoss1HomeCareReturnReload60(){yield return HomeAfterBoss1(60);}
+        [UnityTest,Timeout(1800000)] public IEnumerator SlimeCampaignBoss1HomeCareReturnReload30(){yield return HomeAfterBoss1(30);}
+#endif
     }
 }
