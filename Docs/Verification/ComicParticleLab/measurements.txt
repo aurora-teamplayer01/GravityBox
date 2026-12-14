@@ -1,0 +1,125 @@
+Form3
+LAB_SHOT 20 stage=0 seed=480 x=False hold=False center=(-0.24, 0.82, 0.00) radius=(0.84, 0.82, 0.84) pushes=0 links=156 stretch=1.00
+LAB_SHOT 48 stage=0 seed=480 x=False hold=True center=(0.02, 1.56, -0.02) radius=(0.87, 1.29, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 50 stage=0 seed=480 x=False hold=True center=(0.01, 1.55, -0.02) radius=(0.87, 1.30, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 59 stage=0 seed=480 x=False hold=False center=(-0.23, 0.90, 0.00) radius=(0.92, 0.90, 0.91) pushes=0 links=159 stretch=1.39
+LAB_SHOT 75 stage=0 seed=480 x=False hold=False center=(-0.23, 0.87, -0.02) radius=(0.87, 0.87, 0.90) pushes=0 links=159 stretch=1.10
+LAB_SHOT 83 stage=0 seed=480 x=True hold=False center=(-0.24, 0.86, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.07
+LAB_SHOT 110 stage=0 seed=480 x=True hold=True center=(0.37, 1.18, -0.03) radius=(1.07, 1.07, 0.81) pushes=0 links=159 stretch=1.63
+LAB_SHOT 129 stage=0 seed=480 x=False hold=False center=(-0.24, 0.87, -0.03) radius=(0.88, 0.87, 0.93) pushes=0 links=159 stretch=1.10
+LAB_SHOT 166 stage=0 seed=480 x=False hold=False center=(-0.24, 1.10, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.04
+LAB_SHOT 201 stage=1 seed=480 x=False hold=False center=(-0.14, 0.82, -0.01) radius=(0.88, 0.82, 0.87) pushes=0 links=159 stretch=1.02
+LAB_SHOT 228 stage=2 seed=480 x=False hold=False center=(-0.04, 0.79, -0.01) radius=(0.91, 0.79, 0.86) pushes=0 links=159 stretch=1.03
+LAB_SHOT 240 stage=2 seed=581 x=True hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 252 stage=2 seed=581 x=False hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 274 stage=2 seed=682 x=False hold=False center=(-0.04, 0.95, -0.01) radius=(0.84, 0.89, 0.85) pushes=0 links=159 stretch=1.04
+LAB_SHOT 302 stage=2 seed=682 x=False hold=True center=(-0.48, 1.51, -0.02) radius=(0.98, 1.26, 0.79) pushes=0 links=161 stretch=1.74
+LAB_SHOT 327 stage=2 seed=783 x=False hold=False center=(-0.06, 0.93, -0.01) radius=(0.87, 0.93, 0.89) pushes=0 links=161 stretch=1.09
+LAB_SHOT 354 stage=2 seed=783 x=False hold=True center=(0.25, 0.76, -0.01) radius=(0.97, 0.76, 0.93) pushes=0 links=166 stretch=1.35
+LAB_SHOT 371 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.83, 0.86, 0.83) pushes=0 links=156 stretch=1.03
+LAB_SHOT 486 stage=2 seed=783 x=False hold=False center=(-0.04, 0.79, 0.00) radius=(0.88, 0.78, 0.84) pushes=3 links=156 stretch=1.02
+LAB_SHOT 500 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.85, 0.84) pushes=3 links=156 stretch=1.03
+LAB_SHOT 516 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.86, 0.83) pushes=0 links=156 stretch=1.02
+LAB_SHOT 549 stage=2 seed=783 x=False hold=True center=(-0.08, 1.09, 0.00) radius=(0.82, 1.05, 0.82) pushes=0 links=156 stretch=1.14
+LAB_SHOT 590 stage=2 seed=884 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.04
+LAB_SHOT 617 stage=2 seed=985 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.01
+LAB_SHOT 647 stage=2 seed=1086 x=False hold=False center=(-0.04, 0.96, 0.00) radius=(0.83, 0.90, 0.85) pushes=0 links=156 stretch=1.04
+LAB_DONE bad=False tip=True travel=0.87 grabs=4 meals=1 gym=False width=1.29 height=1.62 settle=0.061 maxLink=1.788 floor=0.00000 chain=1.0000 dt=0.008333
+
+QA3Tall
+LAB_SHOT 20 stage=0 seed=480 x=False hold=False center=(-0.24, 0.82, 0.00) radius=(0.84, 0.82, 0.84) pushes=0 links=156 stretch=1.00
+LAB_SHOT 48 stage=0 seed=480 x=False hold=True center=(0.02, 1.56, -0.02) radius=(0.87, 1.29, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 50 stage=0 seed=480 x=False hold=True center=(0.01, 1.55, -0.02) radius=(0.87, 1.30, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 59 stage=0 seed=480 x=False hold=False center=(-0.23, 0.90, 0.00) radius=(0.92, 0.90, 0.91) pushes=0 links=159 stretch=1.39
+LAB_SHOT 75 stage=0 seed=480 x=False hold=False center=(-0.23, 0.87, -0.02) radius=(0.87, 0.87, 0.90) pushes=0 links=159 stretch=1.10
+LAB_SHOT 83 stage=0 seed=480 x=True hold=False center=(-0.24, 0.86, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.07
+LAB_SHOT 110 stage=0 seed=480 x=True hold=True center=(0.37, 1.18, -0.03) radius=(1.07, 1.07, 0.81) pushes=0 links=159 stretch=1.63
+LAB_SHOT 129 stage=0 seed=480 x=False hold=False center=(-0.24, 0.87, -0.03) radius=(0.88, 0.87, 0.93) pushes=0 links=159 stretch=1.10
+LAB_SHOT 166 stage=0 seed=480 x=False hold=False center=(-0.24, 1.10, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.04
+LAB_SHOT 201 stage=1 seed=480 x=False hold=False center=(-0.14, 0.82, -0.01) radius=(0.88, 0.82, 0.87) pushes=0 links=159 stretch=1.02
+LAB_SHOT 228 stage=2 seed=480 x=False hold=False center=(-0.04, 0.79, -0.01) radius=(0.91, 0.79, 0.86) pushes=0 links=159 stretch=1.03
+LAB_SHOT 240 stage=2 seed=581 x=True hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 252 stage=2 seed=581 x=False hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 274 stage=2 seed=682 x=False hold=False center=(-0.04, 0.95, -0.01) radius=(0.84, 0.89, 0.85) pushes=0 links=159 stretch=1.04
+LAB_SHOT 302 stage=2 seed=682 x=False hold=True center=(-0.48, 1.51, -0.02) radius=(0.98, 1.26, 0.79) pushes=0 links=161 stretch=1.74
+LAB_SHOT 327 stage=2 seed=783 x=False hold=False center=(-0.06, 0.93, -0.01) radius=(0.87, 0.93, 0.89) pushes=0 links=161 stretch=1.09
+LAB_SHOT 354 stage=2 seed=783 x=False hold=True center=(0.25, 0.76, -0.01) radius=(0.97, 0.76, 0.93) pushes=0 links=166 stretch=1.35
+LAB_SHOT 371 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.83, 0.86, 0.83) pushes=0 links=156 stretch=1.03
+LAB_SHOT 486 stage=2 seed=783 x=False hold=False center=(-0.04, 0.79, 0.00) radius=(0.88, 0.78, 0.84) pushes=3 links=156 stretch=1.02
+LAB_SHOT 500 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.85, 0.84) pushes=3 links=156 stretch=1.03
+LAB_SHOT 516 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.86, 0.83) pushes=0 links=156 stretch=1.02
+LAB_SHOT 549 stage=2 seed=783 x=False hold=True center=(-0.08, 1.09, 0.00) radius=(0.82, 1.05, 0.82) pushes=0 links=156 stretch=1.14
+LAB_SHOT 590 stage=2 seed=884 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.04
+LAB_SHOT 617 stage=2 seed=985 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.01
+LAB_SHOT 647 stage=2 seed=1086 x=False hold=False center=(-0.04, 0.96, 0.00) radius=(0.83, 0.90, 0.85) pushes=0 links=156 stretch=1.04
+LAB_DONE bad=False tip=True travel=0.87 grabs=4 meals=1 gym=False width=1.29 height=1.62 settle=0.061 maxLink=1.788 floor=0.00000 chain=1.0000 dt=0.008333
+
+QA3Wide
+LAB_SHOT 20 stage=0 seed=480 x=False hold=False center=(-0.24, 0.82, 0.00) radius=(0.84, 0.82, 0.84) pushes=0 links=156 stretch=1.00
+LAB_SHOT 48 stage=0 seed=480 x=False hold=True center=(0.02, 1.56, -0.02) radius=(0.87, 1.29, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 50 stage=0 seed=480 x=False hold=True center=(0.01, 1.55, -0.02) radius=(0.87, 1.30, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 59 stage=0 seed=480 x=False hold=False center=(-0.23, 0.90, 0.00) radius=(0.92, 0.90, 0.91) pushes=0 links=159 stretch=1.39
+LAB_SHOT 75 stage=0 seed=480 x=False hold=False center=(-0.23, 0.87, -0.02) radius=(0.87, 0.87, 0.90) pushes=0 links=159 stretch=1.10
+LAB_SHOT 83 stage=0 seed=480 x=True hold=False center=(-0.24, 0.86, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.07
+LAB_SHOT 110 stage=0 seed=480 x=True hold=True center=(0.37, 1.18, -0.03) radius=(1.07, 1.07, 0.81) pushes=0 links=159 stretch=1.63
+LAB_SHOT 129 stage=0 seed=480 x=False hold=False center=(-0.24, 0.87, -0.03) radius=(0.88, 0.87, 0.93) pushes=0 links=159 stretch=1.10
+LAB_SHOT 166 stage=0 seed=480 x=False hold=False center=(-0.24, 1.10, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.04
+LAB_SHOT 201 stage=1 seed=480 x=False hold=False center=(-0.14, 0.82, -0.01) radius=(0.88, 0.82, 0.87) pushes=0 links=159 stretch=1.02
+LAB_SHOT 228 stage=2 seed=480 x=False hold=False center=(-0.04, 0.79, -0.01) radius=(0.91, 0.79, 0.86) pushes=0 links=159 stretch=1.03
+LAB_SHOT 240 stage=2 seed=581 x=True hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 252 stage=2 seed=581 x=False hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 274 stage=2 seed=682 x=False hold=False center=(-0.04, 0.95, -0.01) radius=(0.84, 0.89, 0.85) pushes=0 links=159 stretch=1.04
+LAB_SHOT 302 stage=2 seed=682 x=False hold=True center=(-0.48, 1.51, -0.02) radius=(0.98, 1.26, 0.79) pushes=0 links=161 stretch=1.74
+LAB_SHOT 327 stage=2 seed=783 x=False hold=False center=(-0.06, 0.93, -0.01) radius=(0.87, 0.93, 0.89) pushes=0 links=161 stretch=1.09
+LAB_SHOT 354 stage=2 seed=783 x=False hold=True center=(0.25, 0.76, -0.01) radius=(0.97, 0.76, 0.93) pushes=0 links=166 stretch=1.35
+LAB_SHOT 371 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.83, 0.86, 0.83) pushes=0 links=156 stretch=1.03
+LAB_SHOT 486 stage=2 seed=783 x=False hold=False center=(-0.04, 0.79, 0.00) radius=(0.88, 0.78, 0.84) pushes=3 links=156 stretch=1.02
+LAB_SHOT 500 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.85, 0.84) pushes=3 links=156 stretch=1.03
+LAB_SHOT 516 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.86, 0.83) pushes=0 links=156 stretch=1.02
+LAB_SHOT 549 stage=2 seed=783 x=False hold=True center=(-0.08, 1.09, 0.00) radius=(0.82, 1.05, 0.82) pushes=0 links=156 stretch=1.14
+LAB_SHOT 590 stage=2 seed=884 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.04
+LAB_SHOT 617 stage=2 seed=985 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.01
+LAB_SHOT 647 stage=2 seed=1086 x=False hold=False center=(-0.04, 0.96, 0.00) radius=(0.83, 0.90, 0.85) pushes=0 links=156 stretch=1.04
+LAB_DONE bad=False tip=True travel=0.87 grabs=4 meals=1 gym=False width=1.29 height=1.62 settle=0.061 maxLink=1.788 floor=0.00000 chain=1.0000 dt=0.008333
+
+QA3Benchmark
+COMIC_GEOMETRY frame=180 active 3D triangles=54804 renderers=96
+COMIC_GEOMETRY frame=580 active 3D triangles=54204 renderers=96
+COMIC_GEOMETRY frame=980 active 3D triangles=57404 renderers=110
+LAB_FRAME particles=32 fps=59.83 p50=16.67 p95=16.86 p99=17.57 peak=20.42 over33=0 Apple M5 450x800
+LAB_FRAME particles=48 fps=59.57 p50=16.67 p95=17.28 p99=17.59 peak=29.60 over33=0 Apple M5 450x800
+LAB_FRAME particles=64 fps=59.80 p50=16.67 p95=16.97 p99=17.57 peak=19.63 over33=0 Apple M5 450x800
+
+QA3Film
+LAB_SHOT 20 stage=0 seed=480 x=False hold=False center=(-0.24, 0.82, 0.00) radius=(0.84, 0.82, 0.84) pushes=0 links=156 stretch=1.00
+LAB_SHOT 48 stage=0 seed=480 x=False hold=True center=(0.02, 1.56, -0.02) radius=(0.87, 1.29, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 50 stage=0 seed=480 x=False hold=True center=(0.01, 1.55, -0.02) radius=(0.87, 1.30, 0.76) pushes=0 links=159 stretch=1.78
+LAB_SHOT 59 stage=0 seed=480 x=False hold=False center=(-0.23, 0.90, 0.00) radius=(0.92, 0.90, 0.91) pushes=0 links=159 stretch=1.39
+LAB_SHOT 75 stage=0 seed=480 x=False hold=False center=(-0.23, 0.87, -0.02) radius=(0.87, 0.87, 0.90) pushes=0 links=159 stretch=1.10
+LAB_SHOT 83 stage=0 seed=480 x=True hold=False center=(-0.24, 0.86, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.07
+LAB_SHOT 110 stage=0 seed=480 x=True hold=True center=(0.37, 1.18, -0.03) radius=(1.07, 1.07, 0.81) pushes=0 links=159 stretch=1.63
+LAB_SHOT 129 stage=0 seed=480 x=False hold=False center=(-0.24, 0.87, -0.03) radius=(0.88, 0.87, 0.93) pushes=0 links=159 stretch=1.10
+LAB_SHOT 166 stage=0 seed=480 x=False hold=False center=(-0.24, 1.10, -0.02) radius=(0.87, 0.86, 0.89) pushes=0 links=159 stretch=1.04
+LAB_SHOT 201 stage=1 seed=480 x=False hold=False center=(-0.14, 0.82, -0.01) radius=(0.88, 0.82, 0.87) pushes=0 links=159 stretch=1.02
+LAB_SHOT 228 stage=2 seed=480 x=False hold=False center=(-0.04, 0.79, -0.01) radius=(0.91, 0.79, 0.86) pushes=0 links=159 stretch=1.03
+LAB_SHOT 240 stage=2 seed=581 x=True hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 252 stage=2 seed=581 x=False hold=False center=(-0.04, 0.80, -0.01) radius=(0.90, 0.80, 0.86) pushes=0 links=159 stretch=1.01
+LAB_SHOT 274 stage=2 seed=682 x=False hold=False center=(-0.04, 0.95, -0.01) radius=(0.84, 0.89, 0.85) pushes=0 links=159 stretch=1.04
+LAB_SHOT 302 stage=2 seed=682 x=False hold=True center=(-0.48, 1.51, -0.02) radius=(0.98, 1.26, 0.79) pushes=0 links=161 stretch=1.74
+LAB_SHOT 327 stage=2 seed=783 x=False hold=False center=(-0.06, 0.93, -0.01) radius=(0.87, 0.93, 0.89) pushes=0 links=161 stretch=1.09
+LAB_SHOT 354 stage=2 seed=783 x=False hold=True center=(0.25, 0.76, -0.01) radius=(0.97, 0.76, 0.93) pushes=0 links=166 stretch=1.35
+LAB_SHOT 371 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.83, 0.86, 0.83) pushes=0 links=156 stretch=1.03
+LAB_SHOT 486 stage=2 seed=783 x=False hold=False center=(-0.04, 0.79, 0.00) radius=(0.88, 0.78, 0.84) pushes=3 links=156 stretch=1.02
+LAB_SHOT 500 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.85, 0.84) pushes=3 links=156 stretch=1.03
+LAB_SHOT 516 stage=2 seed=783 x=False hold=False center=(-0.04, 0.90, 0.00) radius=(0.85, 0.86, 0.83) pushes=0 links=156 stretch=1.02
+LAB_SHOT 549 stage=2 seed=783 x=False hold=True center=(-0.08, 1.09, 0.00) radius=(0.82, 1.05, 0.82) pushes=0 links=156 stretch=1.14
+LAB_SHOT 590 stage=2 seed=884 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.04
+LAB_SHOT 617 stage=2 seed=985 x=False hold=False center=(-0.04, 0.82, 0.00) radius=(0.90, 0.82, 0.85) pushes=0 links=156 stretch=1.01
+LAB_SHOT 647 stage=2 seed=1086 x=False hold=False center=(-0.04, 0.96, 0.00) radius=(0.83, 0.90, 0.85) pushes=0 links=156 stretch=1.04
+LAB_DONE bad=False tip=True travel=0.87 grabs=4 meals=1 gym=False width=1.29 height=1.62 settle=0.061 maxLink=1.788 floor=0.00000 chain=1.0000 dt=0.008333
+
+SHA-256
+dee2963991b42b310e15412978b00b1e1ea3d6a05f8907ffe830fee8fc16fd7f Builds/ComicPet/Alien Pet Particle Lab.app/Contents/MacOS/ComicPet
+4fb390d3cf2d6120f811bf017bdcd7cf7acaf21a66022636b9ca943167a57a5a Builds/ComicPet/Alien Pet Particle Lab.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll
+6204d6dad007a3f10a2cad3b090de20d3e1a1d9a259db084b7b751a931ca68f6 Builds/ComicPet/Alien Pet Particle Lab.app/Contents/Resources/Data/Managed/GravityBox.Venom.dll
+eb2a5c3d305e278c70b7b0351675a3d4fb6c1ec6c74c572d58a1bd06fd1076c7 Docs/Verification/ComicParticleLab/particles.mp4

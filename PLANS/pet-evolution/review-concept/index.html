@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>COghe · Tiến hoá, chăm sóc và luyện tập</title>
+  <style>
+    :root{--ink:#17182e;--paper:#fff9eb;--yellow:#ffda57;--quiet:#535366}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+    body:has(dialog[open]){overflow:hidden}
+    header,main,footer{width:min(1190px,92vw);margin:auto}
+    header,nav,.heading,footer,.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+    header,footer{justify-content:space-between;padding:17px 0;font-size:14px;border-bottom:2px solid var(--ink)}
+    footer{border-bottom:0;border-top:2px solid var(--ink);margin-top:48px;padding-bottom:30px}
+    header strong{font-size:16px;letter-spacing:.04em;font-weight:900;font-style:italic}
+    a{color:inherit;text-underline-offset:.25em}
+    nav a{text-decoration:none;font-weight:650;padding:6px 0}
+    nav a:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:2px}
+    a:focus-visible,button:focus-visible{outline:3px solid #1478ce;outline-offset:3px}
+    h1,h2{margin:0;font-weight:900;line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+    h1{font-size:clamp(32px,5vw,64px);margin-top:clamp(24px,4vw,46px);font-style:italic}
+    h2{font-size:clamp(23px,3vw,36px)}
+    p{color:var(--quiet);margin:10px 0 0;text-wrap:pretty}
+    section{margin-top:clamp(32px,5vw,70px);scroll-margin-top:18px}
+    .heading{margin-bottom:14px;gap:10px}
+    .heading span{font-size:.74em;display:inline-block;padding:.2em .46em;background:var(--yellow);border:2px solid;border-radius:5px;transform:rotate(-4deg);margin:0 .4em 0 2px;font-style:italic}
+    .heading a{margin-left:auto;font-size:14px;padding:8px 0;white-space:nowrap}
+    .board{display:block;border:2px solid var(--ink);box-shadow:4px 5px 0 var(--ink);cursor:zoom-in;overflow:hidden;border-radius:9px;background:#fff}
+    .board img{display:block;width:100%;height:auto}
+    ol{list-style:none;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px 20px;margin:22px 0 0;padding:0}
+    li{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:baseline}
+    li b{grid-row:span 2;font-size:.78rem;font-weight:850;letter-spacing:.025em;border-bottom:4px solid var(--yellow)}
+    li small{color:var(--quiet);font-size:.9rem}
+    .reference{margin-top:52px;padding-top:24px;border-top:2px solid}
+    .reference .board{margin-top:24px}
+    dialog{background:var(--ink);color:white;position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;border:0;margin:0;padding:0}
+    dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+    .toolbar{padding:10px 12px;gap:8px}
+    .toolbar strong{margin-right:auto}
+    button{color:inherit;font:inherit;font-weight:650;cursor:pointer;background:none;min-height:44px;border-radius:8px;padding:6px 12px;border:1px solid #ffffff85}
+    #close{color:var(--ink);background:var(--yellow);border-color:transparent}
+    #stage{overflow:auto;overscroll-behavior:contain;display:grid;place-items:safe center;grid-template:100% / 100%}
+    #large{max-width:none;cursor:zoom-out;display:block}
+    .single{color:inherit;border:0;background:none;padding:0;min-height:0;text-align:left;font-weight:760;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a2947a}
+    .single:hover{text-decoration-color:currentColor}
+    #stage.panel{display:flex;align-items:center;justify-content:center;overflow:hidden}
+    #stage.panel img{width:100%;height:100%;object-fit:cover;cursor:default}
+    #portrait{overflow:hidden;aspect-ratio:9/16;max-width:100%;max-height:100%}
+    @media(max-width:760px){
+      body{font-size:15px}
+      nav{gap:14px}
+      ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+      li{gap:2px 6px}
+      .toolbar strong{flex:1 1 140px}
+      .heading a{font-size:13px}
+    }
+    @media(max-width:420px){#evolution ol{grid-template-columns:1fr}li b{font-size:.72rem}}
+    @media print{nav,.heading a,footer,dialog{display:none!important}section{break-before:page}.board,li{break-inside:avoid}#evolution{break-before:auto}}
+  </style>
+</head>
+<body id="top">
+  <header>
+    <strong>ALIEN PET / COghe</strong>
+    <nav aria-label="Các bảng minh hoạ">
+      <a href="#evolution">Tiến hoá</a><a href="#care">Chăm sóc</a><a href="#training">Luyện tập</a><a href="#origin">Mẫu gốc</a>
+    </nav>
+  </header>
+  <main>
+    <h1>COghe qua từng lần lớn</h1>
+    <p>Bản phác thảo phong cách Comic. Chạm vào ảnh để phóng to hoặc chọn tên phòng và môn tập để xem riêng từng màn hình. Khi góp ý, dùng mã dưới ảnh để chỉ đúng mẫu.</p>
+
+    <section id="evolution">
+      <div class="heading">
+        <h2><span>01</span> Sáu dạng tiến hoá lai</h2>
+        <a href="evolution.png" target="_blank" rel="noopener">Ảnh gốc ↗</a>
+      </div>
+      <a class="board" href="evolution.png"><img src="evolution.png" alt="Sáu quái vật COghe khi tập trung vào từng cặp chỉ số" fetchpriority="high"></a>
+      <ol style="--cols:3">
+        <li><b>A</b><strong>Cá đuối sấm</strong><small>Mạnh + Nhanh</small></li>
+        <li><b>B</b><strong>Tê giác dung nham</strong><small>Mạnh + Bền</small></li>
+        <li><b>C</b><strong>Quỷ càng sao</strong><small>Mạnh + Trí</small></li>
+        <li><b>D</b><strong>Rồng sứa</strong><small>Nhanh + Bền</small></li>
+        <li><b>E</b><strong>Dơi tinh vân</strong><small>Nhanh + Trí</small></li>
+        <li><b>F</b><strong>Ốc tiên tri</strong><small>Bền + Trí</small></li>
+      </ol>
+    </section>
+
+    <section id="care">
+      <div class="heading">
+        <h2><span>02</span> Chăm sóc</h2>
+        <a href="care.png" target="_blank" rel="noopener">Ảnh gốc ↗</a>
+      </div>
+      <a class="board" href="care.png"><img src="care.png" alt="Bốn màn hình cho ăn, tắm, tắm nắng và ru ngủ" loading="lazy"></a>
+      <ol style="--cols:4">
+        <li><b>C1</b><strong>Cho ăn</strong><small>Kéo món ăn đến miệng.</small></li>
+        <li><b>C2</b><strong>Tắm</strong><small>Xoa bọt rồi xả nước.</small></li>
+        <li><b>C3</b><strong>Tắm nắng</strong><small>Xoay gương hứng nắng.</small></li>
+        <li><b>C4</b><strong>Ru ngủ</strong><small>Đắp chăn, tắt đèn rồi vuốt theo nhịp thở.</small></li>
+      </ol>
+    </section>
+
+    <section id="training">
+      <div class="heading">
+        <h2><span>03</span> Luyện tập</h2>
+        <a href="training.png" target="_blank" rel="noopener">Ảnh gốc ↗</a>
+      </div>
+      <a class="board" href="training.png"><img src="training.png" alt="Bốn trò luyện sức mạnh, nhanh nhẹn, sức bền và trí tuệ" loading="lazy"></a>
+      <ol style="--cols:4">
+        <li><b>T1</b><strong>Đẩy lõi</strong><small>Sức mạnh · Giữ rồi nhả để đẩy.</small></li>
+        <li><b>T2</b><strong>Săn đom đóm</strong><small>Nhanh nhẹn · Chạm đúng bên để bắt.</small></li>
+        <li><b>T3</b><strong>Lặn trong mây</strong><small>Sức bền · Giữ để nổi, thả để hạ.</small></li>
+        <li><b>T4</b><strong>Thoát hộp</strong><small>Trí tuệ · Kéo ngược hướng rồi thả.</small></li>
+      </ol>
+    </section>
+
+    <section class="reference" id="origin">
+      <h2>Mẫu gốc để đối chiếu</h2>
+      <p>Bốn hướng tập chính và hành trình từ giọt mực đến Dơi tinh vân (E).</p>
+      <a class="board" href="../comic-monsters.png"><img src="../comic-monsters.png" alt="COghe sơ sinh và bốn hệ Mạnh, Nhanh, Bền, Trí" loading="lazy"></a>
+      <a class="board" href="../comic-lineage.png"><img src="../comic-lineage.png" alt="Dơi tinh vân qua các mốc E0, E1, E3, E6 và E10" loading="lazy"></a>
+    </section>
+  </main>
+  <footer>
+    <a href="../lab.html">Thử đổi điểm tập và màu mực ↗</a>
+    <a href="#top">Về đầu trang ↑</a>
+  </footer>
+
+  <dialog aria-label="Xem chi tiết ảnh">
+    <div class="toolbar">
+      <strong id="label"></strong>
+      <button id="zoom" type="button">Vừa khung</button>
+      <button id="close" type="button">Đóng ×</button>
+    </div>
+    <div id="stage"><img id="large" alt=""><div id="portrait" hidden><img id="single-image" alt=""></div></div>
+  </dialog>
+  <script>
+    const viewer = document.querySelector('dialog');
+    const stage = document.querySelector('#stage');
+    const large = document.querySelector('#large');
+    const zoom = document.querySelector('#zoom');
+    let focusX, focusY, expanded;
+
+    function resize() {
+      if (!viewer.open) return;
+      if (stage.classList.contains('panel')) {
+        document.querySelector('#portrait').style.width = Math.min(stage.clientWidth, stage.clientHeight*9/16)+'px';
+        return;
+      }
+      if (!large.naturalWidth) return;
+      const fit = Math.min(stage.clientWidth / large.naturalWidth, stage.clientHeight / large.naturalHeight);
+      const scale = expanded ? Math.max(1, fit * 2.1) : fit;
+      large.style.width = Math.floor(large.naturalWidth * scale) + 'px';
+      stage.scrollLeft = large.clientWidth * focusX - stage.clientWidth / 2;
+      stage.scrollTop = large.clientHeight * focusY - stage.clientHeight / 2;
+      large.style.cursor = expanded ? 'zoom-out' : 'zoom-in';
+      zoom.textContent = expanded ? 'Vừa khung' : 'Phóng to';
+    }
+    function point(event, image) {
+      const box = image.getBoundingClientRect();
+      focusX = event.detail ? (event.clientX - box.left) / box.width : .5;
+      focusY = event.detail ? (event.clientY - box.top) / box.height : .5;
+    }
+    function panelMode(single) {
+      stage.classList.toggle('panel', single);
+      document.querySelector('#portrait').hidden = !single;
+      large.style.display = single ? 'none' : 'block';
+      zoom.hidden = single;
+    }
+    if (viewer.showModal) {
+      ['care','training'].forEach(id=>{
+        const section=document.getElementById(id);
+        section.querySelectorAll('li strong').forEach((name,i)=>{
+          const btn=document.createElement('button');
+          btn.className='single';
+          btn.textContent=name.textContent;
+          name.replaceWith(btn);
+          btn.onclick=()=>{
+            panelMode(true);
+            const img=document.getElementById('single-image');
+            img.src=section.querySelector('img').src;
+            img.style.objectPosition=(100*i/3)+'% center';
+            img.alt=btn.textContent;
+            document.querySelector('#label').textContent=btn.parentNode.querySelector('b').textContent+' · '+btn.textContent;
+            viewer.showModal();
+            resize();
+          };
+        });
+      });
+      document.querySelectorAll('.board').forEach(link => link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = link.querySelector('img');
+        panelMode(false);
+        point(event, image);
+        expanded = true;
+        large.alt = image.alt;
+        large.src = image.src;
+        document.querySelector('#label').textContent = link.closest('section').querySelector('h2').innerText;
+        viewer.showModal();
+        resize();
+      });
+      large.onload = resize;
+      large.onclick = event => { point(event, large); expanded = !expanded; resize(); };
+      zoom.onclick = () => { expanded = !expanded; resize(); };
+      document.querySelector('#close').onclick = () => viewer.close();
+      window.addEventListener('resize', resize);
+    }
+  </script>
+</body>
+</html>

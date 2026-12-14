@@ -1,0 +1,50 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Thử nghiệm hạt trong Unity</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#251728;background:#fff6df;font-family:system-ui,sans-serif}
+main{width:min(1080px,92%);margin:0 auto 40px}
+header,.tabs{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;padding:16px 0;border-bottom:2px solid;font-size:14px}
+b,figcaption{font-weight:850}h1{font-size:clamp(31px,5vw,58px);letter-spacing:-.05em;line-height:1.1;margin:25px 0 12px}
+button, kbd{border:2px solid;border-radius:14px;background:#fffdf7;color:inherit;font:inherit;font-weight:740}
+button{cursor:pointer;padding:10px 15px}button[aria-pressed=true]{background:#ffd55c;box-shadow:2px 3px}
+kbd{border-radius:6px;padding:0 5px;font-size:.94em}a{color:#005760}
+p{line-height:1.65;margin:8px 0 18px;max-width:790px}
+#board{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 0;background:#fff6df}
+figure{margin:0}img,video{display:block;width:100%;border:2px solid;border-radius:14px}
+figcaption{font-size:clamp(11px,1.6vw,18px);margin:7px 0 0}figure a{color:inherit}
+footer{border-top:2px solid;margin-top:16px;padding:16px 0 0}
+#film{width:min(390px,98%);margin:20px auto}
+@media(max-width:600px){.tabs{gap:7px}button{font-size:14px;padding:9px}#board{gap:4px}img{border-width:1px;border-radius:6px}header{font-size:12px}}
+</style>
+<main>
+<header><b>ALIEN PET / COghe</b><span>Unity 6 · Particle Lab · macOS</span></header>
+<h1>Một cơ thể, nhiều hình hài</h1>
+<p>Kéo trực tiếp vào COghe. Quan sát phần da dưới tay giãn ra, các hạt còn lại kéo theo rồi đàn hồi khi buông. Các ảnh và video dưới đây đều từ bản Unity trên Mac.</p>
+<nav class="tabs"><button>Kéo và thả</button><button>Tiến hoá</button><button>Xem hạt</button><button>Lai hình thể</button><button>Video</button></nav>
+<div id="board"></div><video style="display:none" id="film" playsinline controls muted loop preload="auto" src="particles.mp4"></video>
+<p id="detail"></p>
+<footer><b>Chơi trên Mac</b>
+<p>Nhấn <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> để thử 32, 48, 64 hạt. Nhấn <kbd>N</kbd> đổi hình thể, <kbd>X</kbd> bật hoặc tắt chế độ xem hạt, <kbd>R</kbd> đưa thân về vị trí ban đầu. Kéo nền để xoay, kéo táo vào miệng để cho ăn và nhấn <kbd>T</kbd> để vào bài tập đẩy khối.</p>
+<a href="stage48.png">Mẫu 48 hạt</a> · <a href="tip.png">Kéo đầu tua</a> · <a href="particles.mp4">Mở clip</a> · <a href="README.md">Xem cách đo và giới hạn</a> · <a href="../ComicPet3D/review.html">So với Comic đời đầu</a></footer>
+</main>
+<script>
+const sets=[
+[['idle','Bình thường'],['pull','Đang kéo'],['rest','Sau khi thả'],'Cùng một lõi 32 hạt. Cơ thể chịu lực tại vùng chạm. Hình dạng bề mặt và chỗ gắn mắt, miệng đi theo các hạt.'],
+[['horn','Sừng cong'],['petal','Vây hoa'],['crown','San hô'],'Ba biến thể cùng có 32 hạt lõi và 32 hạt phụ. Bấm xúc xắc để thử thêm dáng khác. Số đếm trên màn hình là tổng hai nhóm.'],
+[['core','32 hạt lõi'],['strain','Kéo lệch'],['nodes','32 lõi + 32 phụ'],'Chấm xanh và vàng là tâm các hạt lõi. Chấm hồng là các hạt riêng của phần mọc thêm, được nối bằng ràng buộc độ dài.'],
+[['variant1','Sừng và tua'],['variant2','Vây và gai'],['variant3','Tua và sừng'],'Một vài dáng lai tạo trong lúc chạy bằng cách đổi mã hình thể. Mỗi cặp phần mọc thêm có độ cong, độ dài và độ dày riêng. Chưa gắn với hồ sơ hay chỉ số tập luyện của từng người.'],
+[null,null,null,'Video ghi từ trình chơi thử ở 30 khung hình/giây, không kèm âm thanh. Đo hiệu năng ở lượt chạy riêng.']];
+const tabs=document.querySelectorAll('button'), board=document.querySelector('#board'), film=document.querySelector('video');
+function show(n){
+  tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(n===i)));
+  board.style.display=n===4?'none':'grid';film.style.display=n===4?'block':'none';
+  document.querySelector('#detail').textContent=sets[n][3];
+  if(n===4){film.play().catch(()=>{});return}
+  film.pause();
+  board.innerHTML=sets[n].slice(0,3).map(([file,label])=>`<figure><a href="${file}.png"><img alt="${label}" src="${file}.png"></a><figcaption>${label}</figcaption></figure>`).join('');
+}
+tabs.forEach((t,i)=>t.onclick=()=>show(i));show(0)
+</script></html>

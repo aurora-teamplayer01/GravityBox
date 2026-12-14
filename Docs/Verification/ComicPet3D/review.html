@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alien Pet · Đối chiếu concept và Unity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9eb;color:#16172a;font-family:system-ui,sans-serif}
+main{max-width:1080px;width:92%;margin:0 auto 48px}header,nav,.keys{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:2px solid;padding:16px 0}
+header b{font-style:italic;font-weight:950}header span{font-size:.86rem}h1{font-size:clamp(30px,4.8vw,52px);letter-spacing:-.046em;line-height:1.12;margin:24px 0 10px}
+p{max-width:800px;margin:0 0 18px;line-height:1.58;color:#474551}a{color:inherit}
+button{padding:10px 16px;border:2px solid;border-radius:12px;min-height:44px;font:700 15px system-ui;cursor:pointer;color:inherit;background:#fffdf8}
+button[aria-pressed=true]{background:#ffda57;box-shadow:2px 3px #16172a}button:hover{background:#ffe791}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px;margin:20px auto;gap:clamp(8px,2vw,22px)}
+figure{margin:0}figcaption{font-style:italic;font-weight:850;margin:8px 0;font-size:clamp(13px,2vw,18px)}
+.shot,video{display:block;width:100%;aspect-ratio:9/16;border:2px solid;border-radius:12px;background:white;object-fit:cover}
+.shot{object-position:left center}.single{display:block;max-width:420px}#note{margin:0 auto 24px;font-size:16px}
+section{border-top:2px solid;margin-top:28px;padding-top:20px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.row img{display:block;width:100%;height:auto;border-radius:10px}h2{margin:0 0 12px;letter-spacing:-.03em}
+#src{display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden}
+#src.monster{border:2px solid;background:#ffe3b3;display:flex;align-items:center;justify-content:center}
+#src.monster img{width:262%;height:auto;aspect-ratio:3/2;flex-shrink:0;border:0;object-fit:contain;transform:translate(1.85%,-23.9%);position:relative;clip-path:inset(47.8% 32.8% 0 29.1%)}
+#src.monster{position:relative}
+#src.monster::before{content:'E   /   Dơi tinh vân';position:absolute;top:7%;font-weight:900;font-size:clamp(12px,2.2vw,24px);font-style:italic}button:focus-visible{outline:3px solid #078a89;outline-offset:3px}
+kbd{background:#fff;border:1px solid;padding:2px 5px;border-radius:4px}footer{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:580px){.row{gap:5px}button{padding:10px;font-size:14px}nav{gap:6px}header span{font-size:12px}}
+</style></head>
+<body><main>
+<header><b>ALIEN PET / COghe</b><span>Unity 6 · Mobile URP · macOS</span></header>
+<h1>Từ bản vẽ đến mô hình 3D</h1>
+<p>Chọn cảnh để đặt concept và ảnh chụp từ bản Mac cạnh nhau. Bấm ảnh để xem bản gốc.</p>
+<nav><button aria-pressed="true">Cho ăn</button><button aria-pressed="false">Đẩy khối</button><button aria-pressed="false">Tiến hoá</button><button aria-pressed="false">Xem clip</button></nav>
+<div id="compare" class="pair">
+<figure><figcaption>Concept 2D</figcaption><a id="src" href="../../../PLANS/pet-evolution/review-concept/care.png"><img class="shot" id="paper" src="../../../PLANS/pet-evolution/review-concept/care.png" alt="Minh hoạ đã chọn"></a></figure>
+<figure><figcaption>Unity 3D</figcaption><a id="dest" href="feed.png"><img class="shot" id="runtime" alt="Bản Unity" src="feed.png"></a></figure></div>
+<div class="single" id="player" hidden style="margin:20px auto;display:none"><video playsinline loop controls muted poster="feed.png" preload="auto" src="ComicPet.mp4"></video></div>
+<p id="note"></p>
+<section><h2>Cùng một mô hình, ba trạng thái</h2>
+<div class="row">
+<figure><a href="baby.png"><img src="baby.png" alt="Giọt mầm"></a><figcaption>1 · Sơ sinh</figcaption></figure>
+<figure><a href="smile.png"><img src="smile.png" alt="Mầm vây"></a><figcaption>2 · Mầm vây</figcaption></figure>
+<figure><a href="orbit.png"><img src="orbit.png" alt="Dơi tinh vân góc xoay"></a><figcaption>3 · Mẫu lai</figcaption></figure>
+</div>
+<p>Mẫu lai dùng cánh xanh và sáu tua tím để thử dáng Dơi tinh vân. Các phím 1, 2, 3 chuyển trực tiếp giữa ba hình thể. Các mốc điểm luyện và chi phí tiến hoá chưa có trong bản thử.</p></section>
+<section><h2>Chơi thử trên Mac</h2>
+<p>Kéo táo đến miệng hoặc chạm quả táo. Kéo nền để đổi góc nhìn. Chạm COghe hoặc nhấn <kbd>E</kbd> để đổi hình. Chọn nắm đấm hoặc nhấn <kbd>T</kbd> để vào phòng tập. Giữ chuột rồi nhả trong vạch xanh ba lần. Nhấn <kbd>T</kbd> để quay lại.</p>
+<p>Ba biểu tượng <a href="bubbles.png">bọt nước</a>, mặt trời và <a href="sleep.png">mặt trăng</a> thử hiệu ứng ngay tại bếp. Khi COghe đang bay, nhấn 2 để trở lại dáng ăn táo. Bản này chỉ dựng hai phòng và một nhánh hình thể, chưa có hệ thống lưu pet.</p>
+</section><footer><a href="../../../PLANS/pet-evolution/review-concept/index.html">Bảng concept gốc ↗</a><a href="ComicPet.mp4">Mở video ↗</a><a href="README.md">Ghi chép thử nghiệm ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const folder='../../../PLANS/pet-evolution/review-concept/';
+const states=[
+ ['care.png','feed.png','Mắt bám theo quả táo khi kéo. Cặp râu, cánh và miệng chuyển động riêng. Nền bếp và bóng đổ còn đơn giản hơn tranh.'],
+ ['training.png','push.png','Giữ rồi nhả trong vùng xanh để đẩy khối. Thanh lực và khối trượt hoạt động trong game. Tay chống và nét gồng của COghe còn nhẹ hơn tranh.'],
+ ['evolution.png','hybrid.png','Cánh, sừng và sáu tua có thể nhìn từ hai bên. Dáng này vẫn có mặt to và ít nét mực hơn tranh. Tua chưa phản ứng theo lực kéo của người chơi.'],
+ ['','','Clip từ khung hình của bản Mac, chạy lại thao tác xác định ở 30 hình/giây, không có âm thanh. Tốc độ clip độc lập với phép đo hiệu năng.']];
+function choose(i){
+ const [a,b,c]=states[i];
+ document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',j===i?'true':'false'));
+ $('compare').style.display=i===3?'none':'grid';
+ $('player').style.display=i===3?'block':'none';
+ $('note').textContent=c;
+ const video=document.querySelector('video');
+ if(i===3){video.play().catch(()=>{});return}
+ video.pause();$('paper').src=$('src').href=folder+a;$('runtime').src=$('dest').href=b;
+ $('src').classList.toggle('monster',i===2);
+ $('paper').style.objectPosition='left center';
+ $('paper').style.objectFit=i===2?'contain':'cover';
+}
+document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>choose(i));
+choose(0);
+</script></body></html>

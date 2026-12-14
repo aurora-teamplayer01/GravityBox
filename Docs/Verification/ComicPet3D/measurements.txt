@@ -1,0 +1,64 @@
+
+V6
+COMIC_GEOMETRY frame=24 active 3D triangles=55988 renderers=96
+COMIC_GEOMETRY frame=174 active 3D triangles=62078 renderers=108
+COMIC_GEOMETRY frame=281 active 3D triangles=56800 renderers=65
+COMIC_CAPTURE_DONE meals=1 pushes=3
+COMIC_HUD_PASS 0
+COMIC_HUD_PASS 1
+COMIC_HUD_PASS 2
+COMIC_HUD_PASS 3
+COMIC_HUD_PASS 4
+COMIC_HUD_PASS 5
+COMIC_HUD_PASS 6
+COMIC_HUD_PASS 7
+COMIC_HUD_PASS 8
+
+Tall6
+COMIC_GEOMETRY frame=24 active 3D triangles=55988 renderers=96
+COMIC_GEOMETRY frame=174 active 3D triangles=62078 renderers=108
+COMIC_GEOMETRY frame=281 active 3D triangles=56800 renderers=65
+COMIC_CAPTURE_DONE meals=1 pushes=3
+COMIC_HUD_PASS 0
+COMIC_HUD_PASS 1
+COMIC_HUD_PASS 2
+COMIC_HUD_PASS 3
+COMIC_HUD_PASS 4
+COMIC_HUD_PASS 5
+COMIC_HUD_PASS 6
+COMIC_HUD_PASS 7
+COMIC_HUD_PASS 8
+
+Pad6
+COMIC_GEOMETRY frame=24 active 3D triangles=55988 renderers=96
+COMIC_GEOMETRY frame=174 active 3D triangles=62078 renderers=108
+COMIC_GEOMETRY frame=281 active 3D triangles=56800 renderers=65
+COMIC_CAPTURE_DONE meals=1 pushes=3
+COMIC_HUD_PASS 0
+COMIC_HUD_PASS 1
+COMIC_HUD_PASS 2
+COMIC_HUD_PASS 3
+COMIC_HUD_PASS 4
+COMIC_HUD_PASS 5
+COMIC_HUD_PASS 6
+COMIC_HUD_PASS 7
+COMIC_HUD_PASS 8
+
+Film6
+COMIC_GEOMETRY frame=24 active 3D triangles=55988 renderers=96
+COMIC_GEOMETRY frame=174 active 3D triangles=62078 renderers=108
+COMIC_GEOMETRY frame=281 active 3D triangles=56800 renderers=65
+COMIC_CAPTURE_DONE meals=1 pushes=3
+
+Perf6
+COMIC_GEOMETRY frame=150 active 3D triangles=55988 renderers=96
+COMIC_GEOMETRY frame=580 active 3D triangles=62078 renderers=108
+COMIC_GEOMETRY frame=975 active 3D triangles=56800 renderers=65
+COMIC_FRAME group=0 fps=59.70 p50=16.67 p95=17.36 p99=17.59 peak=18.50 over33=0 Apple M5 450x800
+COMIC_FRAME group=1 fps=59.70 p50=16.67 p95=17.30 p99=17.58 peak=18.76 over33=0 Apple M5 450x800
+COMIC_FRAME group=2 fps=60.00 p50=16.67 p95=16.67 p99=16.67 peak=16.89 over33=0 Apple M5 450x800
+
+SHA-256
+a8f87f27ac051c909c3b02d11ccc3c2fe4f87806365be52e5888d101eedae78a Builds/ComicPet/Alien Pet Comic.app/Contents/MacOS/ComicPet
+b59915bc5d888a0ef597e47f946c7696316d3941d49a4487438fe9e4d8980f9a Builds/ComicPet/Alien Pet Comic.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll
+055efcaf6d6f779c742196a8d30c746990da8b9e8ae359c321ae7f2e4713e4fe Docs/Verification/ComicPet3D/ComicPet.mp4
