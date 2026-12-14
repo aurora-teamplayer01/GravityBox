@@ -84,6 +84,7 @@ namespace GravityBox.Venom
             COgheShop.MigrateUnderstand(Catalog,Game.Progress);
             COgheAds.BannerChanged += OnBannerChanged;
             COgheAds.AvailabilityChanged += OnBannerChanged;
+            COgheEntitlements.Changed += OnBannerChanged;   // prices arrive, a purchase lands or is restored
             if(PrivacySetupRequired){BeginPrivacySetup();return;}
             StartPlayerSession();
         }
@@ -143,6 +144,7 @@ namespace GravityBox.Venom
         public bool HandleInput()
         {
             if(!started)return true;
+            if(reviewRunning)return true;
             if(Page==COgheProductPage.PrivacySetup)return true;
             var k=Keyboard.current;
             if(Page==COgheProductPage.Intro)
@@ -180,7 +182,7 @@ namespace GravityBox.Venom
         }
         private void SetPaused(bool value){if(Game.Owner.Paused!=value)Game.Owner.TogglePause();Game.CancelProductPointer();}
         public void ShowPopup(COgheProductPopup popup){if(Page==COgheProductPage.PrivacySetup)return;Popup=popup;SetPaused(true);Rebuild();}
-        public void Resume(){if(Page==COgheProductPage.PrivacySetup)return;Popup=COgheProductPopup.None;SetPaused(false);Rebuild();}
+        public void Resume(){if(Page==COgheProductPage.PrivacySetup||reviewRunning)return;Popup=COgheProductPopup.None;SetPaused(false);Rebuild();}
         public void ShowMenu()
         {
             if(Page==COgheProductPage.PrivacySetup)return;
@@ -327,6 +329,6 @@ namespace GravityBox.Venom
             camera.transform.position=focus-camera.transform.forward*.8f-camera.transform.up*((centre-.5f)*2*camera.orthographicSize);
             camera.nearClipPlane=.01f;camera.farClipPlane=30;
         }
-        private void OnDestroy(){COgheAds.BannerChanged-=OnBannerChanged;COgheAds.AvailabilityChanged-=OnBannerChanged;if(styleSaving&&Game!=null&&Game.Matter!=null)SaveLook();art?.Dispose();if(dropSprite!=null)Destroy(dropSprite);DisposeItemIcons();if(ownEvents!=null)Destroy(ownEvents.gameObject);}
+        private void OnDestroy(){COgheAds.BannerChanged-=OnBannerChanged;COgheAds.AvailabilityChanged-=OnBannerChanged;COgheEntitlements.Changed-=OnBannerChanged;if(styleSaving&&Game!=null&&Game.Matter!=null)SaveLook();art?.Dispose();if(dropSprite!=null)Destroy(dropSprite);DisposeItemIcons();if(ownEvents!=null)Destroy(ownEvents.gameObject);}
     }
 }
