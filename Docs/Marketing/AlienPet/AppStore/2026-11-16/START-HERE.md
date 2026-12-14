@@ -2,7 +2,7 @@
 
 Bộ bàn giao ngày 16/11/2026 dành cho máy Mac có Apple Developer account. Đích phát hành: **Alien Pet: Escape Puzzle**, iPhone và iPad, tiếng Anh. Gameplay và đồ họa giữ nguyên bản NewGraphic; không thay thiết kế level trong công việc này.
 
-**Nhánh triển khai: `IOS`. AdMob iOS, ba ad units, Firebase iOS/Analytics stream và liên kết hai dịch vụ đã cấu hình thật; consent châu Âu và Mỹ đã publish.** Code hỗ trợ iOS và giữ nguyên age gate. Xem [IOS-SERVICES.md](technical/IOS-SERVICES.md) để dùng cấu hình có sẵn, không tạo lại.
+**Mã iOS nằm trên `main` kể từ ngày 14/12/2026. AdMob iOS, ba ad units, Firebase iOS/Analytics stream và liên kết hai dịch vụ đã cấu hình thật; consent châu Âu và Mỹ đã publish.** Code hỗ trợ iOS và giữ nguyên age gate. Xem [IOS-SERVICES.md](technical/IOS-SERVICES.md) để dùng cấu hình có sẵn, không tạo lại.
 
 Đây chưa phải bản đã ký hoặc đã qua TestFlight. Apple signing/App Store Connect, native device QA, IAP và screenshot iOS cuối vẫn cần hoàn tất theo checklist.
 
@@ -13,12 +13,12 @@ Bộ bàn giao ngày 16/11/2026 dành cho máy Mac có Apple Developer account. 
 3. Lấy source game riêng từ repo, không có source game đầy đủ trong ZIP:
 
 ```sh
-git clone --branch IOS git@github.com:aurora-teamplayer01/GravityBox.git
+git clone git@github.com:aurora-teamplayer01/GravityBox.git
 cd GravityBox
 git log -1 --oneline
 ```
 
-Dùng HEAD của nhánh IOS và ghi lại commit build. Không checkout mốc audit Android cũ. Đọc diff nếu nhánh có cập nhật và chạy lại preflight/QA. Máy mới cần quyền truy cập repo riêng tư. Không copy Library/Builds/certificate từ máy cũ.
+Dùng HEAD của `main`, ghi lại commit và chạy lại preflight/QA. Mốc iOS bàn giao ban đầu vẫn xem được qua tag `archive/IOS`. Máy mới khôi phục SDK theo README rồi cấu hình quyền ký trong Xcode.
 
 ## Thứ tự thực hiện
 

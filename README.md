@@ -39,7 +39,7 @@ bám và làm COghe rơi/trượt. Màn hiển thị 1–6 đưa lỗ lên tư�
 sàn/tấm bám phụ; màn 7 dùng lớp phủ chặn đường bò vòng qua cầu. Bộ 65 màn giữ ID,
 thứ tự và cơ quan đã có. [Thiết kế và kiểm chứng](Docs/Verification/COgheGlassRule/README.md).
 
-## Bắt đầu trên máy khác — nhánh `NewGraphic`
+## Bắt đầu trên máy khác
 
 **Chốt ngày 29/09/2026:** đồ hoạ **Glass C** — sinh vật đen bóng trong hộp kính,
 bảng số nhựa ngà dán trực tiếp lên kính, cơ quan xanh A / san hô B, nét mạch điện
@@ -48,7 +48,7 @@ vật lý. [Quy chuẩn đồ hoạ hiện hành](Docs/ArtDirection/COghe/STYLE_
 [Ràng buộc, kiến trúc và hướng dẫn bàn giao](Docs/LevelDesign/COghe/SpatialNext20/IMPLEMENTATION_HANDOFF.md).
 
 ```sh
-git clone --branch NewGraphic git@github.com:nghienvothuat-a11y/GravityBox.git
+git clone git@github.com:aurora-teamplayer01/GravityBox.git
 cd GravityBox
 python3 Tools/setup-google-sdks.py
 ```
@@ -57,9 +57,9 @@ Chạy bước setup ở trên trước khi mở Unity: khôi phục Firebase An
 
 Mở thư mục repo bằng **Unity 6000.3.19f1** qua Unity Hub; để Unity khôi phục package
 từ `Packages/packages-lock.json`. Scene, mesh, material và `.meta` đã có trong Git;
-không cần thư mục Downloads, Library hoặc ảnh ở máy tác giả. Tên nhánh chính xác là
-`NewGraphic`, phân biệt hoa/thường. Với checkout đã có, lưu công việc cục bộ trước
-rồi `git fetch origin`, `git switch NewGraphic`, `git pull --ff-only origin NewGraphic`.
+không cần thư mục Downloads, Library hoặc ảnh ở máy tác giả. Dùng nhánh `main` để phát triển.
+Với checkout cũ, lưu thay đổi cục bộ rồi chạy `git fetch --prune --tags`, `git switch main`
+và `git pull --ff-only`. [Mốc Git để mở lại bản cũ](Docs/REPOSITORY_HISTORY.md).
 
 | Bộ nội dung | Trạng thái / cách mở |
 | --- | --- |

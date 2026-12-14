@@ -18,7 +18,7 @@
 - **26/26 PlayMode tests pass:** [XML](playmode.xml). Gồm đường giải 01–10, input/camera/cutaway, glass orbit và test cả bốn lựa chọn. Kiểm tra bóng tiếp xúc có khi sinh vật nghỉ và hết khi toàn bộ 32 hạt thoát ra.
 - Sau sửa cách căn camera chụp ảnh: test riêng cả bốn phương án tiếp tục **1/1 pass**: [XML](visual.xml).
 - Native Mac author replay cả Gốc/A/B/C **4/4 pass**, mỗi lượt 32 hạt thoát, một bản thể, không Lost hoặc runtime error. Đường giải dùng InputSystem touch thật qua camera. Đây không phải bằng chứng người mới chơi.
-- Physics snapshot của **30 cảnh giống nhau** trước/sau builder. SHA-256: `0f57d8866c1e3cd37b62dcf06fdd61cc4c5cb821e0c758e1fb4bfa533a495356`. [Snapshot](physics-after.txt).
+- Physics snapshot của **30 cảnh giống nhau** trước/sau builder. SHA-256: `0f57d8866c1e3cd37b62dcf06fdd61cc4c5cb821e0c758e1fb4bfa533a495356`. [Snapshot](physics-after.txt.gz).
 - Ảnh 0–3 là render camera Unity cùng góc, cùng bố cục. Clip A/B/C là screenshot bản Mac chạy thật, theo timestamp thực; lấy mẫu khoảng 6–8 ảnh/s. Các clip chỉ để xem ánh sáng và chuyển động, không dùng đánh giá FPS. HUD mờ vì replay khóa các nút.
 
 ## Đo hiệu năng — giới hạn rõ ràng
