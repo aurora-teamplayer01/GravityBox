@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Thử dáng tiến hoá</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ed;color:#143f40;font:16px/1.5 system-ui,sans-serif}main{max-width:1130px;margin:auto;padding:30px 24px 40px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,footer,p{color:#416261}header{border-bottom:1px solid #c7d5cb;padding-bottom:15px}strong{font-weight:750}h1{font-size:clamp(25px,4vw,42px);line-height:1.2;letter-spacing:-.04em;margin:26px 0 10px}p{margin:0 0 24px}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}.plate,.tools{background:#fffef8;border:1px solid #d5e0d6;border-radius:26px;padding:22px}.plate{background:linear-gradient(#edf7e9,#dcf1eb);display:flex;flex-direction:column;justify-content:space-between}button,select{appearance:auto;cursor:pointer;font:inherit;font-size:14px;border:1px solid #b2cbc0;border-radius:14px;background:#fffef9;color:inherit;min-height:44px;padding:9px 13px}button:hover{border-color:#247366}button[aria-pressed=true],button.primary{background:#175751;color:white;border-color:#175751}.tag,header strong{font-size:13px;letter-spacing:.13em;text-transform:uppercase}#name{font-size:25px;line-height:1.2;margin:5px 0}#main svg{width:100%;max-height:355px;display:block}.tools label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}input{width:100%;accent-color:#197967;margin:5px 0 12px;height:22px}output{font-variant-numeric:tabular-nums;font-weight:700}nav{justify-content:flex-start;gap:7px;margin-bottom:20px}h2{margin:0 0 12px;font-size:18px}.tools select{max-width:60%}#history{margin-bottom:14px}.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.gallery button{padding:4px 2px 12px;font-size:14px;font-weight:600;border-radius:18px}.gallery svg{display:block;width:100%;height:auto}section{margin-top:24px}.trace{font-size:14px;margin:0;min-height:44px}.border{border-top:1px solid #bcdbcc;padding-top:12px;margin-top:12px}.gallery button[aria-pressed=true]{background:#d8f4df;color:#144c43;border-color:#247366}footer{font-size:14px;margin-top:20px}a{color:#146557}.mark{width:9px;height:9px;display:inline-block;border-radius:50%;background:#30ae8a;margin-right:9px}#main{min-width:0}#identity{font-variant-numeric:tabular-nums}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:14px}main{padding:16px 12px}.plate,.tools{padding:16px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}#main svg{max-height:265px}nav{margin-bottom:12px}.trace{min-height:0}header strong{font-size:12px}#name{font-size:22px}}
+body{background:#fff5d9;color:#171d32}.plate,.tools,.gallery button{border:2px solid #191e33;box-shadow:3px 4px #191e33;border-radius:12px}.plate{background:radial-gradient(#d3bd8d66 .85px,transparent 1px) 0 0 / 6px 6px,#ffe9a8}.plate .tag{background:#171d32;color:#fff8d9;padding:2px 7px;font-weight:800}.plate h2,h1,h2{font-style:italic;font-weight:900;letter-spacing:-.03em}h1{line-height:1.25}#main svg{overflow:visible}.gallery button[aria-pressed=true]{background:#ffdc68;color:#191e33;border-color:#191e33}#main{margin:9px 0}#families{grid-template-columns:repeat(auto-fit,minmax(min(148px,44%),1fr))}button.primary,button[aria-pressed=true]{background:#191e33;color:#fff7de}#sliders input{accent-color:#282d46}.border{border-color:#766748}.trace{color:#1d2331}button,select{border-color:#1e263d}</style></head>
+<body><main>
+<header><strong><span class="mark"></span>Alien Pet &nbsp; / &nbsp; COghe</strong><small>Quái vật comic · 0.1</small></header>
+<h1>COghe sẽ hoá thành quái vật nào?</h1>
+<p>Kéo điểm tập kỳ này, thử đổi lịch sử rồi tắt màu. Mắt và hai râu giúp nhận ra COghe qua từng kỳ.</p>
+<div class="grid">
+<div class="plate">
+<div class="row"><div><small class="tag" id="identity"></small><h2 id="name" aria-live="polite"></h2></div><button id="mono" aria-pressed="false">Xem bóng</button></div>
+<div id="main"></div>
+<div><div class="row"><button class="primary" id="newborn">Thử bé khác</button><button id="dye">Đổi màu mực</button></div>
+<p id="explain" class="trace border"></p></div>
+</div>
+<div class="tools">
+<h2>Điểm tập trong kỳ</h2>
+<nav id="presets" aria-label="Xu hướng luyện tập"></nav>
+<div id="sliders"></div>
+<label id="history">Tích luỹ cũ<select id="old"><option value="0">Chưa có</option><option value="1">Thiên về Mạnh</option><option value="2">Thiên về Nhanh</option><option value="3">Thiên về Bền</option><option value="4">Thiên về Trí</option><option value="5">Cân bằng</option></select></label>
+<label>Mốc hình thể<select id="stage"><option value="0">E0 · Mới nở</option><option value="1">E1 · Nảy mầm</option><option value="3">E3 · Lộ nanh</option><option value="6" selected>E6 · Đột biến</option><option value="10">E10 · Tinh vân</option></select></label>
+<div class="border"><small id="weights"></small></div>
+</div></div>
+<section><h2>Cùng một bé qua năm mốc</h2><div class="gallery" id="ages"></div></section>
+<section><h2>Cùng điểm tập, năm bé khác nhau</h2><div class="gallery" id="siblings"></div></section>
+<section><h2>Cùng một bé, đổi cách luyện</h2><div class="gallery" id="families"></div></section>
+<footer>Phác thảo 2D theo công thức định hướng của plan. Mỗi hình là một phương án giả định độc lập, bỏ qua chi phí, sàn chỉ số và điều kiện mở khoá. Tỉ lệ tính từ điểm cũ và điểm kỳ này. Danh sách dáng ở dưới dùng điểm cũ bằng 0 để so riêng tác động của từng kiểu tập. Bản thử không sửa save game.</footer>
+</main>
+<script src="evolution.js"></script>
+<script src="forms.js"></script>
+</body></html>
