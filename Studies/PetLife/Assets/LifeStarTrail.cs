@@ -19,7 +19,7 @@ namespace AlienPet.Abyss
 
         void RetryRoom(){
             trail?.Retry();
-            campaign.ResetLevel();
+            campaign.ResetLevel();glass?.ResetFollow();
         }
 
         void ReadTrail(){
@@ -60,7 +60,7 @@ namespace AlienPet.Abyss
             }
             // Guide only when every remaining star is beyond the viewport.
             // The exit guide takes over on the same frame as the last catch.
-            if(!onScreen && best<float.MaxValue && !state.Pulling){
+            if(!SeekingPad && !onScreen && best<float.MaxValue && !state.Pulling){
                 var centre=new Vector2((left+right)*.5f,411);
                 var dir=(nextSpot-centre).normalized;
                 float r=Min(((right-left)*.5f-38)/Max(.001f,Abs(dir.x)),280/Max(.001f,Abs(dir.y)));

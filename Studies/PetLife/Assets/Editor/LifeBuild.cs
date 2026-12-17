@@ -47,7 +47,11 @@ namespace AlienPet.Abyss
             life.tasteShader=Get<Shader>("PetLife/Taste.shader");
             life.shellShader=Get<Shader>("PetLife/World/Incubator.shader");
             foreach(var shader in new[]{life.skin,life.fins,life.habitat,life.tasteShader,life.shellShader})
-                if(ShaderUtil.ShaderHasError(shader))throw new InvalidOperationException(shader.name);
+                if(ShaderUtil.ShaderHasError(shader)){
+                    foreach(var diagnostic in ShaderUtil.GetShaderMessages(shader))
+                        Debug.LogError($"Shader error {diagnostic.file}({diagnostic.line}) {diagnostic.message}");
+                    throw new InvalidOperationException(shader.name);
+                }
         }
         public static void Build(){
             var target=Enum.Parse<BuildTarget>(Environment.GetEnvironmentVariable("PET_TARGET"));
@@ -83,13 +87,19 @@ namespace AlienPet.Abyss
                     }
                 }
                 game.AutoAdvance=false;
+                GlassLayout.Install(game,n);
                 Install(game);
                 scenes[i+1]=$"Assets/Playable/COgheSlimeS{n}.unity";
                 if(!EditorSceneManager.SaveScene(room,scenes[i+1]))throw new InvalidOperationException("Room");
             }
             EditorBuildSettings.scenes=scenes.Select(x=>new EditorBuildSettingsScene(x,true)).ToArray();
             EditorSceneManager.OpenScene(scenes[0]);
-            var result=BuildPipeline.BuildPlayer(scenes,Environment.GetEnvironmentVariable("ABYSS_OUTPUT"),target,BuildOptions.None);
+            var build=new BuildPlayerOptions{scenes=scenes,locationPathName=Environment.GetEnvironmentVariable("ABYSS_OUTPUT"),target=target};
+            if(target==BuildTarget.iOS && Environment.GetEnvironmentVariable("PET_TRAINING_LAB")=="1")
+                build.extraScriptingDefines=new[]{"PET_TRAINING_LAB"};
+            if(target==BuildTarget.iOS && Environment.GetEnvironmentVariable("PET_EVOLUTION_LAB")=="1")
+                build.extraScriptingDefines=new[]{"PET_EVOLUTION_LAB"};
+            var result=BuildPipeline.BuildPlayer(build);
             if(result.summary.result!=BuildResult.Succeeded)throw new InvalidOperationException("Build failed");
             Debug.Log("ABYSS_PLAY_OK Pet Life "+target);
         }

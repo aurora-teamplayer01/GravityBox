@@ -22,6 +22,7 @@ namespace AlienPet.Abyss
             public float Turn=>HoldPose(Time,.08f,.46f,Duration-.45f,Duration);
         }
         Stroll roam;
+        float HomeDepth=>page==Page.Home?roam.X*Sin(tilt*Deg2Rad):0;
         bool Attention=>p.Held||p.Up||p.Down||acting!=Act.None&&time-actedAt<2.32f;
         const int Stroking=1,Hugged=2;
 
@@ -76,7 +77,10 @@ namespace AlienPet.Abyss
                     roam.X=Lerp(roam.From,roam.To,stride/roam.Steps);
                 }
             }
-            px+=roam.X;
+            // The pet walks along a fixed path on the deck. Seen from the
+            // side this becomes a walk in depth, not a sideways moonwalk.
+            px+=roam.X*Cos(tilt*Deg2Rad);
+            py-=PetWorld.Rise(HomeDepth);
         }
 
         void TouchPet(){
@@ -85,20 +89,23 @@ namespace AlienPet.Abyss
                 // footprint. The empty space behind a passing pet stays free
                 // to pivot the room. No mesh/collider query on the idle path.
                 Vector2 face=ui.Local(world.View.WorldToScreenPoint(pet.Root.TransformPoint(pet.MouthLocal)));
+                var foot=ui.Local(world.View.WorldToScreenPoint(pet.Root.position));
                 float radius=76+3*d.Stage;
-                bool bodyHit=p.In(px-radius,py-151,radius*2,172);
+                bool bodyHit=p.In(foot.x-radius,foot.y-151,radius*2,172);
                 if(bodyHit||p.Distance(face.x,face.y-31)<radius){
                     p.Down=false;drag=Stroking;
                     Sound(d.Need[3]<25?"creature_hmph":"creature_ack_1");
                     React(Act.Poke);
                     contact=Clamp((p.X-face.x)/62,-1,1);
+                }else if(p.In(0,216,390,348)){
+                    StartOrbit(false);
+                    p=default;
                 }
             }
             if(drag==Stroking&&(travel>=80||p.Up&&p.Distance(firstX,firstY)>=80)){
                 Soothe();
                 drag=Hugged; // Finish this stroke without starting a camera drag.
             }
-            if(p.Held&&drag<0)tilt=Clamp(tilt+p.DX*.006f,-1,1);
         }
 
         void Crawl(ref Pose q){
@@ -209,19 +216,23 @@ namespace AlienPet.Abyss
         void HoverMote(ref Pose q,float side,float t){
             float fly=HoldPose(t,.08f,.55f,2.11f,2.49f);
             float u=InverseLerp(.08f,2.49f,t);
-            float x=side*(124-151*u+15*Sin(3*PI*u));
-            float y=350-41*Sin(PI*u)+15*Sin(3*PI*u)-4*d.Stage;
+            // Project the lure on the same world axis as the crawl. At
+            // 180° the hunt should now point back into the room as well.
+            float along=side*(124-151*u+15*Sin(3*PI*u));
+            float x=along*Cos(tilt*Deg2Rad);
+            float y=350-41*Sin(PI*u)+15*Sin(3*PI*u)-4*d.Stage
+                -PetWorld.Rise((roam.X+along)*Sin(tilt*Deg2Rad));
             if(fly>0){
                 float dart=Ramp(t,1.62f,2.22f);
                 if(dart>0){
                     var mouth=ui.Local(world.View.WorldToScreenPoint(pet.Root.TransformPoint(pet.MouthLocal)));
-                    x=Lerp(x,mouth.x-px+side*22,dart);
+                    x=Lerp(x,mouth.x-px+side*22*Cos(tilt*Deg2Rad),dart);
                     y=Lerp(y,mouth.y+16,dart);
                 }
                 ui.Glow(px+x,y,25*fly,Alpha(Gold,.64f*fly));
                 ui.Dot(px+x,y,3.6f*fly,White);
-                q.gaze=x*.01f*fly;q.up=Lerp(.91f,-.59f,dart)*fly;
-                q.focus=fly;q.tip=x*.0008f*fly;
+                q.gaze=along*.01f*fly;q.up=Lerp(.91f,-.59f,dart)*fly;
+                q.focus=fly;q.tip=along*.0008f*fly;
             }
             float sniff=Wave(t,2.34f,2.82f,3.05f)+.6f*Wave(t,2.95f,3.16f,3.38f);
             float sneeze=Wave(t,3.25f,3.43f,3.93f);

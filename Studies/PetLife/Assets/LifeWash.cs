@@ -18,6 +18,7 @@ namespace AlienPet.Abyss
         bool coatReady;
         void ResetWash(){
             if(page!=Page.Bath)return;
+            StartSoak();
             coatReady=false;showerX=195;washAge=washContact=washStroke=wetAmount=dripSound=0;
             for(int i=0;i<Spots;i++){
                 float done=(d.BathMask&(1<<Zone(d.Bath,i)))!=0?1:0;
@@ -38,6 +39,7 @@ namespace AlienPet.Abyss
             room=2;if(Top("Wash station"))return;NeedBar(1);
             factor=Lerp(1.64f,1.21f,InverseLerp(0,8,d.Stage));
             washAge+=dt;
+            if(Warming){WarmBath();return;}
             if(!bathDone)WashInput();
             if(bathDone){
                 Caption("All clean!",186,Mint);
@@ -139,6 +141,7 @@ namespace AlienPet.Abyss
         // Do not pin bubbles to screen coordinates or sample the collider.
         void DrawWash(){
             if(!visible||!coatReady&&pet.FaceScale.x<=0)return;
+            if(Warming){pet.Polish(.42f*WarmWater,0,0);Steam();return;}
             float wet=0,minY=516;
             for(int i=0;i<Spots;i++){
                 int row=i/3,col=i%3-1;
@@ -149,7 +152,7 @@ namespace AlienPet.Abyss
                 x+=.044f*Sin(2.9f*i);y+=.064f*Sin(1.58f*i);
                 var onHead=pet.FaceOrigin+pet.FaceRotation*Vector3.Scale(pet.FaceScale,new Vector3(x,y,row==0?-.35f:-.49f));
                 if(row>=3)onHead=Vector3.Lerp(onHead,new Vector3((row==3?.68f:.51f)*col+.05f*Sin(i*17),row==3?.465f:.19f+.078f*Cos(i*2.4f),-.49f),row==3?.62f:1);
-                Vector2 at=ui.Local(world.View.WorldToScreenPoint(pet.Root.TransformPoint(onHead)));
+                Vector2 at=ui.Local(world.View.WorldToScreenPoint(pet.Root.TransformPoint(OrbitSurface(onHead))));
                 skinSpot[i]=at;
                 minY=Min(at.y,minY);
                 float soap=bathDone?0:d.Bath==0?coverage[i]:d.Bath==1?1-coverage[i]:0;

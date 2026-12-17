@@ -1,0 +1,54 @@
+COghe Pet Life · macOS / 17.12.2026
+Hồ sơ thử riêng. Chạy trên Mac, không đo hiệu năng thiết bị di động.
+
+Single sport False, fail every 0 -> day 1/1/3/6/12/20/31/46/65
+Single sport True, fail every 0 -> day 1/1/3/6/12/20/31/46/65
+Single sport False, fail every 4 -> day 1/1/4/8/16/26/41/61/87
+Single sport True, fail every 4 -> day 1/1/4/8/16/26/41/61/87
+PASS 190292 Pet Life assertions
+PET_GLASS_INTRO_PASS 2550 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 16 post-E1 skill pairs
+24 non-Slime lessons, 1728 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+
+Unity Standalone · Luồng chơi và luyện tập
+PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+PET_LESSONS_PASS played=24 claimed=120 E0
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Core Push sun E2 drops=6 needs=71,94,74,100
+PET_CONTACT_PASS skip=True S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Core Push sun E2 drops=6 needs=71,94,74,100
+PET_WASH_PASS Artifacts/PetLifeRuns/wash-checks
+PET_WASH_PASS Artifacts/PetLifeRuns/slow-wash-checks
+PET_TOY_PASS completed=27 E0 E9 reduced cancelled
+PET_GLASS_PASS S1 E0 430x860 energy=88 agility=+4 drops=+5
+PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+PET_LESSONS_PASS played=24 claimed=120 E0
+PET_LESSONS_PASS played=24 claimed=120 E9
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+PET_ROUTES_PASS 154 pickup layouts from 2 flight logs. Saved progress, resets and duplicate catches passed.
+
+Hồ sơ mẫu E9 · kiểm tra lại sau khi cho phép thời gian trôi trong phiên tạm
+ABYSS_PLAY_OK Pet Life StandaloneOSX
+PET_PREVIEW Fresh E0, temporary session
+PET_PREVIEW E9 Home, temporary household
+PET_MEMORIES_PASS growth XP, recovery, training records, E9, album, PNG, 960 views
+PET_MEMORIES_PASS growth XP, recovery, training records, E9, album, PNG, 960 views
+
+Đối chiếu chức năng và dữ liệu trang HTML ngoại tuyến · kiểm tra bằng mã, chưa xem bố cục trong trình duyệt
+REPORT_PASS 15 scenarios, 15 static and dynamic links, 14 choices, 16 session states
+
+Xcode · iOS Release không ký, chưa cài lên thiết bị
+** BUILD SUCCEEDED **
+
+Bản đóng gói macOS · SHA-256
+4a3e05d1be4925f42b88f128165f3e6ed932da57a69178f524b714a7cdfadee3  Builds/COghePetLife/COghe-PetLife-Mac-20261217.zip

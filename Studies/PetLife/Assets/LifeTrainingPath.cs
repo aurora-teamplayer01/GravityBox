@@ -10,16 +10,16 @@ namespace AlienPet.Abyss
         // lesson rank distinct. Each lesson progresses independently.
         static readonly string[] Ranks={"Rank 1","Rank 2","Rank 3","Rank 4","Rank 5"};
         static readonly string[][] Actions={
-            new[]{"Push the core","Swap sides","Choose a side","Read the lights","Balance the load","Shape and push","Push and carry"},
-            new[]{"Aim and release","Squeeze through","Bounce on green","Bank into a gap","Climb the well","Ride the wind","Wind and bounce","Land on mint","Catch a star","Chain the jumps"},
-            new[]{"Trace the shape","Bend the ink","Find the mirror","Change shape","Build a bridge","Print and jump","Link the shapes"},
-            new[]{"Carry a star","Hold the pulse","Change rhythm","Carry two stars","Swing across","Carry and push","Chain the pulses"}
+            new[]{"Push the core","Reverse the push","Lift and push","Pull the rope","Push up slopes","Brake at the dock","Chain the moves"},
+            new[]{"Aim and relaunch","Slip through gaps","Spring and dive","Bank and return","Climb the well","Follow the current","Wind and bounce","Land on mint","Catch a star","Steer in wind"},
+            new[]{"Match the silhouettes","Fill the pattern","Find matching pairs","Repeat the code","Turn the pipes","Light both stars","Mix the puzzles"},
+            new[]{"Tap on the beat","Swap feet","Vary your pace","Jump the gate","Duck under bars","Keep your stride","Finish the race"}
         };
         static readonly string[][] DrillIcons={
-            new[]{"power","power","power","bolt","shield","draw","power"},
+            new[]{"power","arrow","power","drop","arrow","shield","bolt"},
             new[]{"arrow","drop","ball","ball","arrow","spark","spark","arrow","star","arrow"},
-            new[]{"draw","draw","rotate","draw","crystal","arrow","draw"},
-            new[]{"star","shield","bolt","star","ball","power","shield"}
+            new[]{"draw","spark","ball","star","rotate","rotate","crystal"},
+            new[]{"star","arrow","bolt","ball","shield","power","star"}
         };
         static readonly string[] PendingRank={"Next time   ·   Rank 2","Next time   ·   Rank 3","Next time   ·   Rank 4","Next time   ·   Rank 5","Next time   ·   New mix"};
         bool original;
@@ -46,7 +46,7 @@ namespace AlienPet.Abyss
                 var tone=nextUp?Teal:color;
                 ui.Text(cleared>4?"Mix":Ranks[rank],304,cy-7,13,tone,true);
                 for(int k=0;k<5;k++)ui.Box(278+11*k,cy+8,8,4,2,k<=rank?tone:Alpha(tone,.23f));
-                ui.Icon(nextUp?"play":cleared>0?"check":"arrow",348,cy,16,tone);
+                ui.Icon(nextUp?"play":HasRecords&&cleared>=Ranks.Length?"star":cleared>0?"check":"arrow",348,cy,16,tone);
             }else{
                 int level=PetLifeModel.RequiredLevel(skill,i,d.Stage,d.Opening);
                 ui.Text(level>d.Level?"Lv "+level:"Locked",349,cy,14,Dim,true,TextAnchor.MiddleRight);
@@ -55,14 +55,10 @@ namespace AlienPet.Abyss
 
         void Map(){
             visible=false;ui.Shade(.75f);if(Top(skills[skill],Page.Train))return;
-            int count=skill==1?10:7;
-            int pick=-1,least=int.MaxValue;
-            for(int i=0;i<count;i++){
-                if(!m.Unlocked(skill,i))continue;
-                int cleared=m.Clears(skill,i);
-                if(cleared<least){least=cleared;pick=i;}
-            }
-            if(m.CanTrain){
+            int count=Actions[skill].Length;
+            int pick=TrackFor(skill).Next;
+            if(m.PracticeOnly && m.CanTrain)Caption("Free practice   ·   Choose any lesson",98,Mint);
+            else if(m.CanTrain){
                 ui.Icon("play",35,98,16,tones[skill]);
                 ui.Text("Up next",54,98,14,White,true,TextAnchor.MiddleLeft);
                 ui.Icon("bolt",198,98,15,Lilac);
@@ -77,16 +73,25 @@ namespace AlienPet.Abyss
                 float y=134+i*(h+(count==10?7:11));
                 LessonCard(i,y,h,i==pick&&m.CanTrain);
                 if(!Hit(19,y,352,h))continue;
-                if(!m.Unlocked(skill,i)){
-                    int lv=PetLifeModel.RequiredLevel(skill,i,d.Stage,d.Opening);
-                    int missing=m.MissingLesson(skill,i);
-                    Say(lv>d.Level?"Opens at level "+lv:missing<0?"Locked":"First clear "+PetExercise.Title(skill,missing),"creature_hm",false);
-                }else if(!m.CanTrain){
-                    lesson=i;returnToLesson=true;
-                    if(d.Recovery!=0)Go(Page.Rest);else CareFor(d.Need[0]<25?0:d.Need[2]<12?2:Thought());
-                }else{lesson=i;OpenLesson();}
+                ChooseLesson(skill,i);
                 return;
             }
+        }
+
+        // The map and record shortcuts share the same gates. Only the first
+        // gameplay action can create a run and pay the energy cost.
+        void ChooseLesson(int sport,int index){
+            if(!m.Unlocked(sport,index)){
+                int lv=PetLifeModel.RequiredLevel(sport,index,d.Stage,d.Opening);
+                int missing=m.MissingLesson(sport,index);
+                Say(lv>d.Level?"Opens at level "+lv:missing<0?"Locked":"First clear "+PetExercise.Title(sport,missing),"creature_hm",false);
+                return;
+            }
+            skill=sport;lesson=index;
+            returnToLesson=!m.CanTrain;
+            if(!returnToLesson)OpenLesson();
+            else if(d.Recovery!=0)Go(Page.Rest);
+            else CareFor(d.Need[0]<25?0:d.Need[2]<12?2:Thought());
         }
 
         void SetupExercise(){
@@ -101,12 +106,15 @@ namespace AlienPet.Abyss
             finishAt=0;
             if(campaign){
                 if(campaign.Owner.Paused)campaign.Owner.TogglePause();
-                campaign.ResetLevel();
+                campaign.ResetLevel();glass?.ResetFollow();
                 trail=null;
                 Go(Page.Slime);
             }else SetupExercise();
         }
 
+        // The records shortcut can skip the map. Quote the price until the
+        // first move, then leave only the rank on free retries and resumes.
+        string pricedRank,pricedTitle;
         void TrainingTitle(){
             int clears=PriorClears;
             var color=tones[skill];
@@ -114,7 +122,13 @@ namespace AlienPet.Abyss
             ui.Text(PetExercise.Title(skill,lesson),195,38,17,White,true);
             int rank=Min(4,clears);
             string line=original?"Original":clears>4?"Rank 5   ·   Mix":Ranks[rank];
-            if(FirstSteps && d.Run==null)line+="   ·   −12 energy   −4 food";
+            if(!m.PracticeOnly && d.Run==null){
+                if(pricedRank!=line){
+                    pricedRank=line;
+                    pricedTitle=line+"   ·   −12 energy   −4 food";
+                }
+                line=pricedTitle;
+            }
             ui.Text(line,195,59,12,color,true);
         }
     }

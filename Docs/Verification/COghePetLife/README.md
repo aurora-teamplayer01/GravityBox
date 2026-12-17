@@ -1,5 +1,9 @@
 # COghe · Pet Life
 
+**17/12/2026** · [XP tập, năng lượng nắng và ngủ](TrainingRhythm/README.md)
+
+**17/12/2026** · [Tiến độ, thành tích và ảnh trước/sau](GrowingTogether/review.html) · [Phạm vi kiểm thử](GrowingTogether/README.md)
+
 **16/12/2026** · [Xem hình trong game](review.html) · [GDD](../../../PLANS/COGHE_PET_LIFE_GDD.md) · [31 bài tập](../../../Studies/PetLife/Assets/Training/README.md)
 
 Bản chơi offline trên nhánh `codex/coghe-pet-life`. Tên cài đặt là COghe. Android dùng `house.suri.coghe.petlife` và lưu tại máy. Tiến độ Alien Pet cũ độc lập. Bản macOS dùng bối cảnh phòng thí nghiệm và cơ thể mực sống. Giữ 32 hạt vật lý và gen đã lưu. Hình trong album sẽ được dựng lại với các bộ phận mới. Ngôn ngữ trong game là tiếng Anh.

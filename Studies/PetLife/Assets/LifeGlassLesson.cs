@@ -26,16 +26,38 @@ namespace AlienPet.Abyss
         GlassCue GlassMove(Vector3 here){
             // Use the current side of each slit, not how many times the
             // player has launched. A short hop can land on the same side.
-            if(lesson==0 && here.y<-.18f && here.x<-.07f)
-                return new GlassCue(65,.95f,"Pull down and left, then let go");
+            if(SeekingPad){
+                if(lesson==0 && here.y<-.18f && here.x<-.07f)
+                    return new GlassCue(45,.33f,"Short pull to land on gold");
+                if(lesson==2){
+                    switch(circuit.Pressed){
+                        case 0 when here.x<-.28f && here.y>.44f:
+                            return new GlassCue(37,.94f,"Spring to the gold wall pad");
+                        case 1 when here.x>.48f && here.y>.26f:
+                            return new GlassCue(107,.95f,"Spring up to the ceiling");
+                        case 2 when here.y>.76f && here.x>.25f:
+                            return new GlassCue(-90,.30f,"Drop onto the glass step");
+                        case 3 when here.y>.1f && here.x>.21f:
+                            return new GlassCue(180,.20f,"Hop off the left edge");
+                        case 3 when here.y<-.18f && here.x<.2f:
+                            return new GlassCue(40,.85f,"Bounce to the right wall");
+                        case 4 when here.x>.48f:
+                            return new GlassCue(180,.74f,"Skim left across the last pad");
+                    }
+                }
+                var toPad=circuit.Points[circuit.Pressed]-(Vector2)here;
+                float t=Clamp(toPad.magnitude*.44f,.11f,.5f);
+                toPad.y+=4.9f*t*t;
+                return new GlassCue(Atan2(toPad.y,toPad.x)*Rad2Deg,Clamp((toPad.magnitude/t-1)/2.4f,.12f,1),"Land on the gold pad");
+            }
+            if(lesson==0 && here.y<-.18f && here.x>.1f)
+                return new GlassCue(78,.93f,"Long pull to reach the exit");
             if(lesson==1){
                 if(here.x<-.5f)return new GlassCue(10,.40f,"Slide under the purple glass");
                 if(here.x<.15f)return new GlassCue(0,.70f,"Pull left to skim the floor");
                 if(here.y<-.21f)return new GlassCue(60,.80f,"Pull down and left to hop up");
                 if(here.x<.69f)return new GlassCue(-10,.50f,"Slip through the last gap");
             }
-            if(lesson==2 && here.y>.44f && here.x<-.3f)
-                return new GlassCue(20,.30f,"A gentle jump to the green pad");
             // After a detour, show how to aim back toward the real outlet.
             var delta=campaign.Root.InverseTransformPoint(campaign.Owner.Outlet.position)-here;
             float power=lesson==0?.94f:.78f;

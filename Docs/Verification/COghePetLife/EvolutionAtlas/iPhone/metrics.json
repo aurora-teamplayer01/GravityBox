@@ -1,0 +1,7709 @@
+{
+  "source": "atlas-20261217-142904.csv.gz",
+  "meta": {
+    "mode": "atlas",
+    "screen": "1284x2778",
+    "texture": "640",
+    "samples": "16680",
+    "presented": "16675",
+    "discarded": "2"
+  },
+  "notices": [
+    "Loại 2 lần báo của Metal không có mốc hiển thị hợp lệ."
+  ],
+  "markers": [
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181144.1007109,
+      "MiB": 68.0
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181147.8234102,
+      "MiB": 294.7
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181149.3237075,
+      "MiB": 296.1
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181150.8066348,
+      "MiB": 297.7
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181152.2901179,
+      "MiB": 299.5
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181153.7733934,
+      "MiB": 300.9
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181155.2567079,
+      "MiB": 302.0
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181156.7563942,
+      "MiB": 303.4
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181158.2565408,
+      "MiB": 305.1
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 0,
+      "t": 181159.7568098,
+      "MiB": 306.0
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181169.3406465,
+      "MiB": 308.3
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181170.8409758,
+      "MiB": 308.7
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181172.3243868,
+      "MiB": 308.8
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181173.8241218,
+      "MiB": 309.2
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181175.3079243,
+      "MiB": 308.9
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181176.8080876,
+      "MiB": 309.1
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181178.3081318,
+      "MiB": 309.2
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181179.8083461,
+      "MiB": 309.4
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181181.3087796,
+      "MiB": 309.4
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 1,
+      "t": 181182.7920482,
+      "MiB": 309.6
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181192.376037,
+      "MiB": 310.3
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181193.8760551,
+      "MiB": 310.5
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181195.3762955,
+      "MiB": 310.7
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181196.8594593,
+      "MiB": 310.7
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181198.360134,
+      "MiB": 310.7
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181199.8431419,
+      "MiB": 310.7
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181201.343027,
+      "MiB": 310.7
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181202.8265575,
+      "MiB": 310.7
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181204.3100892,
+      "MiB": 310.8
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 2,
+      "t": 181205.79351,
+      "MiB": 310.7
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181215.3771734,
+      "MiB": 310.7
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181216.8775297,
+      "MiB": 310.8
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181218.361109,
+      "MiB": 311.1
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181219.861062,
+      "MiB": 310.8
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181221.3445009,
+      "MiB": 310.8
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181222.8278213,
+      "MiB": 310.8
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181224.311191,
+      "MiB": 310.8
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181225.794645,
+      "MiB": 310.8
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181227.2779021,
+      "MiB": 310.8
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 3,
+      "t": 181228.7782298,
+      "MiB": 310.8
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181238.362117,
+      "MiB": 311.2
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181239.8622306,
+      "MiB": 311.2
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181241.3630478,
+      "MiB": 311.2
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181242.8460232,
+      "MiB": 311.6
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181244.3300601,
+      "MiB": 311.3
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181245.8295516,
+      "MiB": 311.3
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181247.3124135,
+      "MiB": 311.3
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181248.7961686,
+      "MiB": 311.3
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181250.2793953,
+      "MiB": 311.3
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 4,
+      "t": 181251.7629378,
+      "MiB": 311.3
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181261.3470147,
+      "MiB": 311.4
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181262.8306722,
+      "MiB": 311.4
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181264.3140972,
+      "MiB": 311.3
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181265.7974789,
+      "MiB": 311.5
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181267.2807045,
+      "MiB": 311.5
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181268.7809137,
+      "MiB": 311.5
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181270.2809935,
+      "MiB": 311.5
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181271.764341,
+      "MiB": 311.3
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181273.2477571,
+      "MiB": 311.6
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 5,
+      "t": 181274.7311526,
+      "MiB": 311.5
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181284.3148538,
+      "MiB": 311.7
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181285.7989074,
+      "MiB": 311.7
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181287.2822263,
+      "MiB": 311.8
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181288.7824137,
+      "MiB": 311.7
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181290.2658585,
+      "MiB": 311.7
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181291.7490162,
+      "MiB": 311.7
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181293.2326251,
+      "MiB": 311.7
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181294.7163171,
+      "MiB": 311.7
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181296.1992596,
+      "MiB": 311.7
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 6,
+      "t": 181297.682775,
+      "MiB": 311.7
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181307.2666702,
+      "MiB": 311.6
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181308.7669702,
+      "MiB": 311.6
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181310.2507131,
+      "MiB": 311.6
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181311.7336543,
+      "MiB": 311.6
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181313.2340665,
+      "MiB": 311.6
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181314.71729,
+      "MiB": 311.6
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181316.200622,
+      "MiB": 311.7
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181317.6842359,
+      "MiB": 311.7
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181319.167535,
+      "MiB": 311.7
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 7,
+      "t": 181320.6508448,
+      "MiB": 311.7
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181330.2347742,
+      "MiB": 311.7
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181331.718732,
+      "MiB": 311.7
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181333.2189721,
+      "MiB": 311.7
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181334.7024568,
+      "MiB": 312.4
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181336.1858214,
+      "MiB": 311.7
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181337.685649,
+      "MiB": 311.8
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181339.1854565,
+      "MiB": 311.7
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181340.669225,
+      "MiB": 311.8
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181342.1690378,
+      "MiB": 311.7
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 8,
+      "t": 181343.6523648,
+      "MiB": 311.7
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181353.2364531,
+      "MiB": 311.9
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181354.7367238,
+      "MiB": 312.0
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181356.2365922,
+      "MiB": 311.9
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181357.7206155,
+      "MiB": 311.9
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181359.2036654,
+      "MiB": 311.9
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181360.6870913,
+      "MiB": 311.9
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181362.1703309,
+      "MiB": 311.8
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181363.6538294,
+      "MiB": 312.0
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181365.1370779,
+      "MiB": 311.9
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 9,
+      "t": 181366.6205214,
+      "MiB": 311.8
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181376.2043008,
+      "MiB": 312.0
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181377.7050021,
+      "MiB": 312.0
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181379.1886622,
+      "MiB": 312.0
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181380.6718475,
+      "MiB": 312.1
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181382.155032,
+      "MiB": 312.0
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181383.6388428,
+      "MiB": 312.0
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181385.1220674,
+      "MiB": 312.0
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181386.6051904,
+      "MiB": 312.3
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181388.1052575,
+      "MiB": 312.0
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 10,
+      "t": 181389.6052737,
+      "MiB": 312.0
+    },
+    {
+      "stage": 0,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181399.2060007,
+      "MiB": 312.2
+    },
+    {
+      "stage": 1,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181400.6897823,
+      "MiB": 312.2
+    },
+    {
+      "stage": 2,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181402.173483,
+      "MiB": 312.0
+    },
+    {
+      "stage": 3,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181403.6569709,
+      "MiB": 312.2
+    },
+    {
+      "stage": 4,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181405.1404008,
+      "MiB": 312.2
+    },
+    {
+      "stage": 5,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181406.6235044,
+      "MiB": 312.1
+    },
+    {
+      "stage": 6,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181408.1069327,
+      "MiB": 312.2
+    },
+    {
+      "stage": 7,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181409.590217,
+      "MiB": 312.2
+    },
+    {
+      "stage": 8,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181411.0904693,
+      "MiB": 312.2
+    },
+    {
+      "stage": 9,
+      "thermal": 0,
+      "low_power": 0,
+      "branch": 11,
+      "t": 181412.5739173,
+      "MiB": 312.1
+    }
+  ],
+  "peak_sampled_MiB": 312.4,
+  "overall": {
+    "samples": 14510,
+    "seconds": 241.8493,
+    "fps": 59.996,
+    "p50_ms": 16.6678,
+    "p95_ms": 16.6679,
+    "p99_ms": 16.6679,
+    "max_ms": 29.1686,
+    "over25": 1,
+    "over33_3": 0,
+    "over50": 0,
+    "paint_p95_ms": 4.979,
+    "gc": 2,
+    "max_vertices": 11632,
+    "target_fps": [
+      60
+    ],
+    "eco": [
+      0
+    ]
+  },
+  "excluded": {
+    "startup": {
+      "samples": 102,
+      "seconds": 1.7501,
+      "fps": 58.282,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 66.6711,
+      "over25": 1,
+      "over33_3": 1,
+      "over50": 1,
+      "paint_p95_ms": 4.305,
+      "gc": 2,
+      "max_vertices": 4062,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "switch": {
+      "samples": 2023,
+      "seconds": 33.7189,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.871,
+      "gc": 1,
+      "max_vertices": 10692,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "end": {
+      "samples": 38,
+      "seconds": 0.6334,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.705,
+      "gc": 0,
+      "max_vertices": 6311,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    }
+  },
+  "by_stage": {
+    "E0": {
+      "samples": 872,
+      "seconds": 14.5343,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.57,
+      "gc": 1,
+      "max_vertices": 4570,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E1": {
+      "samples": 869,
+      "seconds": 14.4843,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6691,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.921,
+      "gc": 0,
+      "max_vertices": 3661,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E2": {
+      "samples": 867,
+      "seconds": 14.451,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.688,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.379,
+      "gc": 0,
+      "max_vertices": 5512,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E3": {
+      "samples": 866,
+      "seconds": 14.4343,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6819,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.459,
+      "gc": 0,
+      "max_vertices": 5916,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E4": {
+      "samples": 868,
+      "seconds": 14.4676,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6716,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.66,
+      "gc": 0,
+      "max_vertices": 6400,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E5": {
+      "samples": 868,
+      "seconds": 14.4676,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.662,
+      "gc": 0,
+      "max_vertices": 7080,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E6": {
+      "samples": 866,
+      "seconds": 14.4343,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6689,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.827,
+      "gc": 0,
+      "max_vertices": 8078,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E7": {
+      "samples": 869,
+      "seconds": 14.4843,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.949,
+      "gc": 1,
+      "max_vertices": 8764,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E8": {
+      "samples": 867,
+      "seconds": 14.451,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6857,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.061,
+      "gc": 0,
+      "max_vertices": 9511,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "E9": {
+      "samples": 6698,
+      "seconds": 111.6407,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 29.1686,
+      "over25": 1,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.089,
+      "gc": 0,
+      "max_vertices": 11632,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    }
+  },
+  "e9_phase": {
+    "home": {
+      "samples": 2162,
+      "seconds": 36.0357,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6919,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.079,
+      "gc": 0,
+      "max_vertices": 10732,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "touch": {
+      "samples": 4536,
+      "seconds": 75.605,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 29.1686,
+      "over25": 1,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.091,
+      "gc": 0,
+      "max_vertices": 11632,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    }
+  },
+  "e9_touch": {
+    "drag": {
+      "samples": 2592,
+      "seconds": 43.2028,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6866,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.111,
+      "gc": 0,
+      "max_vertices": 10729,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "greet": {
+      "samples": 1944,
+      "seconds": 32.4021,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 29.1686,
+      "over25": 1,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.074,
+      "gc": 0,
+      "max_vertices": 11632,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    }
+  },
+  "e9_species": {
+    "Titan": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.301,
+      "gc": 0,
+      "max_vertices": 11632,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Leviathan": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 29.1686,
+      "over25": 1,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.894,
+      "gc": 0,
+      "max_vertices": 6432,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Eclipse": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6919,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.746,
+      "gc": 0,
+      "max_vertices": 6094,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Kraken": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.208,
+      "gc": 0,
+      "max_vertices": 9288,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Mantis": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.983,
+      "gc": 0,
+      "max_vertices": 8004,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Behemoth": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.159,
+      "gc": 0,
+      "max_vertices": 11530,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Spectre": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.959,
+      "gc": 0,
+      "max_vertices": 6419,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Stag": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.694,
+      "gc": 0,
+      "max_vertices": 6683,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Watcher": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.719,
+      "gc": 0,
+      "max_vertices": 7428,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Manta": {
+      "samples": 558,
+      "seconds": 9.3006,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6866,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.222,
+      "gc": 0,
+      "max_vertices": 9053,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Hydra": {
+      "samples": 559,
+      "seconds": 9.3173,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.077,
+      "gc": 0,
+      "max_vertices": 9913,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    "Swarm": {
+      "samples": 559,
+      "seconds": 9.3173,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.669,
+      "gc": 0,
+      "max_vertices": 6504,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    }
+  },
+  "segments": [
+    {
+      "phase": "startup",
+      "stage": 0,
+      "species": "Titan",
+      "samples": 102,
+      "seconds": 1.7501,
+      "fps": 58.282,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 66.6711,
+      "over25": 1,
+      "over33_3": 1,
+      "over50": 1,
+      "paint_p95_ms": 4.305,
+      "gc": 2,
+      "max_vertices": 4062,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Titan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.354,
+      "gc": 1,
+      "max_vertices": 3986,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.897,
+      "gc": 0,
+      "max_vertices": 3618,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Titan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.791,
+      "gc": 0,
+      "max_vertices": 3628,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.488,
+      "gc": 0,
+      "max_vertices": 5073,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Titan",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.319,
+      "gc": 0,
+      "max_vertices": 5232,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.469,
+      "gc": 0,
+      "max_vertices": 5704,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Titan",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6819,
+      "max_ms": 16.6819,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.454,
+      "gc": 0,
+      "max_vertices": 5694,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.978,
+      "gc": 0,
+      "max_vertices": 6140,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Titan",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.727,
+      "gc": 0,
+      "max_vertices": 6314,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.653,
+      "gc": 0,
+      "max_vertices": 7148,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Titan",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.127,
+      "gc": 0,
+      "max_vertices": 7080,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6677,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.746,
+      "gc": 0,
+      "max_vertices": 7839,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Titan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.236,
+      "gc": 0,
+      "max_vertices": 8078,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 8.22,
+      "gc": 0,
+      "max_vertices": 8739,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Titan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.063,
+      "gc": 0,
+      "max_vertices": 8764,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.379,
+      "gc": 0,
+      "max_vertices": 9480,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Titan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.126,
+      "gc": 0,
+      "max_vertices": 9480,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Titan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6677,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.098,
+      "gc": 0,
+      "max_vertices": 10096,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Titan",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.285,
+      "gc": 0,
+      "max_vertices": 10090,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Titan",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.329,
+      "gc": 0,
+      "max_vertices": 11632,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.578,
+      "gc": 0,
+      "max_vertices": 4536,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Leviathan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.678,
+      "gc": 0,
+      "max_vertices": 4570,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.922,
+      "gc": 0,
+      "max_vertices": 3378,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Leviathan",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.901,
+      "gc": 0,
+      "max_vertices": 3450,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.117,
+      "gc": 0,
+      "max_vertices": 3500,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Leviathan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.688,
+      "max_ms": 16.688,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.334,
+      "gc": 0,
+      "max_vertices": 3498,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.766,
+      "gc": 0,
+      "max_vertices": 3650,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Leviathan",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.461,
+      "gc": 0,
+      "max_vertices": 3650,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.958,
+      "gc": 0,
+      "max_vertices": 3977,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Leviathan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.908,
+      "gc": 0,
+      "max_vertices": 4027,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.965,
+      "gc": 0,
+      "max_vertices": 4276,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Leviathan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.49,
+      "gc": 0,
+      "max_vertices": 4291,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.68,
+      "gc": 0,
+      "max_vertices": 5028,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Leviathan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.593,
+      "gc": 0,
+      "max_vertices": 5065,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.708,
+      "gc": 0,
+      "max_vertices": 5457,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Leviathan",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.755,
+      "gc": 0,
+      "max_vertices": 5444,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.915,
+      "gc": 0,
+      "max_vertices": 5706,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Leviathan",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6857,
+      "max_ms": 16.6857,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.783,
+      "gc": 0,
+      "max_vertices": 5766,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Leviathan",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.047,
+      "gc": 0,
+      "max_vertices": 6091,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Leviathan",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.966,
+      "gc": 0,
+      "max_vertices": 6096,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Leviathan",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 29.1686,
+      "over25": 1,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.884,
+      "gc": 0,
+      "max_vertices": 6432,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.645,
+      "gc": 0,
+      "max_vertices": 4298,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Eclipse",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.562,
+      "gc": 0,
+      "max_vertices": 4296,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.82,
+      "gc": 0,
+      "max_vertices": 3345,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Eclipse",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.831,
+      "gc": 0,
+      "max_vertices": 3353,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.322,
+      "gc": 0,
+      "max_vertices": 3486,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Eclipse",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.418,
+      "gc": 0,
+      "max_vertices": 3478,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.026,
+      "gc": 0,
+      "max_vertices": 3697,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Eclipse",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.616,
+      "gc": 0,
+      "max_vertices": 3738,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.953,
+      "gc": 0,
+      "max_vertices": 3957,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Eclipse",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6716,
+      "max_ms": 16.6716,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.494,
+      "gc": 0,
+      "max_vertices": 3965,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.416,
+      "gc": 0,
+      "max_vertices": 4241,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Eclipse",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.117,
+      "gc": 0,
+      "max_vertices": 4242,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6677,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.655,
+      "gc": 0,
+      "max_vertices": 4686,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Eclipse",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.582,
+      "gc": 0,
+      "max_vertices": 4686,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.616,
+      "gc": 0,
+      "max_vertices": 5068,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Eclipse",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.716,
+      "gc": 0,
+      "max_vertices": 5056,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.842,
+      "gc": 0,
+      "max_vertices": 5480,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Eclipse",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.855,
+      "gc": 0,
+      "max_vertices": 5518,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Eclipse",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.492,
+      "gc": 0,
+      "max_vertices": 5977,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Eclipse",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6919,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.998,
+      "gc": 0,
+      "max_vertices": 5990,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Eclipse",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.675,
+      "gc": 0,
+      "max_vertices": 6094,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.264,
+      "gc": 0,
+      "max_vertices": 4026,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Kraken",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.465,
+      "gc": 0,
+      "max_vertices": 4026,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.021,
+      "gc": 0,
+      "max_vertices": 3560,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Kraken",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.966,
+      "gc": 0,
+      "max_vertices": 3564,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.205,
+      "gc": 0,
+      "max_vertices": 3882,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Kraken",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6829,
+      "max_ms": 16.6829,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.317,
+      "gc": 0,
+      "max_vertices": 3975,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.138,
+      "gc": 0,
+      "max_vertices": 4192,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Kraken",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.121,
+      "gc": 0,
+      "max_vertices": 4193,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.529,
+      "gc": 0,
+      "max_vertices": 5430,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Kraken",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.925,
+      "gc": 0,
+      "max_vertices": 5594,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.392,
+      "gc": 0,
+      "max_vertices": 6296,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Kraken",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.804,
+      "gc": 0,
+      "max_vertices": 6234,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.327,
+      "gc": 0,
+      "max_vertices": 6924,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Kraken",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.858,
+      "gc": 0,
+      "max_vertices": 6980,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.03,
+      "gc": 0,
+      "max_vertices": 7616,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Kraken",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.949,
+      "gc": 0,
+      "max_vertices": 7616,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.176,
+      "gc": 0,
+      "max_vertices": 7986,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Kraken",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.668,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.148,
+      "gc": 0,
+      "max_vertices": 8180,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Kraken",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.944,
+      "gc": 0,
+      "max_vertices": 8567,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Kraken",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.213,
+      "gc": 0,
+      "max_vertices": 8638,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Kraken",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.193,
+      "gc": 0,
+      "max_vertices": 9288,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.627,
+      "gc": 0,
+      "max_vertices": 4308,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Mantis",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.508,
+      "gc": 0,
+      "max_vertices": 4362,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.805,
+      "gc": 0,
+      "max_vertices": 3360,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Mantis",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6691,
+      "max_ms": 16.6691,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.833,
+      "gc": 0,
+      "max_vertices": 3419,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.476,
+      "gc": 0,
+      "max_vertices": 3706,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Mantis",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.525,
+      "gc": 0,
+      "max_vertices": 3702,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.032,
+      "gc": 0,
+      "max_vertices": 3949,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Mantis",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.152,
+      "gc": 0,
+      "max_vertices": 3982,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.527,
+      "gc": 0,
+      "max_vertices": 4482,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Mantis",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.332,
+      "gc": 0,
+      "max_vertices": 4486,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.602,
+      "gc": 0,
+      "max_vertices": 5000,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Mantis",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.606,
+      "gc": 0,
+      "max_vertices": 5093,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 2.432,
+      "gc": 0,
+      "max_vertices": 6025,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Mantis",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.677,
+      "gc": 0,
+      "max_vertices": 6045,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.793,
+      "gc": 0,
+      "max_vertices": 6524,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Mantis",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.691,
+      "gc": 1,
+      "max_vertices": 6599,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.806,
+      "gc": 0,
+      "max_vertices": 7124,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Mantis",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.862,
+      "gc": 0,
+      "max_vertices": 7103,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Mantis",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.947,
+      "gc": 0,
+      "max_vertices": 7607,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Mantis",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.913,
+      "gc": 0,
+      "max_vertices": 7691,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Mantis",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.983,
+      "gc": 0,
+      "max_vertices": 8004,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.241,
+      "gc": 0,
+      "max_vertices": 3976,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Behemoth",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.452,
+      "gc": 0,
+      "max_vertices": 3944,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.953,
+      "gc": 0,
+      "max_vertices": 3639,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Behemoth",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.995,
+      "gc": 0,
+      "max_vertices": 3661,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.413,
+      "gc": 0,
+      "max_vertices": 5515,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Behemoth",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.423,
+      "gc": 0,
+      "max_vertices": 5512,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.702,
+      "gc": 0,
+      "max_vertices": 5920,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Behemoth",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.616,
+      "gc": 0,
+      "max_vertices": 5916,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.741,
+      "gc": 0,
+      "max_vertices": 6345,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Behemoth",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.739,
+      "gc": 0,
+      "max_vertices": 6400,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.894,
+      "gc": 0,
+      "max_vertices": 6888,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Behemoth",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.915,
+      "gc": 0,
+      "max_vertices": 6901,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.847,
+      "gc": 0,
+      "max_vertices": 7669,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Behemoth",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.784,
+      "gc": 0,
+      "max_vertices": 7688,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.59,
+      "gc": 0,
+      "max_vertices": 8703,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Behemoth",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.091,
+      "gc": 0,
+      "max_vertices": 8750,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.227,
+      "gc": 0,
+      "max_vertices": 9474,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Behemoth",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.24,
+      "gc": 0,
+      "max_vertices": 9511,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Behemoth",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.151,
+      "gc": 0,
+      "max_vertices": 10692,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Behemoth",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.11,
+      "gc": 0,
+      "max_vertices": 10732,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Behemoth",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.165,
+      "gc": 0,
+      "max_vertices": 11530,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.572,
+      "gc": 0,
+      "max_vertices": 4220,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.557,
+      "gc": 0,
+      "max_vertices": 4238,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.124,
+      "gc": 0,
+      "max_vertices": 3601,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.996,
+      "gc": 0,
+      "max_vertices": 3591,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.686,
+      "gc": 0,
+      "max_vertices": 3154,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Spectre",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.566,
+      "gc": 0,
+      "max_vertices": 3259,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.254,
+      "gc": 0,
+      "max_vertices": 3413,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.385,
+      "gc": 0,
+      "max_vertices": 3399,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.971,
+      "gc": 0,
+      "max_vertices": 3745,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.168,
+      "gc": 0,
+      "max_vertices": 3851,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.173,
+      "gc": 0,
+      "max_vertices": 4075,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.4,
+      "gc": 0,
+      "max_vertices": 4107,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.94,
+      "gc": 0,
+      "max_vertices": 4969,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.875,
+      "gc": 0,
+      "max_vertices": 5025,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.143,
+      "gc": 0,
+      "max_vertices": 5527,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.702,
+      "gc": 0,
+      "max_vertices": 5553,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.395,
+      "gc": 0,
+      "max_vertices": 5809,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Spectre",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.809,
+      "gc": 0,
+      "max_vertices": 5861,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Spectre",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.024,
+      "gc": 0,
+      "max_vertices": 6220,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Spectre",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.01,
+      "gc": 0,
+      "max_vertices": 6328,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Spectre",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.896,
+      "gc": 0,
+      "max_vertices": 6419,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.484,
+      "gc": 0,
+      "max_vertices": 4520,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Stag",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.702,
+      "gc": 0,
+      "max_vertices": 4570,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.802,
+      "gc": 0,
+      "max_vertices": 3399,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Stag",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.876,
+      "gc": 0,
+      "max_vertices": 3425,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.704,
+      "gc": 0,
+      "max_vertices": 3682,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Stag",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.844,
+      "gc": 0,
+      "max_vertices": 3726,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.861,
+      "gc": 0,
+      "max_vertices": 3864,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Stag",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.447,
+      "gc": 0,
+      "max_vertices": 3886,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.326,
+      "gc": 0,
+      "max_vertices": 4350,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Stag",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.166,
+      "gc": 0,
+      "max_vertices": 4375,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.438,
+      "gc": 0,
+      "max_vertices": 4625,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Stag",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.312,
+      "gc": 0,
+      "max_vertices": 4687,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.612,
+      "gc": 0,
+      "max_vertices": 5138,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Stag",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6689,
+      "max_ms": 16.6689,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.761,
+      "gc": 0,
+      "max_vertices": 5128,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.55,
+      "gc": 0,
+      "max_vertices": 5528,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Stag",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.774,
+      "gc": 0,
+      "max_vertices": 5652,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.978,
+      "gc": 0,
+      "max_vertices": 6040,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Stag",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.942,
+      "gc": 0,
+      "max_vertices": 5997,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Stag",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.631,
+      "gc": 0,
+      "max_vertices": 6333,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Stag",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.688,
+      "gc": 0,
+      "max_vertices": 6443,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Stag",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.694,
+      "gc": 0,
+      "max_vertices": 6683,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.498,
+      "gc": 0,
+      "max_vertices": 4258,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Watcher",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.517,
+      "gc": 0,
+      "max_vertices": 4236,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.024,
+      "gc": 0,
+      "max_vertices": 3421,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Watcher",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.92,
+      "gc": 0,
+      "max_vertices": 3521,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.557,
+      "gc": 0,
+      "max_vertices": 3726,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Watcher",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.236,
+      "gc": 0,
+      "max_vertices": 3703,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.377,
+      "gc": 0,
+      "max_vertices": 3912,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Watcher",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.446,
+      "gc": 0,
+      "max_vertices": 3920,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.046,
+      "gc": 0,
+      "max_vertices": 4374,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Watcher",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.807,
+      "gc": 0,
+      "max_vertices": 4453,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.215,
+      "gc": 0,
+      "max_vertices": 4768,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Watcher",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.255,
+      "gc": 0,
+      "max_vertices": 4780,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.668,
+      "p99_ms": 16.668,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.651,
+      "gc": 0,
+      "max_vertices": 5270,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Watcher",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.549,
+      "gc": 0,
+      "max_vertices": 5399,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.827,
+      "gc": 0,
+      "max_vertices": 6225,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Watcher",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.843,
+      "gc": 0,
+      "max_vertices": 6239,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.548,
+      "gc": 0,
+      "max_vertices": 6543,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Watcher",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.948,
+      "gc": 0,
+      "max_vertices": 6614,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Watcher",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.711,
+      "gc": 0,
+      "max_vertices": 7115,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Watcher",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.691,
+      "gc": 0,
+      "max_vertices": 7123,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Watcher",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.719,
+      "gc": 0,
+      "max_vertices": 7428,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.34,
+      "gc": 1,
+      "max_vertices": 3934,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Manta",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.472,
+      "gc": 0,
+      "max_vertices": 4016,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.96,
+      "gc": 0,
+      "max_vertices": 3483,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Manta",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.943,
+      "gc": 0,
+      "max_vertices": 3474,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.31,
+      "gc": 0,
+      "max_vertices": 3437,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Manta",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.293,
+      "gc": 0,
+      "max_vertices": 3452,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.943,
+      "gc": 0,
+      "max_vertices": 3880,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Manta",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.391,
+      "gc": 0,
+      "max_vertices": 3892,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.921,
+      "gc": 0,
+      "max_vertices": 4802,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Manta",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.878,
+      "gc": 0,
+      "max_vertices": 4807,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.638,
+      "gc": 0,
+      "max_vertices": 5397,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Manta",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.649,
+      "gc": 0,
+      "max_vertices": 5460,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.889,
+      "gc": 0,
+      "max_vertices": 6059,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Manta",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.773,
+      "gc": 0,
+      "max_vertices": 6084,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.777,
+      "gc": 0,
+      "max_vertices": 7303,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Manta",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.045,
+      "gc": 0,
+      "max_vertices": 7299,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.887,
+      "gc": 0,
+      "max_vertices": 7737,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Manta",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.128,
+      "gc": 0,
+      "max_vertices": 7839,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Manta",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.927,
+      "gc": 0,
+      "max_vertices": 8627,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Manta",
+      "samples": 180,
+      "seconds": 3.0002,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.098,
+      "gc": 0,
+      "max_vertices": 8644,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Manta",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6866,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.323,
+      "gc": 0,
+      "max_vertices": 9053,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6677,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.48,
+      "gc": 0,
+      "max_vertices": 4548,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Hydra",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.652,
+      "gc": 0,
+      "max_vertices": 4568,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.921,
+      "gc": 0,
+      "max_vertices": 3396,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Hydra",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.846,
+      "gc": 0,
+      "max_vertices": 3384,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.745,
+      "gc": 0,
+      "max_vertices": 4067,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Hydra",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.6,
+      "gc": 0,
+      "max_vertices": 4074,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.364,
+      "gc": 0,
+      "max_vertices": 4693,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Hydra",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.305,
+      "gc": 0,
+      "max_vertices": 4713,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.5,
+      "gc": 0,
+      "max_vertices": 5236,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Hydra",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.529,
+      "gc": 0,
+      "max_vertices": 5287,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.877,
+      "gc": 0,
+      "max_vertices": 6013,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Hydra",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.702,
+      "gc": 0,
+      "max_vertices": 5992,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.787,
+      "gc": 0,
+      "max_vertices": 7130,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Hydra",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.855,
+      "gc": 0,
+      "max_vertices": 7178,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.047,
+      "gc": 0,
+      "max_vertices": 7828,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Hydra",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.92,
+      "gc": 0,
+      "max_vertices": 7910,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.964,
+      "gc": 0,
+      "max_vertices": 8711,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Hydra",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.895,
+      "gc": 0,
+      "max_vertices": 8692,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Hydra",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.032,
+      "gc": 0,
+      "max_vertices": 9496,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Hydra",
+      "samples": 181,
+      "seconds": 3.0169,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.038,
+      "gc": 0,
+      "max_vertices": 9628,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Hydra",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.096,
+      "gc": 0,
+      "max_vertices": 9913,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 0,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.568,
+      "gc": 0,
+      "max_vertices": 4480,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 0,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.633,
+      "gc": 0,
+      "max_vertices": 4468,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 1,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.784,
+      "gc": 0,
+      "max_vertices": 3404,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 1,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.917,
+      "gc": 0,
+      "max_vertices": 3508,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 2,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.003,
+      "gc": 0,
+      "max_vertices": 2476,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 2,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 2.917,
+      "gc": 0,
+      "max_vertices": 2448,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 3,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6678,
+      "max_ms": 16.6678,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 2.936,
+      "gc": 0,
+      "max_vertices": 2506,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 3,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.009,
+      "gc": 0,
+      "max_vertices": 2548,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 4,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.813,
+      "gc": 0,
+      "max_vertices": 3291,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 4,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 3.884,
+      "gc": 0,
+      "max_vertices": 3460,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 5,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.418,
+      "gc": 0,
+      "max_vertices": 3775,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 5,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.056,
+      "gc": 0,
+      "max_vertices": 3799,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 6,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.706,
+      "gc": 0,
+      "max_vertices": 4175,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 6,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.393,
+      "gc": 0,
+      "max_vertices": 4220,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 7,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.519,
+      "gc": 0,
+      "max_vertices": 5550,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 7,
+      "species": "Swarm",
+      "samples": 73,
+      "seconds": 1.2167,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.424,
+      "gc": 0,
+      "max_vertices": 5493,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 8,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 5.43,
+      "gc": 0,
+      "max_vertices": 5766,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 8,
+      "species": "Swarm",
+      "samples": 72,
+      "seconds": 1.2001,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.507,
+      "gc": 0,
+      "max_vertices": 6006,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "switch",
+      "stage": 9,
+      "species": "Swarm",
+      "samples": 17,
+      "seconds": 0.2834,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.503,
+      "gc": 0,
+      "max_vertices": 6322,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "home",
+      "stage": 9,
+      "species": "Swarm",
+      "samples": 181,
+      "seconds": 3.0169,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.653,
+      "gc": 0,
+      "max_vertices": 6486,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "touch",
+      "stage": 9,
+      "species": "Swarm",
+      "samples": 378,
+      "seconds": 6.3004,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6679,
+      "p99_ms": 16.6679,
+      "max_ms": 16.668,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.689,
+      "gc": 0,
+      "max_vertices": 6504,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    },
+    {
+      "phase": "end",
+      "stage": 9,
+      "species": "Swarm",
+      "samples": 38,
+      "seconds": 0.6334,
+      "fps": 59.996,
+      "p50_ms": 16.6678,
+      "p95_ms": 16.6678,
+      "p99_ms": 16.6679,
+      "max_ms": 16.6679,
+      "over25": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "paint_p95_ms": 4.705,
+      "gc": 0,
+      "max_vertices": 6311,
+      "target_fps": [
+        60
+      ],
+      "eco": [
+        0
+      ]
+    }
+  ],
+  "slow_intervals": [
+    {
+      "phase": "startup",
+      "species": "Titan",
+      "stage": 0,
+      "at_sec": 0.8085,
+      "in_scene_sec": 0.8085,
+      "gap_ms": 66.6711
+    },
+    {
+      "phase": "touch",
+      "species": "Leviathan",
+      "stage": 9,
+      "at_sec": 46.2739,
+      "in_scene_sec": 4.3115,
+      "gap_ms": 29.1686
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+using UnityEngine;
+using static UnityEngine.Mathf;
+
+namespace AlienPet.Abyss
+{
+    internal sealed partial class GlassHouse
+    {
+        // The campaign rig still chooses scale, pitch, depth and clipping.
+        // Track a point in its right/up plane. Corrections never accumulate
+        // on the camera transform or touch the chamber and its rigidbodies.
+        bool framed;
+        Vector2 focus,velocity,previous,lead,extent;
+        Vector3 origin,right,up;
+
+        public void ResetFollow()=>framed=false;
+        Vector2 Project(Vector3 point){
+            var delta=point-origin;
+            return new Vector2(Vector3.Dot(delta,right),Vector3.Dot(delta,up));
+        }
+
+        void FrameRoom(Camera lens){
+            right=lens.transform.right;
+            up=lens.transform.up;
+            var min=game.Slime.RoomMin;
+            var max=game.Slime.RoomMax;
+            origin=game.Root.TransformPoint((min+max)*.5f);
+            extent=default;
+            for(int i=0;i<8;i++){
+                var corner=new Vector3((i&1)==0?min.x:max.x,(i&2)==0?min.y:max.y,(i&4)==0?min.z:max.z);
+                extent=Vector2.Max(extent,Project(game.Root.TransformPoint(corner)));
+            }
+        }
+
+        // Start easing towards the next ledge even in the bottom half of
+        // a shaft. At the walls, retain enough of the room to plan the
+        // return shot. A narrow room only drifts a little inside its frame.
+        static float Pan(float value,float halfRoom,float halfView,float edgeWeight){
+            float bounded=Clamp(value,-halfRoom,halfRoom);
+            float travel=Max(0,halfRoom-halfView);
+            return Lerp(Clamp(bounded,-travel,travel),bounded,edgeWeight);
+        }
+
+        // Called after the legacy rig, before the controller maps any screen
+        // points into the lane. Hold that projection through the release.
+        public void Follow(PetUI ui,float dt,bool reduced,bool paused){
+            var lens=game.Owner.View;
+            if(!framed)FrameRoom(lens);
+            var safe=Screen.safeArea;
+            float metres=2*lens.orthographicSize/Max(1,Screen.height);
+            var view=new Vector2(safe.width,ui.Pixel(195,98).y-ui.Pixel(195,728).y)*(.5f*metres);
+            var centre=Project(game.Matter.EscapedCount>0?game.Owner.Outlet.position:game.Slime.Centre());
+            bool held=paused || game.Slime.Pulling || game.Owner.Lost;
+            if(!framed || !held){
+                // A short, filtered prediction along the *observed* flight
+                // suppresses direction flicker on springs and at the apex.
+                float step=Clamp(dt,0,.08f);
+                if(framed && !reduced && step>0){
+                    var ahead=Vector2.ClampMagnitude((centre-previous)*(.065f/step),.115f);
+                    lead=Vector2.Lerp(lead,ahead,1-Exp(-step*22));
+                }else lead=default;
+                var desired=centre+lead;
+                float xWeight=extent.x<=view.x?.04f:.24f;
+                float yWeight=extent.y<=view.y?.15f:.32f;
+                var target=new Vector2(Pan(desired.x,extent.x,view.x,reduced?0:xWeight),
+                                       Pan(desired.y,extent.y,view.y,reduced?0:yWeight));
+                if(!framed){focus=target;velocity=default;framed=true;}
+                else if(step>0)focus=Vector2.SmoothDamp(focus,target,ref velocity,reduced?.19f:.095f,Infinity,step);
+                // A fast fall must not outrun the frame even on a slow
+                // device. Allow headroom on the first frame after retry too.
+                focus.x=Clamp(focus.x,centre.x-.80f*view.x,centre.x+.80f*view.x);
+                focus.y=Clamp(focus.y,centre.y-.78f*view.y,centre.y+.78f*view.y);
+            }else velocity=lead=default;
+            previous=centre;
+            var pixel=ui.Pixel(195,413);
+            var offset=(pixel-new Vector2(Screen.width*.5f,Screen.height*.5f))*metres;
+            var correction=focus-offset-Project(lens.transform.position);
+            lens.transform.position+=right*correction.x+up*correction.y;
+        }
+    }
+}

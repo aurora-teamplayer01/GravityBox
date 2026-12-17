@@ -11,28 +11,54 @@ namespace AlienPet.Abyss
         float finishAt;
         int bonus,claimed;
         bool returnToLesson;
-        string GateText()=>d.Recovery!=0?"Recover together first":d.Level<2?"Reach level 2 with care":
-            d.Need[0]<25?"Eat first   ·   25 food needed":d.Need[2]<12?"Rest first   ·   12 energy needed":
+        string GateText()=>m.PracticeOnly && m.CanTrain?"31 lessons unlocked   ·   Free practice":
+            d.Recovery!=0?"Recover together first":d.Level<2?"Reach level 2 with care":
+            d.Need[0]<25?"Eat first   ·   25 food needed":
+            d.Need[2]<12?(d.Need[2]+m.SunLeft<12?"Nap first   ·   12 energy needed":"Rest first   ·   12 energy needed"):
             d.Need[3]<40?"Low spirits   ·   Try a toy first":"First move costs 12 energy & 4 food";
+
+        int trainingBonusKey=int.MinValue;
+        string trainingBonusLabel,trainingReceipt;
+        void TrainingBonusLine(float y){
+            // Four independent slots. Show the first one to reopen, not a
+            // midnight reset, and only refresh the label when its value changes.
+            int left=m.TrainingXPLeft,seconds=left>0?0:m.TrainingXPWait;
+            int key=left>0?left:WaitKey(seconds);
+            if(key!=trainingBonusKey){
+                trainingBonusKey=key;
+                trainingBonusLabel=left>0?"+"+PetLifeModel.TrainingXP+" XP per win    ·    "+left+" of "+d.TrainingXPTime.Length+" left":
+                    "Next XP bonus in "+WaitLabel(seconds);
+            }
+            ui.Text(trainingBonusLabel,195,y,14,left>0?Mint:Alloy,true);
+        }
         void Train(){
             if(Top("Training bay"))return;
+            if(HasRecords && RecordsButton())return;
             if(p.Down&&p.In(65,178,266,200))drag=5;
             if(drag==5&&travel>=65){Soothe();drag=-1;}
             Wallet();py=376;factor=.82f;
-            Card(18,402,354,47);
-            Caption(GateText(),425,m.CanTrain?White:Gold);
+            if(HasRecords){
+                Card(18,392,354,58);
+                Caption(GateText(),409,m.CanTrain?White:Gold);
+                TrainingBonusLine(432);
+            }else{
+                Card(18,402,354,47);
+                Caption(GateText(),425,m.CanTrain?White:Gold);
+            }
             for(int i=0;i<4;i++){
                 float x=18+181*(i%2),y=461+128*(i/2);
                 Card(x,y,172,116);
-                ui.Icon(m.CanTrain?marks[i]:"lock",x+37,y+35,31,tones[i]);
-                ui.Text(d.Stats[i].ToString(),x+130,y+35,23,tones[i],true);
-                ui.Text(skills[i],x+86,y+81,18,White,true);
+                float mid=HasRecords?27:35;
+                ui.Icon(m.CanTrain?marks[i]:"lock",x+37,y+mid,31,tones[i]);
+                ui.Text(d.Stats[i].ToString(),x+130,y+mid,23,tones[i],true);
+                ui.Text(skills[i],x+86,y+(HasRecords?60:81),18,White,true);
+                if(HasRecords)BaySummary(i,x,y);
                 if(!Hit(x,y,172,116))continue;
                 skill=i;returnToLesson=false;Go(Page.Map);
                 return;
             }
             if(Button("Care",38,735,148,54))Go(Page.Rest);
-            if(Button("Evolve",204,735,148,54,m.Ready?Lilac:default))Go(Page.Evolve);
+            if(Button(d.Stage==9?"My form":"Evolve",204,735,148,54,m.Ready?Lilac:default))Go(Page.Evolve);
             if(d.Stage==9)Caption("Final form  ·  Crystals complete",814,Lilac);
         }
         void OpenLesson(){
@@ -118,6 +144,7 @@ namespace AlienPet.Abyss
                 }
             }
             if(d.Guided)GlassLessonFooter();
+            else if(SeekingPad)Footer($"Land on the amber pad   ·   {circuit.Pressed+1} / {circuit.Points.Length}");
             else if(trail!=null && !trail.Complete)TrailCounter();
             else Footer(s.Pulling?"Release to spring!":s.Flying?"Catch the next surface":s.Cancels>1?"Pull farther, then release":
                 trail==null?RoomTips[lesson]:"All stars caught   ·   Find the exit");
@@ -164,6 +191,7 @@ namespace AlienPet.Abyss
                 if(bonus==2)ui.Icon("star",195,364,110*a,Lilac);
                 Meter(71,725,248,a,tones[bonus],10);
                 if(a==1&&m.Reward(bonus,run.Id)){
+                    trainingReceipt=m.LastTrainingXP>0?"+"+m.LastTrainingXP+" XP":null;
                     claimed=bonus;original=run.Original;Go(Page.Win);Sound("creature_tada");React(Act.Win);return;
                 }
             }else if(!p.Held)hold=0;
@@ -171,12 +199,25 @@ namespace AlienPet.Abyss
             Caption(run.Paired?"Paired lesson":"Default  ·  "+skills[run.Bonus],785);
         }
         void Win(){
-            Title("Great work!",63);factor=.97f;py=450;
+            Title(WinHeading(),63);factor=.97f;py=450;
             Caption(original?"Original   ·   Rank saved":PendingRank[Clamp(m.Clears(skill,lesson)-1,0,4)],113,tones[skill]);
             Stars(195,302,Repeat(clock*.6f,1),Gold);
             Card(23,494,344,155);Caption("+4 "+skills[skill]+"    +1 "+skills[claimed],538,White);
-            Caption(d.Stage<9?"+5 Drops      +1 Crystal":"+5 Drops",583,Gold);
+            // The quota can change while this screen is open. Use only the
+            // committed payout, including a claim resumed after relaunch.
+            if(HasRecords && trainingReceipt!=null){
+                float chip=d.Stage<9?299:247;
+                ui.Text("+5 Drops",d.Stage<9?88:144,583,15,Gold,true);
+                if(d.Stage<9)ui.Text("+1 Crystal",193,583,15,Gold,true);
+                ui.Box(chip-39,568,78,30,15,Alpha(Mint,.16f));
+                ui.Text(trainingReceipt,chip,583,15,Mint,true);
+            }else Caption(d.Stage<9?"+5 Drops      +1 Crystal":"+5 Drops",583,Gold);
             Caption("Wallet    "+d.Drops+" Drops    "+d.Crystals+" Crystals",618);
+            if(m.PracticeOnly){
+                if(Button("Choose lesson",37,687,316,60,Mint)){Go(Page.Map);return;}
+                if(Button("Change skill",37,757,316,53))Go(Page.Train);
+                return;
+            }
             if(FirstSteps){
                 var target=NextStep();
                 if(Button(NextLabel(target),37,687,316,60,Mint)){FollowStep(target);return;}

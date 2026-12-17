@@ -4,6 +4,17 @@ using System.IO;
 
 namespace AlienPet.Abyss
 {
+    // A read-only view of one need's rolling XP window. ToNext rounds the
+    // missing fraction up. EarnNow only counts free care, without a nap.
+    internal readonly struct CareProgressInfo
+    {
+        public readonly int ToNext, AwardsLeft, WaitSeconds;
+        public readonly bool EarnNow;
+        public CareProgressInfo(int toNext,int awardsLeft,int waitSeconds,bool earnNow){
+            ToNext=toNext;AwardsLeft=awardsLeft;WaitSeconds=waitSeconds;EarnNow=earnNow;
+        }
+    }
+
     // All mutations happen on the game thread. Time, progression and appearance
     // are independent of animation duration, screen changes and physics ticks.
     internal sealed class PetLifeModel
@@ -15,8 +26,6 @@ namespace AlienPet.Abyss
         public static readonly int[] ToyCost={0,0,8,0,10,0,14,0,20};
         static readonly int[] OrdinaryLevels={2,6,11,17,25,34,44};
         static readonly int[] AgilityLevels={2,6,9,11,14,17,25,25,34,44};
-        static readonly int[] Prerequisites={0,1,1,6,1,16,8};
-        static readonly int[] SlimePrerequisites={0,1,1,6,1,1,36,1,128,128};
         static readonly int[] Partners={2,3,1,0};
         static readonly double[] Rates={3,1.5,1,2};
         static readonly PetGate[] Gates={
@@ -29,7 +38,9 @@ namespace AlienPet.Abyss
             new PetGate(17,45,25),new PetGate(25,70,45),new PetGate(34,100,70),
             new PetGate(44,142,100),new PetGate(56,194,142),new PetGate(70,260,194)
         };
-        const int Hour=3600, Day=24*Hour;
+        const int Hour=3600, Day=24*Hour, CareStep=30, FoodFull=90;
+        internal const int SunLimit=80, SunBudget=40, SunDose=20, TrainingXP=2;
+        const double CareEpsilon=1e-8;
         readonly Func<long> clock;
         readonly PetArchive store;
         long anchorSeconds, anchorTicks;
@@ -55,6 +66,18 @@ namespace AlienPet.Abyss
             }
         }
         public bool CanTrain=>!Data.Guided && Awake && Data.Recovery==0 && Data.Level>=2 && Data.Need[0]>=25 && Data.Need[2]>=12;
+
+        // Never attach a training session to an archive. Access is separate
+        // from clears so the first attempt still has hints and the base rank.
+        public bool PracticeOnly {get;private set;}
+        public static PetLifeModel TrainingLab(){
+            var lab=new PetLifeModel{PracticeOnly=true};
+            var p=lab.Data;
+            p.Age=4;p.Intro=true;p.XP=2500;p.Drops=500;
+            for(int i=0;i<p.Need.Length;i++)p.Need[i]=100;
+            lab.Save();
+            return lab;
+        }
 
         // Three chambers, one training set. Charge at a successful exit,
         // not at launch. Leaving the app or retrying cannot charge twice.
@@ -103,7 +126,7 @@ namespace AlienPet.Abyss
             anchorSeconds=Math.Max(start,Data?.Now??0);
             if(Data==null){
                 Data=new PetState{Seed=seed??Guid.NewGuid().ToString("N"),Now=start,Born=-1,LastCare=start};
-                Data.Album.Add(new PetMemory(Data,Lineage.Birth(Data.Seed)));
+                Data.Album.Add(new PetMemory(Data,Lineage.HatchPet(Data.Seed)));
                 Save();
             }
             else {
@@ -187,33 +210,84 @@ namespace AlienPet.Abyss
             p.Now=t;
         }
 
-        double Restore(int i,int amount,int limit=100,bool manual=true){
+        internal int NextLevelXP=>Data.Level==1?10:30+40*(Data.Level-2);
+
+        int SecondsLeft(long earned){
+            return earned==0?0:(int)Math.Max(0,Day-(Data.Now+1-earned));
+        }
+        int WaitForAward(int slot)=>SecondsLeft(Data.XPTime[slot]);
+
+        internal int LastTrainingXP { get; private set; }
+        internal int TrainingXPLeft {
+            get {
+                if(Data.Stage<2 || PracticeOnly)return 0;
+                int left=0;
+                foreach(long earned in Data.TrainingXPTime)if(SecondsLeft(earned)==0)left++;
+                return left;
+            }
+        }
+        internal int TrainingXPWait {
+            get {
+                if(Data.Stage<2 || PracticeOnly)return 0;
+                int wait=Day;
+                foreach(long earned in Data.TrainingXPTime)wait=Math.Min(wait,SecondsLeft(earned));
+                return wait;
+            }
+        }
+        // The lamp has one daily allowance anchored at the first real gain.
+        // Evolution can reset SunCredit (colour history), never this allowance.
+        internal double SunLeft=>SecondsLeft(Data.SunStart)==0?SunBudget:SunBudget-Data.SunUsed;
+        internal int SunWait=>SunLeft>0?0:SecondsLeft(Data.SunStart);
+        internal bool CanSun=>Awake && !Data.Guided && Data.Recovery!=1 &&
+            Data.Need[2]<SunLimit && SunLeft>0;
+
+        internal CareProgressInfo CareProgress(int need){
+            var p=Data;
+            int first=WaitForAward(2*need),second=WaitForAward(2*need+1);
+            int left=(first==0?1:0)+(second==0?1:0);
+            double missing=CareStep-p.Credit[need]-CareEpsilon;
+            int cap=need==2?SunLimit:100;
+            bool guidedCare=p.Opening==5 && need==0 || p.Opening==6 && need==1 || p.Opening==7 && need==3;
+            bool allowed=Awake && (!p.Guided || guidedCare) &&
+                (need!=0 || p.Need[0]<FoodFull) && (p.Recovery!=1 || need==0 || need==3);
+            bool canEarn=allowed && left>0 && cap-p.Need[need]>=missing && (need!=2 || SunLeft>=missing);
+            return new CareProgressInfo(Math.Max(1,(int)Math.Ceiling(missing)),left,
+                Math.Min(first,second),canEarn);
+        }
+
+        double Restore(int i,double amount,int limit=100,bool manual=true){
             var p=Data;
             double actual=Math.Min(amount,limit-p.Need[i]);
             if(actual<=0)return 0;
             p.Need[i]+=actual;
             if(manual)p.LastCare=p.Now;
             double bank=p.Credit[i]+actual;
-            int whole=(int)Math.Floor((bank+1e-8)/30);
-            p.Credit[i]=Math.Max(0,bank-30*whole);
+            int whole=(int)Math.Floor((bank+CareEpsilon)/CareStep);
+            p.Credit[i]=Math.Max(0,bank-CareStep*whole);
             for(int slot=2*i;slot<2*i+2 && whole>0;slot++){
-                if(p.XPTime[slot]==0 || p.Now+1-p.XPTime[slot]>=Day){
+                if(WaitForAward(slot)==0){
                     p.XPTime[slot]=p.Now+1;
                     p.XP+=10; whole--;
                 }
             }
-            for(int toy=0;toy<ToyLevel.Length;toy++)
-                if(ToyCost[toy]==0 && p.Level>=ToyLevel[toy])p.Toys[toy]=1;
+            UnlockFreeToys();
             return actual;
         }
 
-        bool CareDone(){
+        void UnlockFreeToys(){
+            for(int toy=0;toy<ToyLevel.Length;toy++)
+                if(ToyCost[toy]==0 && Data.Level>=ToyLevel[toy])Data.Toys[toy]=1;
+        }
+        void CheckRecovery(){
             var p=Data;
             if(p.Recovery==3 && p.Washed && p.Played && Healthy){
                 p.LastCare=p.Now;
                 p.Recovery=0;
                 p.Soothed=p.Washed=p.Played=false;
             }
+        }
+        bool CareDone(){
+            CheckRecovery();
             return Save();
         }
 
@@ -227,7 +301,7 @@ namespace AlienPet.Abyss
         public bool Feed(int i,bool far=false,bool spendReserve=false){
             Tick();
             var p=Data;
-            if(!Awake || (p.Guided && (p.Opening!=5 || i!=0)) || (uint)i>=FoodCost.Length || p.Level<FoodLevel[i] || p.Need[0]>=90 ||
+            if(!Awake || (p.Guided && (p.Opening!=5 || i!=0)) || (uint)i>=FoodCost.Length || p.Level<FoodLevel[i] || p.Need[0]>=FoodFull ||
                 (p.Recovery!=0 && i!=0) || !Spend(FoodCost[i],spendReserve))return false;
             Restore(0,p.Opening==5?55:FoodGain[i]);
             if(p.Opening==5)p.Opening=6;
@@ -261,7 +335,7 @@ namespace AlienPet.Abyss
             if(!(seconds>0) || float.IsInfinity(seconds))return false;
             Tick();
             var p=Data;
-            if(!Awake || p.Guided || p.Recovery==1)return false;
+            if(!CanSun)return false;
             int before=(int)p.Sun;
             // At most one completed round per gesture. Progress is also
             // flushed on backgrounding, not synchronously on every frame.
@@ -271,7 +345,12 @@ namespace AlienPet.Abyss
                 return false;
             }
             p.Sun=0;
-            var gain=Restore(2,20,80);
+            var gain=Restore(2,Math.Min(SunDose,SunLeft),SunLimit);
+            if(SecondsLeft(p.SunStart)==0){
+                p.SunStart=p.Now+1;
+                p.SunUsed=0;
+            }
+            p.SunUsed=Math.Min(SunBudget,p.SunUsed+gain);
             if(p.Recovery==0){
                 p.SunCredit+=gain;
                 p.Care[0]=(long)Math.Round(p.SunCredit,MidpointRounding.AwayFromZero);
@@ -282,7 +361,7 @@ namespace AlienPet.Abyss
         public bool Sleep(){
             Tick();
             var p=Data;
-            if(!Awake || p.Guided || p.Recovery==3)return false;
+            if(!Awake || p.Guided || (p.Recovery==3 && p.Need[2]>=60))return false;
             if(p.Recovery==1){
                 if(!p.Soothed || p.Need[0]<60)return false;
                 p.Recovery=2;
@@ -297,6 +376,7 @@ namespace AlienPet.Abyss
             var p=Data;
             double gain=Restore(2,100,100,false);
             if(p.Recovery==2)p.Recovery=3;
+            else if(p.Recovery==3)CheckRecovery();
             else{
                 p.LastCare=Math.Max(p.LastCare,p.SleepEnd-Hour);
                 p.SleepCredit+=gain;
@@ -376,9 +456,10 @@ namespace AlienPet.Abyss
             (Data.Lessons&LessonBit(skill,lesson))!=0;
         public int MissingLesson(int skill,int lesson){
             if(LessonLevel(skill,lesson)==int.MaxValue)return -1;
-            int required=(skill==1?SlimePrerequisites:Prerequisites)[lesson];
-            for(int i=0;required!=0;i++,required>>=1)
-                if((required&1)!=0 && !Cleared(skill,i))return i;
+            // Teach every component before its combination. Respect a legacy
+            // clear or paid attempt even if the old branching path skipped one.
+            if(PracticeOnly || Cleared(skill,lesson) || (Data.Run?.Skill==skill && Data.Run.Lesson==lesson))return -1;
+            for(int i=0;i<lesson;i++)if(!Cleared(skill,i))return i;
             return -1;
         }
         // E2 opens the second track early, still requiring the first clear.
@@ -400,9 +481,11 @@ namespace AlienPet.Abyss
             var run=new PetRun{Id=Guid.NewGuid().ToString("N"),Skill=skill,Lesson=lesson,CleanCost=Math.Min(3,p.Need[1])};
             run.Original=original && Cleared(skill,lesson);
             run.Bonus=run.Paired?Partners[skill]:Weakest(skill);
-            p.Need[0]-=4;
-            p.Need[1]-=run.CleanCost;
-            p.Need[2]-=12;
+            if(!PracticeOnly){
+                p.Need[0]-=4;
+                p.Need[1]-=run.CleanCost;
+                p.Need[2]-=12;
+            }
             p.Run=run;
             return Save();
         }
@@ -439,6 +522,7 @@ namespace AlienPet.Abyss
         }
         public bool Reward(int bonus=-1,string id=null){
             if(!Pending(id) || !Data.Run.Won)return false;
+            Tick();
             var p=Data;
             var run=p.Run;
             if(bonus==-1)bonus=run.Bonus;
@@ -451,12 +535,26 @@ namespace AlienPet.Abyss
             p.Stats[bonus]++;
             p.Wins++;
             p.Drops+=5;
+            int earned=0;
+            if(p.Stage>=2 && !PracticeOnly){
+                for(int slot=0;slot<p.TrainingXPTime.Length;slot++){
+                    if(SecondsLeft(p.TrainingXPTime[slot])!=0)continue;
+                    p.TrainingXPTime[slot]=p.Now+1;
+                    earned=TrainingXP;
+                    p.XP+=earned;
+                    UnlockFreeToys();
+                    break;
+                }
+            }
             if(p.Stage<9){
                 p.Crystals++;
                 p.Reserved=Math.Min(Goal.Drops,p.Reserved+3);
             }
             p.Run=null;
-            return Save();
+            // One transaction for XP, wallet, challenge rank and consumed run.
+            if(!Save())return false;
+            LastTrainingXP=earned;
+            return true;
         }
 
         public bool Evolve(){
@@ -464,7 +562,7 @@ namespace AlienPet.Abyss
             if(!Ready)return false;
             var p=Data;
             var cost=Goal;
-            var form=Dna.Grow(p.Stats,p.Care);
+            var form=Dna.GrowPet(p.Stats,p.Care,p.PeriodPlays);
             p.Drops-=cost.Drops;
             p.Crystals-=cost.Crystals;
             p.Reserved=p.Wins=0;

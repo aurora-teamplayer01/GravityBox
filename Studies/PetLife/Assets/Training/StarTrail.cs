@@ -9,13 +9,13 @@ namespace AlienPet.Abyss
     internal sealed class StarTrail
     {
         static readonly Vector2[,] Points={
-            {new(-71,-137),new(-42,-70),  new(13,7),     new(62,64),     new(141,133), new(191,163)}, // Glass House
+            {new(-56,-205), new(16,-186), new(117,-211), new(225,-215), new(260,-60), new(280,67)}, // Glass House
             {new(-706,-253),new(-616,-254),new(233,-254),new(396,-68),   new(787,-139),new(872,-140)}, // Narrow Passage
-            {new(-291,535),new(-175,469),  new(-68,109), new(-106,-39),  new(-288,-261),new(-406,-262)}, // Spring Room
-            {new(-99,190),new(147,178),    new(460,61),  new(610,-32),   new(351,-261),new(-324,-265)}, // Bank & Slide
-            {new(101,-81),new(193,34),     new(255,385), new(257,923),   new(66,1278), new(-92,1353)}, // Glass Well
-            {new(-677,86),new(-530,194),   new(-80,239), new(335,237),   new(711,218), new(857,96)}, // Tailwind
-            {new(547,-143),new(756,222),   new(536,841), new(58,835),    new(-436,576),new(-582,336)}  // Updraft
+            {new(-308,640), new(-139,708), new(394,440), new(394,304), new(235,-173), new(365,-117)}, // Spring Room
+            {new(-488,235), new(-589,290), new(215,316), new(286,262), new(345,-101), new(451,-163)}, // Bank & Slide
+            {new(-128,-118), new(73,38), new(-100,544), new(74,640), new(-117,1042), new(90,1158)}, // Glass Well
+            {new(-930,132), new(-774,170), new(-593,-62), new(-474,-15), new(316,264), new(620,260)}, // Tailwind
+            {new(-158,-131), new(-220,-35), new(-424,205), new(-223,207), new(349,846), new(-81,845)}  // Updraft
         };
 
         internal readonly Vector2[] At;

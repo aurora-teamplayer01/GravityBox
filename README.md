@@ -4,11 +4,23 @@
 
 Nuôi một sinh vật ngoài hành tinh từ giọt mực đầu tiên trong buồng kính. Cách bạn chăm sóc và những môn COghe luyện tập sẽ ảnh hưởng đến hình dáng, màu sắc và cử chỉ của bé qua **9 lần tiến hoá**. Hình thái tiếp theo được giữ bí mật đến lúc biến đổi.
 
-[![Chân dung bốn COghe trưởng thành trong Unity](Docs/Verification/COghePetLife/Lab/portraits.jpg)](Docs/Verification/COghePetLife/review.html)
+**[XP luyện tập, hạn mức nắng và giấc ngủ](Docs/Verification/COghePetLife/TrainingRhythm/README.md)** · [Ảnh Album trước và sau](Docs/Verification/COghePetLife/GrowingTogether/review.html)
 
-*Bốn cá thể E9 chụp từ Album trong Unity. [30 hình thái E9](Docs/Verification/COghePetLife/Lab/kin.jpg) · [Dáng qua từng kỳ](Docs/Verification/COghePetLife/Lab/lineages.jpg)*
+Từ E2, bốn lượt thắng có thưởng trong 24 giờ gần nhất mang về **+2 XP mỗi lượt**. Mỗi lượt được mở lại sau đúng 24 giờ. Sau đó vẫn nhận điểm môn, Drops và tinh thạch theo kỳ. Kéo bé theo vệt sáng đủ 12 giây để hồi tối đa 20 năng lượng, trần 80, tổng 40 trong 24 giờ tính từ lần hồi đầu. Kéo chăn và tắt đèn trong Sleep pod. Sau một giờ, kể cả khi đóng app, bé có 100 năng lượng tại thời điểm tỉnh. Ngủ và tiến hoá đều giữ nguyên hạn mức nắng và XP.
 
-[Video cả 9 lần tiến hoá](Docs/Verification/COghePetLife/Lab/Growth.mp4) · [40 hình thái](Docs/Verification/COghePetLife/Lab/lineages.jpg) · [Video 52 giây](Docs/Verification/COghePetLife/Lab/COghe.mp4) · [Phòng trưng bày](Docs/Verification/COghePetLife/review.html) · [Thiết kế game](PLANS/COGHE_PET_LIFE_GDD.md) · [Kết quả kiểm thử](Docs/Verification/COghePetLife/Lab/checks.txt)
+Mở `Builds/COghePetLife/COghe.app` để tiếp tục nuôi bé. Muốn thử nhanh hãy chạy `COghe - Fresh Start.command` từ buổi đầu hoặc `COghe - Grown Pet.command` từ E9 trong cùng thư mục. Cả hai dùng hồ sơ tạm, thoát sẽ trở về hồ sơ thường ở lần mở app kế tiếp.
+
+[![Mười hai hình thái E9 trong Unity](Docs/Verification/COghePetLife/EvolutionAtlas/E9.jpg)](Docs/Verification/COghePetLife/EvolutionAtlas/review.html)
+
+**[So sánh 100 cá thể](Docs/Verification/COghePetLife/EvolutionAtlas/review.html) · [Xem 12 dòng lớn lên và chào chủ trong 52 giây](Docs/Verification/COghePetLife/EvolutionAtlas/evolution.mp4) · [Cách cơ thể ghi nhớ người nuôi](PLANS/pet-life/EVOLUTION.md)**
+
+Thử cặp A/B trong **Compare**. Cả hai sinh ra từ cùng một mã, được chăm giống nhau và kết thúc với 521 Sức mạnh, 518 Linh hoạt, 131 Sáng tạo, 130 Sức bền. A tập Sức mạnh trước rồi Linh hoạt, nên có hai cánh tay đàn hồi. B tập theo hướng ngược lại, nên cuộn mình và đứng trên đuôi. Hai pet gặp lại nhau ở cùng bảng điểm từ E7.
+
+**Xem ngay trên Mac.** Sau khi build, mở `Builds/COghePetLife/COghe - Evolution Lab.command`. Chọn **12 forms**, **100 pets** hoặc **Compare**. Vuốt để xoay, chạm pet để xem lời chào, chọn E0–E9 để xem lại từng kỳ. Phím trái/phải đổi cá thể, lên/xuống đổi kỳ. Đây là phòng xem thử với dữ liệu riêng. Game thường chỉ mở các hình dạng đã đạt.
+
+**Thử trên iPhone.** Xuất Xcode bằng `python3 Tools/build-pet-life.py --ios --evolution-lab` để mở thẳng phòng xem với hồ sơ tạm. Đổi dòng bằng mũi tên, vuốt trên pet để xoay, kéo hàng số 0–9 để xem từng kỳ. Thêm `--phone-bench` nếu cần [đo 120 mẫu bằng Metal](Docs/Verification/COghePetLife/EvolutionAtlas/iPhone/README.md). Mở từ biểu tượng vẫn vào chế độ chơi tay.
+
+[Hồ sơ hình ảnh phiên bản cũ](Docs/Verification/COghePetLife/Lab/lineages.jpg) · [Chuyển động trước khi có 12 dòng](Docs/Verification/COghePetLife/Lab/Growth.mp4)
 
 [Phim mở đầu · Tín hiệu đầu tiên](Docs/Verification/COghePetLife/FirstContact/FirstSignal.mp4) · [Năm cảnh quay trong Unity](Docs/Verification/COghePetLife/FirstContact/Signal.jpg)
 
@@ -16,7 +28,11 @@ Nuôi một sinh vật ngoài hành tinh từ giọt mực đầu tiên trong bu
 
 **Từ phòng kính về nhà** · [Kịch bản và hình ảnh trong game](Docs/Verification/COghePetLife/FirstContact/review.html) · [Video intro và lượt chăm đầu](Docs/Verification/COghePetLife/FirstContact/FirstContact.mp4) · [Kết quả kiểm tra](Docs/Verification/COghePetLife/FirstContact/checks.txt)
 
-**31 bài luyện tập trong phòng thí nghiệm** · [So sánh từng bài](Docs/Verification/COghePetLife/Training/review.html) · [Xem 8 bài hạng 5](Docs/Verification/COghePetLife/Training/Workout.mp4) · [Kiểm tra tiến độ và thao tác](Docs/Verification/COghePetLife/Training/checks.txt)
+**Xoay 360° và 31 bài tập mới** · [Hình từng bài](Docs/Verification/COghePetLife/OrbitTraining/review.html) · [Home, tắm và luyện tập](Docs/Verification/COghePetLife/OrbitTraining/Circuit.mp4) · [Spring Room](Docs/Verification/COghePetLife/OrbitTraining/Spring.mp4) · [Leo 13 bục lấy kẹo](Docs/Verification/COghePetLife/OrbitTraining/Candy.mp4) · [Kết quả](Docs/Verification/COghePetLife/OrbitTraining/checks.txt)
+
+Sức mạnh dùng hướng và lực kéo. Sức bền dùng nhịp chân, nhảy và cúi. Sáng tạo gồm ghép hình, nhớ mã và xoay ống. Mỗi môn mở bài mới theo thứ tự.
+
+**Linh hoạt · 7 phòng kính và 3 bài nhảy bục.** Trong Glass House, kéo ngược hướng muốn bật rồi thả một lần. Camera giữ yên khi ngắm và đi theo COghe suốt đường bay. Đưa bé đáp lên nút vàng để mở cửa. Những phòng sau đặt nút trên cả tường, trần và các bậc kính. Ở ba bài nhảy bục, kéo ngang để đón đầu bục đang chạy. Camera theo bé lên từng tầng, hụt thì trở lại bục vừa đứng. Đáp đúng bục cuối để lấy kẹo.
 
 Chơi lại một bài đã nhận thưởng để thử hạng tiếp theo. Hạng 5 tiếp tục đổi đề ở chế độ Mix. Mỗi bài có hạng riêng, kể cả sau khi COghe tiến hoá. **Pause → Play original** cho chơi lại bài gốc, nhận đủ thưởng và giữ hạng. Mỗi bài đã qua ở hồ sơ cũ được ghi nhận một lần thắng vì trước đây game chỉ lưu cờ hoàn thành.
 
@@ -26,19 +42,23 @@ Hồ sơ mới vào thẳng Glass House sau intro. Sau buổi chăm đầu, chơ
 
 ## Chơi thử đến lần tiến hoá thứ hai
 
-**Vào thẳng Home trên Mac.** Mở `Builds/COghePetLife/COghe - Care Lab.command`. Lượt thử này mở sẵn sáu món ăn và chín đồ chơi, có 500 Drops tạm thời. Để bé tự bò, chạm vào bé rồi vuốt nhẹ. Vào **Clean**, xoa xà phòng lên trán và thân, kéo vòi sen qua lớp bọt rồi lau các giọt nước bằng khăn. Đóng game để kết thúc hồ sơ tạm.
+**Thử riêng 31 bài trên Mac.** Mở `Builds/COghePetLife/COghe - Training Lab.command`. Cả bốn môn mở sẵn trong bộ nhớ. Có thể thoát rồi mở lại để thử từ hạng đầu, đủ năng lượng.
+
+**Training Lab trên iPhone.** Xuất Xcode bằng `python3 Tools/build-pet-life.py --ios --training-lab`. Sau khi ký và cài bản này, mở COghe từ icon để vào thẳng bốn môn. Cả 31 bài đều có thể chọn ngay từ hạng 1. Tập và bỏ lượt không trừ chỉ số chăm sóc. Sau khi nhận thưởng, chọn **Choose lesson** để thử bài khác hoặc **Change skill** để đổi môn. Hạng chỉ tăng trong phiên. Đóng hẳn ứng dụng rồi mở lại để thử lại từ đầu. Bản thử không đọc hoặc ghi hồ sơ chính. Để xuất bản chơi thường, dùng `python3 Tools/build-pet-life.py --ios`.
+
+**Vào thẳng Home trên Mac.** Mở `Builds/COghePetLife/COghe - Care Lab.command`. Lượt thử này mở sẵn sáu món ăn và chín đồ chơi, có 500 Drops tạm thời. Để bé tự bò, chạm vào bé rồi vuốt nhẹ. Kéo thanh **360°** để xoay, chạm giữa để về trước. Vào **Clean**, giữ **Hold to fill** cho bé ngâm, xoa xà phòng lên trán và thân, kéo vòi sen qua lớp bọt rồi lau các giọt nước bằng khăn. Đóng game để kết thúc hồ sơ tạm.
 
 **Thử từ E0 và giữ nguyên hồ sơ cũ.** Mở `Builds/COghePetLife/COghe - Fresh Start.command`. Phiên này chỉ ở trong bộ nhớ, đóng game là kết thúc. Mở `COghe.app` trực tiếp để chơi tiếp hồ sơ chính.
 
 Game dùng tiếng Anh, chơi ngoại tuyến và lưu tiến độ trên máy. Hồ sơ Pet Life độc lập với Alien Pet: Escape Puzzle. Mở [phòng trưng bày](Docs/Verification/COghePetLife/review.html) từ máy để chọn cảnh trong video. Các lần biến hình E1, E3 và E9 bắt đầu ở **00:22**, **00:32** và **00:42**.
 
 1. **Gặp COghe.** Chọn nhóm tuổi. Một khoang tàu rơi xuống thung lũng. COghe nhảy vào lòng bàn tay nhà khoa học. Cô đưa bé về phòng thí nghiệm, nghiêng bàn tay cho bé trượt vào ống. Sau khi quét, bé chào người chơi và nhảy qua cổng. Chọn **Skip** bất cứ lúc nào để vào phòng đầu. Phim và đoạn chào kéo dài tổng cộng gần 17 giây.
-2. **Thoát ba phòng kính.** Kéo ngược hướng muốn bật rồi thả. Đi qua khe ở phòng hai và dùng đệm xanh ở phòng ba. Mỗi lần vượt phòng đều lưu tiến độ. Ba phòng tính chung một lượt tập.
+2. **Thoát ba phòng kính.** Ở phòng đầu, đáp lên nút vàng dưới sàn rồi bật qua lỗ sáng. Phòng hai giữ nguyên ba khe hẹp. Phòng ba, lần lượt chạm các nút sáng bằng thân COghe, từ vách phải lên trần rồi xuống bệ và sàn. Mỗi lần vượt phòng đều lưu tiến độ. Ba phòng tính chung một lượt tập.
 3. **Bé đói.** Thử kéo khi vào phòng bốn. COghe lắc đầu, hiện quả táo và rủ bạn vào bếp. Bữa đầu miễn phí. Kéo táo tới miệng để lên cấp 2 và mở phòng tắm.
-4. **Làm quen.** Xoa xà phòng, xả và lau. Chơi ba lượt bóng. Cấp 3 mở cửa phòng bốn cùng bảng luyện tập và lần tiến hoá đầu tiên. Giữ nút một giây để lên E1 và nhận trống.
-5. **Trở lại phòng bốn.** Chạm **Try room 4**, thắng Bank & Slide rồi thử môn bé gợi ý. Theo vệt nắng để hồi năng lượng. Lên E2 và nhận bong bóng. Có thể vào Train tự chọn môn.
+4. **Làm quen.** Ngâm bé, xoa xà phòng, xả và lau. Chơi ba lượt bóng. Cấp 3 mở cửa phòng bốn cùng bảng luyện tập và lần tiến hoá đầu tiên. Giữ nút một giây để lên E1 và nhận trống.
+5. **Trở lại phòng bốn.** Chạm **Try room 4**, thắng Bank & Slide rồi bấm **Choose a drill** để chọn giữa bốn môn. Theo vệt nắng để hồi năng lượng. Lên E2 và nhận bong bóng. Có thể vào Train tự chọn môn.
 
-Thời gian mẫu đến E1 là **4 phút 15 giây**, đến E2 là **8 phút 20 giây** từ khi mở game. Đây là ước tính. Trước khi kết thúc bài bóng đầu tiên, hồ sơ mới giữ nguyên nhu cầu khi nghỉ. Hồ sơ đã qua intro cũ tiếp tục chơi tự do.
+Mục tiêu thời gian đến E1 là **4 phút 15 giây**, đến E2 là **8 phút 20 giây** từ khi mở game. Cần đo lại thời gian với người chơi sau khi thêm nút nhấn trong phòng kính và bồn tắm. Trước khi kết thúc bài bóng đầu tiên, hồ sơ mới giữ nguyên nhu cầu khi nghỉ. Hồ sơ đã qua intro cũ tiếp tục chơi tự do.
 
 ## Có gì trong bản phòng thí nghiệm?
 
@@ -46,12 +66,14 @@ Thời gian mẫu đến E1 là **4 phút 15 giây**, đến E2 là **8 phút 20
 | --- | --- |
 | Chăm sóc | 8 khu, từ buồng quan sát đến phòng tiến hoá. Theo dõi độ no, vệ sinh, năng lượng và niềm vui. Có 6 món ăn, 9 đồ chơi, đèn phơi nắng và buồng ngủ. |
 | Luyện tập | [31 bài](Studies/PetLife/Assets/Training/README.md) gồm 7 sức mạnh, 10 linh hoạt, 7 sáng tạo và 7 sức bền. Môn linh hoạt có 7 bài kéo thả thoát hộp từ bản Slime. |
-| Tiến hoá | E0 là sơ sinh. Các mốc E1–E9 kết hợp cấp chăm sóc, điểm luyện tập, lượt thắng và tài nguyên. Có 11 họ hình dáng. Album lưu từng hình thái. Nhuộm lại màu vẫn giữ cấu trúc cơ thể. |
+| Tiến hoá | E0 là sơ sinh. Các mốc E1–E9 kết hợp cấp chăm sóc, điểm luyện tập, lượt thắng và tài nguyên. Có 12 dòng cơ thể, 36 cặp dòng và môn phụ, 6 kiểu đột biến. Album lưu từng hình thái. Nhuộm lại màu vẫn giữ cấu trúc cơ thể. |
 | Chuyển động | COghe cuộn mình thành trứng. Vỏ rung ba nhịp, rạn sáng rồi vỡ tung. Từ khối mực, thân mới vươn lên, các chi mở ra và COghe chào chủ. |
 
-Khung thân hình thành ở E1. Từ E2, có cá thể mọc gạc, có con phát triển mang, vây, gai hoặc xúc tu, có con dồn sức lớn vào mai hay đôi tay. E6 có thể xuất hiện thêm một đặc điểm tương thích. E8 và E9 là lúc các nét riêng phát triển rõ nhất. Số mắt phụ thuộc từng cá thể, từ một tới năm. Môn tập từng kỳ để lại dấu vết ở bề ngang thân, chiều cao cổ, độ uốn và chân đế. Cả E0 và E9 dùng **32 hạt vật lý**. Chi tiết trang trí giữ nguyên lực kéo và va chạm. Xem [cách tính hình thái](PLANS/pet-life/EVOLUTION.md) và [cảnh phá vỏ](Docs/Verification/COghePetLife/Lab/README.md).
+E1 là Fledgling. E2 chốt cơ thể dựa vào kỳ luyện tự chọn đầu tiên, thói quen và đặc điểm bẩm sinh. E3–E5 phát triển cơ quan chính. E6 ghi dấu môn bổ trợ đã tập từ sau E2. E7–E9 làm rõ dáng trưởng thành. Có cơ hội xuất hiện một đột biến ở E5 hoặc E8. Sau khi nở, Album nhắc lại hành động đã góp phần tạo ra hình dạng này. Các trang đã lưu trước khi có 12 dòng vẫn dùng công thức ban đầu.
 
-**Chụp chân dung.** Vào Album, chọn một lần tiến hoá rồi bấm biểu tượng máy ảnh. Vuốt để xoay, đợi dòng hướng dẫn mờ đi rồi dùng tính năng chụp màn hình trên thiết bị. Chạm để trở lại đúng trang đang xem. Mỗi chấm màu phía dưới ghi lại môn tập trội của một kỳ đã mở. Chế độ này hoạt động tại máy và không tự đăng ảnh.
+**Chăm sóc và luyện tập.** Từ E2, chạm bong bóng ở Home để đi thẳng đến nhu cầu hoặc môn còn thiếu. Care hiển thị tiến độ lên cấp, số điểm cần hồi và thời gian chờ lần nhận XP tiếp theo. Training → Records tổng hợp 31 bài, đánh dấu bài đã thắng và bài đạt hạng 5. Chạm một môn để mở bài đang cần luyện. Xem [nhịp nuôi và 15 kịch bản đã chạy](PLANS/pet-life/CHECKS.md#nhịp-luyện-tập-và-nghỉ).
+
+**Chụp chân dung.** Trong Album, chọn một kỳ đã đạt, bấm máy ảnh rồi chọn Solo hoặc Then & now để đặt một hình thái trước đó cạnh bé. Vuốt xoay, chọn màu nếu đã nhuộm và bấm Save photo để lưu PNG vào `~/Pictures/COghe` trên macOS. Ở E9 có lối tắt trong bảng tiến hoá. Ảnh không có nút điều khiển hay mã cá thể và không tự đăng lên mạng.
 
 Mỗi kỳ E1–E9 cần lần lượt **1, 2, 7, 14, 22, 32, 44, 59 và 79 lượt thắng mới**. Giá mỗi kỳ bằng số lượt đó tính theo tinh thạch và gấp ba tính theo Drops. Cần đạt cả cấp chăm sóc, nhu cầu và điểm luyện tập. Với lịch mô phỏng 3–4 lượt thắng mỗi ngày, E9 rơi vào ngày 65–87. Hồ sơ v1/v2 giữ gen, tiến độ và tài nguyên. Nếu đã lên E2 trước khi cập nhật, hồ sơ tiếp tục dùng bảng chi phí cũ. Các quà từ kỳ đã đạt được mở ngay. Album dựng lại ngoại hình từ gen đã lưu theo quy tắc mới.
 
@@ -69,16 +91,24 @@ open Builds/COghePetLife/COghe.app
 
 ## Kiểm thử
 
-Bản macOS đã qua **134.123 kiểm tra logic**, 31 bài luyện tập và 9 lần tiến hoá. Bảy bài Slime đã được giải ở cả E0 lẫn E9. Các bài thử chuyển động gồm xem lại, bỏ qua, giảm chuyển động và phản ứng với sáu món ăn.
+Lượt kiểm tra trên macOS sau khi đổi bố cục phòng kính gồm **191.748 kiểm tra logic**, 31 bài luyện tập và 9 lần tiến hoá. Bài kiểm tra camera theo dõi tâm COghe trong mỗi chuyến bay và kiểm tra khung hình đứng yên trong lúc kéo ngắm. Các bài thử chuyển động gồm xem lại, bỏ qua, giảm chuyển động và phản ứng với sáu món ăn.
+
+Khi đổi bố cục phòng kính, cần thử lại đường bay của cả E0 và E9. Kiểm tra cả lúc giữ tay ngắm, nhả, hụt nút, quay lại, mở cửa và đưa đủ 32 hạt ra ngoài. Với bài nhảy bục, thử một lần hụt ở tầng cuối trước khi đáp trúng và lấy kẹo.
 
 | Lệnh | Phạm vi |
 | --- | --- |
 | `Tools/Tests/PetLife.sh` | Tiến độ, chi phí, lưu dữ liệu và mô phỏng luyện tập |
 | `Tools/Tests/PetGestures.sh` | 1.728 lượt luyện tập và 72 lượt với đồ chơi ở 15, 30, 60 và 120 Hz mô phỏng |
 | `Tools/Tests/PetGlassIntro.sh` | 2.550 kiểm tra cho kịch bản phòng kính và quay lại sau khi tắt app |
+| `bash Tools/Tests/PetPlayer.sh rhythm` | Thắng liên tiếp E2, sang E9, XP, phơi nắng, ngủ qua đêm và khôi phục hạn mức trên hai tỷ lệ |
+| `bash Tools/Tests/PetPlayer.sh memories` | XP, hồi sức, thành tích, Album đôi và lưu PNG trên hai tỷ lệ màn hình |
+| `sh Tools/Tests/PetTrainingEconomy.sh` | Xuất CSV cho 15 lịch chơi theo luật hiện tại. Thêm `--session` để xem từng lượt |
 | `Tools/Tests/PetPlayer.sh intro` và `intro-tablet` | Từ chọn tuổi qua ba phòng kính, chăm sóc, E1, mở phòng 4 và E2. Lượt tablet thử cả Skip, chơi lại và thả rơi táo |
 | `Tools/Tests/PetPlayer.sh roam` | Hai hướng bò, xoay, vuốt, nghỉ, phục hồi, tâm trạng ở E0 và E9 |
-| `Tools/Tests/PetPlayer.sh wash` | Ba bước tắm, nhấc tay, vào lại, XP và chế độ giảm chuyển động ở tỷ lệ điện thoại và tablet |
+| `Tools/Tests/PetPlayer.sh orbit` | 1.008 góc kiểm tra ở Home và sáu màn chăm sóc |
+| `Tools/Tests/PetPlayer.sh circuit-film` và `relay-film` | Hai đoạn phim ghi từ bản chạy macOS |
+| `python3 Tools/Tests/PetCircuitReport.py` | Đối chiếu số thao tác theo bài và xuất trang xem sau khi chạy các bộ kiểm tra ghi trong đầu tệp |
+| `Tools/Tests/PetPlayer.sh wash` | Ngâm, xoa, xả, lau, nhấc tay, vào lại, XP và chế độ giảm chuyển động ở tỷ lệ điện thoại và tablet |
 | `Tools/Tests/PetPlayer.sh toys` | Chín đồ chơi ở E0, E9 và E9 giảm chuyển động, cả ngắt giữa chừng và chống cộng điểm trùng |
 | `Tools/Tests/PetPlayer.sh care-film` | Ghi Home, phòng tắm, ba món ăn, ba đồ chơi và giấc ngủ. Để tạo lại âm thanh tắm dùng `python3 Tools/audio/pet_bath.py` |
 | `Tools/Tests/PetPlayer.sh intro-film` | Xuất video qua E1 và tiếp tục kiểm tra đến E2 |
@@ -89,13 +119,15 @@ Bản macOS đã qua **134.123 kiểm tra logic**, 31 bài luyện tập và 9 l
 | `Tools/Tests/PetPlayer.sh motion` | Kiểm tra hoạt ảnh, tiến hoá và hành vi khi ngắt chuyển động |
 | `Tools/Tests/PetPlayer.sh glass` | Kéo, tạm dừng, thử lại, thoát và nhận thưởng ở S1 với năm kích thước khung hình |
 | `Tools/Tests/PetPlayer.sh expressions` | Ghép phim chăm sóc, bài tập và hai cú bật ở S1 từ E0 và E9. Chạy `reel` trước để cập nhật cảnh sinh hoạt |
+| `Tools/Tests/PetPlayer.sh evolution` | Mở phòng xem thử, chụp 150 khung, đối chiếu cặp cùng điểm, đo đường nét và tạo trang xem ngoại tuyến |
+| `Tools/Tests/PetPlayer.sh evolution-film` | Như trên, có thêm phim từ 1.560 khung Unity quay các cử chỉ của 12 dòng |
 | `Tools/Tests/PetPlayer.sh forms` | Chụp 40 mốc lớn lên, 30 cá thể E9 và 4 chân dung |
 | `python3 Tools/Tests/PetSilhouettes.py --strict` | So sánh bóng dáng ở góc nhìn Home sau khi chạy forms |
 | `Tools/Tests/PetPlayer.sh growth` | Quay đủ chín lần tiến hoá và ghép âm thanh trong game |
 
 Hai lệnh đầu cần Mono và `csc`. Các lệnh PetPlayer cần bản macOS đã build, lưu ảnh và log ở `Artifacts/PetLifeRuns`. Lệnh growth cần thêm FFmpeg. [Hướng dẫn build Android và kiểm thử chi tiết](Docs/Verification/COghePetLife/README.md) · [Mô phỏng cân bằng](PLANS/pet-life/CHECKS.md).
 
-**Giới hạn hiện tại.** Hình thái mới đã kiểm tra trên macOS. Bản trước thay đổi này đã [đo E0–E9 trên iPhone 13 Pro Max](Docs/Verification/COghePetLife/iPhone/README.md) trong phòng quan sát và cảnh tiến hoá. Chưa kiểm tra nhiệt độ sau 20 phút chơi liên tục. Kết quả Android trước đây thuộc bản Đèn vực sâu. Pet Life chưa có lưu đám mây, thanh toán hay quảng cáo thật. Gỡ ứng dụng hoặc xoá dữ liệu có thể làm mất hồ sơ.
+**Giới hạn hiện tại.** Hình thái mới đã kiểm tra trên macOS và [đo 12 dòng E0–E9 trong Evolution Lab trên iPhone 13 Pro Max](Docs/Verification/COghePetLife/EvolutionAtlas/iPhone/review.html). [Số đo cảnh tiến hoá](Docs/Verification/COghePetLife/iPhone/README.md) thuộc bản trước. Chưa kiểm tra nhiệt độ sau 20 phút chơi liên tục. Kết quả Android trước đây thuộc bản Đèn vực sâu. Pet Life chưa có lưu đám mây, thanh toán hay quảng cáo thật. Gỡ ứng dụng hoặc xoá dữ liệu có thể làm mất hồ sơ.
 
 ---
 

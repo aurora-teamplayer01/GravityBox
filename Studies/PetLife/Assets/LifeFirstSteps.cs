@@ -8,14 +8,14 @@ namespace AlienPet.Abyss
     {
         // A suggestion drawn from the live save. There is no tutorial state,
         // forced timer or requirement to care in this particular order.
-        bool FirstSteps=>d.Stage<2 && d.Recovery==0 && !d.Sleeping;
+        bool FirstSteps=>!m.PracticeOnly && d.Stage<2 && d.Recovery==0 && !d.Sleeping;
         Page NextStep(){
             if(d.Recovery!=0)return Page.Rest;
             if(m.Ready)return Page.Evolve;
             if(d.Need[0]<60)return Page.Kitchen;
             if(d.Need[1]<60)return Page.Bath;
             if(d.Need[3]<60)return Page.Toys;
-            if(d.Need[2]<60)return Page.Sun;
+            if(d.Need[2]<60)return NeedsNap?Page.Sleep:Page.Sun;
             // A stroke can raise Joy to 65 before the first 30 points
             // of contact have earned XP. Finish that exchange with a toy.
             if(d.XP<m.Goal.XP){
@@ -25,13 +25,13 @@ namespace AlienPet.Abyss
             }
             return Page.Train;
         }
-        // Mirror the way the pet was played with, then offer a different
-        // gesture. The regular Training bay always keeps all four choices.
+        // Keep the promised room-four shortcut, then offer all four sports.
+        // A prescribed second drill would decide the permanent body for the
+        // player. Older free-care saves keep their familiar suggestions.
         int Starter(){
             if(!FirstSteps || !m.CanTrain)return -1;
-            if(d.Opening==8 && !m.Cleared(1,3))return 1;
-            var catches=d.Opening==8 && d.Stage==1 && d.Care[2]+d.Care[3]==0?d.Album[1].Care:d.Care;
-            int first=catches[2]>catches[3]?0:2;
+            if(d.Opening==8)return !m.Cleared(1,3) && (d.Stage==0 || d.Wins==0)?1:-1;
+            int first=d.Care[2]>d.Care[3]?0:2;
             if(!m.Cleared(first,0))return first;
             if(!m.Cleared(2-first,0))return 2-first;
             return m.Cleared(3,0)?-1:3;
@@ -43,7 +43,7 @@ namespace AlienPet.Abyss
         }
         string NextLabel(Page action)=>action switch{
             Page.Kitchen=>"Feed me",Page.Bath=>"Give me a bath",Page.Toys=>"Play together",
-            Page.Sun=>"Catch sunlight",Page.Train=>StarterLabel(),
+            Page.Sun=>"Catch sunlight",Page.Sleep=>"Time for a nap",Page.Train=>StarterLabel(),
             Page.Evolve=>d.Stage==0?"Evolve to E1":"Evolve to E2",_=>"Care"
         };
         void FollowStep(Page action){

@@ -184,7 +184,9 @@ namespace AlienPet.Abyss
                     ink.SetVector("_Kin",Vector4.zero);
                     ink.SetVector("_Morph",Vector4.zero);
                 }
-                if(lab && plan!=null){
+                if(plan?.monster!=null){
+                    ink.SetFloat(EyesId,plan.monster.ExtraEyes);
+                }else if(lab && plan!=null){
                     var o=plan.organs;
                     ink.SetFloat(EyesId,o.ExtraEyes);
                     fins.HideFeelers=!o.Feelers;
@@ -197,7 +199,8 @@ namespace AlienPet.Abyss
                     crest?.Configure(plan);
                 }
                 fins.SetStage(level);
-                apex?.Configure(plan);
+                apex?.Configure(plan?.monster==null?plan:null);
+                ink.SetVector("_Species",Vector4.zero);
             }
             if(plan!=null){
                 var shade=Color.Lerp(plan.tint,Dye,Dye.a);
@@ -319,7 +322,8 @@ namespace AlienPet.Abyss
             // crouch. They sink into the liquid before it becomes a thin sheet.
             float lift=plan?.lift??Anatomy.Lift(age);
             float fold=PetGesture.w;
-            float height=lift+.022f*breath-.108f*pull+PetSkull.y;
+            var form=plan?.monster;
+            float height=lift+.022f*breath-.108f*pull+PetSkull.y+(form?.Hover(t)??0);
             float sway=Sin(1.28f*t);
             float headX=(plan?.offset??0)+(age==2?.068f:.102f)+.043f*sway+.052f*look+lean+PetSkull.x;
             float mirror=plan!=null && plan.dna.Stance==0?-1:1;
@@ -335,7 +339,19 @@ namespace AlienPet.Abyss
             mouth+=pull*.19f;
             float neck=height/lift;
             float mass=1-film;
-            for(int i=0;i<32;i++){
+            // In the nursery, anatomy replaces the generic puddle and throat.
+            // The skull sites are shared. The original 32 sites reunite in the
+            // egg and in flight, regardless of what the adult looks like.
+            float egg=SmoothStep(0,1,InverseLerp(.40f,.86f,fold));
+            if(form!=null){
+                form.Draw(field,ink,head/size,rot,size,mass*(1-egg),flow,fold,fanSpace,t,PetGesture,PetTorso,Coil);
+                if(egg>0)for(int j=0;j<16;j++){
+                    float h=(j+.5f)/16f-1, a=.4f*Sqrt(1-h*h);
+                    var site=BodyPlan.FoldCenter+new Vector3(a*Cos(j*2.399963f),h*.53f,a*Sin(j*2.399963f));
+                    field.Add(site*size,Vector3.one*(.32f*size),mass*egg,Vector2.zero);
+                }
+            }
+            for(int i=form!=null?16:0;i<32;i++){
                 Vector3 p=rest[i];
                 if(i<10){
                     p.x*=1+.018f*Sin(t*2.16f+i)+PetTorso.z;
@@ -382,7 +398,7 @@ namespace AlienPet.Abyss
                 if(i<8 && plan!=null)
                     field.Add(Vector3.Lerp(p,c.Center*.74f*gather,.40f),r*.81f,.83f*mass*(1-fold),Vector2.zero);
             }
-            if(plan!=null && flow<.80f){
+            if(plan!=null && form==null && flow<.80f){
                 float massLeft=fold>0?1-SmoothStep(0,1,InverseLerp(.43f,.93f,fold)):1;
                 plan.Sculpt(field,head,rot,size,mass*massLeft*(1-SmoothStep(0,1,flow/.80f)),flow,fanSpace,t,PetGesture);
             }
@@ -416,7 +432,7 @@ namespace AlienPet.Abyss
             ink.SetVector("_Gaze",new Vector4(look,Max(ClosedEyes,blink),pull,t));
             ink.SetFloat("_Opening",mouth+Smile);
             float visible=1-SmoothStep(0,1,InverseLerp(0,.92f,flow));
-            if(visible<.015f){
+            if(form!=null||visible<.015f){
                 if(crown.gameObject.activeSelf)crown.gameObject.SetActive(false);
                 return;
             }

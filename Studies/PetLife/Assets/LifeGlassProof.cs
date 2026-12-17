@@ -89,7 +89,7 @@ namespace AlienPet.Abyss
             // Exercise a missed pickup deterministically without changing the
             // launch or exit. This fixture exists only in the disposable QA run.
             if(MissedStar)trail.At[2]=new Vector2(-.25f,.24f);
-            var aim=GlassAim(65,.95f,24,!film);
+            var aim=GlassAim(45,.33f,24,!film);
             while(aim.MoveNext()){
                 Check(d.Run?.Id==paid,"S1 charged before release");
                 yield return aim.Current;
@@ -97,9 +97,9 @@ namespace AlienPet.Abyss
             for(int i=0;i<7;i++)yield return null;
             Check(s.Launches==1 && s.Flying && d.Run!=null && (film || d.Run.Id==paid),"S1 launch");
             if(!film)Shot("launch");
-            while(matter.EscapedCount==0 && s.Centre().x<owner.Outlet.position.x-.059f)yield return null;
+            while(matter.EscapedCount==0 && (SeekingPad || s.Launches<2 || s.Centre().x<owner.Outlet.position.x-.059f))yield return PilotGesture();
             if(!film)Shot("exit");
-            while(!owner.Completed)yield return null;
+            while(!owner.Completed)yield return PilotGesture();
             Check(matter.EscapedCount==32 && d.Need[2]==88 && d.Need[0]==96,"S1 escape");
             Debug.Log($"PET_GLASS_EXIT escaped={matter.EscapedCount} shots={s.Launches} t={matter.SimulationTime:F3}");
             if(MissedStar){
@@ -109,9 +109,9 @@ namespace AlienPet.Abyss
                 yield return Press(195,421);yield return Release(195,421);
                 Check(!owner.Completed && trail.Mask==3 && d.Run.Id==paid && d.Need[2]==88,"retain stars");
                 while(matter.SimulationTime<.94f)yield return null;
-                var again=GlassAim(65,.95f,15,false);
+                var again=GlassAim(45,.33f,15,false);
                 while(again.MoveNext())yield return again.Current;
-                while(!owner.Completed)yield return null;
+                while(!owner.Completed)yield return PilotGesture();
                 for(int k=0;k<6;k++)yield return null;
                 yield return Press(195,496);yield return Release(195,496);
                 Check(d.Run.Original && d.Run.Won && d.Run.Id==paid && d.Need[2]==88,"finish original");

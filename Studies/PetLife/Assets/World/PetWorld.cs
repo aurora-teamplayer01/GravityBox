@@ -15,7 +15,9 @@ namespace AlienPet.Abyss
         static readonly int Frame = Shader.PropertyToID("_Frame");
         static readonly int Mood = Shader.PropertyToID("_Mood");
         static readonly int Layout = Shader.PropertyToID("_Layout");
+        static readonly int EarlierFoot = Shader.PropertyToID("_EarlierFoot");
         static readonly int Foot = Shader.PropertyToID("_Foot");
+        static readonly int Orbit = Shader.PropertyToID("_Orbit");
         readonly Transform root, sky;
         readonly MeshFilter solid, light;
         readonly Mesh plate;
@@ -26,7 +28,12 @@ namespace AlienPet.Abyss
         int room = -1;
         float lift;
         Quaternion yaw = Quaternion.identity;
+        bool inspecting;
         public Camera View { get; }
+        // Attach room fittings here. Units are HUD points and +Z means
+        // deeper into the cutaway. The live pet has its own world heading.
+        public Transform Deck=>solid.transform;
+        public static float Rise(float depth)=>Sin(Pitch*Deg2Rad)*depth;
 
         public PetWorld(Transform parent, Shader worldShader)
         {
@@ -83,15 +90,16 @@ namespace AlienPet.Abyss
             if (root.gameObject.activeSelf != visible) root.gameObject.SetActive(visible);
         }
 
-        public void Draw(int room, float time, float tilt, float sun, float bath, bool sleeping, float ledge = 516f, float molt = 0)
+        public void Draw(int room, float time, float tilt, float sun, float bath, bool sleeping, float ledge = 516f, float molt = 0, bool orbit = false)
         {
-            room = Clamp(room, 0, solids.Length-1);
-            if (this.room != room)
+            room=Clamp(room,0,ChamberSet.Arrival-1);
+            int bay=room==0&&!orbit ? ChamberSet.Arrival : room;
+            if (this.room != bay)
             {
-                this.room = room;
-                if (!solids[room]) batches.Build(room, out solids[room], out lights[room]);
-                solid.sharedMesh = solids[room];
-                light.sharedMesh = lights[room];
+                this.room = bay;
+                if (!solids[bay]) batches.Build(bay, out solids[bay], out lights[bay]);
+                solid.sharedMesh = solids[bay];
+                light.sharedMesh = lights[bay];
             }
             // Match the 390 x 844 safe-area HUD, including asymmetric notches.
             Rect safe = Screen.safeArea;
@@ -100,17 +108,26 @@ namespace AlienPet.Abyss
             lift=(516f-ledge)/Cos(Pitch*Deg2Rad);
             solid.transform.localPosition=light.transform.localPosition=Vector3.up*(lift/Pixels);
             float y = (.5f * Screen.height - safe.center.y) / zoom + 94;
-            float angle = 3.4f * Clamp(tilt, -1, 1);
+            inspecting=orbit;
+            float angle = orbit ? tilt : 3.4f * Clamp(tilt, -1, 1);
             yaw = Quaternion.Euler(0, angle, 0);
+            // The opening, side tools and lamp travel with the inspection
+            // window. Keep floor markings and wall bays in the world frame.
+            solid.transform.localRotation=light.transform.localRotation=orbit?yaw:Quaternion.identity;
             Quaternion rotation = Quaternion.Euler(Pitch, angle, 0);
             View.orthographicSize = .5f * Screen.height / (zoom * Pixels);
             View.transform.SetPositionAndRotation(root.position + rotation * new Vector3(x/Pixels, y/Pixels, -.7f), rotation);
             sky.SetPositionAndRotation(View.transform.position + View.transform.forward * 1.81f, rotation);
             sky.localScale = new Vector3(View.aspect,1,1) * (1.01f * View.orthographicSize);
-            Vector4 frame = new Vector4(time, tilt, Clamp01(molt), room);
-            Vector4 mood = new Vector4(109f * Clamp(sun,-1,1), Clamp01(bath), sleeping ? 1 : 0, angle * Deg2Rad);
+            float theta=orbit?angle*Deg2Rad:0;
+            Vector4 heading=new Vector4(Sin(theta),Cos(theta),theta,bay<6?1:0);
+            paint.SetVector(Orbit,heading);
+            glow.SetVector(Orbit,heading);
+            Vector4 frame = new Vector4(time, orbit?heading.x:tilt, Clamp01(molt), room);
+            Vector4 mood = new Vector4(109f * Clamp(sun,-1,1), Clamp01(bath), sleeping ? 1 : 0, orbit?0:angle * Deg2Rad);
             // UI-only pages skip Place. Clear the previous footprint.
             paint.SetVector(Foot, new Vector4(-1000, 0, 0, 1));
+            paint.SetVector(EarlierFoot, Vector4.zero);
             // Distance to the HUD bounds in design units even on wide tablets.
             var layout=new Vector4(Screen.width/(2*zoom),Screen.height/(2*zoom),x,y-94);
             paint.SetVector(Layout,layout);
@@ -123,11 +140,13 @@ namespace AlienPet.Abyss
 
         // Feet are in HUD units, top-left origin. Do not rewrite the scale of
         // the evolving particle rig. Factor affects only its contact shadow.
-        public void Place(Transform pet, float x, float y, float factor = 1)
+        public void Place(Transform pet, float x, float y, float factor = 1, float depth = 0, bool earlier = false)
         {
-            Vector3 local = yaw * new Vector3(x-195, (516-y)/Cos(Pitch*Deg2Rad), 0);
-            pet.SetPositionAndRotation(root.position + local / Pixels, yaw);
-            paint.SetVector(Foot, new Vector4(local.x, local.y-lift, local.z, Max(.01f, factor)));
+            Vector3 local=new Vector3(x-195, (516-y-Rise(depth))/Cos(Pitch*Deg2Rad), depth);
+            Vector3 offset=yaw*local;
+            pet.SetPositionAndRotation(root.position + offset / Pixels, inspecting ? Quaternion.identity : yaw);
+            Vector3 footprint=inspecting?local:offset;
+            paint.SetVector(earlier ? EarlierFoot : Foot, new Vector4(footprint.x, footprint.y-lift, footprint.z, Max(.01f, factor)));
         }
 
         public void Dispose()

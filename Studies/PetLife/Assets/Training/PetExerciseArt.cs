@@ -12,7 +12,7 @@ namespace AlienPet.Abyss
         public float DisplayScale{
             get{
                 float young=(.37f-.08f*Clamp01(PetStage))*(1-SmoothStep(0,1,PetStage/5f));
-                bool overhead=Puzzle || kind==ActionKind.Carry || kind==ActionKind.Swing;
+                bool overhead=Puzzle || (kind==ActionKind.Push && Raising);
                 float clearance=overhead?.1f*SmoothStep(0,1,(PetStage-5)/4f):0;
                 return Scale*(1+young-clearance);
             }
@@ -23,7 +23,7 @@ namespace AlienPet.Abyss
             White=C(0xf0faf6), Soft=C(0xaecbd2), Mint=C(0x78f5ce), Silver=C(0x7f9ba9),
             Gold=C(0xffce82), Coral=C(0xff927e), Ice=C(0x7bd8ff), Plum=C(0xdab2ff);
 
-        Color Accent=>kind==ActionKind.Push||kind==ActionKind.Carry?Coral:Puzzle?Plum:
+        Color Accent=>kind==ActionKind.Push?Coral:Puzzle?Plum:
             kind==ActionKind.Leap?Ice:Gold;
         float Pulse=>Reduced?.5f:.5f+.5f*Sin(t*4f);
 
@@ -108,23 +108,9 @@ namespace AlienPet.Abyss
             }
             Gem(g,center,y-halfH-8,4.5f,c);
         }
-        void Control(PetUI g,float x,float y,float w,string text,string icon,bool focus,bool down){
-            var c=focus?Mint:Soft;
-            if(focus)g.Box(x-2,y-2,w+4,66,23,Fade(c,.06f+.08f*Pulse));
-            g.Box(x,y+4,w,60,21,Ink);
-            if(down)y+=3;
-            var top=down?White:focus?Color.Lerp(c,White,.27f):Silver;
-            var bottom=down?Mint:focus?Color.Lerp(c,Ocean,.23f):Rim;
-            g.Gradient(x,y,w,60,21,top,bottom);
-            if(!focus&&!down)g.Gradient(x+1.5f,y+1.5f,w-3,57,20,Ocean,Ink);
-            else g.Line(x+22,y+2,x+w-22,y+2,1.3f,Fade(White,.68f));
-            g.Icon(icon,x+(w<145?21:28),y+30,22,focus||down?Ink:c);
-            g.Text(text,x+w*.5f+10,y+30,16,focus||down?Ink:c,true);
-        }
-
         void Paint(PetUI g){
             // A check is tied to a completed checkpoint, never to a tween.
-            float space=32,first=195-(Target-1)*space*.5f;
+            float space=Min(32f,310f/Max(1,Target-1)),first=195-(Target-1)*space*.5f;
             g.Plate(first-22,94,(Target-1)*space+44,35,16,Silver,Ink);
             g.Line(first,112,390-first,112,2,Rim);
             for(int i=0;i<Target;i++){
@@ -139,7 +125,7 @@ namespace AlienPet.Abyss
             }
             string text,tip;
             if(Puzzle)PaintShape(g,out text,out tip);
-            else if(kind==ActionKind.Tide || kind==ActionKind.Swing)PaintFerry(g,out text,out tip);
+            else if(kind==ActionKind.Run)PaintTrack(g,out text,out tip);
             else if(kind==ActionKind.Leap)PaintLeap(g,out text,out tip);
             else PaintCore(g,out text,out tip);
 

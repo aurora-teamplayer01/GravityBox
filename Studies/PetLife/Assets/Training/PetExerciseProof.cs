@@ -10,44 +10,29 @@ namespace AlienPet.Abyss
         internal (int,int,float,float) ProofCue(){
             int id=(int)kind;
             switch(kind){
-                case ActionKind.Push:return (id,RequiredSide,PowerGoal,0);
-                case ActionKind.Carry:return (id,0,BalanceX,0);
-                case ActionKind.Swing:return (id,0,PostX,0);
-                case ActionKind.Tide:return (id,0,BeatLength,Twin?PulseDuration(1):0);
+                case ActionKind.Push:return (id,(int)Load,StrokeLength,Brake?1:0);
+                case ActionKind.Run:return (id,(int)Foot,Interval,Uphill?1:0);
                 case ActionKind.Leap:return (id,0,LaunchX,PadX(LeapTime));
-                default:return (id,pattern,0,0);
+                default:return (id,LabSignature(),0,0);
             }
         }
-        internal float ProofWidth=>PowerWidth;
+        internal float ProofWidth=>StrokeMargin;
         internal int ProofRound=>round;
+        internal float ProofGrip=>GripZone;
+        internal bool ProofStarCaught=>starCaught;
+        internal float ProofWind=>Wind;
+        internal float FuturePad(float dt)=>PadX(t+dt+LeapTime);
+        internal float ProofCamera=>CameraHeight;
+        internal float ProofAltitude=>FootLine+CameraHeight-Y;
+        internal float ProofFloor=>heights[Progress];
+        internal bool ProofRiding=>!flying && block<=0 && !Won && Math.Abs(X-RiderX)<.01f;
+        internal bool ProofCandy=>Won && LastPad && positive && Math.Abs(Y-ScreenY(Target))<.01f;
 
-        static int CountBits(int mask){
-            int count=0;
-            for(;mask!=0;mask&=mask-1)count++;
-            return count;
-        }
-        internal bool ProofStencil(){
-            if(!Puzzle)return true;
-            if(!Connected(pattern) || (pattern&(1<<Root))==0)return false;
-            if(Bridge){
-                if((pattern&(1<<14))==0)return false;
-                // A loop or shortcut would break the travelling pearl.
-                for(int i=0;i<25;i++)if((pattern&(1<<i))!=0){
-                    int degree=CountBits(NextTo(1<<i)&pattern);
-                    if(degree!=(i==Root||i==14?1:2))return false;
-                }
-            }else if(rank>0){
-                if(CountBits(pattern)!=(level==0?3:7)+rank+round)return false;
-                if(level==3 && (round&1)==1)
-                    return CountBits(cells&~pattern)==1 && CountBits(pattern&~cells)==2;
-            }
-            return true;
-        }
     }
 
     // Input-only solve + recoverability suite. Nothing in a replay sets a
     // checkpoint, unlock, cooldown, award, evolution parameter or save field.
-    internal static class PetExerciseProof
+    internal static partial class PetExerciseProof
     {
         static PetTouch Down(float x,float y)=>new PetTouch {X=x,Y=y,Down=true,Held=true};
         static PetTouch Up(float x,float y)=>new PetTouch {X=x,Y=y,Up=true};
@@ -89,20 +74,24 @@ namespace AlienPet.Abyss
                             }
                             exercise.Cancel();
                         }
-                        int step=0,checkedRound=-1;
+                        int step=0,checkedRound=-1,actions=0;
                         while(!exercise.Won && step++<120*fps){
                             if(!wander && exercise.ProofRound!=checkedRound){
                                 checkedRound=exercise.ProofRound;
-                                Require(exercise.ProofStencil(),name+" invalid stencil "+checkedRound);
+                                Require(exercise.ProofPuzzle(),name+" invalid puzzle "+checkedRound);
                             }
-                            // Cover both valid shoulders, short/long currents
-                            // and mirrored stencils including reflected echoes.
+                            // Reverse puzzle solving order and test both
+                            // dragging and tapping a symbol into its slot.
                             bool alternate=fps==15 || fps==120;
-                            exercise.Draw(null,dt,exercise.Demo(dt,alternate),wander,onStart);
+                            var touch=exercise.Demo(dt,alternate);
+                            if(touch.Down)actions++;
+                            exercise.Draw(null,dt,touch,wander,onStart);
                             Require(exercise.X>=0 && exercise.X<=390 && exercise.Y>=140 && exercise.Y<=680
                                 && exercise.Scale>0 && exercise.Stretch>0 && !float.IsNaN(exercise.Tilt),"invalid pose");
                         }
                         Require(exercise.Won,name+" did not finish");
+                        if(skill!=2&&!wander)Require(actions==exercise.Target,name+" wrong stroke count "+actions);
+                        if(skill==2&&!wander)Require(actions==ProofMoves(l,cleared),name+" wrong gesture count "+actions);
                         Require(wander||exercise.Misses==0,name+" clean replay missed");
                         exercise.Draw(null,dt,Down(120,630),false,onStart);
                         Require(successes==exercise.Target && exercise.Misses==failures && debits==1,name+" payment or score");
@@ -122,7 +111,8 @@ namespace AlienPet.Abyss
                 var next=new PetExercise(skill,lesson,n);
                 var cue=next.ProofCue();
                 string label=PetExercise.Title(skill,lesson)+" after "+n;
-                Require(next.Target==first.Target,label+" extra checkpoints");
+                int extra=skill==2 && (lesson==2||lesson==6)?Math.Min(4,n)/2:0;
+                Require(next.Target==first.Target+extra,label+" extra checkpoints");
                 Require(n==0 ? cue==last : cue!=last,label+" first task did not rotate");
                 Require(new PetExercise(skill,lesson,n).ProofCue()==cue,label+" retry changed the task");
                 last=cue;
@@ -157,23 +147,110 @@ namespace AlienPet.Abyss
             push.Draw(null,dt,Down(290,620),false,Accept);
             push.Draw(null,dt,Up(290,620),false,Accept);
             Require(push.Progress==1 && push.Misses==1,"miss must retain ratchet");
-            var ink=new PetExercise(2,0);
-            ink.Draw(null,dt,Down(195,364),false,Accept);
-            ink.Draw(null,dt,new PetTouch{X=299,Y=364,Held=true},false,Accept);
-            Require(ink.Progress==1,"fast trace skipped a cell");
-            for(int i=0;i<27;i++)ink.Draw(null,dt,default,false,Accept);
-            // Aim a quarter turn counter-clockwise, then turn as one piece.
-            foreach(var node in new[]{11,13,8}){
-                float x=91+node%5*52,y=260+node/5*52;
-                ink.Draw(null,dt,Down(x,y),false,Accept);
-                ink.Draw(null,dt,Up(x,y),false,Accept);
+            CheckPuzzles();
+            CheckAthletics();
+            CheckStarLeaps();
+            CheckClimb();
+        }
+
+        static void CheckClimb(){
+            foreach(int fps in new[]{15,30,60,120})
+            foreach(int cleared in new[]{0,4,9})
+            for(int lesson=7;lesson<=9;lesson++){
+                float dt=1f/fps;
+                var jump=new PetExercise(1,lesson,cleared);
+                int ledges=0;
+                float floor=0;
+                for(int frame=0;frame<fps*40 && !jump.Won;frame++){
+                    var action=jump.Demo(dt);
+                    if(action.Down){
+                        Require(jump.ProofRiding && Math.Abs(jump.ProofAltitude-floor)<.01f,"not riding the previous pad");
+                        ledges++;
+                    }
+                    float prevX=jump.X,prevY=jump.Y,cam=jump.ProofCamera;
+                    jump.Draw(null,dt,action,false,Accept);
+                    // Focus can be lost after release. The shot is committed
+                    // already and must not reset to the departing ledge.
+                    if(action.Up)jump.Cancel();
+                    Require(jump.ProofCamera>=cam && jump.ProofCamera-cam<dt*400,"discontinuous climb");
+                    Require(Math.Abs(jump.X-prevX)<dt*420 && Math.Abs(jump.Y-prevY)<dt*725,$"jump pose snapped ({jump.X-prevX:f2},{jump.Y-prevY:f2}) x{fps}Hz at floor {ledges}");
+                    if(jump.ProofFloor!=floor){
+                        Require(jump.ProofFloor-floor>=142 && Math.Abs(jump.ProofAltitude-jump.ProofFloor)<.01f,"wrong landing");
+                        floor=jump.ProofFloor;
+                    }
+                    Require(!jump.ProofCandy || jump.Progress==jump.Target,"early candy");
+                }
+                Require(jump.ProofCandy && ledges==jump.Target && jump.Misses==0,"missing summit candy");
+                for(int frame=0;frame<fps;frame++){
+                    jump.Draw(null,dt,default,false,Accept);
+                    Require(jump.ProofCandy && Math.Abs(jump.ProofAltitude-floor)<.01f,"fell off final ledge");
+                }
             }
-            ink.Draw(null,dt,Down(179,575),false,Accept);
-            Require(ink.Progress==2,"quarter turn");
-            var tide=new PetExercise(3,0);
-            tide.Draw(null,dt,Down(200,630),false,Accept);
-            for(int i=0;i<72;i++)tide.Draw(null,dt,new PetTouch{X=200,Y=630,Held=true},false,Accept);
-            Require(tide.Misses==1 && tide.Progress==0,"overstretched ferry");
+        }
+
+        static void CheckStarLeaps(){
+            foreach(int fps in new[]{15,30,60,120}){
+                float dt=1f/fps;
+                for(int lesson=7;lesson<=9;lesson++){
+                    var jump=new PetExercise(1,lesson);
+                    Require(jump.Target==lesson+4,"jump count");
+                    Require((jump.ProofWind!=0)==(lesson==9),"air current scope");
+                    float original=jump.ProofGrip;
+                    for(int trial=0;trial<(lesson==7?1:2);trial++){
+                        jump.Draw(null,dt,Down(195,620),true,Accept);
+                        // Opposite edge, still on the mint landing. A clean
+                        // landing earns nothing without the mid-flight pickup.
+                        float x=jump.FuturePad(dt)-jump.ProofWind;
+                        float edge=jump.Demo(dt).X<x?34:-34;
+                        jump.Draw(null,dt,Up(x+edge,620),true,Accept);
+                        for(int i=0;i<fps*2;i++)jump.Draw(null,dt,default,true,Accept);
+                        Require(lesson==7?jump.Progress==1:jump.Progress==0&&jump.Misses==trial+1,"midpoint star bypass");
+                    }
+                    if(lesson!=7)Require(jump.ProofGrip>original,"miss did not widen landing");
+                    for(int i=0;i<fps*3&&jump.Progress==0;i++)jump.Draw(null,dt,jump.Demo(dt),true,Accept);
+                    Require(jump.Progress==1,"could not recover jump");
+                }
+                var edgeJump=new PetExercise(1,9);
+                for(int i=0;i<fps;i++)edgeJump.Draw(null,dt,default,true,Accept);
+                edgeJump.Draw(null,dt,Down(195,620),true,Accept);
+                float target=edgeJump.FuturePad(dt)-edgeJump.ProofWind;
+                // Cross the star but drop just beyond the landing strip.
+                float overshoot=edgeJump.Demo(dt).X<target?-41:41;
+                edgeJump.Draw(null,dt,Up(target+overshoot,620),true,Accept);
+                for(int i=0;i<fps;i++)edgeJump.Draw(null,dt,default,true,Accept);
+                Require(edgeJump.ProofStarCaught && edgeJump.Misses==1 && edgeJump.Progress==0,"star bypassed pad");
+            }
+        }
+
+        static void CheckAthletics(){
+            const float dt=1/30f;
+            for(int lesson=0;lesson<7;lesson++){
+                var lift=new PetExercise(0,lesson);
+                var run=new PetExercise(3,lesson);
+                Require(lift.Target==lesson+3 && run.Target==lesson+4,"training ramp");
+                lift.Draw(null,dt,Down(170,600),false,Accept);
+                for(int i=0;i<80;i++)lift.Draw(null,dt,new PetTouch{X=170,Y=600,Held=true},false,Accept);
+                lift.Draw(null,dt,Up(170,600),false,Accept);
+                Require(lift.Misses==1 && lift.Progress==0,"holding moved a load");
+                for(int i=0;i<90;i++)run.Draw(null,dt,default,false,Accept);
+                Require(run.Progress==0 && run.Misses==0,"idle track charged a miss");
+                for(int i=0;i<120 && run.Progress==0;i++)run.Draw(null,dt,run.Demo(dt),false,Accept);
+                for(int i=0;i<100;i++)run.Draw(null,dt,new PetTouch{X=195,Y=626,Held=true},false,Accept);
+                Require(run.Progress==1 && run.Misses==1,"no fresh step or lost checkpoint");
+            }
+            var dock=new PetExercise(0,5);
+            dock.Draw(null,dt,Down(100,620),false,Accept);
+            dock.Draw(null,dt,Up(380,620),false,Accept);
+            Require(dock.Progress==0 && dock.Misses==1,"overran the dock");
+            var step=new PetExercise(3,1);
+            for(int i=0;i<120;i++){
+                if(step.Demo(dt).Down){
+                    step.Draw(null,dt,Down(288,625),false,Accept);
+                    break;
+                }
+                step.Draw(null,dt,default,false,Accept);
+            }
+            Require(step.Progress==0 && step.Misses==1,"wrong foot advanced");
         }
     }
 }

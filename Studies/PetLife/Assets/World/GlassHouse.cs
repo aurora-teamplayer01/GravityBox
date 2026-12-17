@@ -6,7 +6,7 @@ using static UnityEngine.Mathf;
 namespace AlienPet.Abyss
 {
     // Millimetres in the fixed chamber's frame. No extra floor or exit physics.
-    internal sealed class GlassHouse : System.IDisposable
+    internal sealed partial class GlassHouse : System.IDisposable
     {
         static readonly int Light=Shader.PropertyToID("_Light"), Foot=Shader.PropertyToID("_Foot");
         static readonly int Pulse=Shader.PropertyToID("_Pulse"), Wind=Shader.PropertyToID("_Wind"),
@@ -19,6 +19,8 @@ namespace AlienPet.Abyss
         readonly Transform root;
         readonly VenomCampaign game;
         readonly Vector3 exit;
+        static readonly int Bore=Shader.PropertyToID("_Bore");
+        bool closed;
         public GlassHouse(VenomCampaign campaign,Shader shader){
             game=campaign;
             var room=game.Slime;
@@ -40,7 +42,7 @@ namespace AlienPet.Abyss
             enamel=new Material(shader);
             var extent=500*(room.RoomMax-room.RoomMin);
             enamel.SetVector("_Bay",new Vector4(extent.x,extent.y,500*(room.RoomMax.y+room.RoomMin.y),Sign(exit.x)));
-            enamel.SetVector("_Bore",new Vector4(exit.x,exit.y,exit.z,1000*game.Owner.ApertureRadius));
+            enamel.SetVector(Bore,new Vector4(exit.x,exit.y,1,1000*game.Owner.ApertureRadius));
             root=new GameObject("Glass House • lab").transform;
             root.SetParent(frame,false);
             root.localScale=.001f*Vector3.one;
@@ -51,14 +53,18 @@ namespace AlienPet.Abyss
             paint.receiveShadows=false;
         }
 
-        public void Draw(Cloud pet,float t,bool reduced){
+        public void Draw(Cloud pet,float t,bool reduced,bool locked){
+            if(closed!=locked){
+                closed=locked;
+                enamel.SetVector(Bore,new Vector4(exit.x,exit.y,locked?0:1,1000*game.Owner.ApertureRadius));
+            }
             var center=root.InverseTransformPoint(pet.Mid);
             var basePt=root.InverseTransformPoint(pet.Base);
             float light=reduced?0:.5f+.5f*Sin(3.1f*t);
             float arrival=1-SmoothStep(0,1,InverseLerp(43,163,(exit-center).magnitude));
             if(fan){
                 var rotor=reduced?Vector3.right:fan.Blades.localRotation*Vector3.right;
-                enamel.SetVector(Wind,new Vector4(rotor.x,rotor.y,reduced?0:Repeat(t,8),fan.Running?1:0));
+                enamel.SetVector(Wind,new Vector4(rotor.x,rotor.y,reduced?0:Repeat(t,8),fan.isActiveAndEnabled && fan.Running?1:0));
             }
             if(readback!=null){
                 // The physics component flashes only the band that was hit.

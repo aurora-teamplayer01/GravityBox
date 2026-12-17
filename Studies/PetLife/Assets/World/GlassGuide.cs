@@ -54,7 +54,7 @@ namespace AlienPet.Abyss
 
         public void Draw(PetUI ui,float liquid,bool reduced,bool showNavigation=true,bool showGhost=true){
             Vector2 Point(Vector3 p)=>ui.Local(lens.WorldToScreenPoint(p));
-            if(showNavigation && control.Follow && !control.Pulling &&
+            if(showNavigation && !control.Pulling &&
                 !campaign.Owner.Completed && !campaign.Owner.Lost){
                 // In the tall air shaft the fan is outside the starting
                 // frame, opposite the exit. Point towards its intake after
@@ -67,7 +67,9 @@ namespace AlienPet.Abyss
                     below?root.TransformPoint(intake.Value):campaign.Owner.Outlet.position);
                 var area=Screen.safeArea;
                 float left=ui.Local(area.min).x, right=ui.Local(area.max).x;
-                if((!waypoint && control.ExitArrowShown) || target.y<94 || target.y>728 ||
+                // The legacy exit arrow was projected before the Pet Life
+                // follow pass. Use the final lens, including in a short room.
+                if(target.y<94 || target.y>728 ||
                     target.x<left+8 || target.x>right-8){
                     // Keep a waypoint while the target is offscreen. Its
                     // pointer shows the direction from the pet, not the lens.

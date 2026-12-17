@@ -6,68 +6,224 @@ namespace AlienPet.Abyss
 {
     public sealed partial class LifeGame
     {
-        // A display-only page for screenshots. All metadata comes from the
+        // A private keepsake, built only from memories already earned in the
         // selected album entry. No account, birth key, device ID or network.
         static readonly string[] PortraitNames={
             "Titan","Manta","Oracle","Guardian","Stag","Sentinel",
             "Behemoth","Moth","Serpent","Nautilus","Eclipse"
         };
-        float poseAngle;
-        bool poseHeld;
-        string formName,formStage;
-        Color formColour;
+        static readonly string[] SpeciesNames={
+            "Titan","Leviathan","Eclipse","Kraken","Mantis","Behemoth",
+            "Spectre","Stag","Watcher","Manta","Hydra","Swarm"
+        };
+        internal static string SpeciesName(int species)=>
+            (uint)species<SpeciesNames.Length?SpeciesNames[species]:"COghe";
 
-        void OpenPortrait(){
-            Lineage form=m.At(album);
+        // The title describes an earned silhouette, never a predicted one.
+        internal static string FormTitle(Lineage form){
+            if(form.Stage==0)return "Hatchling";
+            if(form.Species>=0){
+                // The first pair of buds can still develop into another
+                // species during the owner's first free training period.
+                if(form.Stage==1)return "Fledgling";
+                string mark=form.Mutation switch{
+                    1=>"Twin",2=>"Ember",3=>"Orbit",4=>"Inverse",5=>"Mirror",6=>"Umbra",
+                    _=>form.Hybrid switch{0=>"Iron",1=>"Swift",2=>"Prism",3=>"Stone",_=>""}
+                };
+                string name=SpeciesName(form.Species);
+                return mark.Length==0?name:mark+" "+name;
+            }
             var o=new PetAnatomy(form);
             string epithet=o.Antlers>0&&o.Gills>0?"Reef":o.Arms>0&&o.Plumes>0?"Tempest":
                 o.Arms>0&&o.Antlers>0?"Coral":o.Arms>0&&o.Gills>0?"Deep Sea":
                 o.Antlers>0?"Crowned":o.Gills>0?"Tidal":o.Arms>0?"Abyssal":
                 o.Spines>0?"Thorn":o.Plumes>0?"Aurora":form.Stance%2==1?"Rising":"Iron";
-            formName=album==0?"Hatchling":epithet+" "+PortraitNames[o.Build];
+            return epithet+" "+PortraitNames[o.Build];
+        }
+        float poseAngle,startPose;
+        // The existing gallery uses the full-height pedestal. The printed
+        // area on personal portraits sits between the two strips of controls.
+        float portraitEdge=544;
+        bool poseHeld,pairedPhoto,currentGlow,takingPhoto;
+        string formName,formStage,earlierName,earlierStage,photoDetail,photoHistory;
+        float growthSpan,earlierX,laterX;
+        Color formColour;
+        int earlier;
+        HybridSkin earlierPet;
+        Lineage earlierForm;
+
+        void OpenPortrait(bool compare=false){
+            Lineage form=m.At(album);
+            formName=FormTitle(form);
             formStage="E"+album;
             formColour=album==0?Mint:tones[form.Main];
+            currentGlow=album==d.Stage;
             poseAngle=0;poseHeld=false;
+            portraitEdge=484;
             Go(Page.Portrait);
+            FramePhoto(compare,0);
+        }
+
+        void FramePhoto(bool pair,int index){
+            pairedPhoto=pair&&album>0;
+            earlier=pairedPhoto?Clamp(index,0,album-1):0;
+            if(earlierPet!=null)earlierPet.Root.gameObject.SetActive(pairedPhoto);
+            earlierStage="E"+earlier;
+            earlierName=FormTitle(m.At(earlier));
+            growthSpan=Clamp01((album-earlier-1)/7f);
+            earlierX=Lerp(104,80,growthSpan);
+            laterX=Lerp(286,254,growthSpan);
+            photoHistory=FormHistory(d,m.At(album));
+            long days=System.Math.Max(0,d.Album[album].When-d.Album[earlier].When)/86400;
+            photoDetail=pairedPhoto?
+                (days>0?days+(days==1?" day apart":" days apart"):"Our first day together"):
+                photoHistory??(album==0?"The day we met":"Growing together");
+            if(pairedPhoto&&days==0&&d.Album[album].When-d.Album[0].When>=86400)photoDetail="Less than a day apart";
+        }
+
+        void ClosePortrait(){
+            poseHeld=pairedPhoto=currentGlow=false;
+            portraitEdge=544;
+            if(earlierPet==null)return;
+            var go=earlierPet.Root.gameObject;
+            go.SetActive(false);
+            earlierPet.Dispose();
+            Destroy(go);
+            earlierPet=null;earlierForm=null;
+        }
+
+        // Build the earlier silhouette once per selection. Its mesh can be
+        // inspected from both sides without running a second surface solver.
+        void PaintEarlier(){
+            var form=m.At(earlier);
+            if(earlierForm!=form){
+                earlierPet??=new HybridSkin(new Cloud(null){Center=Vector3.up,Look=.4f},transform,skin,fins,true);
+                earlierPet.PetFace=new Vector4(1,.25f,.51f,0);
+                earlierPet.PetMouth=new Vector4(.08f,.7f,.18f,0);
+                earlierPet.PetGesture=new Vector4(.3f,0,.18f,0);
+                earlierPet.Dye=Pigment(d.Album[earlier].Dye);
+                earlierPet.Paint(earlier,.8f,1f/60f,form,true);
+                earlierForm=form;
+            }
+            float scale=Lerp(.61f,.46f,earlier/8f)-.09f*growthSpan;
+            world.Place(earlierPet.Root,earlierX,portraitEdge,scale,earlier:true);
+            float bodyScale=earlier==0?.99f:1.019f+.027f*earlier;
+            earlierPet.Root.localScale=Cloud.Unit*scale*bodyScale*Vector3.one;
+            earlierPet.Root.localRotation*=Quaternion.Euler(0,petTurn-8,0);
+        }
+
+        float PhotoScale(int stage,bool pair){
+            float scale=stage==0?1.72f:Lerp(1.62f,.98f,stage/9f);
+            return pair?Min(.84f,scale*(.48f+.16f*growthSpan)):scale*.91f;
         }
 
         void Portrait(){
-            if(p.Down)poseHeld=true;
-            if(poseHeld&&p.Held)poseAngle=Clamp(poseAngle-p.DX*.49f,-78,78);
-            if(back||poseHeld&&p.Up&&travel<9){
-                int shown=album;
-                Go(Page.Album);album=shown;
-                return;
+            if(!takingPhoto&&!PetPhotoFile.Busy){
+                if(Round("back",36,47)||back){BackToAlbum();return;}
+                if(album>0){
+                    if(Button("Solo",76,22,112,50,pairedPhoto?default:Mint))FramePhoto(false,0);
+                    if(Button("Then & now",196,22,175,50,pairedPhoto?Mint:default))FramePhoto(true,earlier);
+                }else Title("First portrait");
+                if(p.Down&&p.In(0,96,390,585)){poseHeld=true;startPose=poseAngle;}
+                if(poseHeld&&(p.Held||p.Up)){
+                    poseAngle=DeltaAngle(0,startPose+(firstX-p.X)*.9f);
+                    if(p.Up&&travel<9&&p.Distance(firstX,firstY)<9){BackToAlbum();return;}
+                }
+                if(p.Up||ui.Interrupted)poseHeld=false;
+                if(pairedPhoto && album>1){
+                    if(Round("back",42,731))FramePhoto(true,(earlier+album-1)%album);
+                    if(Round("arrow",188,731))FramePhoto(true,(earlier+1)%album);
+                    ui.Text("Then   "+earlierStage,115,731,15,White,true);
+                }else{
+                    if(Button("Face front",18,706,185,50))poseAngle=0;
+                }
+                if(Button("Save photo",220,706,151,50,Mint)){
+                    takingPhoto=true;
+                    StartCoroutine(PrintPhoto());
+                }
+                if(album==d.Stage&&d.Dye!=d.Album[album].Dye){
+                    if(Button(currentGlow?"Use original glow":"Use current glow",18,774,185,48))currentGlow=!currentGlow;
+                    ui.Text(currentGlow?InkNames[d.Dye]:"Original",295,798,15,Dim,true);
+                }else Caption("Drag to turn   ·   Tap to return",798);
             }
-            if(p.Up||ui.Interrupted)poseHeld=false;
             petTurn=poseAngle;
-            py=544;
-            factor=Lerp(1.62f,.98f,album/9f);
-            if(album==0)factor=1.72f;
-            // Keep the face clear of lettering and let the two controls
-            // fade away. The portrait stays until the owner taps to return.
-            Color accent=Color.Lerp(formColour,White,.24f);
-            ui.Icon("pet",149,56,27,accent);
-            ui.Text("COghe",209,55,23,White,true);
-            ui.Line(97,94,168,94,1,Rim);ui.Line(222,94,293,94,1,Rim);
-            ui.Text(formStage,195,94,17,Gold,true);
-            ui.Text(formName,195,636,29,White,true);
-            ui.Line(126,673,182,673,1,Alpha(accent,.54f));
-            ui.Icon("spark",195,673,17,accent);
-            ui.Line(208,673,264,673,1,Alpha(accent,.54f));
-            for(int i=0;i<=9;i++){
-                float x=87+i*24;
-                // Read only visible stages. The trail records the sport that
-                // led each molt, even if the owner trained differently later.
-                if(i>album){ui.Dot(x,720,3,Rim);continue;}
-                int main=m.At(i).Main;
-                Color tint=i==0?Mint:tones[main];
-                if(i<album)ui.Line(x,720,x+24,720,1,Alpha(tint,.50f));
-                if(i==album){
-                    ui.Glow(x,720,19,Alpha(tint,.42f));ui.Dot(x,720,7,tint);ui.Dot(x,720,3,White);
-                }else ui.Dot(x,720,3,tint);
+            py=portraitEdge;
+            factor=PhotoScale(album,pairedPhoto);
+            if(pairedPhoto){px=laterX;petTurn+=4;}
+            ComposePhoto();
+        }
+
+        void BackToAlbum(){
+            int shown=album;
+            Go(Page.Album);album=shown;
+        }
+
+        void ComposePhoto(){
+            var accent=Color.Lerp(formColour,White,.24f);
+            ui.Gradient(0,96,390,167,0,Alpha(Navy,.97f),Alpha(Navy,0));
+            ui.Gradient(0,504,390,177,0,Alpha(Navy,0),Navy);
+            ui.Box(0,565,390,116,0,Alpha(Navy,.90f));
+            ui.Icon("pet",150,143,25,accent);
+            ui.Text("COghe",211,142,24,White,true);
+            ui.Line(46,143,120,143,1,Rim);
+            ui.Line(270,143,344,143,1,Rim);
+            ui.Text(pairedPhoto?"THEN   &   NOW":"EVOLUTION   /   "+formStage,195,180,14,Gold,true);
+            if(pairedPhoto){
+                if(photoHistory!=null){
+                    ui.Box(32,210,326,38,19,Alpha(Navy,.78f));
+                    ui.Text(photoHistory,195,229,14,White,true);
+                }
+                for(int i=0;i<5;i++){
+                    float x=70+61*i,y=294+17*Sin(4.2f*i);
+                    ui.Glow(x,y,13,Alpha(White,.29f));
+                    ui.Icon("spark",x,y,7+i%2*5,Alpha(White,.84f));
+                }
+                LabelSpecimen(100,earlierStage,earlierName,Mint);
+                LabelSpecimen(290,formStage,formName,Gold);
+                ui.Dot(195,546,12,Slate);
+                ui.Icon("arrow",195,546,16,Mint);
+            }else ui.Text(formName,195,591,formName.Length>16?20:24,White,true);
+            ui.Text(photoDetail,195,622,14,accent,true);
+            float first=195-(album-earlier)*14;
+            for(int i=earlier;i<=album;i++){
+                float x=first+(i-earlier)*28;
+                var color=i==0?Mint:tones[m.At(i).Main];
+                if(i<album)ui.Line(x,652,x+28,652,1.5f,Alpha(color,.65f));
+                if(i==album||i==earlier){
+                    ui.Glow(x,652,13,Alpha(color,.47f));ui.Dot(x,652,6,color);ui.Dot(x,652,2.5f,Navy);
+                }else ui.Dot(x,652,3,color);
             }
-            if(clock<3)Caption("Drag to turn   ·   Tap to return",787,Alpha(Dim,1-InverseLerp(2,3,clock)));
+        }
+
+        void LabelSpecimen(float x,string stage,string name,Color tint){
+            ui.Plate(x-23,532,46,29,14,Alpha(tint,.7f),Slate);
+            ui.Text(stage,x,546,14,tint,true);
+            ui.Text(name,x,589,name.Length>16?13:16,White,true);
+        }
+
+        System.Collections.IEnumerator PrintPhoto(){
+            // Only read back the finished card, never the areas containing
+            // the controls, owner metadata, save messages or system UI.
+            yield return new WaitForEndOfFrame();
+            if(!takingPhoto || page!=Page.Portrait || !Application.isFocused && qa==null){takingPhoto=false;yield break;}
+            Texture2D shot=null;
+            try{
+                Vector2 center=ui.Pixel(195,388.5f);
+                int width=2*FloorToInt(195*ui.Unit),height=width/2*3;
+                int x=RoundToInt(center.x-width*.5f),y=RoundToInt(center.y-height*.5f);
+                if(width<2||x<0||y<0||x+width>Screen.width||y+height>Screen.height)
+                    throw new System.InvalidOperationException();
+                shot=new Texture2D(width,height,TextureFormat.RGB24,false);
+                shot.ReadPixels(new Rect(x,y,width,height),0,0,false);
+                PetPhotoFile.Save(shot.EncodeToPNG(),album,PhotoResult);
+            }catch(System.Exception){PhotoResult(false,"Couldn't save photo. Try again.");}
+            finally{if(shot)Destroy(shot);takingPhoto=false;}
+        }
+
+        void PhotoResult(bool ok,string notice){
+            if(!this||page!=Page.Portrait)return;
+            message=notice;until=time+2.4f;
+            Sound(ok?"creature_pop":"creature_hm",.48f);
         }
     }
 }

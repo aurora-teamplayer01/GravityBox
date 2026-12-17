@@ -2,7 +2,45 @@
 
 [Trở về GDD](../COGHE_PET_LIFE_GDD.md) · [Phép thử sinh dáng](genome.cjs) · [Kế hoạch kiểm chứng](CHECKS.md)
 
-**Tài liệu nội bộ cho thiết kế, mỹ thuật và lập trình.** Giữ kín họ, công thức, hình mẫu, màu tương lai và dự đoán trong giao diện người chơi. Các tên họ là ký hiệu cho đội sản xuất. Bản thử chạy offline, không cam kết hai cá thể bất kỳ luôn khác nhau.
+## Quy tắc hiện hành · Pet Life v5 · 17/12/2026
+
+**Mục tiêu trải nghiệm.** Nhìn bé của người khác, người chơi đoán được điều gì đó về thời gian hai chủ đã ở bên pet. Khi kể lại, mỗi chủ có thể chỉ ra một khoảnh khắc của chính mình. Màn tiến hoá chỉ báo điều kiện. Lúc bé chui ra khỏi vỏ mới hiện tên và một câu gợi lại việc đã làm. Trang Album lưu hình thái đã đạt. Ở nhà mỗi dòng có lời chào riêng và bé đáp lại món đồ chơi từng thích.
+
+[Đối chiếu hai lịch tập, 12 dòng và 100 cá thể trên Unity](../../Docs/Verification/COghePetLife/EvolutionAtlas/review.html) · [Phim xem nhanh](../../Docs/Verification/COghePetLife/EvolutionAtlas/evolution.mp4)
+
+| Kỳ | Dấu mốc |
+| --- | --- |
+| E0 | Một giọt mực mang mã 128 bit tạo trên máy. Chưa có hình hài trưởng thành. |
+| E1 | Mọc hai mầm phát sáng, có màu cá nhân. Chưa xác định tên dòng. Ba bài hướng dẫn đã cho mọi người cùng số điểm 1/2/1/1. |
+| E2 | So mức tăng của từng môn kể từ E1. Môn cao nhất chọn nhóm. Khi bằng điểm, dùng mã lúc sinh để chọn trong số các môn ngang điểm. Thói quen tung bóng, đưa đồ ăn, xoa bọt ở kỳ đầu và mã lúc sinh chọn một trong ba dòng. |
+| E3–E4 | Chi chính dài ra. Dáng gối, độ uốn, thế dang tay, góc gạc hoặc độ mở cánh dần bộc lộ. Cách bắt bóng và xoa bọt của kỳ E3 để lại dấu lâu dài. |
+| E5 | Rẽ nhánh đột biến lần đầu, xác suất thiết kế 7%. Cơ thể vẫn giữ dòng đã chọn ở E2. |
+| E6 | Trong ba môn còn lại, chọn môn có mức tăng cao nhất từ sau E2 đến E6. Đây là dấu phụ cố định. Kết hợp 12 dòng × 3 hướng tạo 36 tổ hợp trước khi tính kích thước, màu và đột biến. |
+| E7–E8 | Phát triển hình khối và tư thế. Nếu chưa đột biến thì có thêm một cơ hội 5% ở E8. |
+| E9 | Bộc lộ hết độ xoè, tầm vươn và tỷ lệ trưởng thành. Tiếp tục chăm hay nhuộm màu vẫn giữ nguyên hình khối. |
+
+| Môn đầu đời | Ba hướng cơ thể |
+| --- | --- |
+| Sức mạnh | Titan chống hai nắm tay. Mantis gập cặp càng. Behemoth lớn lên trong mai gai. |
+| Linh hoạt | Leviathan bơi bằng đuôi chẻ. Stag giữ thăng bằng dưới tán gạc. Manta lướt bằng cánh màng. |
+| Sáng tạo | Eclipse khép hai vành quanh hạt sáng. Kraken uốn xúc tu. Watcher nhìn từ nhiều hướng. |
+| Sức bền | Spectre lơ lửng trên đuôi mực. Hydra nuôi các đầu phụ. Swarm giữ cả đàn hạt bay quanh mình. |
+
+**Hai ký ức cùng tồn tại.** Sức mạnh thường tạo nanh hai bên má, Linh hoạt tạo mào xuôi, Sáng tạo tạo quạt má, Sức bền tạo giáp đầu. Riêng Titan luyện Linh hoạt mọc cẳng tay đàn hồi, còn Leviathan luyện Sức mạnh học đứng trên đuôi. Quá trình này chỉ đổi phần thể hiện. Cả hai cùng dùng 32 hạt va chạm khi bật nhảy và chui khe.
+
+**Điểm khác biệt hiếm.** Các biến thể Twin, Ember, Orbit, Inverse, Mirror và Umbra lần lượt gắn với chồi đôi, lõi sáng, vệ tinh, vây ngược, cặp râu gương và vòng sáng. Mỗi bé có tối đa một biến thể. Hai lần thử độc lập cho xác suất lý thuyết 11,65% có biến thể đến E9. Lượt thử dựa trên mã khi sinh. Loại biểu hiện phụ thuộc thêm vào dòng, đồ chơi và thói quen phơi nắng. Tải lại không quay số mới. Chúng không mang lợi thế lực kéo, điểm hoặc phần thưởng.
+
+**Lưu vết.** [Lineage.cs](../../Studies/AbyssPlay/Assets/Lineage.cs) chốt các mốc theo điểm gốc. [SpeciesBody.cs](../../Studies/AbyssPlay/Assets/SpeciesBody.cs) và hai phần [Organs](../../Studies/AbyssPlay/Assets/SpeciesOrgans.cs), [Crowns](../../Studies/AbyssPlay/Assets/SpeciesCrowns.cs) thêm các điểm tạo bề mặt. [LifeInstinct.cs](../../Studies/PetLife/Assets/LifeInstinct.cs) điều khiển cử chỉ. Điểm bổ trợ nằm trong điểm của từng môn. Hồ sơ lưu v5 có thể chứa cả trang cũ và mới. Vẫn mở đúng hình cũ khi xem lại. Lần lột xác tiếp theo tra lịch sử đã lưu. Các bé cũ ở E9 tiếp tục giữ hình cũ.
+
+**Phạm vi.** Phòng xem thử macOS cho phép xem trước các mẫu. Trong game bình thường, người chơi chỉ thấy các kỳ đã mở. Dữ liệu lưu ngoại tuyến nên có thể có những cá thể gần giống nhau. Các tỉ lệ trong bộ thử dùng để kiểm tra độ phủ và không phải dự báo phân bố thực tế.
+
+---
+
+## Ghi chú về công thức cũ
+
+Các mục 1–3 dưới đây mô tả cơ thể cũ, hữu ích khi đọc lại những trang đã lưu và các bài thử ban đầu. Quy tắc hiện hành ở trên được ưu tiên khi có khác biệt. Hoạt cảnh nở và nguyên tắc lưu Album ở mục 4–5 vẫn áp dụng. Tên của hình thái đã đạt được hiển thị sau khi nở.
+
+**Tài liệu nội bộ cho thiết kế, mỹ thuật và lập trình.** Giữ kín công thức, hình mẫu, màu tương lai và dự đoán trong giao diện người chơi. Bản thử chạy offline, không cam kết hai cá thể bất kỳ luôn khác nhau.
 
 ## 1. Ba trường hợp phải phân biệt được
 
@@ -131,4 +169,4 @@ Có thể bỏ qua sau 0,3 giây. Chế độ giảm chuyển động đưa th�
 
 [Album trên máy](../../Studies/PetLife/Assets/LifeEvolution.cs) chỉ hiển thị những kỳ đã đạt. Trang E0 ghi ngày gặp gỡ. Các trang E1–E9 cho xem lại hình thể, điểm bốn môn, đồ chơi ưa thích nếu có và một câu nhắc hành động thật của kỳ đó. Khi không có chi tiết nổi bật, dùng lời nhắc chung. Nút “Replay” phát lại lần biến đổi từ trang liền trước.
 
-Với hồ sơ Pet Life cũ hợp lệ, giữ các kỳ và gen đã lưu. Bộ phận mới được dựng từ dữ liệu ấy nên ảnh có thể khác bản cũ dù lịch sử nuôi không đổi. Không cần tài khoản hoặc kết nối mạng để mở album, chăm bé hay tiến hoá. Bản thử chưa có chức năng đăng bài hoặc chia sẻ ra ngoài.
+Với hồ sơ Pet Life cũ hợp lệ, giữ các kỳ và gen đã lưu. Bộ phận mới được dựng từ dữ liệu ấy nên ảnh có thể khác bản cũ dù lịch sử nuôi không đổi. Không cần tài khoản hoặc kết nối mạng để mở album, chăm bé hay tiến hoá. Trong Album, có thể xoay và [lưu chân dung một hoặc hai kỳ](../../Docs/Verification/COghePetLife/GrowingTogether/review.html) dưới dạng PNG. Chỉ xuất ảnh khi người chơi bấm Save photo. Game không tự đăng ảnh.

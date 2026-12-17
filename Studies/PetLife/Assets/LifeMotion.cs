@@ -69,7 +69,7 @@ namespace AlienPet.Abyss
             if(s.Refusals>tinyPull)refusal=slimeBeat;
             tinyPull=s.Refusals;landed=s.Landings;
             float pull=cloud.Power,fly=cloud.Flight;
-            glass?.Draw(cloud,slimeBeat,d.Reduced);
+            glass?.Draw(cloud,slimeBeat,d.Reduced,SeekingPad);
             if(d.Opening==4){HungryFace(elapsed);return;}
             if(d.Reduced){
                 var face=eyes.To(new Vector4(0,.3f*fly-pull*.33f,fly-.55f*pull,Blinking()),45,elapsed);
@@ -81,7 +81,7 @@ namespace AlienPet.Abyss
 
             // Aim and reacquire the real outlet in the current support frame,
             // including when hanging from a wall. Pose only the skin above it.
-            var target=campaign.Owner.Outlet.position-cloud.Mid;
+            var target=(SeekingPad?campaign.Root.TransformPoint(circuit.Points[circuit.Pressed]):campaign.Owner.Outlet.position)-cloud.Mid;
             var aim=Quaternion.Inverse(cloud.Rotation)*(s.Pulling?s.PreviewVelocity:target).normalized;
             float hurry=Max(fly,pull), idle=1-hurry;
             float scan=HoldPose(Repeat(slimeBeat,5.1f),.16f,.54f,1.38f,1.92f);
@@ -208,11 +208,17 @@ namespace AlienPet.Abyss
             // Only the two care rooms have both a full-size pet and a low header.
             if((page==Page.Kitchen||page==Page.Bath)&&stage>=6){
                 float crown=InverseLerp(5,9,stage);
-                factor*=1-.127f*crown;
+                // The projected crest reaches higher in profile than head-on.
+                factor*=1-(page==Page.Bath?.22f:.127f)*crown;
                 jump*=1-.47f*crown;
             }
+            // A high ball toss tilts an adult's antlers towards both the
+            // instruction card and the side edge. Reserve the clearance for
+            // the entire game, so catching never makes the pet pop in size.
+            if(page==Page.Toys)factor*=1-(toy==0?.36f:.18f)*Ramp(stage,3,9);
+            if(page==Page.Rest)factor*=1-.12f*Ramp(stage,4,9);
             if(signal!=null)signal.Place(pet.Root,px,py-jump);
-            else world.Place(pet.Root,px,py-jump,factor);
+            else world.Place(pet.Root,px,py-jump,factor,HomeDepth);
             // Use the same gradual framing for every album page. A changed
             // training family must not reset the perceived size of the pet.
             float size=stage==0?.99f:1.019f+.027f*stage;

@@ -11,6 +11,23 @@ namespace AlienPet.Abyss
         // edits to the task bits; changes to the camera affect these tests.
         IEnumerator WashGesture(int step,bool gallery=false){
             int fps=Time.captureFramerate;
+            if(step==0 && Warming){
+                double before=d.Need[1];int xp=d.XP;
+                for(int i=0;i<fps*4&&Warming;i++){
+                    if(i==fps*3/2 && gallery)Shot("soak");
+                    yield return Press(195,632,i==0);
+                }
+                yield return Release(195,632);
+                Check(!Warming && d.XP==xp && d.Need[1]==before && d.BathMask==0,"soak before soap");
+                if(qa.EndsWith("wash-checks")){
+                    yield return Press(195,415);
+                    for(int i=0;i<fps/2;i++)yield return Press(195,415,false);
+                    yield return Release(195,415);
+                    Check(d.BathMask==0 && Foam()==0,"holding soap still");
+                    Shot("soap-start-"+d.Stage);
+                }
+                yield return null;
+            }
             float x=80+115*step,y=623;
             yield return Press(x,y);
             float t=0;
@@ -50,7 +67,7 @@ namespace AlienPet.Abyss
                     for(int f=0;f<fps;f++)yield return null;
                     Shot($"ready-{pass}-{i}");yield return null;
                     if(!reel){
-                        yield return Press(68,613);
+                        yield return Press(i==0?29:68,613);
                         for(int k=0;k<12;k++)yield return Press(49,500-k*15,false);
                         yield return Release(49,303);
                         Check(d.BathMask==0 && d.Bath==i && d.Need[1]==70,"empty strokes");
@@ -58,7 +75,11 @@ namespace AlienPet.Abyss
                             yield return Press(190,421);
                             for(int k=0;k<fps;k++)yield return Press(190,421,false);
                             CancelInput();yield return null;
-                            Check(Foam()==0&&d.BathMask==0,"holding soap still");
+                            Check(Foam()==0&&d.BathMask==0&&fill==0,"sponge before soak");
+                            for(int k=0;k<fps/2;k++)yield return Press(195,645,k==0);
+                            CancelInput();float partial=fill;
+                            for(int k=0;k<8;k++)yield return null;
+                            Check(fill>0&&fill<1&&fill==partial&&d.Bath==0,"pause filling");
                         }
                         Go(Page.Home);yield return null;Go(Page.Bath);yield return null;
                         Check(i==1?Foam()>.95f:i==2?wetAmount>.95f:Foam()==0,"resumed coat");

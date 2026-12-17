@@ -30,6 +30,9 @@ namespace AlienPet.Abyss
 
         void Signature(ref Pose q,Lineage dna,float side,float age){
             if(dna.Stage<1||d.Reduced)return;
+            // Learned greetings and toy replies have their own timing.
+            if(dna.Stage>=2&&dna.Species>=0&&(page==Page.Home&&roam.Act==PauseAct.Welcome||
+                page==Page.Toys&&toy==dna.MemoryToy&&span>0))return;
             int main=dna.Main;
             float a=page==Page.Toys&&span>0?.52f*Sin(Phase*PI):
                 acting==Act.Win||acting==Act.Joy?Wave(age,.37f,.91f,1.56f):0;

@@ -31,7 +31,7 @@ namespace AlienPet.Abyss
             for(int i=0;i<4;i++){
                 float left=19+(i%2)*181,top=569+i/2*94;
                 Card(left,top,171,80);ui.Icon(symbols[i],left+32,top+40,27,tones[i]);
-                ui.Text(Answers[i],left+102,top+40,16,White,true);
+                ui.Text(i==2&&NeedsNap?"A nap":Answers[i],left+102,top+40,16,White,true);
                 if(!Hit(left,top,171,80))continue;
                 if(i==guess){CareFor(i);Say("You know me!","creature_hi");return;}
                 wrong++;Say("One more clue!","creature_hm",false);

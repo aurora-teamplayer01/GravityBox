@@ -35,6 +35,10 @@ namespace AlienPet.Abyss
         public long Revision;
         // Times in Unix seconds. Each need has two slots in its rolling 24-hour window.
         internal long[] XPTime=new long[8];
+        // Independent of the four care credits and of each evolution's pigment.
+        internal long[] TrainingXPTime=new long[4];
+        internal long SunStart;
+        internal double SunUsed;
         internal long LastPlay;
         internal double SunCredit, SleepCredit;
         internal int[] VisitPlays=new int[9], PeriodPlays=new int[9];

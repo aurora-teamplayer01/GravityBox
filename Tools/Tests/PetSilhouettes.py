@@ -5,6 +5,9 @@ The two contact sheets preserve the Home camera's scale. The E9 overlap
 test also aligns and rescales each outline to suppress simple size changes.
 These are single-view estimates from rendered portraits, affected by poses,
 lighting and occlusion. Review flagged pairs and drops in the original PNGs.
+
+Pass an evolution-atlas capture directory to audit the matched pair and
+100-pet cohort instead. This mode prints JSON and never changes the images.
 """
 import argparse
 from collections import Counter
@@ -157,13 +160,104 @@ def growth(data):
     return result
 
 
+def atlas_masks(source, keys, width, height):
+    # A locked camera and light provide a real empty plate. Only foreground
+    # occupancy contributes to IoU. Compare RGB channels before converting to
+    # a binary mask, so a different hue cannot count as a different contour.
+    filters = ("[0:v]format=gbrp[img];[1:v]format=gbrp[bg];"
+               "[img][bg]blend=all_mode=difference:shortest=1,extractplanes=r+g+b[r][g][b];"
+               "[r][g]blend=all_mode=lighten[rg];[rg][b]blend=all_mode=lighten,"
+               "lut='if(gte(val,24),255,0)',dilation,dilation,erosion,erosion,median=radius=1")
+    stride = width * height
+    binary = bytes([0] * 255 + [1])
+    for offset in range(0, len(keys), 25):
+        batch = keys[offset:offset + 25]
+        images = [(source / (key + ".png")).read_bytes() for key in batch]
+        for key, image in zip(batch, images):
+            if image[16:24] != struct.pack(">II", width, height):
+                raise ValueError(f"Frame dimensions do not match background for {key}")
+        pixels = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-xerror", "-f", "image2pipe", "-c:v", "png", "-i", "-",
+            "-loop", "1", "-i", str(source / "background.png"), "-filter_complex", filters,
+            "-pix_fmt", "gray", "-f", "rawvideo", "-"
+        ], input=b"".join(images))
+        if len(pixels) != stride * len(batch):
+            raise ValueError("Incomplete atlas decode")
+        for i, key in enumerate(batch):
+            mask = pixels[i*stride:(i+1)*stride].translate(binary)
+            if not mask.count(1):
+                raise ValueError(f"Empty subject in {key}")
+            top = mask.index(1) // width
+            bottom = mask.rindex(1) // width
+            lines = [mask[y*width:(y+1)*width] for y in range(top, bottom+1)]
+            left = min(line.index(1) for line in lines if 1 in line)
+            right = max(line.rfind(b"\1") for line in lines)
+            side = max(right-left+1, len(lines))
+            square = b"".join(line[left:right+1].ljust(side, b"\0") for line in lines).ljust(side*side, b"\0")
+            shape, _ = AUDIT["silhouette"](square, side)
+            yield key, (left, top, right, bottom), shape
+
+
+def atlas_audit(source):
+    gallery = runpy.run_path(str(Path(__file__).with_name("PetEvolutionAtlas.py")))
+    records = gallery["read_capture"](source)
+    subjects = gallery["SAMPLES"]
+    a, b = gallery["PAIR"]
+    with (source / "background.png").open("rb") as plate:
+        width, height = struct.unpack(">II", plate.read(24)[16:24])
+    shapes, boxes, touches = {}, [], []
+    for key, box, shape in atlas_masks(source, list(records), width, height):
+        x, y, right, bottom = box
+        if min(x, y, width-1-right, height-1-bottom) == 0:
+            touches.append(key)
+        shapes[key] = shape
+        boxes.append(box)
+    normalized = {k: AUDIT["shifts"](shapes[k]) for k in subjects + [a]}
+    matched = AUDIT["overlap"](normalized[a], shapes[b])
+    pairs = [(AUDIT["overlap"](normalized[i], shapes[j]), i, j) for i, j in combinations(subjects, 2)]
+    pairs.sort(reverse=True)
+    nearest = {k: 0 for k in subjects}
+    for score, i, j in pairs:
+        nearest[i] = max(nearest[i], score)
+        nearest[j] = max(nearest[j], score)
+
+    def summary(group):
+        if not group:
+            return dict(pairs=0)
+        scores = [s for s, _, _ in group]
+        return dict(pairs=len(group), min=round(min(scores), 5), median=round(statistics.median(scores), 5),
+                    max=round(max(scores), 5), above_092=sum(s > .92 for s in scores))
+
+    same = [(s, i, j) for s, i, j in pairs if records[i]["species"] == records[j]["species"]]
+    repeated = [(s, i, j) for s, i, j in pairs if records[i]["scores"] == records[j]["scores"]]
+    left, top, right, bottom = zip(*boxes)
+    return dict(frames=len(shapes), viewport=[width, height],
+                bounds_xyxy=[min(left), min(top), max(right), max(bottom)],
+                touching_edges=len(touches), clipped=touches,
+                mask="max RGB delta >=24, close 2px, median 3x3, fit 96px, align +/-2px",
+                matched_pair_IoU=round(matched, 5), cohort=len(subjects),
+                nearest_median_IoU=round(statistics.median(nearest.values()), 5),
+                all_pairs=summary(pairs), within_species=summary(same), same_training_history=summary(repeated),
+                by_species={name: summary([p for p in same if records[p[1]]["name"] == name])
+                            for name in sorted({records[k]["name"] for k in subjects})},
+                closest=[[round(s, 5), i, j] for s, i, j in pairs[:5]],
+                duplicates=[[i, j] for i, j in combinations(shapes, 2) if shapes[i] == shapes[j]])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("atlas", nargs="?", type=Path, help="Directory containing atlas.tsv and background.png")
     parser.add_argument("--source", type=Path, default=RUNS / "portraits-forms")
     parser.add_argument("--out", type=Path, default=RUNS)
     parser.add_argument("--strict", action="store_true",
                         help="Fail on a >3%% regression, a peak before E9 or >93%% E9 overlap.")
     args = parser.parse_args()
+    if args.atlas:
+        audit = atlas_audit(args.atlas)
+        print(json.dumps(audit, indent=2))
+        if audit["clipped"] or audit["duplicates"]:
+            raise SystemExit("Clipping or identical normalized masks in the evolution atlas.")
+        return
     data = masks(args.source)
     result = dict(growth=growth(data), **compare(data))
     args.out.mkdir(exist_ok=True, parents=True)

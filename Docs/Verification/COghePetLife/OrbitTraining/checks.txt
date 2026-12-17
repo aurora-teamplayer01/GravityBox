@@ -1,0 +1,80 @@
+lessons   PET_LESSONS_PASS played=24 claimed=120 E0
+slime   PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_CAMERA_PASS slime   6077 frames, 376 aiming, Narrow Passage X=1.448 m, Glass Well Y=1.101 m
+  S01   2 lần bật · 1 công tắc
+  S05   5 lần bật · 0 công tắc
+  S06   6 lần bật · 5 công tắc
+  S13   7 lần bật · 5 công tắc
+  S04   8 lần bật · 7 công tắc
+  S11   9 lần bật · 8 công tắc
+  S18   10 lần bật · 7 công tắc
+Sức mạnh       3 4 5 6 7 8 9
+Linh hoạt      2 5 6 7 8 9 10 11 12 13
+Sáng tạo       3 4 6 7 9 12 17
+Sức bền        4 5 6 7 8 9 10
+PET_PATH_PASS 31/31   lessons + slime
+
+adult-slime   PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+PET_CAMERA_PASS adult-slime   6460 frames, 368 aiming, Narrow Passage X=1.429 m, Glass Well Y=1.214 m
+  S01   2 lần bật · 1 công tắc
+  S05   4 lần bật · 0 công tắc
+  S06   6 lần bật · 5 công tắc
+  S13   7 lần bật · 5 công tắc
+  S04   8 lần bật · 7 công tắc
+  S11   9 lần bật · 8 công tắc
+  S18   10 lần bật · 7 công tắc
+Sức mạnh       3 4 5 6 7 8 9
+Linh hoạt      2 4 6 7 8 9 10 11 12 13
+Sáng tạo       3 4 6 7 9 12 17
+Sức bền        4 5 6 7 8 9 10
+PET_PATH_PASS 31/31   lessons + adult-slime
+
+master-lessons   PET_LESSONS_PASS played=24 claimed=120 E0
+master-route-slime   PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_CAMERA_PASS master-route-slime   6786 frames, 368 aiming, Narrow Passage X=1.443 m, Glass Well Y=1.102 m
+  S01   2 lần bật · 1 công tắc
+  S05   4 lần bật · 0 công tắc
+  S06   6 lần bật · 5 công tắc
+  S13   7 lần bật · 5 công tắc
+  S04   8 lần bật · 7 công tắc
+  S11   9 lần bật · 8 công tắc
+  S18   10 lần bật · 7 công tắc
+Sức mạnh       3 4 5 6 7 8 9
+Linh hoạt      2 4 6 7 8 9 10 11 12 13
+Sáng tạo       3 4 10 11 13 16 27
+Sức bền        4 5 6 7 8 9 10
+PET_PATH_PASS 31/31   master-lessons + master-route-slime
+
+adult-lessons   PET_LESSONS_PASS played=24 claimed=120 E9
+mix-route-slime   PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+PET_CAMERA_PASS mix-route-slime   6106 frames, 368 aiming, Narrow Passage X=1.429 m, Glass Well Y=1.214 m
+  S01   2 lần bật · 1 công tắc
+  S05   4 lần bật · 0 công tắc
+  S06   6 lần bật · 5 công tắc
+  S13   7 lần bật · 5 công tắc
+  S04   8 lần bật · 7 công tắc
+  S11   9 lần bật · 8 công tắc
+  S18   10 lần bật · 7 công tắc
+Sức mạnh       3 4 5 6 7 8 9
+Linh hoạt      2 4 6 7 8 9 10 11 12 13
+Sáng tạo       3 4 10 11 13 16 27
+Sức bền        4 5 6 7 8 9 10
+PET_PATH_PASS 31/31   adult-lessons + mix-route-slime
+
+orbit-checks   PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+tablet-orbit-checks   PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+roam-checks   PET_ROAM_PASS E0/E9 left and right, foot, hunt, touch, cuddle, camera, rest and mood
+toy-checks   PET_TOY_PASS completed=27 E0 E9 reduced cancelled
+wash-checks   PET_WASH_PASS wash-checks
+slow-wash-checks   PET_WASH_PASS slow-wash-checks
+glass-story   PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Core Push sun E2 drops=6 needs=71,94,74,100
+glass-story-skip   PET_CONTACT_PASS skip=True S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Core Push sun E2 drops=6 needs=71,94,74,100
+story   PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+miss-gallery-slime   PET_GLASS_PASS S1 E0 430x860 energy=88 agility=+4 drops=+5
+training-tour   PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+circuit-reel   PET_ACT_PASS frames=1916
+relay-reel-slime   PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_ROUTES_PASS 154 pickup layouts from 2 flight logs. Saved progress, resets and duplicate catches passed.
+PASS 134412 Pet Life assertions
+PET_GLASS_INTRO_PASS 2550 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 16 post-E1 skill pairs
+24 non-Slime lessons, 1728 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry

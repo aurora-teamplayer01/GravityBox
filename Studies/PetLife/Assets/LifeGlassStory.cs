@@ -88,7 +88,7 @@ namespace AlienPet.Abyss
         }
         void HungryGlass(){
             Card(70,20,250,55);
-            ui.Text("Bank & Slide",195,37,17,White,true);
+            ui.Text(PetExercise.Title(1,3),195,37,17,White,true);
             ui.Text("Room 4",195,59,12,Gold,true);
             bool asked=refusedAt>=0;
             if(!asked){
@@ -176,7 +176,7 @@ namespace AlienPet.Abyss
             Card(24,512,342,145);
             ui.Icon("arrow",69,559,31,Mint);
             ui.Text("Room 4 unlocked",217,546,20,White,true);
-            ui.Text("Bank & Slide",217,574,16,Mint,true);
+            ui.Text(PetExercise.Title(1,3),217,574,16,Mint,true);
             ui.Line(48,601,342,601,1,Rim);
             ui.Text("First evolution ready!",195,629,17,Gold,true);
             if(Button("Evolve to E1",34,683,322,58,Lilac)){Go(Page.Evolve);return;}

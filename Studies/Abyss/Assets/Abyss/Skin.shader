@@ -29,6 +29,7 @@ Shader "AlienPet/Abyss/Skin"
                 float4 _Rinse, _Gaze, _JawCentre, _Hue, _Kin, _Morph, _PetFace, _PetMouth;
                 float _Flatten, _Opening, _Liquefy, _InkFold;
                 float4x4 _ToFace;
+                float4 _Species, _SatelliteA, _SatelliteB;
             CBUFFER_END
             struct V
             {
@@ -37,9 +38,11 @@ Shader "AlienPet/Abyss/Skin"
                 float3 p:TEXCOORD1;
                 float3 w:TEXCOORD2;
                 float2 uv:TEXCOORD3;
+                float3 local:TEXCOORD4;
             };
             V vert(float3 p:POSITION,float3 normal:NORMAL,float2 uv:TEXCOORD0){
                 V v;
+                v.local=p;
                 v.p=mul(_ToFace,float4(p,1)).xyz;
                 v.w=TransformObjectToWorld(p);
                 v.n=TransformObjectToWorldNormal(normal);
@@ -200,8 +203,23 @@ Shader "AlienPet/Abyss/Skin"
                 float phase=i.uv.y*(10.+_Kin.y)+_Kin.x;
                 float bands=bell(sin(phase)*4.);
                 float pigment=limb*(.028+bands*.19+.16*fresnel)*(.71+.66*_Kin.w);
+                if(_Species.x>.5)pigment*=.46;
                 float shoulder=smoothstep(.36,.88,n.y);
                 c+=tint*(pigment*gene+rim*(.27+.26*shoulder)+.021*shoulder);
+                UNITY_BRANCH
+                if(_Species.z>0.){
+                    // Gradients live on the deposits, so the markings stretch
+                    // with the arm. Peaks above 1.5 are bioluminescent pearls.
+                    float pearl=smoothstep(1.32,1.82,i.uv.y);
+                    float stripe=bell((i.uv.y-.72)*23.)+bell((i.uv.y-.84)*27.);
+                    float trace=(stripe*.69+.028+.13*rim)*limb;
+                    float3 light=lerp(tint,float3(1.,1.,.92),.19*pearl);
+                    c+=light*_Species.z*(trace+pearl*(.94+.26*rim));
+                    if(_Species.x==1. && limb>.01){
+                        float ring=bell((n.z+.77)*33.)+.38*bell((n.z+.57)*37.);
+                        c+=light*ring*limb*_Species.z*.54;
+                    }
+                }
                 // During a leap the cheek pigment recedes into the liquid.
                 float3 wet=float3(.004,.013,.024)+tint*(.25*rim+.025);
                 return c+_Liquefy*(wet+sky*.28*panel);
@@ -364,6 +382,31 @@ Shader "AlienPet/Abyss/Skin"
                 if(fmod(_Kin.x,4.)>=2.)dots+=bell(length(b+float2(.064,.035))*58.);
                 return paint+(_Hue.rgb+.08)*dots*(1.+.17*sin(_Gaze.w*3.14)+.82*_Gaze.z);
             }
+            // Negative pigment tags mark secondary skulls only. Their local
+            // eyes turn with the specimen and cannot project onto other limbs.
+            float3 companion(float3 paint,float4 pos,float3 objectPosition,float pixel){
+                float3 q=(objectPosition-pos.xyz)/max(.001,abs(pos.w));
+                if(q.z>-.20 || dot(q,q)>1.57 || pos.w==0.)return paint;
+                float2 p=q.xy;
+                p.y-=.079;
+                float blink=1.-.88*saturate(_Gaze.y);
+                float eye=pos.w<0.?0.:.39;
+                float2 coord=float2(abs(p.x)-eye,p.y/blink);
+                float radius=pos.w<0.?.59:.273;
+                float edge=length(coord);
+                float white=1.-smoothstep(radius-pixel,radius+pixel,edge);
+                coord.x-=.045*_Gaze.x*sign(p.x);
+                float pupil=length(coord);
+                float3 iris=lerp(.006+_Hue.rgb*.23,.97,smoothstep(radius*.50,radius*.66,pupil));
+                iris=lerp(iris,.006,1.-smoothstep(.29*radius,.4*radius,pupil));
+                iris+=bell(length(coord/radius+float2(.15,-.25))*5.);
+                paint=lerp(paint,iris,white);
+                if(pos.w>0.){
+                    float grin=bell((q.y+.38-.69*p.x*p.x)*24.)*(1.-smoothstep(.24,.41,abs(p.x)));
+                    paint+=grin*(.54*_Hue.rgb+.36);
+                }
+                return paint;
+            }
             float4 frag(V i):SV_Target{
                 if(_AbyssMask>.5)return float4(1,1,1,1);
                 float3 v=normalize(GetWorldSpaceViewDir(i.w));
@@ -389,6 +432,12 @@ Shader "AlienPet/Abyss/Skin"
                     if(face>.001){
                         float3 features=specimenFace(paint,i.p.xy,pixel);
                         paint=lerp(paint,features,face*(1.-.47*_Flatten));
+                    }
+                    UNITY_BRANCH
+                    if(i.uv.x<-.2 && _Species.z>.06){
+                        float3 extra=companion(paint,_SatelliteA,i.local,2.*pixel);
+                        extra=companion(extra,_SatelliteB,i.local,2.*pixel);
+                        paint=lerp(paint,extra,smoothstep(.2,.62,-i.uv.x)*(1.-smoothstep(.01,.36,_Liquefy)));
                     }
                     return float4(max(paint,0.),1.);
                 }

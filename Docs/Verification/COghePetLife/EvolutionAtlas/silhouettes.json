@@ -1,0 +1,154 @@
+{
+  "frames": 150,
+  "viewport": [
+    540,
+    1080
+  ],
+  "bounds_xyxy": [
+    47,
+    312,
+    492,
+    722
+  ],
+  "touching_edges": 0,
+  "clipped": [],
+  "mask": "max RGB delta >=24, close 2px, median 3x3, fit 96px, align +/-2px",
+  "matched_pair_IoU": 0.4918,
+  "cohort": 100,
+  "nearest_median_IoU": 0.83533,
+  "all_pairs": {
+    "pairs": 4950,
+    "min": 0.21446,
+    "median": 0.4356,
+    "max": 0.96811,
+    "above_092": 3
+  },
+  "within_species": {
+    "pairs": 385,
+    "min": 0.34482,
+    "median": 0.65931,
+    "max": 0.96811,
+    "above_092": 3
+  },
+  "same_training_history": {
+    "pairs": 56,
+    "min": 0.26466,
+    "median": 0.46453,
+    "max": 0.87664,
+    "above_092": 0
+  },
+  "by_species": {
+    "Behemoth": {
+      "pairs": 21,
+      "min": 0.57306,
+      "median": 0.71262,
+      "max": 0.86613,
+      "above_092": 0
+    },
+    "Eclipse": {
+      "pairs": 15,
+      "min": 0.52086,
+      "median": 0.68771,
+      "max": 0.83182,
+      "above_092": 0
+    },
+    "Hydra": {
+      "pairs": 28,
+      "min": 0.49058,
+      "median": 0.64799,
+      "max": 0.89437,
+      "above_092": 0
+    },
+    "Kraken": {
+      "pairs": 55,
+      "min": 0.48595,
+      "median": 0.71961,
+      "max": 0.91198,
+      "above_092": 0
+    },
+    "Leviathan": {
+      "pairs": 21,
+      "min": 0.34482,
+      "median": 0.39858,
+      "max": 0.96811,
+      "above_092": 1
+    },
+    "Manta": {
+      "pairs": 36,
+      "min": 0.41389,
+      "median": 0.53127,
+      "max": 0.8382,
+      "above_092": 0
+    },
+    "Mantis": {
+      "pairs": 15,
+      "min": 0.45137,
+      "median": 0.55799,
+      "max": 0.9147,
+      "above_092": 0
+    },
+    "Spectre": {
+      "pairs": 36,
+      "min": 0.39569,
+      "median": 0.50833,
+      "max": 0.95199,
+      "above_092": 1
+    },
+    "Stag": {
+      "pairs": 36,
+      "min": 0.50354,
+      "median": 0.67079,
+      "max": 0.90241,
+      "above_092": 0
+    },
+    "Swarm": {
+      "pairs": 28,
+      "min": 0.34884,
+      "median": 0.40241,
+      "max": 0.88542,
+      "above_092": 0
+    },
+    "Titan": {
+      "pairs": 66,
+      "min": 0.54541,
+      "median": 0.74891,
+      "max": 0.9319,
+      "above_092": 1
+    },
+    "Watcher": {
+      "pairs": 28,
+      "min": 0.41689,
+      "median": 0.68721,
+      "max": 0.88905,
+      "above_092": 0
+    }
+  },
+  "closest": [
+    [
+      0.96811,
+      "sample-058",
+      "sample-094"
+    ],
+    [
+      0.95199,
+      "sample-028",
+      "sample-064"
+    ],
+    [
+      0.9319,
+      "sample-041",
+      "sample-093"
+    ],
+    [
+      0.9147,
+      "sample-001",
+      "sample-081"
+    ],
+    [
+      0.91328,
+      "sample-029",
+      "sample-065"
+    ]
+  ],
+  "duplicates": []
+}

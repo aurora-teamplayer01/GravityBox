@@ -14,6 +14,13 @@ namespace AlienPet.Abyss
             if(qa.Contains("glass-story"))Time.captureFramerate=60;
             if(qa.EndsWith("slow-wash-checks"))Time.captureFramerate=15;
             Application.runInBackground=true;
+#if UNITY_STANDALONE
+            if(qa.EndsWith("evolution-atlas")||qa.EndsWith("evolution-turntable")){
+                StartAtlas();
+                atlas.Filming=qa.EndsWith("evolution-turntable");
+                if(atlas.Filming)Time.captureFramerate=30;
+            }
+#endif
         }
         System.Collections.IEnumerator script;
         void Drive(){
@@ -21,7 +28,13 @@ namespace AlienPet.Abyss
             if(qa.EndsWith("slime",StringComparison.OrdinalIgnoreCase)){SlimeProof();return;}
             p=default;back=false;
             try{
-                if(script==null)script=qa.EndsWith("roam-checks")?RoamProof():
+                if(script==null)script=atlas?.Filming==true?AtlasTurntable():
+                    atlas!=null?AtlasProof():
+                    qa.EndsWith("rhythm")?RhythmProof():
+                    qa.EndsWith("memories")?MemoryProof():
+                    qa.EndsWith("circuit-reel")?CircuitReel():
+                    qa.EndsWith("orbit-checks")?OrbitProof():
+                    qa.EndsWith("roam-checks")?RoamProof():
                     qa.EndsWith("toy-checks")?ToyProof():
                     qa.EndsWith("wash-checks")||qa.EndsWith("care-reel")?WashProof():
                     qa.Contains("glass-story")?GlassStoryProof():qa.EndsWith("first-steps-reel")?FirstOuting():qa.EndsWith("training-tour")?TrainingTour():qa.EndsWith("forms")?FormGrid():qa.EndsWith("lessons")?Lessons():qa.EndsWith("motionchecks")?CheckMotion():IsActingTest?Acting():Story();
@@ -95,9 +108,11 @@ namespace AlienPet.Abyss
                 for(int e=0;e<9;e++){PrepareMolt();Check(m.Evolve(),"E9 exercises");}
             }
             long initial=m.Total;
-            // S1 unlocks the advanced agility exercises. The separate Slime
-            // replay drives actual physics and these tests cover the rest.
-            Check(m.Begin(1,0)&&m.Win()&&m.Reward(),"Agility prerequisite");
+            // Glass physics is tested independently. Seed its seven prerequisites.
+            for(int i=0;i<7;i++){
+                int bit=PetLifeModel.LessonIndex(1,i);
+                d.Lessons|=1<<bit;d.Clears[bit]=1;
+            }
             int count=0;
             for(int i=0;i<4;i++)for(int j=i==1?7:0;j<(i==1?10:7);j++){
                 for(int k=0;k<4;k++)d.Need[k]=100;
@@ -107,11 +122,19 @@ namespace AlienPet.Abyss
                 bool replay=qa.EndsWith("master-lessons")||qa.EndsWith("adult-lessons");
                 if(replay){int bit=PetLifeModel.LessonIndex(i,j);d.Lessons|=1<<bit;d.Clears[bit]=4;}
                 var previous=m.Total;OpenLesson();yield return null;
+                int actions=0;bool summit=false,collected=false;
                 for(int f=0;f<1200&&page==Page.Exercise;f++){
                     if(f==7)Shot($"lesson-{i}-{j}");
                     if(f==17)Shot($"play-{i}-{j}");
-                    yield return exercise.Demo(dt);
+                    if(i==1 && exercise.Progress==exercise.Target-1 && actions==exercise.Progress && !summit){
+                        summit=true;Shot($"summit-{j}");
+                    }
+                    if(i==1 && exercise.Won && !collected){collected=true;Shot($"candy-{j}");}
+                    var action=exercise.Demo(dt);
+                    if(action.Down)actions++;
+                    yield return action;
                 }
+                Debug.Log($"PET_DRILL skill={skill} lesson={lesson+1} inputs={actions} misses={exercise.Misses} rank={PriorClears+1}");
                 Check(page==Page.Bonus&&d.Run.Won&&d.Need[2]==88,"win "+i+"."+j);
                 yield return Press(195,685);
                 for(int k=0;k<32;k++)yield return Press(195,685,false);
@@ -120,7 +143,7 @@ namespace AlienPet.Abyss
                 Check(m.Clears(i,j)==(replay?5:1),"rank after reward");
                 count++;
             }
-            Debug.Log($"PET_LESSONS_PASS played={count} claimed={m.Total-initial-5} E{d.Stage}");
+            Debug.Log($"PET_LESSONS_PASS played={count} claimed={m.Total-initial} E{d.Stage}");
         }
         System.Collections.IEnumerator Story(){
             Debug.Log("PET_LESSONS "+PetExerciseProof.TestAll());

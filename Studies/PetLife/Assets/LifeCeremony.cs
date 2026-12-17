@@ -54,7 +54,7 @@ namespace AlienPet.Abyss
             }
             if(clock>=2.91f)Unfurl(form,trait,size,side);
             if(clock>=1.22f && clock<4.56f)Hatching(a.Stage,side,gleam);
-            if(clock>=LandAt)Landing(trait,size,side,gleam);
+            if(clock>=LandAt)Landing(trait,size,side,gleam,form.Stage>=2&&form.Species>=0);
             if(ceremonyTime<.87f&&clock>=.87f)Sound("creature_pop",.28f);
             if(ceremonyTime<1.35f&&clock>=1.35f)Sound("creature_melt",.42f);
             if(ceremonyTime<1.73f&&clock>=1.73f)Sound("glass_tok",.27f);
@@ -116,18 +116,23 @@ namespace AlienPet.Abyss
             }
         }
 
-        void Landing(int trait,float size,float side,Color gleam){
+        void Landing(int trait,float size,float side,Color gleam,bool hasInstinct){
             float thump=Beat(LandAt,4.922f,5.14f);
             float spring=Beat(4.91f,5.13f,5.37f);
             float inspect=Beat(5.07f,5.45f,5.83f);
             float shy=Beat(5.39f,5.63f,5.84f),hello=Beat(5.64f,5.93f,6.23f);
             float settle=Beat(6.13f,6.27f,RevealDone);
+            // Give the first intact gesture room after the shared touchdown.
+            // Keep the smile, tone and heart on the original welcome cue.
+            if(hasInstinct){
+                inspect*=.17f;shy*=.27f;hello*=.34f;
+            }
             py-=spring*(trait==1?24:8)+hello*(21+size*12);
             stretch+=spring*.094f-thump*(trait==0?.23f:.17f)-shy*.14f+hello*.085f-settle*.082f;
             turn+=side*(4*thump-8*inspect+7*hello-3*settle);
             petTurn+=side*(32*inspect-10*hello);
             ceremonyLift=Clamp01(spring*.46f+hello);
-            ceremonyLids=Max(Beat(LandAt,4.93f,5.06f),Beat(5.62f,5.88f,6.13f));
+            ceremonyLids=Max(Beat(LandAt,4.93f,5.06f),hasInstinct?0:Beat(5.62f,5.88f,6.13f));
             ceremonyLook=-side*.88f*inspect;
             ceremonySmile=Max(ceremonySmile,Beat(5.30f,5.84f,RevealDone));
             float ring=Cue(LandAt,5.52f);

@@ -10,7 +10,7 @@ namespace AlienPet.Abyss
     internal sealed class PetArchive
     {
         const int Magic=0x464c4743; // CGLF
-        const int Version=4, DigestBytes=32, MaxBytes=16384;
+        const int Version=6, DigestBytes=32, MaxBytes=16384;
         readonly string directory;
         public byte[] Previous {get;private set;}
 
@@ -63,13 +63,16 @@ namespace AlienPet.Abyss
             Check(p.Revision>0 && p.Now>=0 && p.LastCare<=p.Now && p.Born<=p.Now &&
                 p.Age>=0 && p.Age<=4 && (!p.Intro || (p.Age>0 && p.Born>=0)) &&
                 p.Stage>=0 && p.Stage<=9 && p.Recovery>=0 && p.Recovery<=3 &&
-                p.XP>=0 && p.XP%10==0 && p.Drops>=0 && p.Crystals>=0 &&
+                p.XP>=0 && p.XP%2==0 && p.Drops>=0 && p.Crystals>=0 &&
                 p.Reserved>=0 && p.Reserved<=p.Drops && p.Wins>=0 &&
                 p.Sun>=0 && p.Sun<=12 && p.Bath>=0 && p.Bath<=2 &&
                 p.BathMask>=0 && p.BathMask<(p.Bath==2?3:7) &&
                 p.SleepId<=p.Revision && (p.Recovery!=2 || p.Sleeping) &&
                 (!p.Sleeping || (p.SleepEnd>p.Now && p.SleepEnd-p.Now<=3600 &&
-                                   (p.Recovery==0 || p.Recovery==2))));
+                                   (p.Recovery==0 || p.Recovery==2 || p.Recovery==3))));
+            Check(p.SunStart>=0 && p.SunStart<=p.Now+1 && p.SunUsed>=0 &&
+                p.SunUsed<=PetLifeModel.SunBudget && (p.SunStart==0)==(p.SunUsed==0));
+            foreach(long t in p.TrainingXPTime)Check(t>=0 && t<=p.Now+1);
             for(int i=0;i<4;i++)Check(p.Need[i]>=0 && p.Need[i]<=100 &&
                 p.Credit[i]>=0 && p.Credit[i]<30 && p.Stats[i]>=p.Album[p.Stage].Stats[i]);
             for(int i=0;i<8;i++)Check(p.Care[i]>=0 && p.XPTime[i]>=0 && p.XPTime[i]<=p.Now+1);
@@ -128,6 +131,8 @@ namespace AlienPet.Abyss
                 if(run!=null){w.Write(run.Original);w.Write(run.Lights);}
                 w.Write(p.LegacyLadder);
                 w.Write((byte)p.Opening);
+                Write(w,p.TrainingXPTime);
+                w.Write(p.SunStart);w.Write(p.SunUsed);
                 w.Flush();
                 using(var hash=SHA256.Create())w.Write(hash.ComputeHash(mem.GetBuffer(),0,(int)mem.Length));
                 return mem.ToArray();
@@ -168,6 +173,11 @@ namespace AlienPet.Abyss
                         Family=r.ReadInt32(),Dye=r.ReadInt32(),Toy=r.ReadInt32(),Skill=r.ReadInt32(),
                         Stats=new long[4],Care=new long[8],ToyPlays=new int[9],Genes=new int[Lineage.RecipeSize]};
                     Read(r,page.Stats);Read(r,page.Care);Read(r,page.ToyPlays);Read(r,page.Genes);
+                    // v5 albums can mix frozen legacy pages with new molts.
+                    if(format>=5 && page.Genes[0]==2){
+                        Array.Resize(ref page.Genes,Lineage.PetRecipeSize);
+                        for(int i=Lineage.RecipeSize;i<page.Genes.Length;i++)page.Genes[i]=r.ReadInt32();
+                    }
                     Check(page.Stage==j && page.Revision<=p.Revision && page.When<=p.Now);
                     page.Form=new Lineage(p.Seed,j,page.Family,page.Stats,page.Genes,j==0?null:p.Album[j-1].Form);
                     if(j>0){
@@ -189,6 +199,10 @@ namespace AlienPet.Abyss
                 }
                 p.LegacyLadder=format<3 ? p.Stage>=2 : r.ReadBoolean();
                 if(format>=4)p.Opening=r.ReadByte();
+                if(format>=6){
+                    Read(r,p.TrainingXPTime);
+                    p.SunStart=r.ReadInt64();p.SunUsed=r.ReadDouble();
+                }else Check(p.XP%10==0);
                 Check(!p.LegacyLadder || p.Stage>=2);
                 Check(mem.Position==mem.Length);
                 Validate(p);

@@ -24,8 +24,9 @@ Shader "AlienPet/PetLife/Habitat"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Frame;  // elapsed, parallax, transformation, station
                 float4 _Mood;   // sun center, wash, asleep, yaw
-                float4 _Foot;   // footprint xyz and scale
+                float4 _Foot, _EarlierFoot;   // footprint xyz and scale
                 float4 _Layout; // half-screen and offset in portrait units
+                float4 _Orbit;  // sine, cosine, bearing in radians, extended bay
             CBUFFER_END
             struct In
             {
@@ -145,9 +146,20 @@ Shader "AlienPet/PetLife/Habitat"
                 // quadrants. Central glass is kept clear, including in yaw.
                 float mark=zone(abs(frac((y-43.)*.1+.5)-.5),.053,.047);
                 float major=zone(abs(frac((y-43.)*.02+.5)-.5),.023,.017);
-                float rule=zone(x-.99,.043+major*.056,.014);
+                float rule=zone(x-(.99-.32*_Orbit.w),.043+major*.056,.014);
                 c+=half3(.42,.54,.58)*mark*rule*smoothstep(16.,46.,y)*zone(y-137.,109.,11.);
                 c+=half3(.083,.21,.26)*zone(x-.843,.007,.005);
+                if(_Orbit.w>.5)
+                {
+                    // Five radial panels on the fixed outer shell, seen
+                    // through the moving cutaway. A full turn is seamless.
+                    float panel=frac((u+_Orbit.z)*(.79577471546)+.5);
+                    float column=abs(panel-.5)-.5;
+                    float joint=zone(column,.015,.004);
+                    c*=1.-.37*joint;
+                    c+=accent*(.14*zone(column,.003,.002)+.048*zone(column+.027,.004,.002));
+                    c+=accent*.41*zone(column,.009,.003)*zone(y-286.,29.,3.);
+                }
                 // No fake targets in the training lane.
                 if(_Frame.w==6) c=lerp(c,half3(.03,.088,.137),.68);
                 if(_Frame.w==3) c*=half3(.54,.53,.81);
@@ -163,7 +175,8 @@ Shader "AlienPet/PetLife/Habitat"
             half3 Plinth(float3 p,half3 n,half3 baseColor)
             {
                 float2 q=p.xz;
-                half grain=SAMPLE_TEXTURE2D(_Grain,sampler_Grain,q*float2(.002,.015)).r;
+                float2 world=float2(q.x*_Orbit.y+q.y*_Orbit.x,q.y*_Orbit.y-q.x*_Orbit.x);
+                half grain=SAMPLE_TEXTURE2D(_Grain,sampler_Grain,world*float2(.002,.015)).r;
                 float radius=length(q);
                 float axis=q.x-.28*q.y;
                 float strip=.17*zone(axis-78,23,8)+.15*bell((axis+94)/42)+.31*bell((axis-91.)/37.);
@@ -182,15 +195,22 @@ Shader "AlienPet/PetLife/Habitat"
                 surface+=tint*bell((radius-166.)/13.)*.22;
                 // Etched radial graduation around the outer bevel.
                 float mark=saturate((radius-172.)*.3)*saturate((184.-radius)*.3);
-                float azimuth=atan2(q.x+.001,q.y+.001);
+                float azimuth=atan2(world.x+.001,world.y+.001);
                 float scale=smoothstep(.52,.89,cos(azimuth*72.));
                 surface*=1.-.43*scale*mark;
                 float latch=zone(abs(azimuth)-2.55,.096,.013);
                 surface=lerp(surface,half3(.92,.51,.11),mark*latch);
                 surface*=1.-.28*zone(radius-131.,1.03,aa);
+                if(_Orbit.w>.5)
+                {
+                    float service=smoothstep(186.,202.,radius);
+                    float seam=1.-smoothstep(.008,.023,abs(frac(azimuth*1.59154943+.5)-.5));
+                    surface*=1.-service*(.3+.18*seam);
+                    surface+=tint*(.53*zone(radius-251.,2.,aa)+.12*bell((radius-250.)*.08));
+                }
                 if(_Frame.w==2)
                 {
-                    float r=length(q-float2(-135,58));
+                    float r=length(q-float2(-135,157));
                     float ring=saturate(cos(r*.38-6.8*_Frame.x));
                     surface+=half3(.072,.127,.17)*(1.+_Mood.y)*ring*ring*bell(r/64.);
                 }
@@ -212,6 +232,12 @@ Shader "AlienPet/PetLife/Habitat"
                 surface*=1.-smear*(.15+.53*touch);
                 surface=lerp(surface,half3(.003,.011,.029),touch*shadow*.96);
                 surface+=tint*.060*bell((reach-1.33)*10)*touch;
+                if(_EarlierFoot.w>0.)
+                {
+                    float2 then=q-_EarlierFoot.xz;
+                    float r=length(then/float2(64,46))/_EarlierFoot.w;
+                    surface=lerp(surface,half3(.003,.011,.029),.85*(1.-smoothstep(.35,1.76,r)));
+                }
                 return surface*(.44+.56*saturate(n.y))+.36*bell((n.y-.78)*6.7);
             }
 
@@ -234,6 +260,7 @@ Shader "AlienPet/PetLife/Habitat"
             half3 Cap(Vary i)
             {
                 float azimuth=abs(i.data.z);
+                if(_Orbit.w>.5)azimuth=abs(frac((i.data.z+_Orbit.z)*.318309886+.5)-.5)*3.141592654;
                 float y=i.data.w;
                 float slot=zone(frac(9.*azimuth)-.5,.24,.046)*zone(y-.53,.21,.051);
                 float border=zone(y-.088,.032,.018)+zone(y-.912,.032,.018);

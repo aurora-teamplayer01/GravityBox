@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe • Lớn lên cùng nhau</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#071721;color:#edf9f6;font:16px/1.6 -apple-system,system-ui,sans-serif}
+body{max-width:1110px;margin:auto;padding:30px 5% 90px}nav,.row,.options,.menu{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:space-between;border-bottom:1px solid #21434c;padding-bottom:16px;margin-bottom:42px}nav b{letter-spacing:3px;font-size:14px;color:#80f4d8}
+h1,h2,h3{font-weight:650;line-height:1.14;letter-spacing:-.035em;margin:12px 0 21px}h1{font-size:clamp(38px,5vw,66px)}h2{font-size:clamp(26px,4vw,38px)}p{color:#bcd2d7}small,.tag{color:#88d9ce}.tag{letter-spacing:.18em;font-size:12px;font-weight:700}a{color:#9cf4dc;text-underline-offset:4px}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:8%}img{max-width:100%;display:block;border-radius:18px;margin:auto}img.hero{max-height:490px;border:1px solid #36616d;box-shadow:0 12px 60px #4deacf13}article{margin-top:65px;border-top:1px solid #20404b;padding-top:45px}
+.menu{gap:6px;margin:21px 0}button{border:1px solid #3d5663;color:#edeff1;background:#102b3a;font:inherit;cursor:pointer;padding:9px 15px;border-radius:25px}
+button[aria-pressed=true]{background:#9ff7e0;color:#08252c;border-color:transparent}button:hover{border-color:#9ff7e0}
+.demo{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:21px}figure{margin:0}figcaption{margin-top:12px;font-weight:600;font-size:16px}figure span{color:#91b0bc;font-size:14px}
+#plots{margin-top:26px}#plots section{display:grid;gap:4px 14px;grid-template-columns:168px 1fr 78px;margin-bottom:16px;align-items:center}.track{width:100%;background:#1c3340;border-radius:8px;overflow:hidden;height:14px}.track div{height:100%;background:var(--tint);border-radius:inherit}
+details{background:#102634;padding:20px;border-radius:16px;margin-top:20px}summary{cursor:pointer}footer{margin-top:50px;font-size:14px;color:#96b2ba}#sample{display:block}.menu button{font-size:14px}
+@media(max-width:720px){.row,.demo{grid-template-columns:1fr;gap:24px}.demo img{max-height:560px}figure{text-align:center}#plots section{grid-template-columns:1fr auto}.track{grid-row:2;grid-column:1/3}nav{margin-bottom:20px}}
+.meter{padding:20px 23px 9px;margin:20px 0;background:#102734;border:1px solid #284855;border-radius:18px}
+.meter label,.score{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.meter input{accent-color:#92efdb;width:100%;margin:16px 0 25px;cursor:pointer}
+.meter .track{grid-column:auto;margin:9px 0 22px;position:relative}
+.meter .track i{position:absolute;top:0;bottom:0;background:#f2faff;width:2px}
+.meter .track div{transition:width .18s ease}
+#xp{color:#f7c876}#energy{color:#96edd9}
+@media(prefers-reduced-motion:reduce){.meter .track div{transition:none}}
+</style>
+<nav><b>COghe LAB</b><span>Pet Life &nbsp; / &nbsp; 17.12.2026</span></nav>
+<div class="row">
+<header>
+<div class="tag">ALBUM &nbsp; / &nbsp; E0–E9</div>
+<h1>Lớn lên cùng nhau</h1>
+<p>Đây là hai hình thái của cùng một COghe trong hồ sơ mẫu. Ở kỳ cuối, đôi gạc phân nhánh và tầm vóc đã thay đổi. Chọn “Then &amp; now” để nhìn lại một giai đoạn trước đó.</p>
+<p>Trong game, mở Album → máy ảnh. Chọn màu gốc hoặc màu đang nhuộm ở kỳ hiện tại rồi bấm Save photo. Tệp PNG chỉ có chân dung và thông tin hình thái.</p>
+<div class="menu" id="photos"></div>
+<small>Ảnh từ bản Unity macOS. Số ngày và lịch sử tập trong hồ sơ thử là dữ liệu mô phỏng.</small>
+</header>
+<a id="sample" href="export.png"><img class="hero" id="photo" src="export.png" alt="Ảnh kỷ niệm E0 và E9"></a>
+</div>
+<article>
+<div class="tag">TRẢI NGHIỆM TRONG GAME</div>
+<h2>Từ chăm sóc đến luyện tập</h2>
+<div class="menu" id="tabs"></div>
+<div class="demo" id="gallery"></div>
+</article>
+<article>
+<div class="tag">DỮ LIỆU TRƯỚC KHI TRIỂN KHAI &nbsp; / &nbsp; <a href="../TrainingRhythm/README.md">XEM LUẬT MỚI</a></div>
+<h2>Một buổi chơi nên dài bao nhiêu?</h2>
+<p>Giả sử bé đã lên E2, ba thanh còn lại đều đầy, không nghỉ giữa các bài và đây là những lượt thắng đầu tiên trong 24 giờ. Chọn trạng thái lúc bắt đầu rồi kéo thanh số lượt. Phần XP chỉ tính thưởng trực tiếp theo đề xuất.</p>
+<div class="options" id="start"></div>
+<div class="meter">
+<label for="wins">Số lượt thắng liên tiếp <b id="count"></b></label>
+<input id="wins" type="range" min="0" max="8" value="4" step="1">
+<div class="score"><span>Năng lượng còn lại</span><b id="energy"></b></div>
+<div class="track"><div id="battery" style="--tint:#86e2dc"></div><i style="left:12%"></i><i style="left:60%"></i></div>
+<div class="score"><span>XP luyện tập đề xuất</span><b id="xp"></b></div>
+<div class="track"><div id="bonus" style="--tint:#f7c876"></div></div>
+<p id="rest" aria-live="polite"></p>
+</div>
+<small>Hai vạch tương ứng với 12 năng lượng để tập và 60 để tiến hoá. Muốn tiến hoá, bé còn cần đủ các điều kiện khác. <a href="session.csv">Xem dữ liệu từng lượt</a></small>
+</article>
+<article>
+<div class="tag">TỐC ĐỘ TRƯỞNG THÀNH &nbsp; / &nbsp; MÔ PHỎNG</div>
+<h2>Bao lâu thì lên E9?</h2>
+<p>Chọn số lượt thắng mỗi ngày. Mỗi trận tính phí dùng 12 năng lượng, kể cả khi không thắng. Thanh càng dài, thời gian lên E9 càng lâu. Cả ba phương án giữ yêu cầu về sức khoẻ, số trận thắng từng kỳ, giá tiến hoá và điểm từng môn.</p>
+<div class="options" id="days"></div>
+<div id="plots" aria-live="polite"></div>
+<p id="note"></p>
+<details><summary>Cách đọc số liệu</summary>
+<p>Dùng mô hình C# của game, một cá thể cố định, từ ba phòng kính đầu đến E9. Mọi lượt đều thắng. Từ E2, luân phiên bốn môn và nhận điểm phụ mặc định. Mỗi ngày có hai phiên cách nhau 12 giờ. Ngày đầu gồm ba lượt để đạt E2 dù chọn mức hai lượt. Khi cần sẽ chăm bằng vật phẩm miễn phí. Không mô phỏng từng giây chơi, thời gian nghĩ hoặc tỷ lệ bỏ game.</p>
+<p>Thưởng XP chỉ được giả lập sau E2. Mốc bốn lượt tính theo cửa sổ 24 giờ liên tục. Phơi nắng đang có thể lặp lại nên mức năng lượng là điểm nghỉ giữa các lượt. Đây là ước tính với lịch chơi cố định.</p>
+<a href="economy.csv">Dữ liệu 15 kịch bản</a></details>
+</article>
+<footer>Hình ảnh lấy từ Unity Standalone. Các khung điện thoại và tablet là kích thước mô phỏng trên macOS. &nbsp; <a href="README.md">Phạm vi và cách kiểm tra</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+function choices(id,items,onPick,start=0){
+  items.forEach((text,i)=>{
+    const b=document.createElement('button')
+    b.textContent=text
+    b.onclick=()=>{for(const child of $(id).children)child.setAttribute('aria-pressed',child===b);onPick(i)}
+    $(id).append(b)
+  })
+  $(id).children[start].click()
+}
+choices('photos',['Ảnh đã lưu','So E8 với E9','Chụp một mình','Tablet'],i=>{
+  const src=['export','two','solo','tablet-then'][i]+'.png'
+  $('photo').src=src
+  $('photo').alt=['E0 và E9','E8 và E9','Chân dung E9','So sánh ở tỷ lệ tablet'][i]
+  $('sample').href=src
+})
+const sets=[
+[['home','Mục tiêu kế tiếp','Từ E2, lời mời theo nhu cầu và số lượt thắng.'],['care','Còn bao nhiêu XP?','Mỗi thanh ghi điểm cần hồi hoặc thời gian chờ.'],['hint','Môn còn thiếu','Chạm gợi ý trên Home để vào đúng danh sách bài.']],
+[['training','Bốn môn','Mỗi môn có điểm tập và số bài đã thắng.'],['records','Thành tích','Chọn hàng để tập bài đã mở ít được chơi nhất.'],['mastered','Đủ 31 sao','Thắng hạng 5 nhận sao và có thể chơi tiếp Mix.']],
+[['grown','Đã trưởng thành','Khi đủ sức, chạm lời mời để gặp lại bản thân lúc mới nở.'],['then','Hai hình thái','Kéo ngang để xem từ mọi phía.'],['two','Lần biến đổi gần nhất','Chọn kỳ so sánh bằng hai mũi tên.']]]
+choices('tabs',['Ở nhà','Luyện tập','Khi đã lên E9'],i=>{
+  $('gallery').innerHTML=sets[i].map(([img,title,desc])=>'<figure><a href="'+img+'.png"><img src="'+img+'.png" alt="'+title+'"></a><figcaption>'+title+'</figcaption><span>'+desc+'</span></figure>').join('')
+})
+const sessions=[[100, 0, 100, 0, 0, 1], [100, 1, 88, 2, 0, 1], [100, 2, 76, 4, 0, 1], [100, 3, 64, 6, 0, 1], [100, 4, 52, 8, 1, 1], [100, 5, 40, 8, 1, 1], [100, 6, 28, 8, 2, 1], [100, 7, 16, 8, 3, 1], [100, 8, 4, 8, 3, 0], [80, 0, 80, 0, 0, 1], [80, 1, 68, 2, 0, 1], [80, 2, 56, 4, 1, 1], [80, 3, 44, 6, 1, 1], [80, 4, 32, 8, 2, 1], [80, 5, 20, 8, 2, 1], [80, 6, 8, 8, 3, 0]]
+choices('start',['Ngủ đủ giấc · 100','Phơi nắng đầy · 80'],i=>{
+  const rows=sessions.filter(row=>row[0]===[100,80][i])
+  const slider=$('wins')
+  slider.max=rows.length-1
+  slider.value=Math.min(slider.max,Number(slider.value))
+  slider.oninput=()=>{
+    const [start,n,energy,xp,sun,canPlay]=rows[Number(slider.value)]
+    $('count').textContent=n+' / '+slider.max
+    $('energy').textContent=energy+' / 100'
+    $('battery').style.width=energy+'%'
+    $('xp').textContent='+'+xp+' / 8 XP'
+    $('bonus').style.width=100*xp/8+'%'
+    $('rest').textContent=(canPlay?'Bé vẫn tập được. ':'Bé cần hồi năng lượng mới tập tiếp được. ')+(sun?'Để đạt ngưỡng năng lượng tiến hoá, cần '+sun+' lượt phơi nắng, tổng cộng '+12*sun+' giây trong vùng sáng.':'Đã đủ năng lượng cho một lần tiến hoá.')+(xp===8?' Đã nhận đủ XP luyện tập cho 24 giờ. Các bài tiếp theo vẫn có điểm môn và tài nguyên.':'')
+  }
+  slider.oninput()
+})
+const cases=[[2, 0, 0, 5, 39, 130, 260, 8190, 0, 386], [2, 2, 4, 5, 39, 130, 260, 8190, 514, 386], [2, 5, 2147483647, 5, 39, 130, 260, 8190, 1285, 386], [4, 0, 0, 3, 20, 65, 260, 4470, 0, 257], [4, 2, 4, 3, 20, 65, 260, 4470, 514, 257], [4, 5, 2147483647, 3, 20, 65, 260, 4470, 1285, 257], [6, 0, 0, 3, 15, 45, 267, 3160, 0, 264], [6, 2, 4, 3, 14, 44, 264, 3130, 350, 261], [6, 5, 2147483647, 2, 13, 44, 260, 3080, 1285, 257], [8, 0, 0, 3, 13, 38, 298, 2710, 0, 233], [8, 2, 4, 2, 12, 34, 272, 2490, 272, 207], [8, 5, 2147483647, 2, 10, 33, 261, 2410, 1290, 196], [12, 0, 0, 2, 13, 38, 445, 2710, 0, 331], [12, 2, 4, 2, 12, 34, 403, 2470, 272, 295], [12, 5, 2147483647, 2, 8, 23, 269, 1630, 1330, 183]]
+choices('days',[2,4,6,8,12].map(x=>x+' lượt'),i=>{
+  const rows=cases.slice(i*3,i*3+3)
+  $('plots').innerHTML=rows.map((r,j)=>'<section><span>'+['Luật hiện tại','+2 XP, tối đa 4 lượt','+5 XP mọi lượt'][j]+'</span><div class="track"><div style="width:'+100*r[5]/rows[0][5]+'%;--tint:'+['#90bace','#91f6db','#fec183'][j]+'"></div></div><b>'+r[5]+' ngày</b></section>').join('')
+  const r=rows[1]
+  $('note').textContent='Ở phương án +2 XP, bé đạt E3 ngày '+r[3]+', E6 ngày '+r[4]+' và E9 ngày '+r[5]+'. Khi đó '+r[7]+' XP đến từ chăm sóc và '+r[8]+' XP đến từ luyện tập.'
+},1)
+</script>
+</html>

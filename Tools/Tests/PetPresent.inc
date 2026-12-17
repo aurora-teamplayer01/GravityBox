@@ -10,10 +10,10 @@ struct PetTick{int phase,stage,branch,verts,target,eco,gc;float clock;double t,c
 struct PetSpot{int stage,branch,thermal,power;double t,mb;};
 static PetTick* petLoop;
 static double* petShown;
-static PetSpot petMarkers[32];
+static PetSpot petMarkers[128];
 static const int petLimit=40000;
 static int petFrames,petPresents,petPoints,petW,petH,petTex,petMode,petDiscard;
-static NSString* PetResultPath(){return [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory,NSUserDomainMask,YES).firstObject stringByAppendingPathComponent:@"PetLifeTiming.csv"];}
+static NSString* PetResultPath(){return [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory,NSUserDomainMask,YES).firstObject stringByAppendingPathComponent:(petMode==2?@"PetAtlasTiming.csv":@"PetLifeTiming.csv")];}
 extern "C" double PetNow(){return CACurrentMediaTime();}
 extern "C" void PetStart(int w,int h,int texture,int mode){
     petW=w;petH=h;petTex=texture;petMode=mode;
@@ -40,7 +40,7 @@ extern "C" void PetMark(int stage,int branch){
     double footprint=0;
     if(task_info(mach_task_self(),TASK_VM_INFO,(task_info_t)&info,&count)==KERN_SUCCESS)footprint=info.phys_footprint/1048576.;
     NSProcessInfo* pi=NSProcessInfo.processInfo;
-    if(petPoints<32)petMarkers[petPoints++]={stage,branch,(int)pi.thermalState,(int)pi.lowPowerModeEnabled,PetNow(),footprint};
+    if(petPoints<128)petMarkers[petPoints++]={stage,branch,(int)pi.thermalState,(int)pi.lowPowerModeEnabled,PetNow(),footprint};
 }
 extern "C" void PetFlush(int status){
     {std::lock_guard<std::mutex> lock(petLock);petRecording=false;}
@@ -49,7 +49,7 @@ extern "C" void PetFlush(int status){
     NSString* tmp=[path stringByAppendingString:@".tmp"];
     FILE* f=fopen(tmp.fileSystemRepresentation,"w");
     if(!f)return;
-    fprintf(f,"# mode=%s screen=%dx%d texture=%d samples=%d presented=%d discarded=%d\n",petMode?"apex":"full",petW,petH,petTex,petFrames,petPresents,petDiscard);
+    fprintf(f,"# mode=%s screen=%dx%d texture=%d samples=%d presented=%d discarded=%d\n",petMode==2?"atlas":petMode?"apex":"full",petW,petH,petTex,petFrames,petPresents,petDiscard);
     for(int i=0;i<petPoints;i++){
         const auto& m=petMarkers[i];
         fprintf(f,"T,%d,%d,%d\n# marker stage=%d branch=%d mono=%.7f footprintMiB=%.1f\n",m.stage,m.thermal,m.power,m.stage,m.branch,m.t,m.mb);

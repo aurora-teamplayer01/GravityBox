@@ -91,6 +91,16 @@ namespace AlienPet.Abyss
         }
 
         void WashActing(ref Pose q,float age,float side){
+            if(Warming){
+                float warmth=WarmWater;
+                q.gaze=-.74f*(1-warmth);q.up=-.52f+warmth;
+                q.squash-=.106f*warmth;
+                q.roll+=warmth*4*Sin(time*3.1f);
+                q.lids+=warmth*.76f;q.cheeks+=.65f*warmth;
+                q.Beam(.78f*warmth);
+                q.jump+=14*Wave(soakClock,.61f,.92f,1.16f);
+                return;
+            }
             if(drag>=0&&p.Held){
                 float touch=washContact;
                 float x=Clamp((p.X-px)/92,-1,1);

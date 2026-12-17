@@ -25,12 +25,21 @@ namespace AlienPet.Abyss
         void PhoneInit(){
             var mode=Environment.GetEnvironmentVariable("PET_PHONE_TEST");
             foreach(var a in Environment.GetCommandLineArgs())if(a.StartsWith("petPhone=",StringComparison.Ordinal))mode=a.Substring(9);
+#if PET_EVOLUTION_LAB
+            if(mode!="atlas")return;
+            phoneRun=true;
+            Screen.sleepTimeout=SleepTimeout.NeverSleep;
+            StartAtlas();
+            PetStart(Screen.width,Screen.height,AbyssBudget.PortraitPixels,2);
+            AtlasStage(0,0);
+#else
             if(mode!="full"&&mode!="apex")return;
             phoneRun=true;phoneApex=mode=="apex";
             Screen.sleepTimeout=SleepTimeout.NeverSleep;
             testRoot=Path.Combine(Application.temporaryCachePath,"pet-timing-"+Guid.NewGuid().ToString("N"));
             PetStart(Screen.width,Screen.height,AbyssBudget.PortraitPixels,phoneApex?1:0);
             PhoneProfile();
+#endif
         }
         void PhoneProfile(){
             branch=kinds[variant];
@@ -50,7 +59,7 @@ namespace AlienPet.Abyss
         }
         void PhoneEnter(Pass nextPass){
             phonePass=nextPass;since=PetNow();phoneContact=-1;
-            if(nextPass==Pass.settle)PetMark(d.Stage,branch);
+            if(nextPass==Pass.settle)PetMark(trialStage,branch);
         }
         void PhoneEnd(int status){
             phoneRun=false;PetFlush(status);
@@ -61,6 +70,9 @@ namespace AlienPet.Abyss
             frameStart=PetNow();
             if(phoneInterrupted||!Application.isFocused){PhoneEnd(-1);return;}
             double elapsed=frameStart-since;
+#if PET_EVOLUTION_LAB
+            AtlasStep(elapsed);
+#else
             switch(phonePass){
                 case Pass.settle:
                     if(elapsed>(variant==0&&(d.Stage==0||phoneApex)?3.0:1.2))
@@ -96,7 +108,60 @@ namespace AlienPet.Abyss
                     if(elapsed>.55)PhoneEnd(1);
                     break;
             }
+#endif
         }
+#if PET_EVOLUTION_LAB
+        // Use the same portraits, controls, adaptation policy and realtime clock
+        // as manual use. The only injected input is a sequence of screen gestures.
+        void AtlasStage(int species,int stage){
+            branch=species;trialStage=stage;
+            PhoneEnter(Pass.settle);
+            atlas.Yaw=0;
+            AtlasSelect(LifeAtlasSamples.Families,species,stage);
+            if(album!=stage || m.Dna.Species!=species || (stage>=2 && m.At(stage).Species!=species))
+                throw new InvalidOperationException("Wrong specimen for phone test");
+        }
+        int atlasGreets;
+        void AtlasStep(double elapsed){
+            switch(phonePass){
+                case Pass.settle:
+                    if(elapsed>=(branch==0 && trialStage==0 ? 2.5 : .27))PhoneEnter(Pass.home);
+                    break;
+                case Pass.home:
+                    if(elapsed<(trialStage==9 ? 3.0 : 1.2))break;
+                    if(trialStage==9)PhoneEnter(Pass.touch);
+                    else AtlasStage(branch,trialStage+1);
+                    break;
+                case Pass.touch:
+                    // Two opposite drags through the ordinary input path.
+                    if(elapsed<3.6){
+                        float q=(float)elapsed/3.6f;
+                        float x=195+156*Mathf.Sin(2*Mathf.PI*q);
+                        p=new PetTouch{Down=phoneContact<0,Held=true,X=x,Y=418,DX=phoneContact<0?0:x-phoneContact};
+                        phoneContact=Mathf.RoundToInt(x);
+                    }else if(phoneContact>=0){
+                        p=new PetTouch{X=195,Y=418,Up=true};phoneContact=-2;
+                    }else if(phoneContact==-2 && elapsed>=3.75){
+                        p=new PetTouch{X=195,Y=440,Down=true,Held=true};phoneContact=-3;
+                    }else if(phoneContact==-3){
+                        p=new PetTouch{X=195,Y=440,Up=true};phoneContact=-4;
+                    }else if(phoneContact==-4){
+                        if(acting==Act.Poke)atlasGreets++;
+                        phoneContact=-5;
+                    }else if(elapsed>=6.3){
+                        if(branch+1<LifeAtlasSamples.Counts[LifeAtlasSamples.Families])AtlasStage(branch+1,0);
+                        else PhoneEnter(Pass.end);
+                    }
+                    break;
+                case Pass.end:
+                    if(elapsed>.65){
+                        Debug.Log("PET_ATLAS_PHONE greetings="+atlasGreets);
+                        PhoneEnd(atlasGreets==12?1:-1);
+                    }
+                    break;
+            }
+        }
+#endif
         void PhoneSample(){
             PetFrame((int)phonePass,trialStage,branch,clock,frameStart,paintCost,pet.Vertices,
                 Application.targetFrameRate,AbyssBudget.Economy?1:0,GC.CollectionCount(0));

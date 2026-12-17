@@ -14,15 +14,24 @@ args=argparse.ArgumentParser()
 platform=args.add_mutually_exclusive_group()
 platform.add_argument('--android',action='store_true')
 platform.add_argument('--ios',action='store_true')
+args.add_argument('--ios-folder',default='COghe-iOS',help='Xcode export name under Builds/COghePetLife, e.g. COghe-Game-iOS')
 args.add_argument('--warm',action='store_true')
 args.add_argument('--stage',action='store_true')
 args.add_argument('--phone-bench',action='store_true',help='Include opt-in iOS frame instrumentation')
+args.add_argument('--evolution-lab',action='store_true',help='iPhone preview of the 12 evolutionary lines on a temporary profile')
+args.add_argument('--training-lab',action='store_true',help='Launch directly into all 31 lessons on a temporary iPhone profile')
 opt=args.parse_args()
+if Path(opt.ios_folder).name!=opt.ios_folder or not opt.ios_folder.endswith('-iOS'):
+    args.error('--ios-folder must be a single directory name ending in -iOS')
+if opt.evolution_lab and (not opt.ios or opt.warm or opt.stage or opt.training_lab):
+    args.error('--evolution-lab requires a full --ios build without --training-lab')
+if opt.training_lab and (not opt.ios or opt.warm or opt.stage or opt.phone_bench):
+    args.error('--training-lab requires a full --ios build without --phone-bench')
 if opt.phone_bench and (not opt.ios or opt.warm):
     args.error('--phone-bench requires --ios and a full build')
 target='Android' if opt.android else 'iOS' if opt.ios else 'StandaloneOSX'
 b.cache=root/'Artifacts'/('PetLifeUnity'+(target if target!='StandaloneOSX' else ''))
-b.output=root/'Builds/COghePetLife'/('COghe-arm64.apk' if opt.android else 'COghe-iOS' if opt.ios else 'COghe.app')
+b.output=root/'Builds/COghePetLife'/('COghe-arm64.apk' if opt.android else opt.ios_folder if opt.ios else 'COghe.app')
 b.rooms=[1,5,6,13,4,11,18]
 b.app_name='COghe'
 version=(root/'ProjectSettings/ProjectVersion.txt').read_text().splitlines()[0].split()[-1]
@@ -72,7 +81,9 @@ if opt.phone_bench:
     edit_once(game,'ui.End();','ui.End();\n            if(phoneRun)PhoneSample();')
 if opt.stage:print(b.cache);raise SystemExit()
 method=[] if opt.warm else ['-executeMethod','AlienPet.Abyss.LifeBuild.Build']
-env=dict(os.environ,ABYSS_OUTPUT=str(b.output),PET_TARGET=target)
+env=dict(os.environ,ABYSS_OUTPUT=str(b.output),PET_TARGET=target,
+         PET_TRAINING_LAB='1' if opt.training_lab else '0',
+         PET_EVOLUTION_LAB='1' if opt.evolution_lab else '0')
 log=b.cache/('warm.log' if opt.warm else 'build.log')
 b.run_editor([editor,'-batchmode','-nographics','-quit','-projectPath',b.cache,'-buildTarget',target,
             *method,'-logFile',log],env,log,True)
@@ -92,6 +103,15 @@ exec open -n ./COghe.app --args -pet-preview
         care=preview.with_name('COghe - Care Lab.command')
         care.write_text(preview.read_text().replace('E0 playtest','care playtest with snacks and toys unlocked').replace('-pet-preview','-pet-care-preview'))
         care.chmod(0o755)
+        training=preview.with_name('COghe - Training Lab.command')
+        training.write_text(preview.read_text().replace('E0 playtest','training playtest with all 31 lessons unlocked').replace('-pet-preview','-pet-training-preview'))
+        training.chmod(0o755)
+        evolution=preview.with_name('COghe - Evolution Lab.command')
+        evolution.write_text(preview.read_text().replace('E0 playtest','evolution lab with 12 forms, 100 pets and a matched pair').replace('-pet-preview','-pet-evolution-preview'))
+        evolution.chmod(0o755)
+        grown=preview.with_name('COghe - Grown Pet.command')
+        grown.write_text(preview.read_text().replace('E0 playtest','E9 home and album playtest').replace('-pet-preview','-pet-grown-preview'))
+        grown.chmod(0o755)
     if opt.phone_bench:
         metal=b.output/'Classes/Unity/MetalHelper.mm'
         edit_once(metal,'#include "UnityAppController.h"','#include "UnityAppController.h"\n'+(tools/'PetPresent.inc').read_text())

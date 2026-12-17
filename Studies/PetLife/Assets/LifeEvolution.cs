@@ -8,6 +8,46 @@ namespace AlienPet.Abyss
     {
         float hold;
         bool replay;
+        Lineage titledForm;
+        string displayTitle,albumTitle,toyMemory,formHistory;
+        // Use the two periods that shaped this animal. Main and Second can
+        // change every molt and don't necessarily describe its anatomy.
+        static readonly string[] FirstTraits={
+            "fists","forked tail","halo","tentacles","claws","horns",
+            "wispy tails","antlers","eyestalks","wings","long necks","swarm"
+        };
+        static string FormHistory(PetState state,Lineage form){
+            int first=form.SpeciesSkill,second=form.Hybrid;
+            if(first<0)return null;
+            var pages=state.Album;
+            // A tied result may be innate if there were no cross-training
+            // gains. Never credit a discipline the player didn't train.
+            if(pages[2].Stats[first]<=pages[1].Stats[first])return null;
+            if(form.Stage>=6&&second>=0&&pages[6].Stats[second]>pages[2].Stats[second]){
+                if(form.Stage==9)return skills[first]+" and "+skills[second]+" shaped me.";
+                // See SpeciesBody.Signature, Titan and Leviathan.
+                return second switch{
+                    0 when form.Species==1=>"Strength lets me stand on my tail.",
+                    0=>"Strength gave me tusks.",
+                    1 when form.Species==0=>"Agility gave me springy arms.",
+                    1=>"Agility gave me a swept-back crest.",
+                    2=>"Creativity gave me cheek fans.",
+                    _=>"Endurance gave me head armor."
+                };
+            }
+            return skills[first]+" shaped my "+FirstTraits[form.Species]+".";
+        }
+        void DescribeForm(PetMemory entry){
+            var form=entry.Form;
+            if(form==titledForm)return;
+            titledForm=form;
+            displayTitle=FormTitle(form);
+            formHistory=FormHistory(d,form);
+            albumTitle="E"+entry.Stage+"   ·   "+(form.Species>=0?displayTitle:
+                entry.Stage==0?"Hatchling":entry.Stage==9?"Fully evolved":"Evolution "+entry.Stage);
+            int i=form.Species>=0?form.MemoryToy:entry.Toy;
+            toyMemory=(uint)i<ToyNames.Length?(form.Species>=0?"I remember   ·   ":"Our favourite   ·   ")+ToyNames[i]:null;
+        }
         const int HoldEvolve=66;
         const float RevealAt=2.6f, LandAt=4.8f, RevealDone=6.5f;
         static readonly Color[] Inks={Color.clear,C(0x5bf0cd),C(0x73bbff),C(0xba85fc),C(0xff7496),C(0xffbb63)};
@@ -21,6 +61,7 @@ namespace AlienPet.Abyss
         Lineage ViewedForm()=>m.At(ViewedStage());
         Color ViewedTint(){
             if(page==Page.Reveal && clock<RevealAt && !replay)return Pigment(d.PreviousDye);
+            if(page==Page.Portrait && currentGlow && album==d.Stage)return Pigment(d.Dye);
             return Pigment(page==Page.Reveal || page==Page.Album || page==Page.Portrait?d.Album[ViewedStage()].Dye:d.Dye);
         }
 
@@ -40,10 +81,9 @@ namespace AlienPet.Abyss
                 Card(61,105,268,94);
                 Title("Apex form",134);
                 Caption("E9   ·   Fully evolved",182,Gold);
-                Card(36,568,318,52);
-                Caption("More games. More memories.",594);
-                if(Button("Open album",39,652,312,58,Lilac))Go(Page.Album);
-                else if(Button("Keep training",39,724,312,58))Go(Page.Train);
+                if(Button("Then & now",39,577,312,58,Mint)){album=d.Stage;OpenPortrait(true);}
+                else if(Button("Open album",39,650,312,58))Go(Page.Album);
+                else if(Button("Training records",39,723,312,58))Go(Page.Records);
                 return;
             }
             var g=m.Goal;
@@ -84,7 +124,7 @@ namespace AlienPet.Abyss
                 ui.Box(x,489,82,43,11,Alpha(tones[i],ok?.09f:.2f));
                 ui.Text(skills[i],x+41,501,12,tones[i],true);
                 ui.Text(d.Stats[i]+" / "+g.Min,x+41,519,13,ok?Mint:White,true);
-                if(Hit(x,489,82,43)){skill=i;Go(Page.Train);return true;}
+                if(Hit(x,486,82,49)){ToSkill(i);return true;}
             }
             if(GoalRow("star","Wins this stage",d.Wins,g.Fresh,558,Gold)||
                GoalRow("drop","Drops cost",d.Drops,g.Drops,602,Mint)||
@@ -94,11 +134,13 @@ namespace AlienPet.Abyss
             if(!m.Ready){
                 hold=0;drag=-1;
                 string hint=d.Recovery!=0?"Help me recover":good<4?"Care for me":
-                    d.Level<g.Level?"Earn care XP":d.Stats[weak]<g.Min?"Train "+skills[weak]:"Keep training";
+                    d.Level<g.Level?(m.TrainingXPLeft>0?"Train for +2 XP":"Earn care XP"):d.Stats[weak]<g.Min?"Train "+skills[weak]:"Keep training";
                 if(Button(hint,30,723,330,58,Mint)){
-                    if(d.Recovery!=0||d.Level<g.Level)Go(Page.Rest);
+                    if(d.Recovery!=0)Go(Page.Rest);
                     else if(good<4)CareFor(need);
-                    else {skill=weak;Go(Page.Train);}
+                    else if(d.Level<g.Level)Go(m.TrainingXPLeft>0?Page.Train:Page.Rest);
+                    else if(d.Stats[weak]<g.Min)ToSkill(weak);
+                    else Go(Page.Train);
                 }
                 return true;
             }
@@ -126,9 +168,14 @@ namespace AlienPet.Abyss
             if(album==1||album==2)GiftBurst(album);
             float panel=RevealPanel;
             if(panel>0){
-                ui.Box(58,90+12*(1-panel),274,95,18,Alpha(Navy,.9f*panel));
-                ui.Text(crown?"Apex form":album==1?"My first form!":album==2?"Growing together!":"Look at me!",195,117+12*(1-panel),25,Alpha(White,panel),true);
-                ui.Text("E"+album+"   ·   "+(crown?"Fully evolved":"A new form"),195,161+12*(1-panel),15,Alpha(tint,panel),true);
+                DescribeForm(a);
+                bool explain=formHistory!=null;
+                ui.Box(explain?29:58,90+12*(1-panel),explain?332:274,95,18,Alpha(Navy,.9f*panel));
+                string title=a.Form.Species>=0?displayTitle:
+                    crown?"Apex form":album==1?"My first form!":album==2?"Growing together!":"Look at me!";
+                if(explain)title=albumTitle;
+                ui.Text(title,195,117+12*(1-panel),a.Form.Species>=0&&title.Length>15?21:25,Alpha(White,panel),true);
+                ui.Text(formHistory??("E"+album+"   ·   "+(crown?"Fully evolved":"A new form")),195,161+12*(1-panel),15,Alpha(tint,panel),true);
             }
             if(clock<RevealDone)return;
             if(!d.Reduced && crown){
@@ -153,10 +200,10 @@ namespace AlienPet.Abyss
                 Caption("A little light, just for you.",y+35,Mint);
                 return;
             }
-            if(a.Toy>=0 && a.Toy<ToyNames.Length){
-                int i=a.Toy;
+            int i=a.Form.Species>=0?a.Form.MemoryToy:a.Toy;
+            if(i>=0 && i<ToyNames.Length){
                 ui.Icon(ToyIcons[i],195,y-20,27,ToyInk[i]);
-                Caption("Our favourite   ·   "+ToyNames[i],y+10,ToyInk[i]);
+                Caption(toyMemory,y+10,ToyInk[i]);
             }else Caption("We trained together.",y+10,White);
             long[] counts=a.Care;
             string detail=counts[2]>counts[3]?"You tossed it high. I learned to catch.":
@@ -171,13 +218,15 @@ namespace AlienPet.Abyss
         void Album(){
             if(Top("Our album",d.Sleeping?Page.Sleep:Page.Home))return;
             if(Round("camera",350,48,Mint)){OpenPortrait();return;}
-            Caption("E"+album+"   ·   "+(album==0?"Hatchling":album==9?"Fully evolved":"Evolution "+album),99,Gold);
-            for(int i=0;i<=d.Stage;i++)ui.Dot(195+19*(i-d.Stage*.5f),136,i==album?5:3,i==album?Mint:Rim);
             py=462;factor=.87f;
             if(album>0 && Round("back",45,316)){album--;React(Act.Peek);}
             if(album<d.Stage && Round("arrow",345,316)){album++;React(Act.Peek);}
             if(Hit(78,169,234,295)){React(Act.Poke);Sound("creature_hi");}
             var a=d.Album[album];
+            DescribeForm(a);
+            Caption(albumTitle,formHistory==null?99:89,Gold);
+            if(formHistory!=null)Caption(formHistory,115,White);
+            for(int i=0;i<=d.Stage;i++)ui.Dot(195+19*(i-d.Stage*.5f),formHistory==null?136:141,i==album?5:3,i==album?Mint:Rim);
             Card(18,491,354,203);
             MemoryNote(a,534);
             for(int i=0;i<4;i++){

@@ -150,3 +150,23 @@ Các bước A–E là lộ trình kiểm chứng ban đầu. Bản thử hiện
 **Các ca phải phá thử.** Mất điện lúc ăn món trả phí, khi nhận thưởng cùng lúc nền app, ở khung cuối lột xác và lúc xem lại album. Giấc A nhận callback khi giấc B đang chạy. No 89 so với 90. Mở lại sau hàng tuần lúc còn ở bước lau khăn. Vui 0 và không sở hữu đồ chơi trả phí. Người chơi từ chối mọi quyền tùy chọn, không có quảng cáo hoặc bị giới hạn tuổi. Đổi giờ máy lúc ngủ, đổi múi giờ và cập nhật danh mục thân. Đo lại sau mỗi thay đổi ảnh hưởng vật lý.
 
 **Điều kiện dừng.** Nếu bé chỉ khác màu, tăng khác biệt hình khối và phản xạ trước khi thêm kỳ. Nếu người chơi thấy cảm xúc làm hỏng lệnh, bỏ phần giảm hỗ trợ và thử lại với diễn xuất ở sảnh. Nếu S1 lặp để lấy thưởng lấn át mọi môn, ưu tiên biến thể ngắn và mục tiêu đồ chơi tự chọn trước khi tính tới giảm thưởng. Nếu người chơi nhanh chóng thoát sau lột xác, thử lại đoạn bé chủ động cầm món đồ lên. Không tăng thêm thông báo để che vấn đề.
+
+## Nhịp luyện tập và nghỉ
+
+**17/12/2026 · Đã áp dụng trong Pet Life.** [Ảnh và kết quả kiểm tra](../../Docs/Verification/COghePetLife/TrainingRhythm/README.md) · [CSV 15 lịch chơi](../../Docs/Verification/COghePetLife/TrainingRhythm/economy.csv) · [CSV từng lượt](../../Docs/Verification/COghePetLife/TrainingRhythm/session.csv).
+
+Chạy `sh Tools/Tests/PetTrainingEconomy.sh` để so sánh số ngày tới E9. Thêm `--session` để theo dõi từng lượt. Cả hai dùng hành động của mô hình C# như hồ sơ thật. Lịch cũ trước khi đổi luật nằm trong [bản lưu mô phỏng trước triển khai](../../Docs/Verification/COghePetLife/GrowingTogether/economy.csv).
+
+| Mục tiêu thắng/ngày | Ngủ sau phiên cuối | Ngủ sau mỗi phiên | Bỏ qua giấc ngủ |
+|---:|---:|---:|---:|
+| 2 | 130 | 130 | 139 |
+| 4 | 65 | 65 | 98 |
+| 6 | 45 | 44 | 97 |
+| 8 | 35 | 34 | 97 |
+| 12 | 35 | 34 | 95 |
+
+Ngày đầu tính cả ba lượt để lên E2. Hai phiên cách nhau 12 giờ. Nếu ngủ sau phiên, bé hồi đầy sau một giờ rồi tiếp tục tiêu hao tự nhiên 11 giờ. Luân phiên bốn môn, mọi trận đều thắng, lấy điểm phụ mặc định, chăm miễn phí và biến đổi ngay khi đủ điều kiện. Mục tiêu số lượt không được đảm bảo nếu bé không đủ sức. Mô phỏng chỉ dịch đồng hồ giữa các phiên. Đây là dự báo theo lịch định sẵn, chưa đo hành vi người chơi.
+
+Bốn lượt thắng/ngày và ngủ sau phiên cuối cho E3 ngày 3, E6 ngày 20 và E9 ngày 65. 260 lượt thắng, 4.490 XP chăm sóc, 514 XP luyện tập. Với cùng mục tiêu và hoàn toàn không ngủ, bé thiếu lượt trong 83 ngày trước khi đạt E9. Chăm sóc vẫn là nguồn XP chính. Ngủ giúp duy trì nhịp tập. Người chơi thỉnh thoảng ghé nhà vẫn có thể tiến bộ khi nắng hồi.
+
+Sau E2 trong luồng hướng dẫn còn 74 năng lượng và 20 điểm nắng. Có thể tập thêm 6 lượt, phơi nắng rồi thêm một lượt. Khi bắt đầu với đủ 100 năng lượng và 40 điểm nắng, có thể tập 8 + 2 + 1 lượt nếu sức khoẻ và thức ăn cho phép. Mỗi lượt tính phí một lần. Lượt thứ 5 trong cả hai trường hợp vẫn có điểm môn và tài nguyên. Thời gian mỗi bài và số lần thử lại khác nhau nên không suy ra số phút từ số lượt.

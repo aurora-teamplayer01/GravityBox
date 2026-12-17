@@ -11,6 +11,7 @@ namespace AlienPet.Abyss
         // Shared by the skin, the 32 core sites and the living tendrils.
         internal static readonly Vector3 FoldCenter=new Vector3(0,1.02f,0);
         public readonly Lineage dna;
+        public readonly SpeciesBody monster;
         public readonly Vector3 face;
         public readonly float offset,lift,bite,adult,depth;
         public readonly Color tint,vein;
@@ -52,6 +53,19 @@ namespace AlienPet.Abyss
             lab=labPet;
             if(lab)organs=new PetAnatomy(d);
             dna=d;
+            if(lab&&d.Species>=0){
+                monster=new SpeciesBody(d);
+                adult=d.Stage/9f;
+                tint=monster.Glow;
+                vein=tint;
+                visage=monster.Features;
+                lift=monster.Lift;
+                depth=monster.Depth;
+                offset=monster.Offset;
+                face=monster.Face;
+                bite=.12f+.27f*adult;
+                return;
+            }
             kind=lab&&d.Stage>0?organs.Build:d.Family;
             adult=d.Stage/9f;
             mature=lab?organs.ReachPercent*.01f:d.Stage==0?0:.48f+.52f*Sqrt(adult);
@@ -176,14 +190,14 @@ namespace AlienPet.Abyss
             }
         }
         public void Shape(Vector3[] seeds,int age){
-            for(int j=0;j<8;j++){
+            for(int j=0;monster==null&&j<8;j++){
                 var p=seeds[j];
                 float theta=j*PI/4f;
                 float toe=.13f*Sin((2+dna.Tail%3)*theta+dna.Bend*.1f);
                 p.x*=foot*(1+toe);p.z*=foot*(1+toe*.84f);
                 seeds[j]=p;
             }
-            for(int j=10;j<16;j++){
+            for(int j=10;monster==null&&j<16;j++){
                 var p=seeds[j];
                 p.y*=lift/Anatomy.Lift(age);
                 float h=Clamp01(p.y/lift);

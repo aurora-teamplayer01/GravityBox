@@ -101,7 +101,7 @@ namespace AlienPet.Abyss
                         count=campaign.Slime.Launches;
                         Shot($"launch-{lesson}-{count}");
                     }
-                    yield return SlimePilot.Next(campaign,ui,lesson,dt);
+                    yield return PilotGesture();
                 }
                 Check(false,"glass timeout / "+lesson);yield break;
             }
@@ -170,6 +170,12 @@ namespace AlienPet.Abyss
                 Shot("paid-"+pass);yield return null;
                 yield return Press(195,710);yield return Release(195,710);
                 if(pass==1)break;
+                Check(page==Page.Train && m.CanTrain,"free choice after room 4");
+                for(int k=0;k<4;k++)Check(m.Unlocked(k,0),"starter discipline "+k);
+                Shot("choose-drill");yield return null;
+                yield return Press(100,510);yield return Release(100,510);
+                Check(page==Page.Map && skill==0,"strength map");
+                yield return Press(195,170);yield return Release(195,170);
                 Check(page==Page.Exercise&&skill==0&&lesson==0,"core");
                 for(int f=0;f<3600 && page==Page.Exercise;f++)yield return exercise.Demo(dt);
                 Check(page==Page.Bonus&&d.Run.Won,"core win");
@@ -185,7 +191,7 @@ namespace AlienPet.Abyss
             for(int i=0;i<423;i++)yield return null;
             Shot("E2");
             for(int i=0;i<6;i++)yield return null;
-            Debug.Log($"PET_CONTACT_PASS skip={skip} S1+S5+S6 hunger refused apple wash play E1 drums S13 Core Push sun E2 drops={d.Drops} needs={string.Join(",",d.Need)}");
+            Debug.Log($"PET_CONTACT_PASS skip={skip} S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Core Push sun E2 drops={d.Drops} needs={string.Join(",",d.Need)}");
         }
     }
 }

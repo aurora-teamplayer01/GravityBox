@@ -9,6 +9,10 @@ root = Path(__file__).resolve().parents[2]
 source = root / "Artifacts/PetLifeRuns" / (sys.argv[1] if len(sys.argv)>1 else "motion-reel")
 audio = root / "Artifacts/PetLifeUnity/Assets/_Game/Venom/Resources/COgheAudio"
 out = root / "Docs/Verification/COghePetLife/Lab" / ("Growth.mp4" if source.name=="growth-reel" else "COghe.mp4")
+if source.name=="relay-reel-slime":
+    out=out.parent.parent/"OrbitTraining"/"Spring.mp4"
+if source.name=="circuit-reel":
+    out=out.parent.parent/"OrbitTraining"/"Circuit.mp4"
 if source.name=="care-reel":
     out=out.parent.parent/"Care"/"Care.mp4"
     out.parent.mkdir(exist_ok=True,parents=True)

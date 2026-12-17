@@ -12,14 +12,22 @@ namespace AlienPet.Abyss
         const int Mint=0x6bf9e1, Blue=0x6de8ff, Warm=0xffb550, Lilac=0xbba8ff;
         readonly HabitatMesh set=new(), fx=new();
         static Vector3 P(float x,float y,float z=0)=>new(x,y,z);
-        internal const int Count=8;
+        // Retain the small release tube for the intro, training and album.
+        // Daily rooms have a clear 378-point centre plus a 78-point service
+        // ring for instruments. No fitting intrudes on the inspection area.
+        internal const int Arrival=8, Count=9;
+        const float Extension=78, BenchDepth=99;
+        float bench;
         static readonly string[] Rooms={"Observation","Nutrition","Wash","Sleep","Sun lamp","Play","Training","Evolution"};
         static readonly int[] Hue={Mint,0xffac68,Blue,Lilac,0xffd276,0x86cbff,0x60d5e6,0x9cbcff};
 
         public void Build(int room,out Mesh solid,out Mesh lights)
         {
             set.Clear();fx.Clear();
-            Bay(room);
+            bool large=room<6;
+            if(room==Arrival)room=0;
+            bench=large?BenchDepth:0;
+            Bay(room,large);
             switch(room){
                 case 0: Diagnostics();break;
                 case 1: Nutrition();break;
@@ -34,31 +42,32 @@ namespace AlienPet.Abyss
             lights=fx.Upload(Rooms[room]+" • illumination",180);
         }
 
-        void Bay(int room)
+        void Bay(int room,bool large)
         {
             int hue=Hue[room];
+            float add=large?Extension:0;
             // The working surface is flush at zero in every station. Leave
             // space beneath for desks and a dark bevel behind the bottom HUD.
-            set.Disk(P(0,-5),189,10,Steel,3,Stage,84,true);
-            set.Disk(P(0,-12),190,4,Gasket,.6f,Solid,84,true);
-            set.Disk(P(0,-15.5f),189,3,hue,.6f,Lamp,84,true);
-            set.Disk(P(0,-23.5f),192,13,White,3,Solid,84,true);
-            set.Disk(P(0,-34),188,8,Dark,2,Solid,72,true);
-            set.Disk(P(0,-42),177,8,Steel,1,Solid,72,true);
-            set.Disk(P(0,-279),174,466,Gasket,3,Solid,64,true);
+            set.Disk(P(0,-5),189+add,10,Steel,3,Stage,84,true);
+            set.Disk(P(0,-12),190+add,4,Gasket,.6f,Solid,84,true);
+            set.Disk(P(0,-15.5f),189+add,3,hue,.6f,Lamp,84,true);
+            set.Disk(P(0,-23.5f),192+add,13,White,3,Solid,84,true);
+            set.Disk(P(0,-34),188+add,8,Dark,2,Solid,72,true);
+            set.Disk(P(0,-42),177+add,8,Steel,1,Solid,72,true);
+            set.Disk(P(0,-279),174+add,466,Gasket,3,Solid,64,true);
 
             // Rear glass, lip and rail. Only the rear shell is rendered.
             // In the training room the ceiling is high above the playfield.
             float cap=room==6?470:room==7?409:369;
-            set.Cowl(190,-3,cap,hue,Glass);
-            set.Cowl(189,0,9,Dark,Solid);
-            set.Cowl(188,9,11,hue,Lamp);
-            set.Cowl(189,cap-4,cap+6,hue,Lamp);
-            set.Cowl(191,cap+6,cap+44,Steel,Fascia);
-            set.Cowl(193,cap+44,cap+86,Gasket,Solid);
-            set.Cowl(194,cap+86,cap+257,Dark,Solid);
+            set.Cowl(190+add,-3,cap,hue,Glass);
+            set.Cowl(189+add,0,9,Dark,Solid);
+            set.Cowl(188+add,9,11,hue,Lamp);
+            set.Cowl(189+add,cap-4,cap+6,hue,Lamp);
+            set.Cowl(191+add,cap+6,cap+44,Steel,Fascia);
+            set.Cowl(193+add,cap+44,cap+86,Gasket,Solid);
+            set.Cowl(194+add,cap+86,cap+257,Dark,Solid);
             for(int side=-1;side<=1;side+=2){
-                float x=side*185;
+                float x=side*(185+add);
                 set.Housing(P(x,cap*.5f,32),21,cap+59,31,Dark,7);
                 set.Housing(P(x+3*side,cap*.5f,14),13,cap+36,10,Steel,3);
                 set.Housing(P(x-3.5f*side,cap*.5f,13),2.5f,cap-40,4,hue,1,Lamp);
@@ -70,24 +79,32 @@ namespace AlienPet.Abyss
                 set.Housing(P(x-1*side,cap-22,4),7,19,4,Warm,2,Lamp);
                 set.Housing(P(x-1*side,cap-5,4),7,4,4,White,1,Lamp);
                 // Vertical emitters inset into the glass on either flank.
-                set.Housing(P(side*144,cap*.5f,138),13,cap-15,11,Dark,5);
-                set.Housing(P(side*144,cap*.5f,130),7,cap-27,6,White,3,Lamp);
-                fx.Sprite(P(side*144,cap*.5f,122),26,cap*.67f,hue,Halo,side);
+                float lamp=side*(large?179:144),wall=large?197:130;
+                set.Housing(P(lamp,cap*.5f,wall+8),13,cap-15,11,Dark,5);
+                set.Housing(P(lamp,cap*.5f,wall),7,cap-27,6,White,3,Lamp);
+                fx.Sprite(P(lamp,cap*.5f,wall-8),26,cap*.67f,hue,Halo,side);
+                if(large){
+                    // Recessed service sockets at the back of the room.
+                    var basePoint=P(side*150,-3,bench+62);
+                    set.Disk(basePoint,34,9,Dark,2,Solid,28);
+                    set.Disk(basePoint+P(0,2),31,8,Steel,2,Solid,28);
+                    set.Disk(basePoint+P(0,4),26,6,hue,1,Lamp,28);
+                }
                 // Flanking workstations become visible as the viewport widens.
-                set.Housing(P(side*265,13,230),144,776,140,Dark,13);
-                set.Housing(P(side*259,199,152),82,246,26,Steel,6);
-                set.Housing(P(side*228,191,138),8,154,6,Gasket,2);
-                set.Housing(P(side*228,205,134),3,109,3,hue,1,Lamp);
-                set.Housing(P(side*335,-3,142),228,20,104,Steel,6);
+                set.Housing(P(side*(265+add),13,230),144,776,140,Dark,13);
+                set.Housing(P(side*(259+add),199,152),82,246,26,Steel,6);
+                set.Housing(P(side*(228+add),191,138),8,154,6,Gasket,2);
+                set.Housing(P(side*(228+add),205,134),3,109,3,hue,1,Lamp);
+                set.Housing(P(side*(335+add),-3,142),228,20,104,Steel,6);
                 for(int i=0;i<4;i++){
-                    Vector3 basePoint=P(side*(257+i*26),7,134);
+                    Vector3 basePoint=P(side*(257+add+i*26),7,134);
                     int c=i%2==0?hue:White;
                     float height=46+15*(i%3);
                     set.Disk(basePoint+P(0,height*.5f),8,height,c,2,Solid,9,true);
                     set.Disk(basePoint+P(0,height),9,8,White,1,Solid,9,true);
                 }
                 for(int i=0;i<4;i++)
-                    set.Housing(P(side*258,143+i*8,137),29,4,6,Dark,1);
+                    set.Housing(P(side*(258+add),143+i*8,137),29,4,6,Dark,1);
             }
         }
 
@@ -117,13 +134,13 @@ namespace AlienPet.Abyss
 
         void Diagnostics()
         {
-            Vector3 table=P(146,0,55);
+            Vector3 table=P(146,0,55+bench);
             set.Housing(table+P(0,8),52,16,33,White,4);
             set.Housing(table+P(0,15),46,5,29,Dark,2);
             for(int i=0;i<3;i++)
                 Cartridge(table+P((i-1)*15,17),i==1?63:43,5.6f,i==0?Mint:i==1?Blue:Warm);
 
-            Vector3 arm=P(-148,0,58);
+            Vector3 arm=P(-148,0,58+bench);
             set.Disk(arm+P(0,5),16,10,Steel,2);
             set.Disk(arm+P(0,42),4,77,Dark,1);
             set.Disk(arm+P(0,12),9,6,White);
@@ -134,14 +151,14 @@ namespace AlienPet.Abyss
 
         void Nutrition()
         {
-            Vector3 rack=P(-147,0,66);
+            Vector3 rack=P(-147,0,66+bench);
             set.Housing(rack+P(0,9),52,18,37,White,5);
             set.Housing(rack+P(0,9,-19),32,6,3,Dark,2);
             set.Housing(rack+P(-4,9,-21),18,2,3,Mint,.9f,Lamp);
             Cartridge(rack+P(-10,18),71,8.5f,0xffbf55);
             Cartridge(rack+P(10,18),51,8.5f,0xee7357);
             // A compact nutrient dispenser with an illuminated serving tray.
-            Vector3 p=P(146,0,58);
+            Vector3 p=P(146,0,58+bench);
             set.Housing(p+P(0,52,24),47,108,19,Steel,6);
             set.Housing(p+P(0,98),51,19,49,White,6);
             set.Disk(p+P(0,88),17,8,Dark,2);
@@ -157,7 +174,7 @@ namespace AlienPet.Abyss
 
         void Shower()
         {
-            Vector3 basePoint=P(-160,0,58);
+            Vector3 basePoint=P(-160,0,58+bench);
             set.Disk(basePoint+P(0,9),11,18,White);
             set.Tube(6,6,Steel,12,basePoint,basePoint+P(0,103),basePoint+P(4,112),
                 basePoint+P(12,116),basePoint+P(17,116),basePoint+P(24,111),basePoint+P(25,105));
@@ -165,23 +182,23 @@ namespace AlienPet.Abyss
             set.Disk(basePoint+P(25,97),17,3,Blue,1,Lamp);
             set.Disk(basePoint+P(25,93),15,5,Dark,1);
             for(int i=0;i<18;i++)fx.Sprite(basePoint+P(16+i%5*4,91),1.4f,7,Blue,Drop,i*.383f);
-            Vector3 soap=P(146,0,65);
+            Vector3 soap=P(146,0,65+bench);
             Cartridge(soap,48,15,Mint);
             set.Disk(soap+P(0,57),4,16,Steel);
             set.Housing(soap+P(-9,66),33,7,11,White,3);
             set.Housing(soap+P(-22,61),6,5,7,Dark);
             for(int i=0;i<22;i++){
                 float r=3+(i*29)%8;
-                fx.Sprite(P((i%2==0?-1:1)*(121+i*31%47),10+i*59%83,44),r,r,0xbdeefe,Bubble,.617f*i);
+                fx.Sprite(P((i%2==0?-1:1)*(121+i*31%47),10+i*59%83,44+bench),r,r,0xbdeefe,Bubble,.617f*i);
             }
         }
 
         void Sleep()
         {
-            Vector3 arm=P(148,0,49);
+            Vector3 arm=P(148,0,49+bench);
             set.Disk(arm+P(0,31),6,62,Dark,2);
             Screen(arm+P(-1,81),Lilac,1);
-            Vector3 orb=P(-146,0,65);
+            Vector3 orb=P(-146,0,65+bench);
             set.Disk(orb+P(0,22),20,44,Dark,4);
             set.Disk(orb+P(0,44),24,8,Steel,2);
             set.Disk(orb+P(0,50),20,5,Warm,1,Lamp);
@@ -189,7 +206,7 @@ namespace AlienPet.Abyss
             fx.Sprite(orb+P(0,59,-25),63,68,Warm,Halo);
             for(int i=0;i<14;i++){
                 float r=3+i*7%5;
-                fx.Sprite(P((i%2==0?-1:1)*(103+i*23%65),94+i*17%151,47),r,r,0xffdd96,Star,i);
+                fx.Sprite(P((i%2==0?-1:1)*(103+i*23%65),94+i*17%151,47+bench),r,r,0xffdd96,Star,i);
             }
         }
 
@@ -198,7 +215,7 @@ namespace AlienPet.Abyss
             // Rail-mounted daylight lamp. The light follows the actual bright
             // area in the game via the sun coordinate passed to the shader.
             for(int i=-1;i<=1;i+=2){
-                Vector3 x=P(163*i,0,69);
+                Vector3 x=P(163*i,0,69+bench);
                 set.Disk(x+P(0,42),11,84,Steel,3);
                 set.Disk(x+P(0,53),11.5f,44,Dark,1);
                 for(int j=0;j<5;j++)
@@ -212,7 +229,7 @@ namespace AlienPet.Abyss
         void Play()
         {
             for(int i=-1;i<=1;i+=2){
-                Vector3 p=P(148*i,0,70);
+                Vector3 p=P(148*i,0,70+bench);
                 set.Housing(p+P(0,41),42,84,37,White,7);
                 for(int j=0;j<2;j++){
                     Vector3 at=p+P(0,23+j*37,-19);

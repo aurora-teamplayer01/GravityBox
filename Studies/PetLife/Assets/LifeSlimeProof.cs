@@ -10,16 +10,38 @@ namespace AlienPet.Abyss
         // profile provided by InitProof. A new LifeGame owns each loaded scene.
         bool proofCaptured, proofStopped, shotPull;
         float proofReleaseTime=-1;
-        int lastProofLaunch=-1;
+        int lastProofLaunch=-1,relayTick;
         float nextRouteSample;
+        int tracked,heldFrames;
+        bool wasPulling;
+        Vector3 firstLens,aimLens;
+        float panX,panY;
+
+        bool Framed(){
+            var view=campaign.Owner.View;
+            var lens=view.transform;
+            if(tracked++==0)firstLens=lens.position;
+            var pan=lens.InverseTransformDirection(lens.position-firstLens);
+            panX=Mathf.Max(panX,Mathf.Abs(pan.x));
+            panY=Mathf.Max(panY,Mathf.Abs(pan.y));
+            if(campaign.Slime.Pulling){
+                if(!wasPulling)aimLens=lens.position;
+                else if((aimLens-lens.position).sqrMagnitude>1e-8f)return false;
+                heldFrames++;
+            }
+            wasPulling=campaign.Slime.Pulling;
+            var v=view.WorldToViewportPoint(campaign.Slime.Centre());
+            return v.z>0 && v.x>.01f && v.x<.99f && v.y>.05f && v.y<.95f;
+        }
         bool MissedStar=>qa.EndsWith("miss-gallery-slime");
         int ProofRank=>MissedStar || qa.EndsWith("master-route-slime") || qa.EndsWith("rank-film-gallery-slime")?4:qa.EndsWith("mix-route-slime")?9:0;
 
+        PetTouch PilotGesture()=>SlimePilot.Next(campaign,ui,lesson,dt,circuit && circuit.ExitUnlocked);
         void SlimeProof()
         {
             p=default;
             if(proofStopped) return;
-            if(clock>30 || time>38) { StopSlimeProof("timeout"); return; }
+            if(clock>55 || time>65) { StopSlimeProof("timeout"); return; }
             bool gallery=qa.EndsWith("gallery-slime");
             bool mature=qa.EndsWith("mature-gallery-slime")||qa.EndsWith("mature-film-gallery-slime");
             if(gallery && campaign){
@@ -81,6 +103,20 @@ namespace AlienPet.Abyss
                 if(!campaign || !campaign.Slime || campaign.Owner==null) return;
                 if(campaign.Definition.Order!=lesson+1) { StopSlimeProof("wrong scene"); return; }
                 if(campaign.Owner.Lost) { StopSlimeProof("loss"); return; }
+                if(!campaign.Owner.Completed && campaign.Matter.EscapedCount==0 && !Framed()){
+                    StopSlimeProof("pet out of frame or aim drifting");return;
+                }
+                if(campaign.Owner.Completed){
+                    if(SeekingPad || campaign.Matter.EscapedCount!=32){StopSlimeProof("closed gate or incomplete exit");return;}
+                    if(finishAt==0){
+                        if(heldFrames<2 || (lesson==4 && panY<.3f) || (lesson==1 && panX<.45f)){
+                            StopSlimeProof("no follow");return;
+                        }
+                        Debug.Log($"PET_CAMERA lesson={lesson+1} frames={tracked} aim={heldFrames} x={panX:F3} y={panY:F3}");
+                        if(qa.EndsWith("relay-reel-slime")&&lesson==2)Debug.Log($"PET_ACT_PASS frames={sampleIndex}");
+                        Debug.Log($"PET_GLASS_PATH lesson={lesson+1} launches={campaign.Slime.Launches} pads={circuit?.Pressed??0}");
+                    }
+                }
                 // StartRun charges on release, while Launches increments
                 // on the next fixed tick. Allow that one-tick difference.
                 if(proofReleaseTime<0)
@@ -105,7 +141,7 @@ namespace AlienPet.Abyss
                 if(trail!=null && campaign.Owner.Completed && !trail.Complete){
                     StopSlimeProof("missed star mask="+trail.Mask);return;
                 }
-                if(qa.EndsWith("route-slime") && campaign.Slime.Launches>0 && clock>=nextRouteSample){
+                if(campaign.Slime.Launches>0 && clock>=nextRouteSample){
                     var q=campaign.Root.InverseTransformPoint(campaign.Slime.Centre());
                     int n=campaign.Slime.Launches;
                     Debug.Log($"ROOM_TRACE {Rooms[lesson]} {n} {clock:F3} {q.x:F4} {q.y:F4}");
@@ -115,7 +151,7 @@ namespace AlienPet.Abyss
                     }
                     nextRouteSample=clock+.037f;
                 }
-                p=SlimePilot.Next(campaign,ui,lesson,dt);
+                p=PilotGesture();
                 if(p.Up && proofReleaseTime<0)proofReleaseTime=clock;
                 if(qa.EndsWith("route-slime")&&p.Held&&campaign.Slime.Power>.045f&&
                     campaign.Slime.Launches==0&&!shotPull){

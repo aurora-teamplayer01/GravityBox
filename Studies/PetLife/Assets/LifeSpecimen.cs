@@ -75,6 +75,8 @@ namespace AlienPet.Abyss
                 HomeSpecimen(ref q,ref fan,ref reach,ref tasteReach);
                 if(roam.Hunting&&Abs(roam.X)>1)side=-Sign(roam.X);
             }
+            if(dna.Stage>=2&&dna.Species>=0&&signal==null)
+                Instinct(ref q,dna,t,side,ref fan,ref reach);
             q.gape=Max(q.gape,.67f*tasteReach);
             q.smile+=tasteReach*.56f;
             q.purse*=1-tasteReach;

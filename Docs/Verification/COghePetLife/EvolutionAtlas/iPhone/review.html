@@ -1,0 +1,219 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Evolution Lab</title><style>
+body{background:#0a1926;color:#ecf7f8;font:16px/1.55 system-ui;margin:auto;padding:24px;max-width:1040px}
+h1,h2{line-height:1.2;color:#82efd8}h2{margin-top:2em}
+div{overflow:auto}table{width:100%;font:14px/1.6 system-ui;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #26465c;white-space:nowrap}
+th{color:#97c8e2}tr:hover{background:#183446}td:first-child,th:first-child{text-align:left}
+strong{color:#ffca74}a{color:#83e0ff}
+.grid td:first-child,.grid th:first-child{position:sticky;left:0;background:#0a1926;text-align:left}
+.grid img{vertical-align:middle;border-radius:10px;margin-right:10px}
+.grid td{color:#a3ecdc;text-align:center}.grid td.slow{color:#ffca74;background:#452c2c}
+.grid tr:hover td{box-shadow:0 -1px #53798c inset}
+</style><body><h1>COghe · Evolution Lab trên iPhone</h1>
+<p>E9 đạt 60.00 FPS trong 111.64 giây trên 12 dòng. Có 1 trong 6698 khoảng hiển thị dài hơn 25 ms, trong đó 0 khoảng dài hơn 50 ms.</p>
+<p>Màn hình 1284x2778 · texture 640 px · mục tiêu 60 FPS · chế độ giảm tải tắt.</p>
+<p>120 lần lấy mẫu · nhiệt bình thường · tiết kiệm pin tắt. Bộ nhớ cao nhất ghi nhận 312.4 MiB.</p>
+<p>Loại 2 lần báo của Metal không có mốc hiển thị hợp lệ.</p>
+<p><a href="README.md">Thiết bị và cách đo</a></p>
+<p>Giây 0.81 · Titan E0 · khởi động · 66.67 ms.</p>
+<p>Giây 46.27 · Leviathan E9 · thả, chạm và chào · 29.17 ms.</p>
+<p>Các cột p95, p99, Đỉnh và Paint p95 tính bằng mili giây. &gt;25, &gt;33,3 và &gt;50 đếm khoảng vượt ngưỡng. ΔGC đếm lần thu gom bộ nhớ. Paint chỉ đo thời gian gọi hàm vẽ của game.</p>
+<h2>E9 theo thao tác</h2><div><table>
+<tr><th>Nhóm</th><th>Mẫu</th><th>Giây</th><th>FPS</th><th>p95</th><th>p99</th><th>Đỉnh</th><th>&gt;25</th><th>&gt;33,3</th><th>&gt;50</th><th>Paint p95</th><th>ΔGC</th></tr>
+<tr><td>Đứng yên</td><td>2162</td><td>36.04</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.69</td><td>0</td><td>0</td><td>0</td><td>5.08</td><td>0</td></tr>
+<tr><td>Xoay và chạm</td><td>4536</td><td>75.61</td><td>60.00</td><td>16.67</td><td>16.67</td><td>29.17</td><td><strong>1</strong></td><td>0</td><td>0</td><td>5.09</td><td>0</td></tr>
+</table></div>
+<h2>Chi tiết thao tác ở E9</h2><div><table>
+<tr><th>Nhóm</th><th>Mẫu</th><th>Giây</th><th>FPS</th><th>p95</th><th>p99</th><th>Đỉnh</th><th>&gt;25</th><th>&gt;33,3</th><th>&gt;50</th><th>Paint p95</th><th>ΔGC</th></tr>
+<tr><td>Xoay</td><td>2592</td><td>43.20</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.69</td><td>0</td><td>0</td><td>0</td><td>5.11</td><td>0</td></tr>
+<tr><td>Thả, chạm và chào</td><td>1944</td><td>32.40</td><td>60.00</td><td>16.67</td><td>16.67</td><td>29.17</td><td><strong>1</strong></td><td>0</td><td>0</td><td>5.07</td><td>0</td></tr>
+</table></div>
+<p>Hai hàng trên chia nhỏ nhóm xoay và chạm. Mốc thả tay ước tính ở giây 3,6 của mỗi lượt.</p>
+<h2>E9 theo dòng</h2><div><table>
+<tr><th>Nhóm</th><th>Mẫu</th><th>Giây</th><th>FPS</th><th>p95</th><th>p99</th><th>Đỉnh</th><th>&gt;25</th><th>&gt;33,3</th><th>&gt;50</th><th>Paint p95</th><th>ΔGC</th></tr>
+<tr><td>Titan</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>5.30</td><td>0</td></tr>
+<tr><td>Leviathan</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>29.17</td><td><strong>1</strong></td><td>0</td><td>0</td><td>4.89</td><td>0</td></tr>
+<tr><td>Eclipse</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.69</td><td>0</td><td>0</td><td>0</td><td>4.75</td><td>0</td></tr>
+<tr><td>Kraken</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>5.21</td><td>0</td></tr>
+<tr><td>Mantis</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.98</td><td>0</td></tr>
+<tr><td>Behemoth</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>5.16</td><td>0</td></tr>
+<tr><td>Spectre</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.96</td><td>0</td></tr>
+<tr><td>Stag</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.69</td><td>0</td></tr>
+<tr><td>Watcher</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.72</td><td>0</td></tr>
+<tr><td>Manta</td><td>558</td><td>9.30</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.69</td><td>0</td><td>0</td><td>0</td><td>5.22</td><td>0</td></tr>
+<tr><td>Hydra</td><td>559</td><td>9.32</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>5.08</td><td>0</td></tr>
+<tr><td>Swarm</td><td>559</td><td>9.32</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.67</td><td>0</td></tr>
+</table></div>
+<h2>120 mẫu đứng yên · p95 (ms)</h2>
+<p>Màu vàng đánh dấu p95 vượt 20 ms. Cột E9 trong bảng này chỉ tính lúc đứng yên. Ảnh nhận diện E9 lấy từ bản macOS.</p>
+<div><table class="grid"><tr><th>Dòng</th><th>E0</th><th>E1</th><th>E2</th><th>E3</th><th>E4</th><th>E5</th><th>E6</th><th>E7</th><th>E8</th><th>E9</th></tr>
+<tr><th><img width="52" height="52" src="../images/family-00-E9.jpg" alt="">Titan</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.68 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-01-E9.jpg" alt="">Leviathan</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.69 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.69 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-02-E9.jpg" alt="">Eclipse</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.69 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-03-E9.jpg" alt="">Kraken</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.68 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-04-E9.jpg" alt="">Mantis</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-05-E9.jpg" alt="">Behemoth</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-06-E9.jpg" alt="">Spectre</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-07-E9.jpg" alt="">Stag</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-08-E9.jpg" alt="">Watcher</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-09-E9.jpg" alt="">Manta</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 180 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-10-E9.jpg" alt="">Hydra</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 181 mẫu">16.67</td>
+</tr>
+<tr><th><img width="52" height="52" src="../images/family-11-E9.jpg" alt="">Swarm</th>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 73 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 72 mẫu">16.67</td>
+<td class="" title="60.00 FPS · đỉnh 16.67 ms · 181 mẫu">16.67</td>
+</tr>
+</table></div>
+<h2>Mười mốc tiến hoá</h2><div><table>
+<tr><th>Nhóm</th><th>Mẫu</th><th>Giây</th><th>FPS</th><th>p95</th><th>p99</th><th>Đỉnh</th><th>&gt;25</th><th>&gt;33,3</th><th>&gt;50</th><th>Paint p95</th><th>ΔGC</th></tr>
+<tr><td>E0</td><td>872</td><td>14.53</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.57</td><td>1</td></tr>
+<tr><td>E1</td><td>869</td><td>14.48</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>3.92</td><td>0</td></tr>
+<tr><td>E2</td><td>867</td><td>14.45</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.69</td><td>0</td><td>0</td><td>0</td><td>4.38</td><td>0</td></tr>
+<tr><td>E3</td><td>866</td><td>14.43</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.68</td><td>0</td><td>0</td><td>0</td><td>4.46</td><td>0</td></tr>
+<tr><td>E4</td><td>868</td><td>14.47</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.66</td><td>0</td></tr>
+<tr><td>E5</td><td>868</td><td>14.47</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.66</td><td>0</td></tr>
+<tr><td>E6</td><td>866</td><td>14.43</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.83</td><td>0</td></tr>
+<tr><td>E7</td><td>869</td><td>14.48</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.95</td><td>1</td></tr>
+<tr><td>E8</td><td>867</td><td>14.45</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.69</td><td>0</td><td>0</td><td>0</td><td>5.06</td><td>0</td></tr>
+<tr><td>E9</td><td>6698</td><td>111.64</td><td>60.00</td><td>16.67</td><td>16.67</td><td>29.17</td><td><strong>1</strong></td><td>0</td><td>0</td><td>5.09</td><td>0</td></tr>
+<tr><td>Gộp</td><td>14510</td><td>241.85</td><td>60.00</td><td>16.67</td><td>16.67</td><td>29.17</td><td><strong>1</strong></td><td>0</td><td>0</td><td>4.98</td><td>2</td></tr>
+</table></div>
+<p>E0–E8 đo khi quan sát từng hình thái. E9 tính thêm các thao tác mô phỏng. Các mốc E0 và E1 dùng dáng sơ sinh và dáng mầm của từng cá thể.</p>
+<h2>Đo riêng, ngoài kết quả chính</h2><div><table>
+<tr><th>Nhóm</th><th>Mẫu</th><th>Giây</th><th>FPS</th><th>p95</th><th>p99</th><th>Đỉnh</th><th>&gt;25</th><th>&gt;33,3</th><th>&gt;50</th><th>Paint p95</th><th>ΔGC</th></tr>
+<tr><td>Khởi động</td><td>102</td><td>1.75</td><td>58.28</td><td>16.67</td><td>16.67</td><td>66.67</td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td>4.30</td><td>2</td></tr>
+<tr><td>Chuyển mẫu và ổn định</td><td>2023</td><td>33.72</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.87</td><td>1</td></tr>
+<tr><td>Kết thúc</td><td>38</td><td>0.63</td><td>60.00</td><td>16.67</td><td>16.67</td><td>16.67</td><td>0</td><td>0</td><td>0</td><td>4.71</td><td>0</td></tr>
+</table></div>
+<p>Dùng mốc hiển thị Metal hợp lệ, duy nhất, sắp theo thời gian. Mỗi khoảng thuộc cảnh tại lúc kết thúc. Ranh giới với luồng Unity có thể lệch vài khung. FPS gộp bằng tổng số khoảng chia cho tổng số giây. Đây là thử nghiệm ngắn ở phòng xem thử, chưa đo cảm ứng vật lý hoặc chơi lâu.</p>
+<a href="metrics.json">Chi tiết từng cảnh và khung chậm</a></body></html>

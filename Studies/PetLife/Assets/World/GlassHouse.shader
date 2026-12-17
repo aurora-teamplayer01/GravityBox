@@ -18,7 +18,7 @@ Shader "AlienPet/PetLife/GlassHouse"
                 float4 _Bay;   // half extents, centre y, outlet side
                 float4 _Pulse; // rebound strips in mechanism order
                 float4 _Wind;  // fan rotor, time, motor
-                float4 _Bore;  // outlet centre and radius
+                float4 _Bore;  // outlet xy, open, radius
             CBUFFER_END
             struct In {
                 float3 p:POSITION;
@@ -85,7 +85,7 @@ Shader "AlienPet/PetLife/GlassHouse"
                 float2 path=p.xy-_Bore.xy+float2(0.,10.);
                 float shine=fog(path.x*.013)*fog(path.y*.015);
                 half3 mint=half3(.18,1.,.76);
-                c+=mint*shine*(.28+.12*_Light.x+.30*_Light.y+.17*_Light.z);
+                c+=_Bore.z*mint*shine*(.28+.12*_Light.x+.30*_Light.y+.17*_Light.z);
                 // Two recessed directional optics behind the aperture.
                 // An elliptical reflection follows the projected lip of the
                 // side port. The sleeve itself retains a circular bore.
@@ -95,7 +95,7 @@ Shader "AlienPet/PetLife/GlassHouse"
                 c+=mint*fog((mouth-1.)*6.)*.24;
                 float arrow=path.x*_Bay.w+.79*abs(path.y);
                 float mark=band(arrow+41.,3.3,1.2)+band(arrow+62.,3.3,1.2);
-                c=lerp(c,half3(.69,1.,.88),mark*band(path.y,14.,1.2)*(.83+.17*_Light.x));
+                c=lerp(c,half3(.69,1.,.88),_Bore.z*mark*band(path.y,14.,1.2)*(.83+.17*_Light.x));
                 return c;
             }
             half3 Metal(Vary i){
