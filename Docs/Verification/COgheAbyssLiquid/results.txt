@@ -1,0 +1,27 @@
+[FULL]
+ABYSS_PROOF mode=capture screen=720x1260 cap=60 captureHz=30 fixed=0.008333
+ABYSS_FLOW E0 rest[span=1.210 height=1.713 width=2.149 vertices=9620 sources=34] stretch[span=2.024 height=2.529 width=2.646 vertices=11481 sources=34] settled[span=1.219 height=1.728 width=2.122 vertices=9458 sources=34] beforePress[span=1.220 height=1.729 width=2.123 vertices=9460 sources=34] pressed[span=0.163 height=0.440 width=2.899 vertices=7910 sources=35] recovered[span=1.194 height=1.645 width=2.091 vertices=9588 sources=35] tipTransfer=0.0000
+ABYSS_QA E0 finite=True nodes=32+8 components=1 maxGroups=1 bonds=56-159 peakBond=1.960 maxChain=1.000 floorMm=0.045 drag=True displacement=1.077 lure=visual released=True bites=1
+ABYSS_FLOW E3 rest[span=1.541 height=2.046 width=2.289 vertices=11016 sources=34] stretch[span=2.353 height=2.861 width=2.767 vertices=12508 sources=34] settled[span=1.546 height=2.058 width=2.281 vertices=11024 sources=34] beforePress[span=1.548 height=2.059 width=2.281 vertices=11020 sources=34] pressed[span=0.179 height=0.479 width=3.037 vertices=8607 sources=38] recovered[span=1.553 height=1.988 width=2.266 vertices=11112 sources=34] tipTransfer=0.2974
+ABYSS_QA E3 finite=True nodes=32+24 components=1 maxGroups=1 bonds=59-132 peakBond=2.013 maxChain=1.000 floorMm=0.045 drag=True displacement=1.075 lure=True released=True bites=1
+ABYSS_FLOW E9 rest[span=1.732 height=2.237 width=2.446 vertices=11980 sources=34] stretch[span=2.544 height=3.051 width=2.785 vertices=13452 sources=37] settled[span=1.741 height=2.251 width=2.443 vertices=12100 sources=34] beforePress[span=1.743 height=2.252 width=2.443 vertices=12084 sources=34] pressed[span=0.286 height=0.621 width=3.249 vertices=9850 sources=38] recovered[span=1.737 height=2.194 width=2.424 vertices=12204 sources=38] tipTransfer=0.2981
+ABYSS_QA E9 finite=True nodes=32+40 components=1 maxGroups=1 bonds=55-125 peakBond=2.080 maxChain=1.000 floorMm=0.045 drag=True displacement=1.073 lure=True released=True bites=1
+ABYSS_PROOF_DONE errors=0 screenshots=35
+[PERF]
+ABYSS_PROOF mode=perf screen=900x1576 cap=60 captureHz=0 fixed=0.008333
+ABYSS_PERF E0 warm=120 n=400 seconds=6.666 fps=60.00 avgMs=16.666 p50=16.663 p95=16.789 p99=16.873 worst=17.058 over20=0 over33=0 over50=0
+ABYSS_QA E0 finite=True nodes=32+8 components=1 maxGroups=1 bonds=105-159 peakBond=1.367 maxChain=1.000 floorMm=0.045 drag=True displacement=0.975 lure=visual released=True bites=1
+ABYSS_PERF E3 warm=120 n=400 seconds=6.667 fps=60.00 avgMs=16.667 p50=16.665 p95=16.801 p99=16.944 worst=17.127 over20=0 over33=0 over50=0
+ABYSS_QA E3 finite=True nodes=32+24 components=1 maxGroups=1 bonds=112-132 peakBond=1.348 maxChain=1.000 floorMm=0.045 drag=True displacement=0.980 lure=True released=True bites=1
+ABYSS_PERF E9 warm=120 n=400 seconds=6.667 fps=60.00 avgMs=16.667 p50=16.665 p95=16.752 p99=16.834 worst=16.989 over20=0 over33=0 over50=0
+ABYSS_QA E9 finite=True nodes=32+40 components=1 maxGroups=1 bonds=109-125 peakBond=1.299 maxChain=1.000 floorMm=0.045 drag=True displacement=0.981 lure=True released=True bites=1
+ABYSS_PROOF_DONE errors=0 screenshots=0
+[LEAN]
+ABYSS_PROOF mode=capture screen=480x840 cap=60 captureHz=30 fixed=0.008333
+ABYSS_FLOW E0 rest[span=1.210 height=1.713 width=2.149 vertices=9620 sources=34] stretch[span=2.024 height=2.529 width=2.646 vertices=11481 sources=34] settled[span=1.219 height=1.728 width=2.122 vertices=9458 sources=34] beforePress[span=1.220 height=1.729 width=2.123 vertices=9460 sources=34] pressed[span=0.163 height=0.440 width=2.899 vertices=7910 sources=35] recovered[span=1.194 height=1.645 width=2.091 vertices=9588 sources=35] tipTransfer=0.0000
+ABYSS_QA E0 finite=True nodes=32+8 components=1 maxGroups=1 bonds=56-159 peakBond=1.960 maxChain=1.000 floorMm=0.045 drag=True displacement=1.077 lure=visual released=True bites=1
+ABYSS_FLOW E3 rest[span=1.541 height=2.046 width=2.289 vertices=11016 sources=34] stretch[span=2.353 height=2.861 width=2.767 vertices=12508 sources=34] settled[span=1.546 height=2.058 width=2.281 vertices=11024 sources=34] beforePress[span=1.548 height=2.059 width=2.281 vertices=11020 sources=34] pressed[span=0.179 height=0.479 width=3.037 vertices=8607 sources=38] recovered[span=1.553 height=1.988 width=2.266 vertices=11112 sources=34] tipTransfer=0.0000
+ABYSS_QA E3 finite=True nodes=32+8 components=1 maxGroups=1 bonds=58-132 peakBond=2.032 maxChain=1.000 floorMm=0.045 drag=True displacement=1.075 lure=visual released=True bites=1
+ABYSS_FLOW E9 rest[span=1.732 height=2.237 width=2.446 vertices=11980 sources=34] stretch[span=2.544 height=3.051 width=2.785 vertices=13452 sources=37] settled[span=1.741 height=2.251 width=2.443 vertices=12100 sources=34] beforePress[span=1.743 height=2.252 width=2.443 vertices=12084 sources=34] pressed[span=0.286 height=0.621 width=3.249 vertices=9850 sources=38] recovered[span=1.737 height=2.194 width=2.424 vertices=12204 sources=38] tipTransfer=0.2981
+ABYSS_QA E9 finite=True nodes=32+24 components=1 maxGroups=1 bonds=55-125 peakBond=2.080 maxChain=1.000 floorMm=0.045 drag=True displacement=1.073 lure=True released=True bites=1
+ABYSS_PROOF_DONE errors=0 screenshots=35

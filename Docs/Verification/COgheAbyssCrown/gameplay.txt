@@ -1,0 +1,98 @@
+# final-0-9-0-0-60
+ABYSS_LINEAGE course=0 care=0 stage=9 family=0 index=0
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=12 flyingFrames=26 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.150 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=1E3588A2 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+ABYSS_LINEAGE course=0 care=0 stage=9 family=0 index=0
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=38 flyingFrames=65 maxStep=0.245 confined=12 confinedInTunnel=5 minTunnel=0.942 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=10.083 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0316 trajectory=647CED5A frames=606 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=668 swaps=0 changed=0
+ABYSS_LINEAGE course=0 care=0 stage=9 family=0 index=0
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=89 flyingFrames=96 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.150 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=7A8703B8 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+# final-2-7-1-1-30
+ABYSS_LINEAGE course=2 care=1 stage=7 family=2 index=1
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=6 flyingFrames=12 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.133 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=4D90D329 frames=95 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=126 swaps=0 changed=0
+ABYSS_LINEAGE course=2 care=1 stage=7 family=2 index=1
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=19 flyingFrames=31 maxStep=0.362 confined=6 confinedInTunnel=2 minTunnel=1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=11.133 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0321 trajectory=CF337A1C frames=335 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=366 swaps=0 changed=0
+ABYSS_LINEAGE course=2 care=1 stage=7 family=2 index=1
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=45 flyingFrames=48 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.167 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=B0C9E24A frames=96 lost=False cancel= failure=
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=127 swaps=0 changed=0
+# final-7-8-2-1-60
+ABYSS_LINEAGE course=7 care=1 stage=8 family=7 index=2
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=12 flyingFrames=26 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.150 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=1E3588A2 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+ABYSS_LINEAGE course=7 care=1 stage=8 family=7 index=2
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=39 flyingFrames=66 maxStep=0.245 confined=12 confinedInTunnel=5 minTunnel=0.942 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=10.100 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0316 trajectory=CF08F684 frames=607 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=669 swaps=0 changed=0
+ABYSS_LINEAGE course=7 care=1 stage=8 family=7 index=2
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=88 flyingFrames=95 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.117 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=CF7A74C4 frames=188 lost=False cancel= failure=
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=250 swaps=0 changed=0
+# low-8-9-2-1-30
+ABYSS_LINEAGE course=8 care=1 stage=9 family=8 index=2
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=6 flyingFrames=12 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.133 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=4D90D329 frames=95 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=126 swaps=0 changed=0
+ABYSS_LINEAGE course=8 care=1 stage=9 family=8 index=2
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=19 flyingFrames=31 maxStep=0.362 confined=6 confinedInTunnel=2 minTunnel=1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=10.167 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0317 trajectory=09F3A3E0 frames=306 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=337 swaps=0 changed=0
+ABYSS_LINEAGE course=8 care=1 stage=9 family=8 index=2
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=44 flyingFrames=47 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.167 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=B101B2B6 frames=96 lost=False cancel= failure=
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=127 swaps=0 changed=0
+# low-9-9-0-0-60
+ABYSS_LINEAGE course=9 care=0 stage=9 family=9 index=0
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=12 flyingFrames=26 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.150 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=1E3588A2 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+ABYSS_LINEAGE course=9 care=0 stage=9 family=9 index=0
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=39 flyingFrames=66 maxStep=0.245 confined=12 confinedInTunnel=5 minTunnel=0.942 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=10.083 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0316 trajectory=05C1F86F frames=606 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=668 swaps=0 changed=0
+ABYSS_LINEAGE course=9 care=0 stage=9 family=9 index=0
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=89 flyingFrames=96 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.150 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=E621EB04 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+# shield-3-9-3-0-60
+ABYSS_LINEAGE course=3 care=0 stage=9 family=3 index=3
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=12 flyingFrames=26 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.150 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=1E3588A2 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+ABYSS_LINEAGE course=3 care=0 stage=9 family=3 index=3
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=39 flyingFrames=65 maxStep=0.251 confined=13 confinedInTunnel=4 minTunnel=1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=12.767 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0327 trajectory=058A638C frames=767 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=829 swaps=0 changed=0
+ABYSS_LINEAGE course=3 care=0 stage=9 family=3 index=3
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=87 flyingFrames=94 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.133 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=F5ABCC7D frames=189 lost=False cancel= failure=
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=251 swaps=0 changed=0
+# shield-3-9-3-0-30
+ABYSS_LINEAGE course=3 care=0 stage=9 family=3 index=3
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=6 flyingFrames=12 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.133 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=4D90D329 frames=95 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=126 swaps=0 changed=0
+ABYSS_LINEAGE course=3 care=0 stage=9 family=3 index=3
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=19 flyingFrames=31 maxStep=0.362 confined=6 confinedInTunnel=2 minTunnel=1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=10.167 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0317 trajectory=80667B7F frames=306 lost=False cancel= failure=
+ABYSS_PLAY_COMPARE ticks=337 swaps=0 changed=0
+ABYSS_LINEAGE course=3 care=0 stage=9 family=3 index=3
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=45 flyingFrames=48 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.200 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=573F23E1 frames=97 lost=False cancel= failure=
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=128 swaps=0 changed=0

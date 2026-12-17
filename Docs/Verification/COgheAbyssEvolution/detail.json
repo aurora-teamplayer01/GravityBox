@@ -1,0 +1,849 @@
+{
+  "size": 96,
+  "reviewIfBothAbove": 0.93,
+  "alignmentPx": 2,
+  "E3": {
+    "specimens": 110,
+    "clipped": [],
+    "all": {
+      "pairs": 5995,
+      "flagged": 0,
+      "median": 0.59599,
+      "closest": [
+        {
+          "a": "F08-N00-E3",
+          "b": "F09-N00-E3",
+          "front": 0.8715,
+          "angle": 0.88416
+        },
+        {
+          "a": "F03-N05-E3",
+          "b": "F06-N05-E3",
+          "front": 0.85157,
+          "angle": 0.87861
+        },
+        {
+          "a": "F03-N08-E3",
+          "b": "F06-N08-E3",
+          "front": 0.84367,
+          "angle": 0.87628
+        },
+        {
+          "a": "F04-N01-E3",
+          "b": "F05-N01-E3",
+          "front": 0.84238,
+          "angle": 0.85164
+        },
+        {
+          "a": "F04-N09-E3",
+          "b": "F05-N09-E3",
+          "front": 0.83636,
+          "angle": 0.89059
+        },
+        {
+          "a": "F07-N01-E3",
+          "b": "F07-N09-E3",
+          "front": 0.83347,
+          "angle": 0.83045
+        },
+        {
+          "a": "F07-N05-E3",
+          "b": "F08-N05-E3",
+          "front": 0.82799,
+          "angle": 0.82444
+        },
+        {
+          "a": "F08-N09-E3",
+          "b": "F09-N09-E3",
+          "front": 0.82329,
+          "angle": 0.84011
+        },
+        {
+          "a": "F04-N01-E3",
+          "b": "F10-N01-E3",
+          "front": 0.81864,
+          "angle": 0.83477
+        },
+        {
+          "a": "F04-N02-E3",
+          "b": "F09-N02-E3",
+          "front": 0.81746,
+          "angle": 0.84635
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 495,
+      "flagged": 0,
+      "median": 0.62142,
+      "closest": [
+        {
+          "a": "F07-N01-E3",
+          "b": "F07-N09-E3",
+          "front": 0.83347,
+          "angle": 0.83045
+        },
+        {
+          "a": "F02-N02-E3",
+          "b": "F02-N09-E3",
+          "front": 0.81678,
+          "angle": 0.82183
+        },
+        {
+          "a": "F00-N02-E3",
+          "b": "F00-N09-E3",
+          "front": 0.79382,
+          "angle": 0.80199
+        },
+        {
+          "a": "F09-N02-E3",
+          "b": "F09-N09-E3",
+          "front": 0.79366,
+          "angle": 0.7958
+        },
+        {
+          "a": "F10-N02-E3",
+          "b": "F10-N09-E3",
+          "front": 0.7843,
+          "angle": 0.79464
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 550,
+      "flagged": 0,
+      "median": 0.69446,
+      "closest": [
+        {
+          "a": "F08-N00-E3",
+          "b": "F09-N00-E3",
+          "front": 0.8715,
+          "angle": 0.88416
+        },
+        {
+          "a": "F03-N05-E3",
+          "b": "F06-N05-E3",
+          "front": 0.85157,
+          "angle": 0.87861
+        },
+        {
+          "a": "F03-N08-E3",
+          "b": "F06-N08-E3",
+          "front": 0.84367,
+          "angle": 0.87628
+        },
+        {
+          "a": "F04-N01-E3",
+          "b": "F05-N01-E3",
+          "front": 0.84238,
+          "angle": 0.85164
+        },
+        {
+          "a": "F04-N09-E3",
+          "b": "F05-N09-E3",
+          "front": 0.83636,
+          "angle": 0.89059
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.64519,
+        "closest": [
+          {
+            "a": "F00-N02-E3",
+            "b": "F00-N09-E3",
+            "front": 0.79382,
+            "angle": 0.80199
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.56912,
+        "closest": [
+          {
+            "a": "F01-N01-E3",
+            "b": "F01-N08-E3",
+            "front": 0.75284,
+            "angle": 0.79387
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.62932,
+        "closest": [
+          {
+            "a": "F02-N02-E3",
+            "b": "F02-N09-E3",
+            "front": 0.81678,
+            "angle": 0.82183
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.62156,
+        "closest": [
+          {
+            "a": "F03-N02-E3",
+            "b": "F03-N09-E3",
+            "front": 0.76309,
+            "angle": 0.76725
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.59632,
+        "closest": [
+          {
+            "a": "F04-N01-E3",
+            "b": "F04-N09-E3",
+            "front": 0.75256,
+            "angle": 0.81165
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.59968,
+        "closest": [
+          {
+            "a": "F05-N02-E3",
+            "b": "F05-N09-E3",
+            "front": 0.74507,
+            "angle": 0.75323
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.62208,
+        "closest": [
+          {
+            "a": "F06-N02-E3",
+            "b": "F06-N09-E3",
+            "front": 0.792,
+            "angle": 0.7752
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.63125,
+        "closest": [
+          {
+            "a": "F07-N01-E3",
+            "b": "F07-N09-E3",
+            "front": 0.83347,
+            "angle": 0.83045
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.64627,
+        "closest": [
+          {
+            "a": "F08-N03-E3",
+            "b": "F08-N04-E3",
+            "front": 0.76506,
+            "angle": 0.77721
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.61634,
+        "closest": [
+          {
+            "a": "F09-N02-E3",
+            "b": "F09-N09-E3",
+            "front": 0.79366,
+            "angle": 0.7958
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.60404,
+        "closest": [
+          {
+            "a": "F10-N02-E3",
+            "b": "F10-N09-E3",
+            "front": 0.7843,
+            "angle": 0.79464
+          }
+        ]
+      }
+    },
+    "seeds": {
+      "N00": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.65963,
+        "closest": [
+          {
+            "a": "F08-N00-E3",
+            "b": "F09-N00-E3",
+            "front": 0.8715,
+            "angle": 0.88416
+          }
+        ]
+      },
+      "N01": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.68241,
+        "closest": [
+          {
+            "a": "F04-N01-E3",
+            "b": "F05-N01-E3",
+            "front": 0.84238,
+            "angle": 0.85164
+          }
+        ]
+      },
+      "N02": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.71257,
+        "closest": [
+          {
+            "a": "F04-N02-E3",
+            "b": "F09-N02-E3",
+            "front": 0.81746,
+            "angle": 0.84635
+          }
+        ]
+      },
+      "N03": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.68198,
+        "closest": [
+          {
+            "a": "F05-N03-E3",
+            "b": "F08-N03-E3",
+            "front": 0.78962,
+            "angle": 0.84241
+          }
+        ]
+      },
+      "N04": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.69389,
+        "closest": [
+          {
+            "a": "F03-N04-E3",
+            "b": "F06-N04-E3",
+            "front": 0.81653,
+            "angle": 0.85843
+          }
+        ]
+      },
+      "N05": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.73382,
+        "closest": [
+          {
+            "a": "F03-N05-E3",
+            "b": "F06-N05-E3",
+            "front": 0.85157,
+            "angle": 0.87861
+          }
+        ]
+      },
+      "N06": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.68796,
+        "closest": [
+          {
+            "a": "F00-N06-E3",
+            "b": "F03-N06-E3",
+            "front": 0.80532,
+            "angle": 0.8211
+          }
+        ]
+      },
+      "N07": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.68963,
+        "closest": [
+          {
+            "a": "F04-N07-E3",
+            "b": "F10-N07-E3",
+            "front": 0.81606,
+            "angle": 0.82031
+          }
+        ]
+      },
+      "N08": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.67039,
+        "closest": [
+          {
+            "a": "F03-N08-E3",
+            "b": "F06-N08-E3",
+            "front": 0.84367,
+            "angle": 0.87628
+          }
+        ]
+      },
+      "N09": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.71146,
+        "closest": [
+          {
+            "a": "F04-N09-E3",
+            "b": "F05-N09-E3",
+            "front": 0.83636,
+            "angle": 0.89059
+          }
+        ]
+      }
+    }
+  },
+  "E9": {
+    "specimens": 110,
+    "clipped": [],
+    "all": {
+      "pairs": 5995,
+      "flagged": 0,
+      "median": 0.60137,
+      "closest": [
+        {
+          "a": "F03-N01-E9",
+          "b": "F06-N01-E9",
+          "front": 0.87129,
+          "angle": 0.8723
+        },
+        {
+          "a": "F02-N06-E9",
+          "b": "F07-N06-E9",
+          "front": 0.86333,
+          "angle": 0.8482
+        },
+        {
+          "a": "F02-N02-E9",
+          "b": "F02-N09-E9",
+          "front": 0.84286,
+          "angle": 0.85818
+        },
+        {
+          "a": "F08-N01-E9",
+          "b": "F08-N09-E9",
+          "front": 0.84335,
+          "angle": 0.83862
+        },
+        {
+          "a": "F03-N05-E9",
+          "b": "F06-N05-E9",
+          "front": 0.83526,
+          "angle": 0.86079
+        },
+        {
+          "a": "F02-N05-E9",
+          "b": "F03-N05-E9",
+          "front": 0.8339,
+          "angle": 0.83469
+        },
+        {
+          "a": "F00-N00-E9",
+          "b": "F00-N04-E9",
+          "front": 0.82915,
+          "angle": 0.84296
+        },
+        {
+          "a": "F00-N02-E9",
+          "b": "F00-N05-E9",
+          "front": 0.83047,
+          "angle": 0.82803
+        },
+        {
+          "a": "F04-N09-E9",
+          "b": "F05-N09-E9",
+          "front": 0.82336,
+          "angle": 0.85564
+        },
+        {
+          "a": "F03-N04-E9",
+          "b": "F08-N04-E9",
+          "front": 0.8227,
+          "angle": 0.83132
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 495,
+      "flagged": 0,
+      "median": 0.65403,
+      "closest": [
+        {
+          "a": "F02-N02-E9",
+          "b": "F02-N09-E9",
+          "front": 0.84286,
+          "angle": 0.85818
+        },
+        {
+          "a": "F08-N01-E9",
+          "b": "F08-N09-E9",
+          "front": 0.84335,
+          "angle": 0.83862
+        },
+        {
+          "a": "F00-N00-E9",
+          "b": "F00-N04-E9",
+          "front": 0.82915,
+          "angle": 0.84296
+        },
+        {
+          "a": "F00-N02-E9",
+          "b": "F00-N05-E9",
+          "front": 0.83047,
+          "angle": 0.82803
+        },
+        {
+          "a": "F00-N05-E9",
+          "b": "F00-N09-E9",
+          "front": 0.82079,
+          "angle": 0.82302
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 550,
+      "flagged": 0,
+      "median": 0.67528,
+      "closest": [
+        {
+          "a": "F03-N01-E9",
+          "b": "F06-N01-E9",
+          "front": 0.87129,
+          "angle": 0.8723
+        },
+        {
+          "a": "F02-N06-E9",
+          "b": "F07-N06-E9",
+          "front": 0.86333,
+          "angle": 0.8482
+        },
+        {
+          "a": "F03-N05-E9",
+          "b": "F06-N05-E9",
+          "front": 0.83526,
+          "angle": 0.86079
+        },
+        {
+          "a": "F02-N05-E9",
+          "b": "F03-N05-E9",
+          "front": 0.8339,
+          "angle": 0.83469
+        },
+        {
+          "a": "F04-N09-E9",
+          "b": "F05-N09-E9",
+          "front": 0.82336,
+          "angle": 0.85564
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.70259,
+        "closest": [
+          {
+            "a": "F00-N00-E9",
+            "b": "F00-N04-E9",
+            "front": 0.82915,
+            "angle": 0.84296
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.59435,
+        "closest": [
+          {
+            "a": "F01-N00-E9",
+            "b": "F01-N03-E9",
+            "front": 0.7621,
+            "angle": 0.74054
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.69381,
+        "closest": [
+          {
+            "a": "F02-N02-E9",
+            "b": "F02-N09-E9",
+            "front": 0.84286,
+            "angle": 0.85818
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.67543,
+        "closest": [
+          {
+            "a": "F03-N01-E9",
+            "b": "F03-N09-E9",
+            "front": 0.8141,
+            "angle": 0.83533
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.5982,
+        "closest": [
+          {
+            "a": "F04-N01-E9",
+            "b": "F04-N09-E9",
+            "front": 0.78797,
+            "angle": 0.80376
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.61608,
+        "closest": [
+          {
+            "a": "F05-N01-E9",
+            "b": "F05-N09-E9",
+            "front": 0.76089,
+            "angle": 0.78629
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.6736,
+        "closest": [
+          {
+            "a": "F06-N00-E9",
+            "b": "F06-N04-E9",
+            "front": 0.81038,
+            "angle": 0.83859
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.65515,
+        "closest": [
+          {
+            "a": "F07-N01-E9",
+            "b": "F07-N09-E9",
+            "front": 0.84707,
+            "angle": 0.81702
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.70342,
+        "closest": [
+          {
+            "a": "F08-N01-E9",
+            "b": "F08-N09-E9",
+            "front": 0.84335,
+            "angle": 0.83862
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.61917,
+        "closest": [
+          {
+            "a": "F09-N02-E9",
+            "b": "F09-N09-E9",
+            "front": 0.81273,
+            "angle": 0.80273
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 45,
+        "flagged": 0,
+        "median": 0.62314,
+        "closest": [
+          {
+            "a": "F10-N01-E9",
+            "b": "F10-N05-E9",
+            "front": 0.81445,
+            "angle": 0.81209
+          }
+        ]
+      }
+    },
+    "seeds": {
+      "N00": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.6532,
+        "closest": [
+          {
+            "a": "F03-N00-E9",
+            "b": "F06-N00-E9",
+            "front": 0.83661,
+            "angle": 0.82208
+          }
+        ]
+      },
+      "N01": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.6809,
+        "closest": [
+          {
+            "a": "F03-N01-E9",
+            "b": "F06-N01-E9",
+            "front": 0.87129,
+            "angle": 0.8723
+          }
+        ]
+      },
+      "N02": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.68783,
+        "closest": [
+          {
+            "a": "F06-N02-E9",
+            "b": "F08-N02-E9",
+            "front": 0.78334,
+            "angle": 0.78541
+          }
+        ]
+      },
+      "N03": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.67114,
+        "closest": [
+          {
+            "a": "F03-N03-E9",
+            "b": "F06-N03-E9",
+            "front": 0.78807,
+            "angle": 0.79192
+          }
+        ]
+      },
+      "N04": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.64149,
+        "closest": [
+          {
+            "a": "F03-N04-E9",
+            "b": "F08-N04-E9",
+            "front": 0.8227,
+            "angle": 0.83132
+          }
+        ]
+      },
+      "N05": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.69856,
+        "closest": [
+          {
+            "a": "F03-N05-E9",
+            "b": "F06-N05-E9",
+            "front": 0.83526,
+            "angle": 0.86079
+          }
+        ]
+      },
+      "N06": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.69602,
+        "closest": [
+          {
+            "a": "F02-N06-E9",
+            "b": "F07-N06-E9",
+            "front": 0.86333,
+            "angle": 0.8482
+          }
+        ]
+      },
+      "N07": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.68544,
+        "closest": [
+          {
+            "a": "F02-N07-E9",
+            "b": "F07-N07-E9",
+            "front": 0.82386,
+            "angle": 0.81464
+          }
+        ]
+      },
+      "N08": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.66577,
+        "closest": [
+          {
+            "a": "F03-N08-E9",
+            "b": "F08-N08-E9",
+            "front": 0.81988,
+            "angle": 0.82118
+          }
+        ]
+      },
+      "N09": {
+        "pairs": 55,
+        "flagged": 0,
+        "median": 0.67924,
+        "closest": [
+          {
+            "a": "F04-N09-E9",
+            "b": "F05-N09-E9",
+            "front": 0.82336,
+            "angle": 0.85564
+          }
+        ]
+      }
+    }
+  }
+}

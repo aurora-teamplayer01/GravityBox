@@ -1,0 +1,9 @@
+ABYSS_TIMING run=before device=Mac17,2 cpu=10 gpu=Apple M5 size=720x1280 texture=864 target=60
+ABYSS_MEASURE run=before step=0 lab=True stage=9 family=3 points=64 eco=False target=60 n=300 fps=59.80 p50=16.681 p95=16.990 p99=17.431 max=25.587 gt33=0 gt50=0 cpu50=6.312 cpu95=6.552 gc=1 allocMB=68 verts=19210
+ABYSS_MEASURE run=before step=1 lab=True stage=9 family=0 points=64 eco=False target=60 n=300 fps=59.60 p50=16.687 p95=17.161 p99=17.950 max=25.513 gt33=0 gt50=0 cpu50=5.251 cpu95=5.462 gc=1 allocMB=68 verts=17472
+ABYSS_MEASURE run=before step=2 lab=True stage=9 family=2 points=64 eco=False target=60 n=300 fps=59.79 p50=16.681 p95=17.055 p99=17.586 max=22.680 gt33=0 gt50=0 cpu50=3.584 cpu95=3.793 gc=1 allocMB=68 verts=11985
+ABYSS_MEASURE run=before step=3 lab=True stage=9 family=7 points=64 eco=False target=60 n=300 fps=59.80 p50=16.680 p95=16.980 p99=17.608 max=21.959 gt33=0 gt50=0 cpu50=2.495 cpu95=2.744 gc=1 allocMB=68 verts=7764
+ABYSS_MEASURE run=before step=4 lab=True stage=6 family=3 points=64 eco=False target=60 n=300 fps=59.43 p50=16.675 p95=17.194 p99=17.822 max=35.596 gt33=1 gt50=0 cpu50=6.033 cpu95=6.234 gc=1 allocMB=68 verts=17756
+ABYSS_MEASURE run=before step=5 lab=False stage=9 family=3 points=64 eco=False target=60 n=300 fps=59.95 p50=16.675 p95=16.964 p99=17.677 max=20.655 gt33=0 gt50=0 cpu50=6.326 cpu95=7.283 gc=1 allocMB=68 verts=19219
+ABYSS_TRIAL shots=2 escaped=32 liquidFrames=63
+ABYSS_TIMING_DONE

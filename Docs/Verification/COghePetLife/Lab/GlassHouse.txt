@@ -1,0 +1,82 @@
+COghe Lab · Glass House / Pet Life · 16/12/2026 · Unity 6000.3.19f1 StandaloneOSX
+Synthetic input, private replay profiles. Screen dimensions are macOS player windows.
+Desktop 60 Hz QA simulation and 30 Hz captures. No new phone performance measurement.
+
+PASS 131014 Pet Life assertions
+24 non-Slime lessons, 96 solves at 15/30/60/120 Hz including wander, cancel and re-entry
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+PET_MOTION_PASS hatch, interrupt, 9 reveals, replay/skip/reduced, 6 foods, full, E9 idle
+PET_ACT_PASS frames=2709
+PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+PET_LESSONS_PASS played=24 claimed=120
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+
+SLIME LAUNCH coghe.slime.s1 #1 t=1.23s held=0.28s screen (137, 291)->(94, 257) power=35 % speed=1.84 m/s v=(1.45, 1.13, 0.00) from=(-0.140, -0.270, 0.000)
+PET_GLASS_RETRY pause, resume and reset passed
+SLIME LAUNCH coghe.slime.s1 #1 t=1.57s held=0.62s screen (137, 291)->(85, 181) power=95 % speed=3.28 m/s v=(1.39, 2.97, 0.00) from=(-0.140, -0.269, 0.000)
+PET_GLASS_EXIT escaped=32 shots=1 t=1.950
+PET_GLASS_PASS S1 E0 430x860 energy=88 agility=+4 drops=+5
+SLIME LAUNCH coghe.slime.s1 #1 t=1.23s held=0.28s screen (172, 366)->(118, 323) power=35 % speed=1.84 m/s v=(1.45, 1.13, 0.00) from=(-0.140, -0.270, 0.000)
+PET_GLASS_RETRY pause, resume and reset passed
+SLIME LAUNCH coghe.slime.s1 #1 t=1.57s held=0.62s screen (172, 366)->(107, 227) power=95 % speed=3.28 m/s v=(1.39, 2.97, 0.00) from=(-0.140, -0.269, 0.000)
+PET_GLASS_EXIT escaped=32 shots=1 t=1.950
+PET_GLASS_PASS S1 E9 540x1080 energy=88 agility=+4 drops=+5
+SLIME LAUNCH coghe.slime.s1 #1 t=1.23s held=0.28s screen (230, 408)->(157, 351) power=35 % speed=1.84 m/s v=(1.45, 1.13, 0.00) from=(-0.140, -0.270, 0.000)
+PET_GLASS_RETRY pause, resume and reset passed
+SLIME LAUNCH coghe.slime.s1 #1 t=1.57s held=0.62s screen (230, 408)->(143, 223) power=95 % speed=3.28 m/s v=(1.39, 2.97, 0.00) from=(-0.140, -0.269, 0.000)
+PET_GLASS_EXIT escaped=32 shots=1 t=1.950
+PET_GLASS_PASS S1 E0 720x1280 energy=88 agility=+4 drops=+5
+SLIME LAUNCH coghe.slime.s1 #1 t=1.23s held=0.28s screen (230, 574)->(157, 517) power=35 % speed=1.84 m/s v=(1.45, 1.13, 0.00) from=(-0.140, -0.270, 0.000)
+PET_GLASS_RETRY pause, resume and reset passed
+SLIME LAUNCH coghe.slime.s1 #1 t=1.57s held=0.62s screen (230, 574)->(143, 389) power=95 % speed=3.28 m/s v=(1.39, 2.97, 0.00) from=(-0.140, -0.269, 0.000)
+PET_GLASS_EXIT escaped=32 shots=1 t=1.950
+PET_GLASS_PASS S1 E0 720x1612 energy=88 agility=+4 drops=+5
+SLIME LAUNCH coghe.slime.s1 #1 t=1.23s held=0.28s screen (273, 315)->(211, 267) power=35 % speed=1.84 m/s v=(1.45, 1.13, 0.00) from=(-0.140, -0.270, 0.000)
+PET_GLASS_RETRY pause, resume and reset passed
+SLIME LAUNCH coghe.slime.s1 #1 t=1.57s held=0.62s screen (273, 315)->(200, 158) power=95 % speed=3.28 m/s v=(1.39, 2.97, 0.00) from=(-0.140, -0.269, 0.000)
+PET_GLASS_EXIT escaped=32 shots=1 t=1.950
+PET_GLASS_PASS S1 E0 768x1024 energy=88 agility=+4 drops=+5
+
+slime.log:PET_SLIME_WON S1 wins=1 energy=88.00 agility=4
+slime.log:PET_SLIME_WON S5 wins=2 energy=88.00 agility=8
+slime.log:PET_SLIME_WON S6 wins=3 energy=88.00 agility=12
+slime.log:PET_SLIME_WON S13 wins=4 energy=88.00 agility=16
+slime.log:PET_SLIME_WON S4 wins=5 energy=88.00 agility=20
+slime.log:PET_SLIME_WON S11 wins=6 energy=88.00 agility=24
+slime.log:PET_SLIME_WON S18 wins=7 energy=88.00 agility=28
+adult-slime.log:PET_SLIME_WON S1 wins=1 energy=88.00 agility=69
+adult-slime.log:PET_SLIME_WON S5 wins=2 energy=88.00 agility=73
+adult-slime.log:PET_SLIME_WON S6 wins=3 energy=88.00 agility=77
+adult-slime.log:PET_SLIME_WON S13 wins=4 energy=88.00 agility=81
+adult-slime.log:PET_SLIME_WON S4 wins=5 energy=88.00 agility=85
+adult-slime.log:PET_SLIME_WON S11 wins=6 energy=88.00 agility=89
+adult-slime.log:PET_SLIME_WON S18 wins=7 energy=88.00 agility=93
+ACT_START sun 0 E0
+ACT_START horn 120 E0
+ACT_START task-0-0 240 E3
+ACT_START task-0-4 330 E3
+ACT_START task-2-0 420 E3
+ACT_START task-2-4 505 E3
+ACT_START task-1-7 595 E3
+ACT_START task-3-0 685 E3
+ACT_START task-3-4 775 E3
+ACT_START  865 E3
+PET_GLASS_PASS S1 E0 540x1080 energy=88 agility=+4 drops=+5
+PET_GLASS_PASS S1 E9 540x1080 energy=88 agility=+4 drops=+5
+PET_ACT_PASS frames=865
+film-gallery-slime 0 80
+motion-reel 80 450
+response-reel 530 865
+mature-film-gallery-slime 1395 80
+1475 frames, 47 audio cues, 49.17 seconds Lab/Expressions.mp4
+stream|codec_name=h264|width=540|height=1080|duration=49.166667|nb_frames=1475
+stream|codec_name=aac|duration=49.166667|nb_frames=2119
+stream|codec_name=mov_text|width=N/A|height=N/A|duration=49.100000|nb_frames=30

@@ -1,0 +1,32 @@
+Shader "AlienPet/PetLife/Taste"
+{
+    SubShader {
+        Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
+        Pass {
+            Tags { "LightMode"="SRPDefaultUnlit" }
+            Cull Off
+            HLSLPROGRAM
+            #pragma target 3.0
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            struct V {float4 clip:SV_POSITION; half3 n:TEXCOORD0; half2 uv:TEXCOORD1;};
+            V Vert(float3 p:POSITION,float3 n:NORMAL,float2 uv:TEXCOORD0){
+                V v;
+                v.clip=TransformObjectToHClip(p);
+                v.n=TransformObjectToWorldNormal(n);
+                v.uv=uv;
+                return v;
+            }
+            half4 Frag(V i):SV_Target{
+                half3 n=normalize(i.n);
+                half l=.5h+.5h*dot(n,half3(-.44,.68,-.57));
+                half3 c=lerp(half3(.139,.001,.021),half3(.99,.126,.156),l);
+                c*=.72h+.28h*smoothstep(.015,.15,abs(i.uv.y));
+                c+=half3(.93,.60,.48)*pow(saturate(dot(n,half3(-.27,.53,-.804))),27);
+                return half4(c*smoothstep(.018,.31,i.uv.x),1);
+            }
+            ENDHLSL
+        }
+    }
+}

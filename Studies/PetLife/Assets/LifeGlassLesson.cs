@@ -1,0 +1,140 @@
+using GravityBox.Venom;
+using UnityEngine;
+using static UnityEngine.Mathf;
+using static AlienPet.Abyss.PetUI;
+
+namespace AlienPet.Abyss
+{
+    public sealed partial class LifeGame
+    {
+        // The three introductory chambers use the live Slime controls. This
+        // overlay is a demonstration only. It never sends or adjusts a drag.
+        static readonly string[] ChamberCount={"1 / 3","2 / 3","3 / 3"};
+        float glassIdle;
+
+        readonly struct GlassCue
+        {
+            public readonly Vector3 Direction;
+            public readonly float Power;
+            public readonly string Tip;
+            public GlassCue(float degrees,float power,string tip){
+                Direction=new Vector3(Cos(degrees*Deg2Rad),Sin(degrees*Deg2Rad),0);
+                Power=power;Tip=tip;
+            }
+        }
+
+        GlassCue GlassMove(Vector3 here){
+            // Use the current side of each slit, not how many times the
+            // player has launched. A short hop can land on the same side.
+            if(lesson==0 && here.y<-.18f && here.x<-.07f)
+                return new GlassCue(65,.95f,"Pull down and left, then let go");
+            if(lesson==1){
+                if(here.x<-.5f)return new GlassCue(10,.40f,"Slide under the purple glass");
+                if(here.x<.15f)return new GlassCue(0,.70f,"Pull left to skim the floor");
+                if(here.y<-.21f)return new GlassCue(60,.80f,"Pull down and left to hop up");
+                if(here.x<.69f)return new GlassCue(-10,.50f,"Slip through the last gap");
+            }
+            if(lesson==2 && here.y>.44f && here.x<-.3f)
+                return new GlassCue(20,.30f,"A gentle jump to the green pad");
+            // After a detour, show how to aim back toward the real outlet.
+            var delta=campaign.Root.InverseTransformPoint(campaign.Owner.Outlet.position)-here;
+            float power=lesson==0?.94f:.78f;
+            float flight=Abs(delta.x)/COgheSlimeControl.SpeedFor(power);
+            return new GlassCue(Atan2(delta.y+4.9f*flight*flight,delta.x)*Rad2Deg,power,"Aim for the glowing exit");
+        }
+
+        void DrawGlassLesson(){
+            Card(70,20,250,55);
+            ui.Text(PetExercise.Title(1,lesson),195,37,17,White,true);
+            ui.Text(ChamberCount[lesson],162,59,12,Mint,true);
+            for(int i=0;i<3;i++)
+                ui.Box(187+21*i,57,17,5,2.5f,i<lesson?Mint:i==lesson?Gold:Alpha(Alloy,.27f));
+            var body=campaign.Slime;
+            if(p.Held || p.Up || body.Pulling || body.Flying || !campaign.Owner.CanControl ||
+               campaign.Owner.Completed || campaign.Owner.Lost || campaign.Matter.EscapedCount!=0){
+                glassIdle=0;return;
+            }
+            glassIdle+=dt;
+            float ready=body.Launches==0?.15f:1.2f;
+            if(glassIdle<ready || !body.Anchored)return;
+            var view=campaign.Owner.View;
+            var centre=body.Centre();
+            var cue=GlassMove(campaign.Root.InverseTransformPoint(centre));
+            // Finger distance is projected in metres so the demonstration
+            // stays valid on both phone and tablet safe areas.
+            float reach=Lerp(COgheSlimeControl.DeadZone,COgheSlimeControl.MaxPull,cue.Power);
+            var target=centre-campaign.Root.TransformDirection(cue.Direction*reach);
+            var petAt=ui.Local(view.WorldToScreenPoint(centre));
+            var drag=ui.Local(view.WorldToScreenPoint(target))-petAt;
+            if(drag.sqrMagnitude<1)return;
+            var pivot=new Vector2(195,422);
+            if(Abs(petAt.y-pivot.y)<118)pivot.y+=petAt.y<pivot.y?127:-127;
+            var from=pivot-drag*.5f;
+            var to=pivot+drag*.5f;
+            var axis=drag.normalized;
+            var side=new Vector2(-axis.y,axis.x);
+            float beat=Repeat(glassIdle-ready,2.85f);
+            float a=d.Reduced?1:SmoothStep(0,1,beat/.35f)*SmoothStep(1,0,(beat-2)/.45f);
+            if(a<.01f)return;
+            float f=d.Reduced?0:SmoothStep(0,1,(beat-.54f)/1.03f);
+            var at=Vector2.Lerp(from,to,f);
+            var ink=Alpha(Navy,.92f*a);
+            var gold=Alpha(Gold,a);
+            ui.Dot(from.x,from.y,12,ink);
+            ui.Arc(from.x,from.y,10,2,0,2*PI,gold);
+            ui.Dot(from.x,from.y,3,Alpha(White,a));
+            float len=drag.magnitude;
+            for(int j=19;j<len-13;j+=10){
+                var spot=from+j*axis;
+                ui.Dot(spot.x,spot.y,3,ink);
+                ui.Dot(spot.x,spot.y,1.8f,gold);
+            }
+            var arrow=to-12*axis;
+            ui.Tri(to+3*axis,arrow+9*side-axis,arrow-9*side-axis,ink);
+            ui.Tri(to,arrow+6*side,arrow-6*side,gold);
+            ui.Glow(at.x,at.y,34,Alpha(Gold,.58f*a));
+            if(!d.Reduced)ui.Arc(at.x,at.y,12+18*Clamp01((beat-1.59f)/.5f),2,0,2*PI,gold);
+            LessonHand(at.x,at.y,a);
+        }
+
+        // Outline and fill a tiny glove using the existing screen mesh.
+        void LessonHand(float x,float y,float opacity){
+            for(int layer=0;layer<2;layer++){
+                float b=layer==0?2:0;
+                Color tint=Alpha(layer==0?Navy:White,opacity);
+                ui.Box(x-3-b,y-2-b,7+2*b,24+2*b,4+b,tint);
+                ui.Box(x-3-b,y+11-b,22+2*b,19+2*b,6+b,tint);
+                ui.Line(x+1,y+25,x-8,y+15,7+2*b,tint);
+                ui.Dot(x-8,y+15,3.5f+b,tint);
+                for(int j=0;j<3;j++)ui.Box(x+3+5*j-b,y+7+2*j-b,6+2*b,12+2*b,3+b,tint);
+            }
+            ui.Box(x-1,y+26,17,5,2,Alpha(Navy,opacity));
+            ui.Box(x,y+27,15,3,1.5f,Alpha(Gold,opacity));
+        }
+
+        void GlassLessonFooter(){
+            var body=campaign.Slime;
+            Card(21,753,348,56);
+            string tip;
+            var tint=White;
+            if(body.Flying || !body.Anchored)tip=body.Bounces>0?"Bounce!":"Wait for me to land";
+            else if(!body.Pulling && body.Launches==0 && body.Cancels>0)tip="Drag farther, then let go";
+            else{
+                var cue=GlassMove(campaign.Root.InverseTransformPoint(body.Centre()));
+                tip=cue.Tip;
+                if(body.Pulling){
+                    // Feedback is advisory only. The real launch angle,
+                    // power and preview still belong to SlimeControl.
+                    var aim=campaign.Root.InverseTransformDirection(body.PreviewVelocity);
+                    float margin=lesson==0?.065f:.11f;
+                    if(aim.sqrMagnitude<.01f)tip="Pull a little farther";
+                    else if(Vector3.Dot(aim.normalized,cue.Direction)<.982f)tip="Aim the dotted path";
+                    else if(body.Power<cue.Power-margin)tip="Pull a little farther";
+                    else if(body.Power>cue.Power+margin)tip="Try a shorter pull";
+                    else{tip="Let go to launch!";tint=Mint;}
+                }
+            }
+            ui.Text(tip,195,781,15,tint,true);
+        }
+    }
+}

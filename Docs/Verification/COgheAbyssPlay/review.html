@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Đèn vực sâu · Ba màn kéo thả</title>
+<style>
+:root{color-scheme:dark;--mint:#84f5dc;--pearl:#e8f6f0;--muted:#a4c4c3;--amber:#ffc078;--line:#264348;--base:#051317}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 60% 520px at 18% 0%,#104144,transparent),var(--base);color:var(--pearl);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:0 clamp(16px,4vw,50px) 32px}
+header,nav,.row,footer,.tools,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{padding:16px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:650;font-size:20px;letter-spacing:-.035em;display:flex;align-items:center;gap:9px}
+svg{width:22px;height:22px;fill:currentColor;vertical-align:middle}
+.brand svg{color:var(--mint);filter:drop-shadow(0 0 8px #6bffdd91)}
+nav{column-gap:20px}
+a,button{color:var(--mint);font:inherit}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{cursor:pointer;border:1px solid transparent;border-radius:22px;padding:8px 14px;background:transparent;color:#c5dad7;font-size:14px}
+button:hover{background:#17383b}
+button[aria-pressed=true],.play{color:#061c1d;background:linear-gradient(#a3fbe5,#56d9c2)}
+.play{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:600;white-space:nowrap;padding:12px 18px;border-radius:30px}
+.play:hover{text-decoration:none;filter:brightness(1.1)}
+.play svg{width:17px;height:17px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.hero{padding:21px 0 18px}
+small,kbd,figcaption b{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.025em;color:var(--amber)}
+h1,h2{line-height:1.12;font-weight:600;margin:6px 0 10px;letter-spacing:-.044em}
+h1{font-size:clamp(37px,5vw,60px)}
+h2{font-size:clamp(28px,3.2vw,40px)}
+p,dd,footer{color:var(--muted)}
+p{margin:8px 0 20px;max-width:680px}
+.hero p{margin:0}
+p strong{color:var(--pearl);font-weight:600}
+.tools{display:inline-flex;gap:2px;justify-content:flex-start;border-radius:30px;background:#091f24;border:1px solid var(--line);padding:4px}
+.row.filters{gap:10px;justify-content:flex-start}
+.filters .tools:last-child{margin-left:auto}
+.filters button{padding-inline:11px}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin:16px auto 10px;max-width:clamp(750px,104vh,1060px)}
+figure{margin:0;min-width:0}
+.shot{width:100%;padding:0;border:0;display:block;overflow:hidden;position:relative;background:#0c252c;border-radius:16px;outline:1px solid #3d696b70;cursor:zoom-in}
+.shot img{display:block;width:100%}
+.shot:hover{outline-color:var(--mint)}
+.shot:disabled{cursor:default;color:var(--muted);padding:32px 12px}
+figcaption{justify-content:start;gap:10px;font-size:15px;padding:0 0 8px}
+figcaption b{font-size:16px;color:var(--mint)}
+figcaption span{margin-left:auto;font-size:13px;color:var(--amber)}
+#gallery.detail{grid-template-columns:1fr;max-width:730px;gap:22px}
+.detail .shot:enabled{aspect-ratio:354 / 94}
+.detail img{position:absolute;top:-61.7%;left:50%;transform:translateX(-50%);width:var(--crop)}
+#note{font-size:14px;text-align:center;max-width:none;margin:10px 0}
+#movie{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(18px,6vw,80px);padding:32px 0;border-block:1px solid var(--line);margin-top:26px}
+video{display:block;width:100%;max-height:72vh;aspect-ratio:9/16;background:#02090c;border-radius:17px}
+#marks{margin:0 0 16px;display:flex;gap:5px;flex-wrap:wrap}
+#marks button{border-color:var(--line);color:var(--mint)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:baseline;margin:20px 0}
+dt{white-space:nowrap}
+dd{margin:0}
+kbd{border:1px solid #305158;padding:4px 7px;border-radius:6px;background:#0a242a;color:var(--mint)}
+dialog{background:var(--base);color:var(--pearl);border:1px solid var(--line);border-radius:17px;padding:0;max-width:96vw;max-height:96dvh}
+dialog::backdrop{background:#000d}
+dialog img{display:block;max-height:calc(96dvh - 62px);max-width:95vw;margin:auto}
+dialog .row{padding:6px 10px;font-size:14px}
+dialog button{padding:6px 10px;color:var(--mint)}
+@media(max-width:820px){
+ .hero .play{font-size:14px;padding:9px 13px}
+ .hero p{max-width:490px}
+ #gallery{max-width:100%}
+ .tools button{padding:8px 11px}
+}
+@media(max-width:710px){
+ header,footer{font-size:13px}
+ nav{column-gap:13px}
+ .hero{padding:17px 0}
+ .hero p{font-size:15px}
+ .tools button{padding:9px 10px;font-size:13px}
+ #movie{grid-template-columns:1fr;gap:18px;padding:22px 0;margin-top:20px}
+ video{max-width:440px;margin:auto}
+ dl{font-size:15px;gap:12px}
+}
+@media(max-width:615px){
+ #gallery:not(.detail){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#385d5e transparent;gap:14px;margin-right:-12px;max-width:none;padding:3px 12px 5px 3px}
+ figure{flex:0 0 83%;scroll-snap-align:center}
+ .brand{font-size:18px}
+ .brand svg{width:17px}
+ nav{gap:10px}
+ #views{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ #views button{padding-inline:1px}
+ #note{text-align:left}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1C10 6 4 10 4 15a8 8 0 0 0 16 0C20 10 14 6 12 1ZM8.7 12c-.6 3 .4 5.7 3.6 7C8 19.5 6.1 15 8.7 12Z"/></svg>COghe</span>
+  <nav aria-label="Nội dung"><a href="../COgheAbyssLiquid/review.html">Thử co giãn</a><a href="#controls">Phím chơi</a><a href="README.md">Số đo</a></nav>
+</header>
+<div class="row hero">
+  <div>
+    <small>ĐÈN VỰC SÂU · UNITY · macOS · 18/18 LƯỢT QUA MÀN</small>
+    <h1>COghe trong hộp kính</h1>
+    <p>Cùng 32 hạt, cùng một cú kéo. <strong>A · Shell</strong> kéo giãn lớp da có sẵn. <strong>B · Liquid</strong> dựng lại bề mặt từ vị trí từng hạt. Xem hai cách tạo hình khi COghe lách qua khe hẹp ở S5.</p>
+  </div>
+  <a class="play" href="#movie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6Z"/></svg>Xem chuyển động</a>
+</div>
+<div class="row filters">
+  <div class="tools" id="stage" role="group" aria-label="Mốc tiến hoá">
+    <button aria-pressed="false">E0</button>
+    <button aria-pressed="true">E3</button>
+    <button aria-pressed="false">E9</button>
+  </div>
+  <div class="tools" id="board" role="group" aria-label="Tạo hình trong hộp">
+    <button aria-pressed="false" data-skin="A">A · Shell</button>
+    <button aria-pressed="true" data-skin="B">B · Liquid</button>
+  </div>
+  <div class="tools" id="views" role="group" aria-label="Thời điểm trong lượt chơi">
+    <button data-phase="idle" aria-pressed="false">Lúc nghỉ</button>
+    <button data-phase="aim" aria-pressed="false">Lấy đà</button>
+    <button data-phase="action" aria-pressed="true">Va chạm</button>
+    <button data-phase="won" aria-pressed="false">Qua màn</button>
+  </div>
+  <div class="tools" id="zoom" role="group" aria-label="Khung hình">
+    <button aria-pressed="true">Toàn màn</button>
+    <button aria-pressed="false">Cận cảnh A/B</button>
+  </div>
+</div>
+<section id="gallery" aria-label="Ảnh trong game"></section>
+<p id="note" aria-live="polite"></p>
+<section id="movie">
+  <div>
+    <video controls muted loop playsinline preload="metadata" poster="B3/S1-idle.png" src="play.mp4" aria-label="Lượt kéo thả qua ba màn của COghe"></video>
+  </div>
+  <div id="controls">
+    <small>VIDEO E3 · THỬ TRÊN MAC</small>
+    <h2>Đổi lớp da giữa cú nhảy</h2>
+    <p>A giữ rõ dáng đầu và cổ. B dàn ra theo khe rồi gom lại. Ở S5, cơ thể cao khoảng 6,8 cm khi nghỉ, ép còn 3,2 cm để lọt khe 3,5 cm. Thử xem đoạn này ở tốc độ 0,25×.</p>
+    <div id="marks" role="group" aria-label="Tua video đến từng cú bật">
+      <button data-time="0.78">S1 · Bám kính</button>
+      <button data-time="5.38">S5 · Ép thân</button>
+      <button data-time="13.38">S6 · Bật nảy</button>
+    </div>
+    <div class="tools" id="speed" role="group" aria-label="Tốc độ video">
+      <button aria-pressed="false" data-rate=".25">0,25×</button>
+      <button aria-pressed="false" data-rate=".5">0,5×</button>
+      <button aria-pressed="true" data-rate="1">1×</button>
+    </div>
+    <p style="margin-top:20px">Trong bản Mac, kéo lùi rồi thả để COghe bật về phía ngược lại. Khi COghe bám vào kính, kéo lần nữa.</p>
+    <dl>
+      <dt><kbd>A</kbd> <kbd>B</kbd></dt><dd>Chọn Shell hoặc Liquid trong hộp kính.</dd>
+      <dt><kbd>E</kbd></dt><dd>Đổi hình thái giữa E0, E3 và E9.</dd>
+      <dt><kbd>X</kbd></dt><dd>Bật hoặc tắt X-ray để xem hệ hạt.</dd>
+      <dt><kbd>V</kbd></dt><dd>Ẩn hoặc hiện cả hai ô cận cảnh khi đã thả chuột.</dd>
+      <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Chọn lần lượt S1, S5 hoặc S6.</dd>
+    </dl>
+    <a href="play.mp4">Mở phim gốc ↗</a>
+  </div>
+</section>
+<footer><span>COghe · Đèn vực sâu</span><a href="results.txt">Nhật ký Unity ↗</a><a href="README.md">Xem kết quả kiểm thử ↗</a></footer>
+</main>
+<dialog aria-labelledby="caption">
+  <div class="row"><span id="caption"></span><button>Đóng ×</button></div>
+  <img alt="">
+</dialog>
+<script>
+const $ = s => document.querySelector(s);
+const gallery = $('#gallery'), dialog = $('dialog'), movie = $('video');
+const rooms = [
+  ['S1', 'Bám tường', 'wall'],
+  ['S5', 'Luồn qua khe', 'tunnel'],
+  ['S6', 'Bật nảy', 'bounce']
+];
+function buttons(group, change) {
+  const list = [...document.querySelectorAll(group+' button')];
+  list.forEach((button, i) => button.onclick = () => {
+    list.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    change(button, i);
+  });
+}
+function show(button) {
+  const phase = button.dataset.phase;
+  const stage = $('#stage [aria-pressed=true]').textContent;
+  const skin = $('#board [aria-pressed=true]').dataset.skin;
+  const prefix = skin+stage.slice(1)+'/';
+  gallery.replaceChildren(...rooms.map(([room, name, action]) => {
+    const figure = document.createElement('figure');
+    figure.innerHTML = '<figcaption><b>'+room+'</b>'+name+'<span></span></figcaption><button class="shot" disabled></button>';
+    const shot = figure.querySelector('button'), image = new Image();
+    const label = figure.querySelector('span');
+    let key = phase === 'action' ? action : phase;
+    image.alt = stage+' · '+skin+' · '+room+' · '+name+' · '+button.textContent;
+    image.onload = () => {
+      // Convert the Unity monitor width from its 360 × 640 design space.
+      const unit = Math.min(image.naturalWidth/360, image.naturalHeight/640);
+      shot.style.setProperty('--crop', image.naturalWidth/(354*unit)*100+'%');
+      shot.disabled = false;
+    };
+    image.onerror = () => {
+      if (key !== 'idle') {
+        key = 'idle';
+        label.textContent = 'Ảnh lúc nghỉ';
+        image.alt = room+' · '+name+' · Lúc nghỉ';
+        image.src = prefix+room+'-idle.png';
+      } else {
+        label.textContent = '';
+        shot.textContent = 'Chưa có ảnh';
+      }
+    };
+    shot.onclick = () => {
+      $('#caption').textContent = image.alt;
+      $('dialog img').src = image.src;
+      $('dialog img').alt = image.alt;
+      dialog.showModal();
+    };
+    shot.append(image);
+    image.src = prefix+room+'-'+key+'.png';
+    return figure;
+  }));
+  $('#note').textContent = stage+' · Trong hộp kính là '+skin+'. Hai ô phía trên dùng cùng 32 hạt ở cùng thời điểm. Chạm vào ảnh để phóng to.';
+}
+buttons('#views', show);
+for (const id of ['#stage','#board']) buttons(id, () => show($('#views [aria-pressed=true]')));
+buttons('#zoom', (_,i) => gallery.classList.toggle('detail', i===1));
+buttons('#speed', b => { movie.playbackRate = Number(b.dataset.rate); });
+for(const button of document.querySelectorAll('#marks button')){
+  button.onclick = () => {movie.currentTime = Number(button.dataset.time); movie.play();};
+}
+movie.onratechange = () => document.querySelectorAll('#speed button').forEach(b =>
+  b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === movie.playbackRate)));
+$('dialog button').onclick = () => dialog.close();
+dialog.onclick = e => { if (e.target===dialog) dialog.close(); };
+show($('#views [aria-pressed=true]'));
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "oldE9": {
+    "min": 22520,
+    "median": 31742.0,
+    "max": 47220
+  },
+  "mobileE9": {
+    "min": 14568,
+    "median": 20672.0,
+    "max": 30836
+  },
+  "evolution": [
+    64,
+    72,
+    80,
+    96
+  ],
+  "roomsPassed": 21,
+  "population": {
+    "count": 10000,
+    "clipped": 0,
+    "pairs": 59950,
+    "flagged": 32,
+    "disconnected": 0
+  }
+}

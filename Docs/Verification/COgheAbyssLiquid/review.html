@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Đèn vực sâu · Thử độ co giãn</title>
+<style>
+:root{color-scheme:dark;--mint:#84f5dc;--pearl:#e8f6f0;--muted:#a4c4c3;--amber:#ffc078;--line:#264348;--base:#051317}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 60% 520px at 18% 0%,#104144,transparent),var(--base);color:var(--pearl);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,50px) 38px}
+header,footer,nav,.row,figcaption,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{padding:17px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:650;font-size:20px;letter-spacing:-.035em;display:flex;align-items:center;gap:9px}
+svg{width:22px;height:22px;fill:currentColor;vertical-align:middle}
+.brand svg{color:var(--mint);filter:drop-shadow(0 0 8px #6bffdd91)}
+nav,footer{column-gap:22px}
+a,button{color:var(--mint);font:inherit}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{cursor:pointer;border:1px solid transparent;border-radius:22px;padding:9px 15px;background:transparent;color:#c5dad7;font-size:14px}
+button:hover{background:#17383b}
+button[aria-pressed=true],.play{color:#061c1d;background:linear-gradient(#a3fbe5,#56d9c2)}
+.play{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:600;white-space:nowrap;padding:12px 18px;border-radius:30px}
+.play:hover{text-decoration:none;filter:brightness(1.1)}
+.play svg{width:17px;height:17px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.hero{padding:26px 0 20px}
+small,.metric,kbd{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.025em;color:var(--amber)}
+h1,h2{line-height:1.12;font-weight:600;margin:6px 0 10px;letter-spacing:-.044em}
+h1{font-size:clamp(39px,5vw,64px)}
+h2{font-size:clamp(29px,3.2vw,40px)}
+p,dd,footer{color:var(--muted)}
+p{margin:8px 0 20px;max-width:650px}
+.hero p{margin:0}
+.tools{display:inline-flex;gap:3px;justify-content:flex-start;border-radius:30px;background:#091f24;border:1px solid var(--line);padding:4px}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,22px);margin:16px 0 8px}
+figure{margin:0;min-width:0}
+.shot,.split{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:17px;background:#071e25;outline:1px solid #3d696b70;aspect-ratio:4/5}
+.shot{cursor:zoom-in}
+.shot img,.split img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%}
+.shot:hover{outline-color:var(--mint)}
+.shot span{position:absolute;right:11px;bottom:11px;border-radius:50%;width:32px;height:32px;line-height:30px;text-align:center;background:#021215bf;color:white}
+.shot svg{width:17px;height:17px}
+figcaption{padding:11px 1px 5px;justify-content:start;gap:10px;font-size:14px;color:var(--muted)}
+figcaption b{font:600 18px ui-monospace,monospace;color:var(--pearl)}
+.metric{margin-left:auto;color:var(--mint);font-size:15px}
+#note{margin:0;font-size:14px;max-width:none}
+.duo{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(240px,.84fr);align-items:center;gap:clamp(18px,6vw,84px);margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.split{--x:50%;touch-action:pan-y}
+.split img{position:absolute;inset:0}
+.split img:first-child{clip-path:inset(0 calc(100% - var(--x)) 0 0);z-index:1}
+.split em{position:absolute;top:12px;font-size:13px;font-weight:600;font-style:normal;z-index:2;background:#03161ae3;color:var(--mint);padding:4px 12px;border-radius:20px;right:12px}
+.split em:first-of-type{left:12px;right:auto;color:var(--amber)}
+.split i{position:absolute;z-index:3;left:var(--x);height:100%;width:2px;background:#e4fffa;box-shadow:0 0 10px #002f38}
+.split i:after{position:absolute;content:"↔";font:23px/38px system-ui;text-align:center;background:#e4fffa;color:#082225;width:38px;border-radius:50%;top:50%;transform:translate(-50%,-50%)}
+.split input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize;z-index:4;touch-action:pan-y}
+.split:focus-within{outline:2px solid var(--amber)}
+#stages button{min-width:66px}
+#parts{margin:14px 0 0;color:var(--mint);font-size:15px}
+#movie{grid-template-columns:minmax(240px,.84fr) minmax(0,1.16fr)}
+video{width:100%;max-height:73vh;aspect-ratio:4/7;background:#02090c;border-radius:17px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:baseline}
+dt{white-space:nowrap}
+dd{margin:0}
+kbd{border:1px solid #305158;padding:4px 7px;border-radius:6px;background:#0a242a;color:var(--mint)}
+footer{margin-top:30px;border-top:1px solid var(--line)}
+dialog{background:var(--base);color:var(--pearl);border:1px solid var(--line);border-radius:17px;padding:0;max-width:96vw;max-height:96dvh}
+dialog::backdrop{background:#000d}
+dialog img{display:block;max-height:calc(96dvh - 62px);max-width:95vw;margin:auto}
+dialog .row{padding:6px 10px;font-size:14px}
+dialog button{padding:6px 10px;color:var(--mint)}
+@media(max-width:930px){
+ #views{display:grid;grid-template-columns:repeat(4,1fr);border-radius:20px}
+ #views button{padding-inline:4px}
+ .hero .play{font-size:14px;padding:9px 13px}
+ .hero p{max-width:480px}
+ figcaption{gap:6px}
+}
+@media(max-width:730px){
+ header,footer{font-size:13px}
+ nav{column-gap:13px}
+ .hero{padding:18px 0}
+ .hero p{font-size:15px}
+ .duo,#movie{grid-template-columns:1fr;gap:18px;padding-top:23px;margin-top:23px}
+ .split,video{max-width:440px;margin:auto;width:100%}
+ .metric{display:block;width:100%;font-size:14px}
+ #movie video{order:2}
+ dl{font-size:15px;gap:12px}
+}
+@media(max-width:580px){
+ .tools button{font-size:13px}
+ #gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#385d5e transparent;gap:14px;margin-right:-12px;padding:3px 12px 5px 3px}
+ figure{flex:0 0 82%;scroll-snap-align:center}
+ .metric{width:auto}
+ .brand{font-size:18px}
+ .brand svg{width:17px}
+ nav{gap:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1C10 6 4 10 4 15a8 8 0 0 0 16 0C20 10 14 6 12 1ZM8.7 12c-.6 3 .4 5.7 3.6 7C8 19.5 6.1 15 8.7 12Z"/></svg>COghe</span>
+  <nav aria-label="Nội dung"><a href="#compare">So bản cũ</a><a href="#movie">Cách thử</a><a href="README.md">Số đo</a></nav>
+</header>
+<div class="row hero">
+  <div><small>UNITY · macOS</small><h1>Đèn vực sâu</h1>
+    <p>Ép đầu COghe xuống mặt bàn rồi thả tay. Xem 32 hạt tạo lại hình dáng ở cả ba hình thái.</p>
+  </div>
+  <a class="play" href="#movie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6Z"/></svg>Xem chuyển động</a>
+</div>
+<div class="tools" id="views" role="group" aria-label="Tư thế của ba hình thái"></div>
+<div id="gallery"></div>
+<p id="note" aria-live="polite"></p>
+<section class="duo" id="compare">
+  <div>
+    <small>HAI BẢN UNITY</small>
+    <h2>Từ hạt thành hình</h2>
+    <p>Kéo vạch trắng để so phần đầu, cổ và chân đế khi COghe nghỉ. Chọn E0, E3 hoặc E9 rồi kéo hết sang trái để xem trọn bản mới.</p>
+    <div class="tools" id="stages" role="group" aria-label="Chọn hình thái để so"></div>
+    <p id="parts" aria-live="polite"></p>
+    <p>Trước đây, hạt kéo giãn lớp da có sẵn. Giờ Unity dựng lại mặt ngoài của thân và đầu từ vị trí các hạt ở mỗi khung hình. Mắt và răng hiện ngay trên bề mặt mực. Màng vây uốn theo các gân gắn vào đầu.</p>
+  </div>
+  <div class="split">
+    <img id="old" alt=""><img id="current" alt="">
+    <em>Bản cũ</em><em>Bản mới</em><i aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Tỉ lệ ảnh bản cũ bên trái">
+  </div>
+</section>
+<section class="duo" id="movie">
+  <video controls muted loop playsinline preload="metadata" poster="idle-3.png" src="abyss.mp4" aria-label="COghe phản ứng khi bị ép, kéo, cho ăn và khép vây"></video>
+  <div>
+    <small>THỬ TRÊN MAC</small>
+    <h2>Kéo, ép rồi thả tay</h2>
+    <p>Mở <b>COghe - Abyss Liquid.app</b> trong <a href="../../../Builds/COghePetLife/">Builds/COghePetLife</a>. Dùng chuột kéo đầu lên chéo, thả ra, rồi ép thấp xuống bàn. Lặp lại khi bật <kbd>X</kbd> để theo dõi từng hạt.</p>
+    <dl>
+      <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Chọn E0, E3 hoặc E9.</dd>
+      <dt><kbd>X</kbd></dt><dd>Hiện hoặc ẩn các hạt và liên kết.</dd>
+      <dt><kbd>B</kbd></dt><dd>Đổi giữa hai cấu hình điểm phụ của E3 hoặc E9. Thử kéo giọt đèn trước khi giảm số điểm.</dd>
+      <dt><kbd>Space</kbd></dt><dd>Cho ăn. Ở E3, thử kéo táo đến miệng.</dd>
+      <dt><kbd>F</kbd></dt><dd>Khép hoặc xoè vây E9.</dd>
+      <dt><kbd>C</kbd> <kbd>H</kbd></dt><dd>Đổi góc nhìn hoặc ẩn giao diện.</dd>
+      <dt><kbd>R</kbd> <kbd>M</kbd></dt><dd>Đặt lại tư thế hoặc bật tắt tiếng.</dd>
+    </dl>
+    <a href="abyss.mp4">Mở phim gốc ↗</a>
+  </div>
+</section>
+<footer><a href="README.md">Kết quả kiểm thử</a><a href="../../../Studies/Abyss/README.md">Cách dựng bản thử</a><a href="../COgheAbyss/review.html">Bản trước</a></footer>
+</main>
+<dialog aria-label="Ảnh gốc từ Unity">
+  <img alt="" id="detail">
+  <div class="row"><button id="prev" aria-label="Kỳ trước">←</button><span id="caption"></span><button id="next" aria-label="Kỳ sau">→</button><button id="close">Đóng</button></div>
+</dialog>
+<script src="metrics.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const stages = [0, 3, 9];
+const poses = [
+  ['Nghỉ','idle','Chọn ảnh để xem trọn khung hình Unity.'],
+  ['Kéo lên','stretch','Kéo đầu chéo lên trên. Để ý phần cổ vươn dài và chân đế còn bám bàn.'],
+  ['Ép dẹt','pressed','Khi đầu chạm bàn, phần thân dàn sang hai bên.'],
+  ['Thả tay','recovered','Hãy so chiều cao sau khi thả tay với lúc nghỉ.'],
+  ['Xem hạt','xray','Sơ đồ cho thấy vị trí hạt và liên kết ngay trong bản chạy.'],
+  ['Ăn táo','bite','Xem rãnh miệng mở sáng khi tua đưa quả táo tới miệng.'],
+  ['Tương tác',['touch','bite','folded'],'Chạm vào kính bên trái E0 để nó vươn tua chạm lại. E3 ngoạm táo. E9 khép vây.'],
+  ['Chính diện','front-alt','E3 và E9 dùng cấu hình ít hơn 16 điểm phụ ở góc nhìn này.']
+];
+function selector(id,labels,choose,initial){
+  const group = $(id);
+  const buttons = labels.map((label,i)=>{
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = ()=>{
+      buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+      choose(i);
+    };
+    group.append(b);
+    return b;
+  });
+  buttons[initial].click();
+}
+const figures = stages.map((stage,i)=>{
+  const el = document.createElement('figure');
+  el.innerHTML = '<a class="shot" href="#"><img alt=""><span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a><figcaption><b>E'+stage+'</b><span></span><strong class="metric"></strong></figcaption>';
+  $('#gallery').append(el);
+  el.querySelector('a').onclick = e=>{
+    if(e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    enlarge(i);
+  };
+  return el;
+});
+function showPose(n){
+  const [title, key, note] = poses[n];
+  let hasMetric = false;
+  stages.forEach((stage,i)=>{
+    const fig = figures[i], tag = Array.isArray(key) ? key[i] : key;
+    const src = tag+'-'+stage+'.png';
+    fig.querySelector('a').href = src;
+    const img = fig.querySelector('img');
+    img.alt = 'E'+stage+' · '+title;
+    img.src = src;
+    const extra = 8 + Math.max(0, i-(key==='front-alt'?1:0))*16;
+    fig.querySelector('figcaption span').textContent = '32 + '+extra+' điểm';
+    const m = window.liquidMetrics?.[stage];
+    const value = tag === 'idle' ? 'rest' : tag;
+    const valid = m?.rest>0 && Number.isFinite(m[value]);
+    fig.querySelector('.metric').textContent = valid ? Math.round(m[value]/m.rest*100)+'%' : '';
+    hasMetric ||= valid;
+  });
+  $('#note').textContent = note + (hasMetric?' Tỉ lệ tính theo chiều cao của nhóm 32 hạt khi nghỉ.':'');
+}
+selector('#views',poses.map(p=>p[0]),showPose,0);
+selector('#stages',stages.map(s=>'E'+s),i=>{
+  const stage = stages[i];
+  $('#old').src = '../COgheAbyss/idle-'+stage+'.png';
+  $('#current').src = 'idle-'+stage+'.png';
+  $('#old').alt = 'Bản cũ E'+stage;
+  $('#current').alt = 'Bản mới E'+stage;
+  $('#parts').textContent = 'E'+stage+' có 32 hạt thân, 8 điểm tua và '+(i*16)+' điểm khác ở râu, vây hoặc tua đáy.';
+},1);
+const split = $('.split'), divider = split.querySelector('input');
+divider.oninput = ()=>{
+  split.style.setProperty('--x',divider.value+'%');
+  split.querySelector('em:first-of-type').hidden = divider.value<24;
+  split.querySelector('em:last-of-type').hidden = divider.value>76;
+  divider.setAttribute('aria-valuetext',divider.value+'% bản cũ');
+};
+divider.oninput();
+const dialog = $('dialog');
+let selected = 0;
+function enlarge(i){
+  selected = (i+3)%3;
+  const img = figures[selected].querySelector('img');
+  $('#detail').src = img.src;
+  $('#detail').alt = $('#caption').textContent = img.alt;
+  if(!dialog.open) dialog.showModal();
+}
+$('#prev').onclick = ()=>enlarge(selected-1);
+$('#next').onclick = ()=>enlarge(selected+1);
+$('#close').onclick = ()=>dialog.close();
+dialog.onclick = e=>{if(e.target===dialog) dialog.close()};
+dialog.onkeydown = e=>{
+  if(e.key==='ArrowRight') enlarge(selected+1);
+  if(e.key==='ArrowLeft') enlarge(selected-1);
+};
+$('.play').onclick = ()=>{$('video').play().catch(()=>{})};
+</script>
+</body>
+</html>

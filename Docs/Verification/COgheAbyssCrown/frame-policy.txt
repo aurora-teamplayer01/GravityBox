@@ -1,0 +1,10 @@
+PASS desktop unaffected
+PASS background and pauses excluded
+PASS exactly 5 percent does not downgrade
+PASS one slow window is tolerated
+PASS hold quality during drag or flight
+PASS lower grid only after resting
+PASS restore grid after 12 steady windows
+PASS allow recovery before limiting fps
+PASS sustained load limits presentation to 30
+PASS no repeated toggles after limiting

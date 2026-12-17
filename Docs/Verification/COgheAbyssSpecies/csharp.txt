@@ -1,0 +1,4 @@
+PASS E0-E9, 11 families, care, boundaries, overflow and invalid histories
+PASS 480 replayed study snapshots, family, parent memory and training minimums
+PASS 160 mix snapshots, 4 specialties, 4 steps, E0-E9, manual wins
+PASS E4 same history, 10000 hatch keys: 400 structural tuples, largest group 38, 9995 tuples including spread, side, bend (not images)

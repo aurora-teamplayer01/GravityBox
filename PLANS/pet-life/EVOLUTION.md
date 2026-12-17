@@ -2,12 +2,12 @@
 
 [Trở về GDD](../COGHE_PET_LIFE_GDD.md) · [Phép thử sinh dáng](genome.cjs) · [Kế hoạch kiểm chứng](CHECKS.md)
 
-**Tài liệu nội bộ cho thiết kế, mỹ thuật và lập trình.** Không đưa bảng họ, công thức, hình mẫu, màu tương lai hoặc dự đoán vào UI người chơi. Tất cả tên họ chỉ để đội sản xuất thống nhất. Tên bé do người chơi đặt có thể giữ suốt đời.
+**Tài liệu nội bộ cho thiết kế, mỹ thuật và lập trình.** Giữ kín họ, công thức, hình mẫu, màu tương lai và dự đoán trong giao diện người chơi. Các tên họ là ký hiệu cho đội sản xuất. Bản thử chạy offline, không cam kết hai cá thể bất kỳ luôn khác nhau.
 
 ## 1. Ba trường hợp phải phân biệt được
 
-- **Cùng một bé, hai cách tập.** Một bé hay chạy và ép mình qua khe mọc màng lướt. Nếu kỳ sau chuyển sang tạo hình, mép của chính màng ấy tách thành những dải lụa có thể tết rổ. Nếu chuyển sang sức mạnh, gốc màng dày lên và cuộn thành hai tấm vai để húc. Dấu má và cách cười vẫn còn.
-- **Cùng điểm và cùng màu, hai chủ khác nhau.** Một chủ thích búng bóng cao, bé thường vươn lên. Chủ kia hay lăn bóng trên sàn, bé thường hứng sát đất. Một con mở vây thành chiếc dù cao, một con có hai diềm ngang như yếm bắt bóng. Khi cất bóng đi, dáng gập vây vẫn khác.
+- **Cùng một bé, hai cách tập.** Nếu đổi môn từ trước E1, hai lịch có thể dẫn đến hai khung thân. Nếu cùng đi qua E1 và E2 rồi mới tách hướng, bé vẫn giữ khung thân và nét chính. Hãy tìm khác biệt ở tỷ lệ cơ thể, nét phụ, màu gân và cách tiếp đất.
+- **Cùng điểm và cùng màu, hai chủ khác nhau.** Hai bé cùng tập Sức mạnh có thể khác ngay ở tư thế. Một bé thấp, nặng vai, chống tay xuống đất. Bé khác nhấc cặp càng lên cao. Nếu cả hai cùng khung thân, đối chiếu đường nét của đầu, vùng mọc chi và cách bắt bóng bổng hay sệt.
 - **Cùng lịch sử, hai lần mở lại.** Một lần lột xác cho đúng một kết quả. Khởi động lại, chơi offline hoặc bỏ qua hoạt cảnh không đổi cá thể, kết quả hay chi phí.
 
 Thiết kế chấp nhận hai sinh vật có thể gần giống nhau. Tập trung vào khả năng nhận ra bé của mình, đồng thời cho người chơi kể được vì sao nó lớn lên như vậy. Không cần tài khoản hoặc máy chủ đăng ký kiểu dáng.
@@ -16,36 +16,37 @@ Thiết kế chấp nhận hai sinh vật có thể gần giống nhau. Tập tr
 
 | Lớp | Dữ liệu | Tác động nhìn thấy | Bất biến |
 |---|---|---|---|
-| Khi nở | Khoá ngẫu nhiên 128 bit tại máy, khác mọi ID thiết bị | Kiểu thân, râu, đuôi, dấu má, hướng vươn | Ít nhất một dấu khuôn mặt và một đường biên giữ tới E9 |
-| Sự trưởng thành | E0–E9 | Nấc tổ chức cơ thể, cách di chuyển, hành động mới | Một lần lớn phải đọc được cả khi xem bằng bóng đen |
-| Luyện tập | Bốn điểm trọn đời và phần tăng từ lần lột xác trước | Họ giải phẫu, tỷ lệ khối và chi, sắc nhấn | Điểm không bị tiêu hoặc đặt lại |
+| Khi nở | Khoá ngẫu nhiên 128 bit tại máy, khác mọi ID thiết bị | Kiểu thân, râu, đuôi, dấu má, hướng vươn | Giữ gen sinh ra các dấu riêng qua chín kỳ, kể cả lúc một chi thu lại |
+| Sự trưởng thành | E0–E9 | Trọng tâm, độ vươn của chi, tỷ lệ thân, bố cục mắt và động tác khi nở | Các kỳ sau kế thừa khung của E1 và nét chính của E2 |
+| Luyện tập | Bốn điểm trọn đời và phần tăng từ lần lột xác trước | Họ luyện tập, tỷ lệ khối và chi, sắc nhấn | Điểm không bị tiêu hoặc đặt lại |
 | Chăm sóc | Các kiểu ăn, tắm, nghỉ và chơi thực hiện trong kỳ | Mặt, mép chi, cách gập, sắc nóng/lạnh và phản xạ | Không cần mua món đặc biệt hay bỏ đói để lấy hình |
-| Ký ức | Cơ quan nổi bật kỳ trước, trò thích nhất, cử chỉ quen | Một nét cũ chuyển công năng, một cách đáp lại riêng | Không ghép tất cả cơ quan cũ lên một thân |
-| Làm đẹp | Mực phủ, mũ, vật nhỏ, bối cảnh | Tùy chỉnh sau khi sinh màu | Trả về màu gốc được. Không bán đổi khung thân, không làm mất mũ |
+| Ký ức | Gen đã chốt, điểm tập, lượt chơi và chăm sóc của từng kỳ | Dáng trên trang album, món đồ chơi ưa thích và lời nhắc | Xem lại không lấy số liệu của kỳ hiện tại |
+| Làm đẹp | Màu nhuộm | Đổi màu nhấn sau khi sinh màu | Không đổi khung thân hay kết quả tập |
 
 Bốn thanh ngay lúc lột xác thường đều cao. Dùng chúng để xác nhận sức khoẻ. Lấy **những hành động thật trong cả kỳ** để tạo diện mạo, tránh hàng loạt bé cùng có một vẻ vì đều được tắm và ăn trước lúc tiến hoá.
 
-### Tín hiệu chăm sóc có thể quan sát
+### Tín hiệu chăm sóc trong bản thử
 
-| Nguồn | Ghi nhận hợp lệ | Hệ quả qua một kỳ | Ví dụ sau lột xác |
-|---|---|---|---|
-| Ăn | Bé bắt món từ xa hay nhận sát miệng. Chỉ tính món ăn làm No tăng | Ưa bắt thì gò má mở hai bên, ưa đút thì túi má gọn phía trước | Khi đưa táo từ xa, hai má xoè như cái phễu |
-| Tắm | Vệt cọ chủ đạo là vòng hay dọc, chỉ tính lần tắm có tăng Sạch | Mép chi cong tròn hay chia gân dọc. Hướng vân phụ chạy theo đường lau | Xoay người giũ nước thành một vòng tròn |
-| Nghỉ | Số điểm năng lượng thực hồi nhờ nắng và giấc ngủ thường | Dịch bảng màu gốc ấm/lạnh và thay cách mở chi đón sáng | Bé quen nắng tự duỗi vây về cửa kính |
-| Vui | Bóng bổng/sệt, bên đón, nhịp đồ chơi hoặc vuốt êm | Vị trí mọc cao/thấp, bên chủ động và động tác chào | Tự ném bóng về phía trái chủ hay đỡ |
+[Lineage.Grow](../../Studies/AbyssPlay/Assets/Lineage.cs) lấy tám số đếm ghép thành bốn cặp. [BodyPlan](../../Studies/AbyssPlay/Assets/BodyPlan.cs) dùng các tín hiệu này cùng khung thân và trọng số luyện tập.
 
-Mỗi bữa ăn, lần tắm hay ván chơi có một phiếu theo kết quả thành công. Hạn chế thống kê kiểu chơi ở ba ván được ghi đầu tiên mỗi đồ chơi trong một lượt ghé. Chia lượt ghé bằng khoảng nghỉ ít nhất 30 phút. Không lưu đường ngón tay, vị trí thật hoặc âm thanh. Hoạt động không có dữ liệu dùng đặc điểm bẩm sinh. Ngang phiếu giữ nét cũ nếu có, nếu chưa có dùng khoá nở. Sự kiện phục hồi bắt buộc không ban đặc điểm đặc biệt. Không có hệ hình hiếm vì xao nhãng thú cưng, đồng ý theo dõi hay trả tiền.
+| Nguồn | So sánh trong kỳ | Nét thể hiện |
+|---|---|---|
+| Ăn | Nhận món từ xa hoặc gần miệng | Độ rộng gương mặt |
+| Tắm | Các vòng cọ hoặc đường vuốt | Độ cong của thân và các nhánh |
+| Vui | Đón bóng bổng hoặc lăn sệt | Độ vươn và góc xoè |
+| Nghỉ | Năng lượng thực hồi nhờ nắng và nhờ ngủ | Sắc ấm hoặc lạnh của màu nhấn |
+
+Với ăn, tắm và bóng, hai loại bằng nhau và khác 0 thì giữ thói quen kỳ trước. Nếu thiếu cả hai, dùng khuynh hướng bẩm sinh. Các chỉ số chăm sóc trong kỳ về 0 sau khi ghi trang album. Bốn thanh sức khoẻ hiện tại vẫn được giữ.
 
 ### Màu gốc, màu nắng và lớp nhuộm
 
-- Mạnh thiên san hô, Linh hoạt thiên ngọc lam, Sáng tạo thiên tím lan, Bền thiên hổ phách. Họ lai dùng hệ trội làm nền nhấn, hệ thứ hai làm gân. Màu chính có thể điều chỉnh bởi sắc tố, vẫn nhận hệ bằng hình.
-- Thân mực tối giữ khoảng 60% diện tích, mảng màu khoảng 30%, chi tiết sáng khoảng 10%. Ánh sáng và độ tương phản quanh mắt được kiểm độc lập. Nắng làm ấm nhanh trên da, sau đó lắng dần. Dùng màu gốc đã chốt khi quay lại, trừ phần sắc tạm thời còn hoạt động.
-- Chỉ số nhiệt trong kỳ bằng `(nắng + 10) / (nắng + ngủ + 20)`. Không hồi lần nào cho 0,5. Dùng nhiệt độ để pha giữa hai biến thể lạnh và ấm do hoạ sĩ duyệt cho từng họ. Hồi 80 bằng nắng và 20 bằng ngủ cho 0,75. Đảo lại cho 0,25. Không tính số quảng cáo, chỉ tính điểm thực hồi.
-- Sau tiến hoá cho xem màu gốc trước, có nút mặc lại bộ cũ. Mực phủ không thay hình. Nếu sừng và mũ trùng chỗ, dùng điểm neo thay thế hoặc cất mũ an toàn vào tủ.
+- Trong phòng thí nghiệm, thân mực sẫm phản chiếu đèn. Màu từ hướng tập, sắc bẩm sinh và thói quen nghỉ hiện trên những vùng nhấn. Môn thứ hai góp vào màu gân. Họ cân bằng lấy nét riêng từ dấu bẩm sinh.
+- Mức ấm bằng `round(100 × (nắng + 10) / (nắng + ngủ + 20))`. Chưa hồi lần nào cho 50. Hồi 80 bằng nắng và 20 bằng ngủ cho 75. Đảo lại cho 25.
+- Khi tiến hoá, lưu lựa chọn nhuộm trước đó rồi hiện màu gốc của dáng mới. Người chơi có thể nhuộm lại. Thay màu không làm mọc lại chi hay đổi dáng.
 
 ## 3. Bốn môn tạo thành nhiều hướng hình thể
 
-Thứ tự dữ liệu luôn là **Mạnh · Linh hoạt · Sáng tạo · Bền**. Ví dụ chữ S trong bảng họ là Sáng tạo. Không suy diễn từ chỉ số Trí của bản trước.
+Thứ tự dữ liệu luôn là **Mạnh · Linh hoạt · Sáng tạo · Bền**. Chữ S trong bảng là Sáng tạo. Bảng dưới minh hoạ một dáng và một số ý tưởng động tác cho mỗi họ luyện tập. Chọn cử chỉ phù hợp với chi đang có. Bé thiếu bộ phận trong ví dụ vẫn phải chơi được bằng đầu, vai hoặc thân. Những cử chỉ với đồ chơi là mục tiêu thiết kế. Chi tiết được dựng trong bản Lab nằm ở phần “Một cá thể đi suốt chín lần”.
 
 | Họ | Dáng nhìn từ xa | Phản ứng mới ở nhà | Biểu diễn khi tập, ngoài va chạm |
 |---|---|---|---|
@@ -61,55 +62,73 @@ Thứ tự dữ liệu luôn là **Mạnh · Linh hoạt · Sáng tạo · Bền
 | SB · Ốc đèn | Mai xoắn, tua đèn có đầu tròn | Chiếu hình quen lên tường đêm | Đèn nháy nhẹ sau mỗi trạm |
 | X · Nhật thực | Hai cung mực ôm thân, có một khe lệch mang dấu sinh | Hai cung phối hợp cách đỡ và trả bóng | Hai cung khép thành dấu tròn khi hoàn tất |
 
-Có 11 **hướng dựng hình**. Mỗi hướng có nhiều tỷ lệ, điểm neo và cách dùng. Hệ cân bằng chọn nét phụ theo trò quen, đường biên giai đoạn trước và hạt giống. Không ép một trong hai phong cách “ngầu” và “dễ thương” thành phần thưởng tốt hơn. Bé nổi bật kiểu gai lớn vẫn có thể ngượng nghịu, mê khăn bông. Bé tròn đáng yêu vẫn có thể là cá thể sức mạnh.
+**Họ luyện tập và khung thân.** Mỗi kỳ, [Lineage](../../Studies/AbyssPlay/Assets/Lineage.cs) xác định một trong 11 họ từ bốn môn, gồm bốn họ thuần, sáu cặp lai và một họ cân bằng. Họ ghi lại cách tập, ảnh hưởng tới màu, cử chỉ và nhịp tiếp đất. [PetAnatomy](../../Studies/AbyssPlay/Assets/PetAnatomy.cs) lấy họ ở E1 và gen bẩm sinh để chọn một trong bốn khung thân liên quan đến họ ấy. Các kỳ sau giữ khung đó kể cả khi bé đã đổi họ luyện tập. Tất cả dùng cùng 32 hạt lõi và cùng luật va chạm khi luyện tập.
 
 ### Cách chọn và chuyển hướng
 
 1. Khi đủ điều kiện và người chơi xác nhận, lấy tổng suốt đời T, ảnh chụp ở lần trước B và hiệu D = T − B. E0 dùng B bằng 0. Từng giá trị chỉ tăng, lưu số nguyên đủ lớn. Luôn cần lượt mới, nên tổng D dương.
 2. Điểm trọng số thứ i trên 10.000 bằng `round(3500 × Tᵢ / ΣT + 6500 × Dᵢ / ΣD)`. Làm tròn nửa lên một lần mỗi môn. Xếp giảm theo trọng số, rồi D, rồi thứ tự bốn môn. Dùng số nguyên đủ rộng để so biên, không dùng phần trăm hiển thị.
-3. Cao nhất trừ thấp nhất ≤1.000 thì vào họ cân bằng. Nếu không, hệ thứ hai ≥2.800 và cách hệ đầu ≤1.400 thì tạo họ lai. Còn lại theo hệ đầu. Chỉ số ngoài hai hệ chính vẫn ảnh hưởng tỷ lệ. Ví dụ tỷ lệ phát triển cơ quan tương ứng bằng `1 + 0,5 × trọng số / 10.000` trước khi chặn theo vùng an toàn. Không tăng collider.
-4. Chọn điểm neo hợp lệ từ khung, mép, đuôi, râu, tư thế. Nét lớn của kỳ trước phải còn nhìn thấy, có thể gập lại hay đổi công năng. Giữ tối đa hai khối phụ chính và một dấu cũ. Nếu trùng họ liên tiếp thì đổi ít nhất một đường biên lớn và một tương tác. Nếu đổi họ, mọc dọc gân cũ để mắt kịp nhận ra cùng một con.
-5. Chặn vùng mắt, miệng và mặt bàn. Thử theo thứ tự cố định tối đa tám tổ hợp tương thích, sau đó dùng phương án an toàn cùng họ. Ghi lại mẫu đã chọn và phiên bản. Không tạo lại khi khởi động, nhuộm, đổi máy bằng save hợp lệ hay cập nhật game.
-6. Mỗi tham số bẩm sinh lấy luồng băm riêng. Mẫu tính dùng bốn khung thân, năm cặp râu, năm kiểu đuôi, bốn mép chi. Thêm độ xoè −18° đến +18°, chênh lệch hai bên tối đa 8% và độ cong đuôi −15° đến +15°. Đây là phạm vi thử, phải hiệu chỉnh theo hình thật. Tránh dịch chi nhỏ 1° rồi tính thành loài mới.
+3. Cao nhất trừ thấp nhất ≤1.000 thì vào họ cân bằng. Nếu không, hệ thứ hai ≥2.800 và cách hệ đầu ≤1.400 thì tạo họ lai. Còn lại theo hệ đầu. Cả bốn trọng số góp vào tỷ lệ đầu, thân và hàm.
+4. Giữ gen bẩm sinh về dáng, đuôi, dấu da, râu và mắt. Mỗi kỳ có thể làm thay đổi tỷ lệ các phần đang lớn. Ba mốc có thêm vai trò riêng. E1 định khung thân và hướng phát triển mắt. E2 định vùng trội. E6 xét khả năng mọc một nét phụ.
+5. Lưu gen đã chốt và thống kê của kỳ trong album. Khi xem lại, [bộ đọc hồ sơ](../../Studies/PetLife/Assets/Model/PetArchive.cs) nối các trang theo thứ tự. Mỗi trang chỉ dựa vào chính nó và những trang trước. Vì thế đổi môn ở E7 vẫn giữ nguyên hình ảnh và ký ức của E6.
+6. Mỗi tham số bẩm sinh lấy luồng băm riêng. Mẫu tính dùng bốn giá trị tỷ lệ thân (`Frame`), năm kiểu râu, năm kiểu đuôi và bốn kiểu mép chi. Râu và đuôi chỉ hiện khi phù hợp với dáng của kỳ đó. Thêm độ xoè −18° đến +18°, chênh lệch hai bên tối đa 8% và độ cong đuôi −15° đến +15°. Đây là phạm vi thử, phải hiệu chỉnh theo hình thật. Tránh dịch chi nhỏ 1° rồi tính thành loài mới.
 
-**Ví dụ tính được.** E3 đã có [20, 70, 20, 15]. Trước E4 đạt [30, 110, 60, 25]. Phần mới [10, 40, 40, 10] cho trọng số [11,17%, 43,11%, 35,33%, 10,39%]. Linh hoạt và Sáng tạo cùng mạnh, tạo Dơi lụa. Nếu đổi phần mới thành [10, 70, 10, 10], vẫn đủ tổng 225 và sàn 11. Hướng chính vẫn là Cá lướt. Cả hai lịch đều đi từ cùng một cơ thể. Giải thích chỉ xuất hiện sau khi chốt.
+**Ví dụ tính được.** E3 đã có [20, 70, 20, 15]. Trước E4 đạt [30, 110, 60, 25]. Phần mới [10, 40, 40, 10] cho trọng số [11,17%, 43,11%, 35,33%, 10,39%]. Linh hoạt và Sáng tạo cùng mạnh, chọn họ Dơi lụa. Nếu đổi phần mới thành [10, 70, 10, 10], vẫn đủ tổng 225 và sàn 11. Hướng chính vẫn là Cá lướt. Hai lịch cho cùng khung và nét chính với tỷ lệ và màu nhấn khác nhau. Chỉ đội thiết kế dùng tên họ để đối chiếu.
 
 ### Một cá thể đi suốt chín lần
 
-Đây là ví dụ nội bộ để đạo diễn chuyển động. Kết quả thật theo lịch từng người.
+Hướng hình ảnh hiện tại là [COghe Lab](../../Docs/Verification/COghePetLife/Lab/README.md). [Tranh Đèn vực sâu](ABYSS.md) lưu lại nghiên cứu trước. Mục tiêu là đọc được từng lần trưởng thành qua bóng của cơ thể, kể cả lúc tắt màu và hiệu ứng trứng.
 
-| Lần | Hình thay đổi | Một việc hai đứa làm được cùng nhau |
+**Từ bé con tới trưởng thành.** Đặt [bốn dãy E0–E9](../../Docs/Verification/COghePetLife/Lab/lineages.jpg) bên cạnh [30 cá thể trưởng thành](../../Docs/Verification/COghePetLife/Lab/kin.jpg). Đọc ngang từng dãy để xem phần nào lớn theo thời gian. So những bé cùng môn ở E9 để xem đường nét riêng. [BodyPlan](../../Studies/AbyssPlay/Assets/BodyPlan.cs) phân bố khối theo chân đế, cổ, chiều cao đầu và độ nghiêng. Một bé tập Sức mạnh có thể tì hai tay rất thấp. Bé khác cũng tập như vậy có thể giơ đôi càng cao hơn đầu.
+
+**E2 để lại dấu lâu dài.** Từ khung E1, gen và thói quen đón bóng, tắm rửa của kỳ E2, chọn một vùng trội. Có bé dồn khối vào thân, mai, bả vai hoặc càng suốt chín kỳ. Có bé nhú một bộ phận từ bảng dưới. Nét ấy lớn lên theo ba bậc ở E2, E5 và E8. Giữa các bậc, độ dài, độ cong và tư thế vẫn thay đổi. E8 và E9 phải cho thấy hai lần trưởng thành rõ nhất của chính nét đó.
+
+**Mỗi lần tập để lại dấu vết.** Khi dựng một trang, cộng trọng số đã chốt của từng môn từ E1 đến kỳ đó, chia cho 90.000. Mỗi kỳ đóng góp tối đa một phần chín. Sức mạnh bồi vào bề ngang thân, linh hoạt nâng cổ, sáng tạo tạo độ uốn, sức bền bồi vào thân và chân đế. Hướng nghiêng của vây còn phụ thuộc Linh hoạt và Sáng tạo. Không đọc trang của kỳ sau khi xem lại. Cách tính này giữ giới hạn hạt và không thay đổi va chạm.
+
+**E6 có thể tạo nét thứ hai.** Nếu bé đã có một nhóm trong bảng, xét gen, cách ăn và môn tập ở E6 để chọn một nét phụ tương thích. Họ lai và họ cân bằng có thêm cơ hội kết hợp. Họ thuần cũng có thể mang hai nét. Nét phụ theo bé tới E9 và luôn ở bậc thấp hơn nét chính. Mỗi bé có tối đa hai nhóm. Không có nhóm nào bắt buộc ở E9.
+
+| Nhóm | Biểu hiện có thể có | Điều cần đọc được từ góc trước |
 |---|---|---|
-| E0 | Hai râu, đốm má trái, đáy thân xòe | Đỡ bóng bằng bụng, thường chậm một nhịp |
-| E1 | Mầm vây đội lên ở bên hay đón | Búng quả bóng bật lại thay vì lăn kềnh |
-| E2 | Vây gập có mép. Thân lúc nghỉ nghiêng về trái | Chạm mép vây, bé quạt bóng lăn về chủ |
-| E3 | Đuôi xẻ cân bằng, thân nhẹ như giọt nước | Bắt bóng cao và lộn một vòng, vẫn chớp mắt ngượng |
-| E4 | Tập tạo hình, mép vây tách dải | Vuốt ngang hai dải, bé tết võng hứng bóng |
-| E5 | Hai dải thành túi. Đốm má cũ lặp trên thành túi | Chạm túi, bé giấu rồi nhả ra một quả bóng |
-| E6 | Lưng nâng cao, túi gập sát khi đi và bung rộng khi chơi | Hứng bóng bằng túi rồi thả vào trống |
-| E7 | Mép túi phân nhánh, đuôi trở thành dùi thứ hai | Bé đáp lại nhịp trống chủ thường gõ |
-| E8 | Thu vào vừa chiếc giường, đứng dậy xoè thành vòm | Giữ ngón để cùng bé biểu diễn, thả cho bé cuộn sát tay |
-| E9 | Cánh mở thành vòm sao, túi trái và hai râu vẫn nhận ra | Bé chủ động lấy bóng, đón bằng túi, gõ đúng nhịp trống rồi nghiêng má trái chờ vuốt |
+| [Xúc tu dưới thân](../../Studies/AbyssPlay/Assets/InkArms.cs) | 4, 6 hoặc 8 tua có giác hút | Các đầu tua tách nhau, nâng thân hoặc cuộn trên nền |
+| [Gạc phân nhánh](../../Studies/AbyssPlay/Assets/BranchCrest.cs) | 2–4 nhánh phụ mỗi bên | Khoảng trống giữa các nhánh để lộ đầu |
+| [Mang hai má](../../Studies/AbyssPlay/Assets/BranchCrest.cs) | 2–4 phiến mỗi bên | Quạt mở theo nhịp thở, không che mắt |
+| [Vây lưng](../../Studies/AbyssPlay/Assets/ApexPlumes.cs) | 1–4 cặp khi được chọn | Vòm, cánh hoặc phiến lưng tuỳ khung thân |
+| [Gai mềm](../../Studies/Abyss/Assets/Abyss/Fronds.cs) | 1–3 cặp | Đường cong vươn từ hai bên gáy |
+
+Tư thế chống tay, nâng càng và mai nặng chiếm chỗ ở đáy. Khi chọn nét phụ, ưu tiên giữ chân đế thoáng. Vây lưng và gai mềm có thể đi cùng xúc tu trên khung phù hợp. Mang và gạc có thể đi cùng nhau. Các phần này được cấu hình lại khi đổi trang album. [HybridSkin](../../Studies/AbyssPlay/Assets/HybridSkin.cs) cũng kiểm soát râu cảm giác và đuôi theo dáng. Râu, đuôi và mắt được xét riêng với năm nhóm trên. Không tự thêm đuôi dài cho mọi cơ thể lớn.
+
+| Kỳ | Thay đổi hình khối | Số mắt có thể xuất hiện |
+|---|---|---|
+| E0 | Giọt mực sơ sinh, hai tua cảm giác | 2 |
+| E1 | Lộ khung thân qua đầu, chân đế, thế đứng và bốn kiểu râu mềm | 1–2 |
+| E2 → E3 | Râu E1 thu lại để nhường chỗ cho nét chính nhú lên. Mầm dạng lá duỗi thành gai ở kỳ kế tiếp. Bé dồn khối vào thân bắt đầu nở vai, mai hoặc càng | 1–2 |
+| E4 → E5 | Tư thế thể hiện rõ hơn trọng tâm. E5 cho nét chính lên bậc hai nếu có, chẳng hạn bốn tua thành sáu | 1–3 |
+| E6 → E7 | Khung thân trưởng thành dần. Nét phụ nếu có sẽ nhú ở E6 rồi lớn theo bé | 1–4 |
+| E8 | Nét chính đạt bậc ba nếu có, chẳng hạn sáu tua thành tám. Một số nét phụ lên bậc hai | 1–4 |
+| E9 | Hoàn thiện thế đứng và tầm vươn. Những bé thiên về khối nở vai, cổ hoặc càng. Một số bé có vây lưng xoè cặp thứ tư | 1–5 |
+
+**Ánh nhìn.** Một mắt lớn hoặc một cặp mắt có thể theo bé từ E1 đến hết E9. Những bé có thêm mắt bắt đầu bằng một cặp. Tuỳ đặc điểm đã chốt ở E1, mắt thứ ba xuất hiện ở E4, mắt thứ tư ở E6 và mắt thứ năm ở E9. [Da nhân vật](../../Studies/Abyss/Assets/Abyss/Skin.shader) có thể xếp ba mắt thành tam giác, bốn mắt thành hai tầng hoặc năm mắt thành cụm. Cụm năm mắt có thể giữ mắt lớn ở giữa hoặc đôi mắt chính dưới ba mắt trán. Mắt phụ cùng dõi theo mục tiêu, bắt đầu chớp hơi sớm hơn mắt chính. Khi ngủ, mọi mắt phải khép hết.
+
+**Nhận ra cá thể.** Đối chiếu hai bé cùng môn và cùng màu, sau đó xem lại bé đó từ E0 tới E9. Thiết kế đạt mục tiêu khi người chơi mô tả được cả điểm thay đổi lẫn nét còn giữ từ trước. Một kết quả có nhiều mắt hoặc nhiều nhánh hơn không được ưu tiên về điểm, sức mạnh hay giá trị sưu tầm.
 
 ## 4. Đạo diễn lần lột xác
 
-| Thời gian | Cơ thể, máy quay và âm thanh |
-|---|---|
-| Trước 0 giây | Kiểm tra lại điều kiện, tính kết quả và ghi giao dịch thành công. Nếu ghi lỗi giữ nguyên mọi thứ, cho thử lại |
-| 0–1,2 giây | Bé chạm ngón tay chủ. Một âm lấy từ món đồ hai đứa thường dùng. Cận dấu má |
-| 1,2–2,6 | Hạt co quanh tâm, râu vẫn thò ra. Camera lùi đủ khung, giữ mặt trong vùng an toàn |
-| 2,6–4,8 | Khối mô dồn tới điểm neo, nảy mầm rồi mở đường biên mới. Màu chạy từ lõi tới đầu chi. Bé tự nhìn nó |
-| 4,8–6,5 | Đặt trọng lượng xuống, nén và nảy một lần. Dừng đủ lâu để nhìn dáng mới. Một tiếng gầm nhỏ rồi hắt hơi |
-| 6,5–8 | Bé chủ động mang đồ chơi quen đến. Trả quyền cho người chơi. Không pop-up che nhân vật |
+Giữ nút một giây. [Mô hình tiến trình](../../Studies/PetLife/Assets/Model/PetLifeModel.cs) kiểm tra lại các điều kiện, tạo gen, trừ tài nguyên và ghi trang album trước khi chạy hoạt cảnh. [Vỏ trứng 3D](../../Studies/PetLife/Assets/World/Incubator.cs), [đường nứt phát sáng](../../Studies/PetLife/Assets/World/Incubator.shader) và [chuyển động của COghe](../../Studies/PetLife/Assets/LifeCeremony.cs) cùng dùng một đồng hồ.
 
-Có bỏ qua, xem lại và chế độ giảm chuyển động. Nhảy thẳng tới tư thế cuối không trả thêm thưởng. Không chớp sáng toàn màn hình. Chỉ dùng một cụm âm thanh nổi bật mỗi nhịp.
+| Giây | Hình ảnh và nhịp diễn |
+|---|---|
+| 0–1,12 | Bé nghiêng đầu dõi theo một đốm sáng, chớp mắt rồi hít vào |
+| 1,12–1,65 | Bé thu chi, cuộn mình. Vỏ trứng lớn dần ôm lấy khối mực |
+| 1,65–2,91 | Trứng rung ba nhịp mạnh dần. Vệt nứt sáng lan từ đỉnh xuống. Đổi sang gen mới ở giây 2,60 khi cơ thể còn nằm trong vỏ |
+| 2,91–4,80 | Vỏ vỡ, giọt mực và tia sáng toả ra. Một dòng mực vọt lên, kéo dài rồi bung thành cơ thể mới |
+| 4,80–6,50 | Bé tiếp đất, nảy nhẹ rồi chào người chơi. Sau đó có thể vào album hoặc về nhà |
+
+Hướng Sức mạnh hạ trọng tâm, Linh hoạt lướt và đổi hướng, Sáng tạo xoay theo đường số tám, Sức bền lơ lửng lâu hơn. Họ lai phảng phất nhịp của môn thứ hai khi hạ xuống. Họ cân bằng lấy môn vừa tập nếu có. E9 dùng ánh vàng.
+
+Có thể bỏ qua sau 0,3 giây. Chế độ giảm chuyển động đưa thẳng đến kết quả. Bỏ qua và xem lại không thu thêm tài nguyên, tính lại gen hay cộng thưởng.
 
 ## 5. Album và lý do để khoe
 
-**Trang của tôi.** Mỗi lần lưu ba dữ kiện nhỏ gồm dáng trước, dáng sau và hành động quen. Khi mở, phát lại cùng cử chỉ trên hai dáng. Một dòng ngắn có thể đọc được như “You kept tossing high. I learned to catch.” Nếu không có cú ném, dùng động tác thật khác. Chưa có dữ liệu thì chỉ ghi lần lớn, không sáng tác lịch sử.
+[Album trên máy](../../Studies/PetLife/Assets/LifeEvolution.cs) chỉ hiển thị những kỳ đã đạt. Trang E0 ghi ngày gặp gỡ. Các trang E1–E9 cho xem lại hình thể, điểm bốn môn, đồ chơi ưa thích nếu có và một câu nhắc hành động thật của kỳ đó. Khi không có chi tiết nổi bật, dùng lời nhắc chung. Nút “Replay” phát lại lần biến đổi từ trang liền trước.
 
-**Đố bạn.** Người chơi chọn một lần đã xảy ra và mời người xem đoán trò hai đứa từng hay chơi. Chạm để lật xem lại một kỷ niệm cũ. Không dùng tính năng này để hé lộ lần tới.
-
-**Khoe ra ngoài.** Đợt đầu chỉ xem album trên máy. Sau kiểm tra riêng tư mới thử thẻ dọc và clip 6–9 giây qua giao diện chia sẻ của hệ điều hành do người dùng chủ động mở, có bước người lớn khi phù hợp. Chỉ hình thú, hoạt động và mốc, bỏ tên nhập tay, ID, vị trí, thời điểm thật và metadata. Không bảng tin, nhắn tin, danh bạ, ảnh người chơi, thưởng vì chia sẻ hay ép đăng nhập.
-
-**Sau E9.** Thêm động tác đôi giữa hai món đồ người chơi đã có, ví dụ nảy bóng vào trống theo nhịp. Có thể quay lại kỷ niệm cũ dưới hình dạng hiện tại, lưu một màn biểu diễn mới cạnh ký ức ban đầu. Hình thái trưởng thành vẫn có lý do để người chơi mở game.
+Với hồ sơ Pet Life cũ hợp lệ, giữ các kỳ và gen đã lưu. Bộ phận mới được dựng từ dữ liệu ấy nên ảnh có thể khác bản cũ dù lịch sử nuôi không đổi. Không cần tài khoản hoặc kết nối mạng để mở album, chăm bé hay tiến hoá. Bản thử chưa có chức năng đăng bài hoặc chia sẻ ra ngoài.

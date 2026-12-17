@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Dấu vết tiến hóa</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse 70% 500px at 20% 0,#113033,transparent),#08141d;color:#ecf6f1;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1220px,92%);margin:auto}
+header,footer,.row,.toggle,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:76px;border-bottom:1px solid #b0e4dc2b}
+.logo{font-weight:800;font-size:23px;letter-spacing:-1.3px}.logo span,.small{font-weight:630;letter-spacing:2px;color:#84dcc6;font-size:11px;margin-left:10px}
+nav{gap:22px;font-size:14px}
+a{color:#93e5d5;text-decoration:none}a:hover{text-decoration:underline}
+section{padding:36px 0 32px;border-bottom:1px solid #b0e4dc2b}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.043em;line-height:1.14}h1{font-size:clamp(32px,4vw,53px)}h2{font-size:clamp(26px,3vw,35px)}
+p{margin-top:10px;color:#b5ced0;max-width:790px}
+button,select{cursor:pointer;color:#d1dfdf;background:#112833;border:1px solid #2a4853;border-radius:22px;padding:10px 15px;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;min-height:42px}
+button:hover,select:hover{border-color:#81d1c7}
+button.on{color:#06232a;background:#86efd3;border-color:#86efd3}
+.actions{margin:23px 0 17px}.toggle{gap:6px;justify-content:flex-start}
+#grid,.strip,.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.strip{grid-template-columns:repeat(4,1fr);margin-top:20px}
+.card{display:block;overflow:hidden;border-radius:17px;border:1px solid #21414f;background:#0d232f;color:#dee8e7;transition:border-color .12s}
+.card:hover{text-decoration:none;border-color:#84dcc6}
+img{display:block;width:100%;height:auto}
+.card img{aspect-ratio:1/1;object-fit:cover}.screen img{aspect-ratio:9/16;object-position:top}
+.card b,.card small{display:block;padding:0 14px}
+.card b{font-size:16px;letter-spacing:-.3px;margin:10px 0 0}.card small{color:#9dbabd;margin:1px 0 13px;font-size:13px}
+small.note{display:block;margin-top:14px;font-size:13px;color:#98b8bf}
+#route{margin-top:18px}
+.match img{object-fit:contain;image-rendering:pixelated;background:#000}
+footer{color:#9ab5be;padding:26px 0 48px;font-size:14px}.em{color:#ffd196}
+@media(max-width:870px){#grid,.strip,.steps{grid-template-columns:repeat(3,1fr)}header{height:auto;padding:19px 0}.logo span{display:none}nav{gap:10px}.card b,.card small{padding:0 10px}}
+@media(max-width:600px){#grid,.strip,.steps{grid-template-columns:repeat(2,1fr);gap:7px}button,select{font-size:13px;padding:8px 11px}header{gap:6px}section{padding:25px 0}.card small{font-size:12px}}
+</style>
+<header><div class="logo">COghe <span>ĐÈN VỰC SÂU</span></div>
+<nav><a href="#grow">E0 – E9</a><a href="#care">Chăm sóc</a><a href="#similar">Cặp gần trùng</a><a href="#play">Chơi thử</a><a href="README.md">Kiểm chứng ↗</a></nav></header>
+<main>
+<section>
+<div class="row"><h1 id="title">Cùng tập, khác dáng</h1><span class="small">UNITY · macOS</span></div>
+<p id="story"></p>
+<div class="actions">
+<div class="toggle" id="choice"><button data-value="siblings">Đổi cá thể</button><button data-value="courses">Đổi môn tập</button></div>
+<select id="filter" aria-label="Hồ sơ so sánh"></select>
+<div class="toggle" id="paint"><button data-value="beauty">Màu thật</button><button data-value="front">Bóng trước</button><button data-value="angle">Bóng 43°</button></div>
+</div>
+<div id="grid"></div>
+<small class="note">Bấm từng ảnh để xem bản lớn. Chế độ bóng loại bỏ màu, ánh đèn và phông nền. Mã P01–P10 là mã cá thể của bộ kiểm tra.</small>
+</section>
+<section id="grow">
+<div class="row"><h2>Một COghe qua chín lần lột xác</h2><select id="path" aria-label="Lịch tập"><option value="11">Đổi môn theo kỳ</option><option value="1">Chuyên linh hoạt</option><option value="10">Cân bằng</option></select></div>
+<p id="routeText"></p>
+<div class="steps" id="route"></div>
+</section>
+<section id="care">
+<h2>Thói quen để lại dấu gì?</h2>
+<p>Giữ nguyên P01, cấp E9 và điểm luyện tập. So sánh vây, túi má, độ cong của thân và sắc tố khi thay đổi cách nghỉ ngơi, chơi bóng, cho ăn và tắm.</p>
+<div class="strip" id="habits"></div>
+</section>
+<section id="similar">
+<div class="row"><h2>Hai con này trông giống nhau đến đâu?</h2><a class="em" href="peers.json">Xem số liệu ↗</a></div>
+<p>10.000 con Dơi lụa E9 cùng tập Linh hoạt và Sáng tạo, cùng cách chăm. Mỗi con cho một bộ hai bóng khác nhau. Trong 495.000 cặp lấy mẫu, 15 cặp có độ chồng khít trên 93% ở cả hai góc. Đây là cặp gần nhất trong số đó.</p>
+<div class="strip" id="similarPair"></div>
+<small class="note">Ảnh gốc 96 × 96. Độ chồng khít tính bằng diện tích giao chia diện tích hợp sau khi căn chỉnh. Hai con khác vài điểm ảnh vẫn có thể trông như nhau khi chơi trên điện thoại.</small>
+</section>
+<section id="play">
+<div class="row"><h2>Thử hình thái trong phòng tập</h2><a class="em" href="../../../Builds/COghePetLife/COghe-Abyss-Evolution-macOS.zip">Tải bản thử macOS ↓</a></div>
+<p>Trong phòng thí nghiệm, kéo ngang để xoay. Chạm một chỉ số để mô phỏng thêm 10 lượt thắng ở kỳ đang xem. Chọn Play with COghe để thử cú bật và đường hầm với cùng 32 hạt vật lý.</p>
+<div class="strip" id="room"></div>
+<p>13 hồ sơ đều vượt được cả ba bài S1, S5 và S6. Trong 39 lượt chạy tự động, cả 32 hạt đều qua lỗ. Bản thử mô phỏng lịch nuôi, mỗi máy tự sinh bộ cá thể riêng.</p>
+</section>
+</main>
+<footer><a href="README.md">Cách chơi và giới hạn</a><a href="population.json">10.000 mẫu theo kỳ</a><a href="peers.json">10.000 cá thể Dơi lụa</a><a href="results.txt">Nhật ký Unity</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const names=['Búa con','Cá lướt','Mực vẽ','Mai núi','Sừng gió','Kìm mực','Tê giác đá','Dơi lụa','Rùa bay','Ốc đèn','Nhật thực'];
+const skills=['Sức mạnh','Linh hoạt','Sáng tạo','Sức bền','Mạnh + linh hoạt','Mạnh + sáng tạo','Mạnh + bền','Linh hoạt + sáng tạo','Linh hoạt + bền','Sáng tạo + bền','Cân bằng'];
+const num=n=>String(n).padStart(2,'0');
+let mode='siblings', paint='beauty', f=7, n=0, e=9;
+function buttons(id,active){el(id).querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.value===active);b.setAttribute('aria-pressed',b.dataset.value===active);});}
+function card(file,title,caption,style=''){
+  const a=document.createElement('a');a.className='card '+style;a.href=file;a.target='_blank';
+  const img=new Image();img.alt=title+' · '+caption;img.src=file;a.append(img);
+  for(const [tag,txt] of [['b',title],['small',caption]]){
+    const l=document.createElement(tag);l.textContent=txt;a.append(l);
+  }
+  return a;
+}
+function redraw(){
+  let siblings=mode==='siblings';
+  buttons('choice',mode);buttons('paint',paint);
+  el('title').textContent=siblings?'Cùng tập, khác dáng':'Một cá thể, 11 hướng tiến hóa';
+  el('story').textContent=siblings?'Mười COghe ở E9 cùng lịch tập và cách chăm. Chỉ thay mã nở để so dáng đầu, cổ, sừng, mép vây và đuôi.':'Cố định mã nở và cách chăm. Thay lịch tập để xem bốn hướng chính, sáu hướng lai và một hướng cân bằng.';
+  const select=el('filter');select.replaceChildren();
+  if(siblings){
+    names.forEach((name,i)=>select.add(new Option(name+' · '+skills[i],i)));
+    select.value=f;
+  }else{
+    for(let i=0;i<10;i++)select.add(new Option('P'+num(i+1)+' · E9',i));
+    select.add(new Option('P01 · E3',10));
+    select.value=e===3?10:n;
+  }
+  el('grid').replaceChildren();
+  for(let i=0;i<(siblings?10:11);i++){
+    const id=siblings?i:n, family=siblings?f:i, stage=siblings?9:e;
+    const key='F'+num(family)+'-N'+num(id)+'-E'+stage;
+    const path='profiles/'+key+(paint==='beauty'?'.jpg':'-'+paint+'.png');
+    el('grid').append(card(path,siblings?'P'+num(id+1)+' · '+names[family]:names[family],skills[family]));
+  }
+}
+el('choice').onclick=ev=>{if(ev.target.dataset.value){mode=ev.target.dataset.value;redraw()}};
+el('paint').onclick=ev=>{if(ev.target.dataset.value){paint=ev.target.dataset.value;redraw()}};
+el('filter').onchange=ev=>{
+  const v=Number(ev.target.value);
+  if(mode==='siblings')f=v;else{n=v%10;e=v===10?3:9}
+  redraw();
+};
+function route(){
+  const path=Number(el('path').value);
+  el('routeText').textContent=path===11?'P01 bắt đầu bằng linh hoạt, chuyển sang sáng tạo ở E4, sức mạnh ở E6 và sức bền ở E8. Dáng râu và dấu mặt vẫn đi theo nó.':'P01 giữ cùng một lịch tập qua chín kỳ. Theo dõi các mầm vây, mép gấp và cặp đuôi từ E6.';
+  el('route').replaceChildren();
+  for(let i=0;i<=9;i++){
+    const j=path===11?[0,1,1,1,2,2,0,0,3,3][i]:path;
+    el('route').append(card('profiles/route-'+path+'-E'+i+'.jpg','E'+i+' · '+(i?names[j]:'Mới nở'),i?skills[j]:'Chưa luyện tập'));
+  }
+}
+el('path').onchange=route;
+for(const [view,caption] of [['front','Mặt trước · 97,97%'],['angle','Góc 43° · 97,56%']]){
+  for(const id of [9329,9361])el('similarPair').append(card('profiles/F07-N'+id+'-E9-'+view+'.png','N'+id+' · E9',caption,'match'));
+}
+['Nắng và bóng bổng','Ngủ và bóng lăn','Nắng và bóng lăn','Ngủ và bóng bổng'].forEach((s,i)=>el('habits').append(card('profiles/care-'+i+'.jpg',s,['Bắt táo xa · cọ vòng','Đút gần · cọ dọc','Đút gần · cọ vòng','Bắt táo xa · cọ dọc'][i])));
+[['view-0','Chọn cá thể','Phòng thử tiến hóa'],['view-5','Giữ dáng','S1 · Sẵn sàng bật'],['tunnel','Hóa lỏng','S5 · Đi qua khe thấp'],['wall','Lấy lại dáng','S1 · Bám tường kính']].forEach(([f,h,c])=>el('room').append(card('play/'+f+'.png',h,c,'screen')));
+redraw();route();
+</script>
+</html>

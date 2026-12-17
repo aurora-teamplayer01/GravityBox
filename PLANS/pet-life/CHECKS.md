@@ -1,8 +1,10 @@
 # COghe · Chứng cứ, rủi ro và thứ tự làm
 
+[Kết quả macOS và Android của bản chơi Pet Life](../../Docs/Verification/COghePetLife/README.md) · [Xem album thử nghiệm](../../Docs/Verification/COghePetLife/review.html)
+
 [Thiết kế game](../COGHE_PET_LIFE_GDD.md) · [Cơ thể và ký ức](EVOLUTION.md)
 
-**Ngày 16/12/2026.** Kết quả trong mục 1–2 là phép thử quy tắc bằng Node, không phải thời lượng đo từ người chơi. Các mục sau là kế hoạch. Chưa thay đổi scene, mã Unity, app đang phát hành hay dữ liệu game trên máy.
+**Ngày 16/12/2026.** Mục 1–2 ghi kết quả thử quy tắc bằng Node và dẫn đến bản thử hình dáng riêng trong Unity. Thời lượng nuôi là dự tính. Game đang phát hành và dữ liệu của nó được giữ nguyên.
 
 ## 1. Bảng cân bằng chạy lại được
 
@@ -13,24 +15,40 @@ node PLANS/pet-life/balance.cjs
 node PLANS/pet-life/genome.cjs
 ```
 
-[Mô hình tiến trình](balance.cjs) giả định chăm trước mỗi cụm tối đa hai lượt, phân bố cụm đều trong ngày. Nếu có thanh dưới 75 thì dùng táo, tắm, nắng và bóng đến ít nhất 75. Khi đủ số lượt mới mà sức khoẻ dưới 60, chăm lại. Không dùng quảng cáo, không mua thức ăn, không dùng giấc thường trong các lịch cơ sở. Bốn môn luân phiên, +1 cho môn phụ yếu nhất. Tiến hoá ngay khi đủ. Mỗi lần thất bại trong mô hình là **bỏ cả lượt tính phí**. Hụt rồi Retry và thắng vẫn là một lượt thành công. Giờ tiêu trong phòng và bài tập coi là nhỏ so với khoảng giữa hai phiên. Lịch 1 lượt/ngày vẫn làm 2 lượt trong ngày đầu.
+**Phiên đầu.** [Xem ảnh và kết quả](../../Docs/Verification/COghePetLife/FirstContact/review.html). Giả định 4 giây mở game, 17 giây phim, chào và chuyển phòng đầu, 7 giây đọc mỗi quyết định, 3 giây cho mỗi thao tác. S1/S5/S6 có 1/4/1 cú kéo, 2/12/4 giây chuyển động và 2 giây chuyển tiếp mỗi phòng. Sau E1 dùng 45 giây mỗi bài. Cộng 8 giây sửa một lần hụt ở S5, S6 và hai bài sau E1, 8 giây ngoài tia nắng. Tính đủ hai hoạt cảnh, giữ nhận thưởng và thử trống. Đây là thời gian mô phỏng tính từ khi mở ứng dụng.
+
+| Trường hợp | E1 | E2 |
+|---|---:|---:|
+| Theo gợi ý | 4:15 | 8:20 |
+| Tự chọn hai bài sau E1 | 4:15 | 9:00 |
+| Vào phòng 4 trước khi lột xác | 5:30 | 9:35 |
+| Chơi lại S5 | 5:10 | 9:15 |
+| Chơi chậm, hai lần hụt mỗi bài | 5:42 | 11:27 |
+
+**Kiểm tra mở game.** Dùng `bash Tools/Tests/PetPlayer.sh cinema` để xem trọn đoạn phim ở hai tỷ lệ, thử Skip khi đưa tay đến ống, khi thả giọt và thử giảm chuyển động. Kiểm tra không có cú kéo hay lần phóng ngoài ý muốn sau khi chuyển cảnh. Chạy `bash Tools/Tests/PetGlassIntro.sh` cho lưu, từ chối hành động sai thứ tự, ghi lỗi, khởi động lại và quyền vào S13. Trên macOS sau khi build, chạy `bash Tools/Tests/PetPlayer.sh intro` và `bash Tools/Tests/PetPlayer.sh intro-tablet` để kiểm tra bằng chạm, kéo và thả trên hồ sơ mới. Tệp `first-steps` giữ đường kiểm tra cho hồ sơ cũ. Sau khi tốt nghiệp, kiểm tra hạng riêng của S1/S5/S6 và xác nhận rằng chi phí phòng 4 chỉ bắt đầu ở lần phóng hợp lệ đầu tiên.
+
+**Đo với người mới.** Ghi thời điểm mở game, hết mỗi hoạt cảnh, số lượt và bước dừng lâu nhất. Tính cả người dừng trước E2 khi báo tỷ lệ đạt trong 10 phút. Hỏi người chơi bé đã thay đổi thế nào và họ muốn thử món nào. Phân biệt khó hiểu cách điều khiển với việc thích ở lại chơi trống. Chỉ điều chỉnh nhịp dựa trên nguyên nhân.
+
+[Mô hình tiến trình](balance.cjs) gộp ba phòng mở đầu thành một lượt tập và giả định chăm trước mỗi cụm tối đa hai lượt, phân bố cụm đều trong ngày. Nếu có thanh dưới 75 thì dùng táo, tắm, nắng và bóng đến ít nhất 75. Khi đủ số lượt mới mà sức khoẻ dưới 60, chăm lại. Không dùng quảng cáo, không mua thức ăn, không dùng giấc thường trong các lịch cơ sở. Bốn môn luân phiên, +1 cho môn phụ yếu nhất. Tiến hoá ngay khi đủ. Mỗi lần thất bại trong mô hình là **bỏ cả lượt tính phí**. Hụt rồi Retry và thắng vẫn là một lượt thành công. Giờ tiêu trong phòng và bài tập coi là nhỏ so với khoảng giữa hai phiên. Lịch 1 lượt/ngày vẫn làm 2 lượt trong ngày đầu.
 
 | Lịch | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 lượt/ngày sau buổi đầu | 1 | 9 | 24 | 44 | 69 | 99 | 139 | 185 | 239 |
-| 2 lượt/ngày | 1 | 5 | 13 | 23 | 35 | 50 | 70 | 93 | 120 |
-| 3 lượt/ngày | 1 | 4 | 9 | 15 | 24 | 34 | 47 | 62 | 80 |
-| 4 lượt/ngày | 1 | 3 | 7 | 12 | 18 | 25 | 35 | 47 | 60 |
-| 6 lượt/ngày | 1 | 3 | 5 | 9 | 13 | 19 | 24 | 31 | 40 |
-| 8 lượt/ngày | 1 | 2 | 5 | 8 | 13 | 18 | 23 | 30 | 38 |
-| 4 lượt/ngày, mỗi lượt thứ tư bỏ dở | 1 | 4 | 9 | 15 | 24 | 34 | 47 | 62 | 80 |
-| 4 lượt/ngày, chỉ chọn Linh hoạt và bù yếu | 1 | 3 | 7 | 12 | 18 | 25 | 35 | 47 | 60 |
-| 4 lượt/ngày, chi ngay 2/5 Drops | 1 | 3 | 7 | 12 | 18 | 25 | 35 | 47 | 60 |
-| 4 lượt/ngày, chi 3/5 Drops, lấy cả quỹ | 1 | 4 | 10 | 17 | 27 | 38 | 53 | 70 | 90 |
+| 1 lượt/ngày sau buổi đầu | 1 | 2 | 9 | 23 | 45 | 77 | 121 | 180 | 259 |
+| 2 lượt/ngày | 1 | 2 | 5 | 12 | 23 | 39 | 61 | 91 | 130 |
+| 3 lượt/ngày | 1 | 1 | 4 | 8 | 16 | 26 | 41 | 61 | 87 |
+| 4 lượt/ngày | 1 | 1 | 3 | 6 | 12 | 20 | 31 | 46 | 65 |
+| 6 lượt/ngày | 1 | 1 | 3 | 5 | 9 | 14 | 22 | 32 | 45 |
+| 8 lượt/ngày | 1 | 1 | 2 | 5 | 8 | 13 | 18 | 26 | 38 |
+| 4 lượt/ngày, mỗi lượt thứ tư bỏ dở | 1 | 1 | 4 | 8 | 16 | 26 | 41 | 61 | 87 |
+| 4 lượt/ngày, chỉ chọn Linh hoạt và bù yếu | 1 | 1 | 3 | 6 | 12 | 20 | 31 | 46 | 65 |
+| 4 lượt/ngày, chi ngay 2/5 Drops | 1 | 1 | 3 | 6 | 12 | 20 | 31 | 46 | 65 |
+| 4 lượt/ngày, chi 3/5 Drops, lấy cả quỹ | 1 | 2 | 4 | 9 | 18 | 30 | 46 | 68 | 98 |
 
-**Kết luận.** Mục tiêu 2–3 tháng cần khoảng ba hoặc bốn lượt thắng mỗi ngày. Nếu thực tế chỉ có hai, giả định hiện tại chậm hơn mong muốn một tháng. Khi đó thử phương án một lượt chăm và tập đôi mỗi ngày có thưởng thêm một suất luyện đầy đủ, gồm cả điểm, tiền và tinh thạch. Đo trước khi áp dụng. Không chỉ giảm giá tinh thạch vì còn sàn, tổng điểm và XP. Với người tập nhiều, trần XP/ngày ngăn việc lớn vượt quá nhanh. Không có hạn chót hoặc đặt lại chuỗi ngày.
+**Nhịp nuôi.** Đường chuẩn 260 lượt thắng cho E9 ở ngày 65–87 nếu thắng 3–4 lượt/ngày. Hai lượt mỗi ngày kéo dài tới ngày 130. Các mốc ngày đến từ mô phỏng trên hồ sơ mới. Cần quan sát thêm thời gian nuôi thực tế. Với lịch dày, giới hạn XP trong 24 giờ cũng ảnh hưởng tới ngày đủ điều kiện.
 
-**Ca cố tình làm hỏng.** Cố định mọi điểm phụ của Linh hoạt vào Sáng tạo thì hai môn còn lại mãi bằng 0, sau 365 ngày vẫn E1. Thay bằng bù môn thấp nhất, cùng lịch qua E9 ngày 60. Để người chơi chọn lại môn phụ nếu thích, ghi rõ môn nào còn thiếu điểm. Theo đường 4 lượt/ngày, 3 Drops trong quỹ mỗi lượt đủ đúng giá cả chín kỳ.
+**Kiểm tra chi phí.** [Chín mốc](../COGHE_PET_LIFE_GDD.md#4-tiến-hoá-và-kinh-tế) cần lần lượt 1, 2, 7, 14, 22, 32, 44, 59 và 79 lượt thắng trong kỳ. Với mỗi mốc, số lượt mới bằng số tinh thạch cần chi. Drops cần chi bằng ba lần con số đó. 260 lượt cấp 1.300 điểm tập, 1.300 Drops và 260 tinh thạch. Sau khi trừ 780 Drops và 260 tinh thạch, còn 520 Drops nếu chưa mua gì. Mốc E9 còn yêu cầu mỗi môn đạt ít nhất 65 điểm, Lv70 và bốn thanh từ 60 trở lên.
+
+**Ca cố tình làm hỏng.** Cố định mọi điểm phụ của Linh hoạt vào Sáng tạo thì hai môn còn lại dừng ở 1 điểm từ buổi đầu, sau 365 ngày vẫn E2. Bù môn thấp nhất, cùng lịch qua E9 ngày 65. Chi 2 trong 5 Drops mỗi lượt vẫn đủ quỹ cho chín kỳ. Chi 3 trong 5 Drops và dùng cả phần để dành kéo dài tới ngày 98.
 
 **Kiểm tra biên có trong script.** Mốc No 24/25, Năng lượng 11/12, thua không thưởng, giới hạn 80 XP trong 24 giờ, không nhảy hai kỳ liền, không cấp tinh thạch sau E9. Đánh thức trước hạn, hoàn tất khi đã đóng app, callback lặp và callback của giấc trước tới giấc sau. Vắng 71 giờ và 72 giờ, đủ thời gian nhưng thanh chưa cạn, quay lại phút 59 hoặc 60, quay lại trễ bảy ngày, chặn quảng cáo trong phục hồi. Tình huống thực tế của mô hình ở phiên hai còn Vui 18, chơi xong mới đạt 58 nên phải cho vuốt miễn phí lên 78. Script gộp các cử chỉ vào một thao tác giả lập. Chưa xác thực chạm, SDK quảng cáo, đồng hồ hệ điều hành hoặc phục hồi file thật.
 
@@ -38,9 +56,39 @@ node PLANS/pet-life/genome.cjs
 
 [Thử quy tắc sinh dáng](genome.cjs) kiểm tra bốn hệ thuần, sáu cặp lai, cân bằng, các biên 1.000 / 1.400 / 2.800, đổi nắng và kiểu đón bóng mà vẫn giữ cùng trọng số. Với hai lượt đầu, bốn môn cho 16 thứ tự. Bốn thứ tự trùng môn thành bốn hệ thuần, 12 thứ tự khác môn ra cả sáu cặp lai. Chơi thêm đủ bốn môn trước khi chốt E1 có thể ra cân bằng.
 
-Giữ nguyên hồ sơ E4 Dơi lụa trong phụ lục và thay 10.000 khoá nở từ 0 đến 9.999 dạng hex đủ 128 bit. Khi chỉ đếm khung, râu, đuôi và mép chi, có 400 tổ hợp, nhóm đông nhất 38. Khi thêm góc xoè, lệch bên và độ cong đuôi, có **9.995 bộ thông số**. Không đếm khoá nở, đốm má, màu hay tên. Năm trường hợp vượt số bộ khác nhau đã đủ bác bỏ cam kết duy nhất tuyệt đối, kể cả trước khi chặn hình lỗi.
+Giữ nguyên hồ sơ E4 Dơi lụa trong phụ lục và thay 10.000 khoá nở từ 0 đến 9.999 dạng hex đủ 128 bit. Khi chỉ đếm tỷ lệ thân, râu, đuôi và mép chi, có 400 tổ hợp, nhóm đông nhất 38. Khi thêm góc xoè, lệch bên và độ cong đuôi, có **9.995 bộ thông số**. Không đếm khoá nở, đốm má, màu hay tên. Có năm lượt trùng khi chỉ xét các thông số trên. Kết quả này chưa cho biết người chơi nhận ra được bao nhiêu cá thể.
 
-Đây là đo sự khác biệt của **dữ liệu**. Script chưa dựng da 3D, xử lý xuyên chi, điều khiển, chuyển động, đồ đội, chọn mẫu dự phòng hay kết quả khác nhau bằng mắt. Nhãn trưởng thành và ký ức cần được dựng thật. Ba góc gần nhau có thể nhìn như một. Khi cả bốn môn luôn đều, phải thử riêng nhánh cân bằng E2–E9. Khi luôn Linh hoạt, thử riêng cùng họ qua chín lần. Cả hai cần đổi đường viền và công năng chứ không chỉ tăng kích thước.
+Đây là phép đo **dữ liệu** của mô hình gen. Script chưa xét lựa chọn khung thân, tư thế và nhóm bộ phận trong [PetAnatomy](../../Studies/AbyssPlay/Assets/PetAnatomy.cs). Hai bộ gen khác nhau vẫn có thể cho đường bao rất gần nhau. Kiểm tra kết quả bằng cả [luật sinh dáng trong bản Lab](EVOLUTION.md#một-cá-thể-đi-suốt-chín-lần) và ảnh chụp trong game ở cùng góc nhìn.
+
+**Đối chứng lịch sử.** [Abyss Evolution](../../Docs/Verification/COgheAbyssEvolution/README.md) từng dựng E0–E9. Trong 10.000 cá thể E9 cùng lịch nuôi, bản đó có 10.000 bộ bóng hai góc phân biệt được ở cấp điểm ảnh và 15 cặp rất gần trong 495.000 cặp lấy mẫu. [Hình đối chiếu](../../Docs/Verification/COgheAbyssEvolution/review.html) thuộc bản Abyss cũ. Cần đo lại mức người chơi nhận ra từng bé sau khi thêm các bộ phận trong phòng thí nghiệm.
+
+### Kiểm tra luật và hình ảnh trong COghe Lab
+
+Từ thư mục gốc, chạy bộ kiểm tra C# với Mono. Các lệnh lấy ảnh cần bản macOS vừa dựng và FFmpeg để chụp các dáng thực trong Unity.
+
+```sh
+bash Tools/Tests/PetLife.sh
+bash Tools/Tests/PetPlayer.sh forms
+python3 Tools/Tests/PetGallery.py
+python3 Tools/Tests/PetSilhouettes.py --strict --out Docs/Verification/COghePetLife/Lab
+```
+
+- [Kiểm tra dữ liệu](../../Tools/Tests/PetLife.cs) lặp lại cùng một lịch tập cho 96 khoá nở ở mỗi họ trong 11 họ. Tách riêng 512 lịch sử có thay đổi điểm và cách chăm. Cả hai tập kiểm tra xem khung E1 có được giữ, tầm vươn có tăng và bậc của từng nhóm đã mọc có bị giảm. Bộ 512 lịch sử còn đối chiếu từng kỳ với kết quả dựng lại từ chuỗi gen đã lưu. Đây là dữ liệu mô phỏng để thử luật hình thể, có thể dùng các mức điểm chưa đủ mở khoá trong game.
+- [Bốn dãy trưởng thành](../../Docs/Verification/COghePetLife/Lab/lineages.jpg) gồm 40 ảnh. Mỗi hàng là một bé từ E0 tới E9, lần lượt thiên về Mạnh, Linh hoạt, Sáng tạo và Bền. [30 dáng E9](../../Docs/Verification/COghePetLife/Lab/kin.jpg) dùng sáu khoá nở cho mỗi môn trong bốn hàng đầu và sáu cặp môn ở hàng cuối. [Kịch bản chụp](../../Studies/PetLife/Assets/LifeProof.cs) đặt sẵn điểm và điều kiện lột xác. Các ảnh cho phép so đường nét, chưa chứng minh người thật nhận ra thú của mình.
+
+- [So bóng E9 và đo độ lớn qua từng kỳ](../../Docs/Verification/COghePetLife/Lab/README.md#so-sánh-các-cá-thể). Kiểm tra tự động đánh dấu cặp nào có IoU trên 0,93 sau khi căn chỉnh, kỳ giảm hơn 3% diện tích hoặc hàng có dáng lớn nhất trước E9. Nên xem thêm ảnh gốc và thử nhận diện với người chơi.
+- Trong Album, mở chân dung bằng biểu tượng máy ảnh. Thử trên hồ sơ E1 đang xem E0. Vuốt để xoay, chạm để trở về trang E0. Ảnh chỉ dựa vào các trang đã mở tới E0. Kiểm tra kỳ thật và ví giữ nguyên.
+
+### Ca cần kiểm tra riêng cho COghe Lab
+
+- **Không bỏ qua kỳ.** Ở E8 có đủ cấp, sức khoẻ, điểm, Drops và tinh thạch nhưng mới thắng 78 lượt trong kỳ thì phải tiếp tục tập. Lượt 79 chỉ mở nút khi cũng đủ các ngưỡng còn lại. Lặp lại khi thiếu một tinh thạch, 1 Drop, một điểm sàn hoặc có một thanh ở 59.
+- **Hồ sơ cũ.** Mở hồ sơ Pet Life đã đạt E7, E8 hoặc E9 theo bảng trước. So sánh kỳ, XP, điểm từng môn, lượt thắng trong kỳ, số dư và gen album. Không đòi trả bù cho kỳ đã qua. Hồ sơ vừa lên E8 theo ngưỡng cũ 930 điểm tập vẫn cần thêm 74 lượt để đủ 1.300 điểm, dù đã đủ số lượt tối thiểu của kỳ sau lượt thứ 66. Thử mở lại khi tắt mạng. Với E9, chơi tiếp vẫn có điểm và Drops, dừng nhận tinh thạch.
+- **Nhìn ra bước trưởng thành.** Với từng bé, xếp E0–E9 thành một hàng ở góc trước và một hàng ở góc nghiêng, cùng cỡ khung hình. Đối chiếu từng cặp kế tiếp. Nét nhú ở E2 phải còn nhận ra được ở E5 và E8. Khi có thêm nét phụ ở E6, nhìn rõ nét chính. So riêng hai dáng E8 và E9 ở cả bé có chi phụ và bé dồn khối vào vai, mai hay càng. Nếu người thử chỉ nhận ra đổi màu, thêm mắt hoặc tăng cỡ toàn ảnh thì cần chỉnh lại đường nét.
+- **Cùng môn, khác cá thể.** Giữ nguyên lịch nuôi, chỉ thay khoá nở. So các bé cùng màu ở E9 theo chiều cao đầu, độ nghiêng cổ, độ rộng đế, tư thế và vùng mọc chi. Lặp với từng môn, cặp lai và họ cân bằng. Sau đó giữ một khoá nở, đổi môn và cách chăm để kiểm tra ảnh hưởng của từng lựa chọn. Chọn mẫu trước khi xem kết quả và ghi lại cả những cặp khó phân biệt.
+- **Không ép mọc đủ chi.** Đối chiếu hình chụp với dữ liệu của cùng trang album. Trong năm nhóm xúc tu, gạc, mang, vây lưng và gai mềm, mỗi dáng có tối đa hai nhóm. Tìm các ca E9 có 0, 1 và 2 nhóm. Kiểm tra riêng dáng không có xúc tu, dáng không có vây và dáng nhấn vào chính thân. Râu và đuôi phải theo từng cá thể. Đổi qua lại giữa các trang để tìm phần chi còn sót từ hình trước.
+- **Ánh nhìn.** Dựng cả E9 một mắt, hai mắt và từng cụm 3–5 mắt. Đối chiếu số mắt thật khi mở hết, không dùng số mắt phụ làm tổng. Kiểm tra hướng nhìn, chớp mắt, ngủ, vuốt, kéo và chui khe. Không để gạc, mang hay vây che nét mặt.
+- **Tái dựng ký ức.** Khi đổi bản, giữ nguyên gen và điểm đã chốt. Dáng cũ có thể đổi khi dựng bằng luật tạo hình mới. Trong cùng bản, cùng trang album phải giữ nguyên khung thân, chi, mắt và tỷ lệ khi xem lại, mở lại ngoại tuyến, đổi màu hoặc đổi mức chi tiết hiển thị. Từ E9 lật về E5 để kiểm tra nét phụ chưa mọc. Mở lại E9 rồi quay về E1 để kiểm tra chưa lộ nét chính của E2.
+- **Một lần trừ phí.** Thử nhả nút trước một giây, bỏ qua khi vỏ còn nguyên, khi trứng rung, ngay lúc vỡ và khi mực đang vươn lên. Kiểm tra thoát app giữa chừng, xem lại nhiều lần từ album và bật giảm chuyển động. Không để sót vỏ trứng, âm thanh hay hiệu ứng khi về nhà. Đối chiếu một lần trừ phí và một trang mới sau khi lưu thành công.
 
 ## 3. Bản nền có gì, dùng ra sao
 
@@ -58,32 +106,39 @@ Giữ nguyên hồ sơ E4 Dơi lụa trong phụ lục và thay 10.000 khoá n�
 
 ### Cơ thể hạt trên điện thoại
 
-Lõi 32 hạt quan hệ đàn hồi ở 120 Hz quyết định khối lượng và hình dạng. Lớp da render dựng lại từ hạt, có thể dùng lưới động để GPU vẽ. Không yêu cầu làm một mẫu 3D cố định cho mỗi biến thể. Hạt phụ tạo độ quán tính cho chi, không tăng số hạt phải lọt qua cửa. Vật liệu hai đến ba bậc sáng, viền rõ, giữ bóng tiếp xúc, một đèn chính đổ bóng. Hậu cảnh lùi độ tương phản. Đọc [quy tắc hình ảnh](../../Docs/ArtDirection/COghe/STYLE_RULES.md) và [quy tắc level](../../Docs/COGHE_LEVEL_DESIGN_RULES.md) trước khi sửa gameplay.
+Bảng dưới ghi **ngân sách tối đa** khi hiện đủ chi trong phòng thí nghiệm. Các bé có vây lưng có thể nhú cặp vây đầu từ E2. Mỗi cặp dùng tám hạt. Bé chỉ có vai và giáp vẫn trưởng thành trọn vẹn dù dùng ít hạt hơn. [Phép đo iPhone trước khi thay luật sinh dáng](../../Docs/Verification/COghePetLife/iPhone/README.md) là mốc tham khảo. Cần đo lại các dáng có khối thân lớn, có một nét trội và có hai nhóm chi phối hợp, cả khi nghỉ và khi phá vỏ.
 
-| Khu vực | Hạt lõi | Hạt phụ thử nghiệm tối đa | Khi ngân sách khung hình thiếu |
-|---|---:|---:|---|
-| Sân tập mọi kỳ | 32 | 0 hạt va chạm bổ sung | Giữ dấu mặt, thân, gân và chuyển động ngắn. Thu gọn chi khi chui khe. Không thay tick hay lực |
-| Home E0–E1 | 32 | 0 | Dùng nếp gấp trên lớp da dựng từ hạt lõi |
-| Home E2–E5 | 32 | 16, bốn chuỗi bốn hạt | Giữ đường viền, gộp các ngọn theo chuyển động gốc |
-| Home E6–E9 | 32 | 32, tám chuỗi bốn hạt | Giảm chi tiết chuyển động ở ngọn, giữ khung, màu và cử chỉ. Cố định mức đã chọn khi đang kéo |
+Lõi 32 hạt liên kết đàn hồi ở 120 Hz quyết định khối lượng và hình dạng. Lớp da dựng lại từ hạt, có thể dùng lưới động để GPU vẽ. Không yêu cầu làm một mẫu 3D cố định cho mỗi biến thể. Hạt phụ tạo độ quán tính cho chi, không tăng số hạt phải lọt qua cửa. Trong [COghe Lab](../../Docs/Verification/COghePetLife/Lab/README.md), thân mực sẫm phản chiếu các dải đèn giả lập trong shader. Dùng bóng tiếp xúc, giữ hậu cảnh đủ dịu để đọc được mắt, hàm và các tua. Cần đo lại trên điện thoại với bối cảnh mới. Đọc [quy tắc hình ảnh](../../Docs/ArtDirection/COghe/STYLE_RULES.md) và [quy tắc level](../../Docs/COGHE_LEVEL_DESIGN_RULES.md) trước khi sửa gameplay.
 
-64 tổng là **trần thử**, không phải 64 vật thể va chạm toàn phần. Ngoại hình đã lưu không phụ thuộc máy. Không để chi tiết chỉ có ở máy mạnh trở thành điều kiện điều khiển. Tránh giải tương tác mọi cặp hạt phụ. Ánh xạ mực theo miền chuẩn của thân, phân tách nguồn hạt phụ khỏi 32 ID. Không để skin gốc của bản thử Home vốn chưa xử lý được hõm sâu hoặc tách khối thay thế bộ hiển thị trong khe trước khi có bằng chứng.
+| Mốc | Hạt lõi | Hạt phụ ở [Fronds](../../Studies/Abyss/Assets/Abyss/Fronds.cs) | Hạt vây tối đa ở [ApexPlumes](../../Studies/AbyssPlay/Assets/ApexPlumes.cs) | Tổng tối đa |
+|---|---:|---:|---:|---:|
+| E0–E1 | 32 | 0 | 0 | 32 |
+| E2 | 32 | 0 | 8 | 40 |
+| E3–E4 | 32 | 16 | 8 | 56 |
+| E5 | 32 | 16 | 16 | 64 |
+| E6–E7 | 32 | 32 | 16 | 80 |
+| E8 | 32 | 32 | 24 | 88 |
+| E9 | 32 | 32 | 32 | 96 |
 
-Bản thử cũ trên Mac M5 ở 450 × 800 đạt khoảng 59,6–59,8 FPS cho 32/48/64 hạt trong các đoạn đo ngắn. Chưa có kết quả điện thoại cho Pet. Đo OPPO, iPhone và tablet thật 20 phút mỗi cấu hình, cùng seed và động tác, ghi độ phân giải, nhiệt, FPS, p50/p95/p99, GC, bộ nhớ, chi phí khung khi bắt đầu kéo, đổi phòng và E9. Mục tiêu đầu p95 ≤20 ms cho cấu hình 60 FPS, ≤35 ms cho cấu hình 30 FPS. Nếu không đạt thì bớt chi phụ và chi tiết nền, đo lại. Mọi bài tập phải giải giống nhau ở cả hai.
+[Bản thử giới hạn 96 hạt](../../Docs/Verification/COgheAbyssCrown/README.md) thay trần thử 64 của bản 11 hình thể trước đó. Dùng chung cho Home và dáng nghỉ trên sân tập. Khi ở dạng lỏng hoàn toàn, chỉ cần dựng theo 32 hạt lõi. Hạt phụ gắn theo chuỗi một chiều. Không đưa chúng vào bộ giải va chạm hay bộ đếm thoát, không dùng chúng làm điều kiện điều khiển. Số hạt loại trừ gốc neo, các mẫu mật độ dựng da và đỉnh lưới. Hình thái đã lưu phải giữ được giữa các máy.
+
+Mục tiêu nghiệm thu cho từng máy là p95 ≤20 ms ở 60 FPS, ≤35 ms ở 30 FPS. Thử 20 phút ở cùng mã nở, cùng chuỗi thao tác, ghi nhiệt độ, độ phân giải, FPS, p50/p95/p99, GC, bộ nhớ, chi phí lúc bắt đầu kéo, đổi phòng và E9. Kiểm tra riêng iPhone, OPPO và tablet. Lượt ngắn chỉ để kiểm tra hướng tối ưu. Khi bị trễ kéo dài, ưu tiên giảm chi tiết lưới, giữ đúng số chi, màu và đường bao. Chỉ đổi mức khi nghỉ. Kiểm tra giải lại ở cả hai tốc độ.
 
 ### Dữ liệu và giao dịch
 
 - Một bản ghi phiên bản mới gồm khoá nở, Lv/XP, bốn thanh và số dư XP, dấu thời gian nhận XP, lần chăm cuối, mã giấc, phiên phục hồi, mốc hẹn, tiến độ tắm, điểm bốn môn, điểm lần chốt trước, lượt có thưởng, món sở hữu, ví, quỹ, album và mực phủ.
-- Lưu cả công thức đã giải cùng ID chi, điểm neo, màu gốc, kiểu phản xạ, phiên bản bộ sinh và tóm tắt ký ức. Hành vi có thể dựng lại từ vài tham số. Không quay video liên tục trong nền.
+- Lưu gen đã chốt, phiên bản công thức, họ, điểm tập và ký ức từng kỳ. Nối các trang theo thứ tự để khôi phục khung và mắt từ E1, nét chính từ E2 và nét phụ nếu có từ E6. Mỗi trang chỉ dựa vào chính nó và những kỳ trước. Không cần ghi hình liên tục trong nền.
 - ID duy nhất cho lần chăm, lượt tập, giấc ngủ và lần lột xác. Tạo bản ghi mới, kiểm tính hợp lệ, ghi tạm, thay nguyên tử và giữ bản gần nhất còn đọc được. Không ghi dở giữa trừ phí và thêm dáng. Nếu app tắt sau ghi, mở lại ở bước diễn hoặc bỏ qua. Không phát lại phần thưởng từ album.
 - Đồng hồ UTC cho thời gian rời game, đồng hồ liên tục khi đang mở. Không cộng hai lần khi ứng dụng trở lại. Lùi giờ không hồi hay trừ ngược. Cú nhảy giờ bất thường cần thử riêng, ưu tiên giữ cá thể và tránh phạt nhầm. Không dùng mã quảng cáo, tuổi hoặc IP để tạo thú. Bảo vệ file cục bộ và thử khôi phục trước khi hứa chuyển máy. Xóa app vẫn là rủi ro nếu chỉ có save trên thiết bị.
 
 ## 4. Thứ tự thực hiện và các câu hỏi nghiệm thu
 
+Các bước A–E là lộ trình kiểm chứng ban đầu. Bản thử hiện có đủ chín lần tiến hoá và bảy bài kéo thả Slime. Việc có tính năng trong bản thử chưa đủ để kết luận người chơi mới nhận ra từng dáng hay nuôi tới E9 đúng nhịp.
+
 | Bước | Bàn giao | Điều phải chứng minh để đi tiếp |
 |---|---|---|
 | A · Một bé có trí nhớ | Home, thân 32, táo, kéo và bóng. Lưu hướng, độ cao và nhịp | Đóng/mở vẫn nhận ra đúng cá thể. Râu, mắt, da theo thân, không xuyên hoặc rung |
-| B · Một buổi đầu | Bốn thanh, các phòng, bốn trò gốc, E1 và album | Người mới tự chăm và lột xác trong 10 phút. Không cần quảng cáo, tiền thật hay kết nối mạng. Thu đủ 10 đường đơn/lai và ca cân bằng |
+| B · Một buổi đầu | Bốn thanh, các phòng, bốn trò gốc, E1 và album | Người mới đạt E1 trong 5 phút và E2 trong 10 phút tính từ đầu. Không cần quảng cáo, tiền thật hay kết nối mạng. Thu đủ 10 đường đơn/lai và ca cân bằng |
 | C · Nuôi thử một tuần | E2–E3, trống, kèn, S5/S6/S13, hai phiên hồi sức. Có hồ sơ thử riêng cho các ngày xa | Về muộn vẫn cứu được, không mất XP. Môn chuyên không kẹt, thử được cả chăm chủ động và ngủ qua đêm |
 | D · Thử sức tạo hình | Một tuyến E0–E9 mẫu, bộ so bóng, toàn bộ cấu hình hạt, kiểm tra bốn bài Slime với mọi dáng | Cùng một họ vẫn phải trưởng thành rõ qua từng kỳ. Chi gập khi vào khe. Không thay kết quả bài tập hoặc chi phí theo loại máy |
 | E · Mở rộng có kiểm soát | Các tuyến còn lại, 3 bài Slime bổ sung, trò mới, kho đồ và album hoàn chỉnh | Có dữ liệu dùng thử, không còn lỗi mất save, chi trùng, đường cụt hoặc yêu cầu xem ads để chơi. Chốt các quyết định thương mại riêng |

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Đèn vực sâu</title>
+<style>
+:root{color-scheme:dark;--bg:#051117;--ink:#e8f4f3;--low:#abc3c9;--muted:#7e999f;--rule:#223b44;--turq:#76fcee;--amber:#ffcb78}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:0 clamp(16px,4vw,58px) 44px}
+header,nav,footer,.row,.legend,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:19px 0 16px;border-bottom:1px solid var(--rule)}header b{font-size:21px;letter-spacing:-.05em}
+.k{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--turq)}
+h1,h2,h3{margin:0;line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(32px,4.8vw,60px);margin:28px 0 10px}h2{font-size:clamp(23px,2.4vw,35px);margin:.3em 0}h3{font-size:19px}
+p{margin:0;color:var(--low)}.intro{font-size:clamp(15px,1.6vw,18px);max-width:760px}a{color:var(--turq);text-underline-offset:4px}strong{color:var(--ink)}
+button{color:inherit;cursor:pointer;background:#10252c;border:1px solid #2a4951;padding:9px 13px;font:inherit;line-height:1.4;font-weight:600;font-size:14px;border-radius:9px}
+button:hover{border-color:var(--turq)}button[aria-pressed=true]{color:#0a2228;background:var(--turq);border-color:var(--turq)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:25px 0 12px}nav button{padding:10px 0;font-size:16px}
+.view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:18px;align-items:start}
+.hero{width:100%;aspect-ratio:1;border-radius:17px;display:block;background-size:300% auto;background-position:center;background-repeat:no-repeat;background-color:#071a21;box-shadow:inset 0 0 0 1px #ffffff18;position:relative;overflow:hidden}
+.hero span{position:absolute;bottom:10px;right:10px;font-size:12px;padding:5px 10px;border-radius:20px;background:#000a;color:white}
+.copy{padding:16px 3px}.copy p{font-size:16px}.card{border:1px solid var(--rule);background:#081c23;border-radius:17px;padding:17px}
+.actions{justify-content:flex-start;gap:6px}.actions button{padding:8px 11px}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 60%,#123f4d,transparent 69%)}
+canvas:active{cursor:grabbing}.legend{font-size:13px;justify-content:flex-start;gap:6px 16px}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);margin-right:6px}
+#mode{font-size:15px;margin:10px 0}.fine{font-size:13px;color:var(--muted)}
+section{margin-top:24px;padding-top:23px;border-top:1px solid var(--rule)}
+section img{display:block;border-radius:13px;width:100%;margin:18px 0 10px}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px}
+.labels a{font-size:14px;text-decoration:none;color:var(--low)}.labels a:hover{color:var(--turq)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:22px}
+.duo img{height:clamp(240px,49vh,480px);object-fit:contain}
+footer{font-size:14px;border-top:1px solid var(--rule);margin-top:36px;padding-top:18px}
+@media(max-width:800px){.view{grid-template-columns:1fr}.hero{max-width:520px;margin:auto}nav{grid-template-columns:repeat(5,1fr)}.card{padding:13px}.labels a{font-size:12px}.duo{gap:12px}header{padding:14px 0}.k{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>COghe</b><span class="k">Pet Life &nbsp; / &nbsp; Nghiên cứu hình thể &nbsp; / &nbsp; 16.12.2026</span></header>
+<h1>Đèn vực sâu</h1>
+<p class="intro">Một cơ thể 32 hạt, chín lần lột xác. Chọn một mốc, kéo sơ đồ rồi thả tay để xem râu và vây bắt nhịp theo thân. Chuyển sang sân tập để xem phần nào được giữ lại.</p>
+<nav id="steps" aria-label="Chọn mốc tiến hoá"></nav>
+<div class="view">
+<div>
+<a class="hero" id="art" href="../a-abyss-first.png" target="_blank" rel="noopener"><span>Mở tranh gốc ↗</span></a>
+<div class="copy" aria-live="polite"><div id="age" class="k"></div><h2 id="name"></h2><p id="story"></p></div>
+</div>
+<div class="card">
+<div class="row"><div class="actions"><button id="home" aria-pressed="true">Ở nhà</button><button id="gym" aria-pressed="false">Sân tập</button><button id="bounce">Thử nảy</button></div><strong id="total"></strong></div>
+<canvas id="rig" width="1280" height="840" aria-label="Sơ đồ tương tác 32 tâm lõi và các chuỗi điểm phụ"></canvas>
+<div id="legend" class="legend"></div>
+<p id="mode"></p>
+<p class="fine">Sơ đồ nguyên lý 2D. Lõi minh hoạ độ nghiêng, điểm phụ có quán tính. Khớp rỗng là gốc neo. Đây là công cụ thiết kế, chưa phải mô phỏng Unity hay số đo thiết bị.</p>
+</div>
+</div>
+<section><div class="k">Từ trái sang phải</div><h2>Một cá thể qua chín lần biến đổi</h2>
+<p>Ví dụ thiên về Linh hoạt và Sáng tạo. Chọn tên dưới mỗi hình để kiểm tra cấu trúc. Ngày dự kiến theo lịch thắng bốn lượt mỗi ngày, người chơi có thể đạt sớm hoặc muộn hơn.</p>
+<div id="sheet"></div>
+</section>
+<section>
+<h2>Giữ dấu hiệu nhận ra nhau</h2>
+<p>Râu lệch, mắt hổ phách và ba đốm má không đổi. Tua từng lén chạm kính nay biết quấn táo. Hai tranh gốc chỉ hướng mỹ thuật. Tỷ lệ và tư thế có thể khác bảng lột xác.</p>
+<div class="duo"><a href="../a-abyss-first.png"><img src="../a-abyss-first.png" loading="lazy" alt="Lần đầu chạm ngón tay qua kính"></a><a href="../a-abyss.png"><img src="../a-abyss.png" loading="lazy" alt="Miệng dọc và tua cuộn táo"></a></div>
+</section>
+<footer><a href="../../../../../../PLANS/pet-life/ABYSS.md">Thiết kế hạt và thử nghiệm</a><a href="PROMPTS.md">Nguồn tranh ImageGen</a><a href="../review.html">Ba phong cách ban đầu</a></footer>
+</main>
+<script src="model.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

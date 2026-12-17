@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đèn vực sâu · COghe</title>
+<style>
+:root{color-scheme:dark;--mint:#94f5dc;--muted:#a1bcbe;--amber:#ffc079;--line:#28434a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 35% 5%,#10383d,transparent 35%),#050f15;color:#f4fbf7;font:16px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1176px;margin:auto;padding:30px clamp(14px,3vw,42px) 65px}
+header,.bar,.row,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{padding-bottom:17px;border-bottom:1px solid var(--line);font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.14em;color:var(--mint)}
+nav{gap:7px}
+header span:last-child{letter-spacing:.04em;color:var(--muted)}
+h1{font-weight:620;font-size:clamp(44px,6vw,76px);line-height:1.12;letter-spacing:-.054em;margin:32px 0 9px}
+h2{font-size:27px;font-weight:570;letter-spacing:-.034em;margin:0}
+p{color:var(--muted);max-width:760px;margin:7px 0 18px}
+b,th{color:white}
+button,a{color:var(--mint);font:inherit}
+button{appearance:none;background:#0b222b;border:1px solid #305057;color:#cedfdc;cursor:pointer;border-radius:50px;padding:9px 14px;font-size:14px}
+button:hover,button:focus-visible{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);color:#021b1c;border-color:var(--mint);font-weight:600}
+section{margin-top:38px;border-top:1px solid var(--line);padding-top:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,22px);margin:19px 0}
+figure{margin:0;min-width:0}
+figcaption{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0 0 9px;color:var(--muted);font-size:14px}
+figcaption b{font:600 17px ui-monospace,monospace;color:var(--amber)}
+img,video{display:block;width:100%;height:auto;border-radius:14px;outline:1px solid #3a55564f}
+.frame{overflow:hidden;border-radius:14px;background:#051c22}
+.frame img{aspect-ratio:4/7;object-fit:cover}
+.frame img.adult{object-fit:contain;width:300%;max-width:none;margin-left:-200%;aspect-ratio:12/7;background:#071d23}
+.grid a{display:block;text-decoration:none}
+.showcase{display:grid;grid-template-columns:minmax(240px,.74fr) 1.38fr;gap:clamp(18px,4vw,60px);align-items:center}
+video{max-height:72vh;aspect-ratio:4/7;background:#020d12}
+small{color:var(--muted)}
+kbd{font:600 14px ui-monospace,monospace;border-radius:5px;padding:4px 8px;background:#16363b;color:var(--mint)}
+dl{display:grid;grid-template-columns:min-content auto;gap:12px 16px;align-items:baseline}
+dt{white-space:nowrap}
+dd{margin:0;color:#d5e3e0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:10px 6px}td:first-child,th:first-child{text-align:left}td:nth-child(3){color:var(--mint)}
+.scroll{overflow:auto}
+@media(max-width:690px){.showcase{grid-template-columns:1fr}figcaption{display:block;font-size:11px}figcaption b{display:block}button{font-size:12px;padding:7px 10px}td,th{font-size:13px;padding:6px 4px}header{font-size:10px}}
+</style>
+<main>
+<header><span>COGHE &nbsp;/&nbsp; PET LIFE</span><span>UNITY 6 · macOS · 16.12.2026</span></header>
+<h1>Đèn vực sâu</h1>
+<p>Cùng một COghe qua ba kỳ. Nhìn giọt đèn khi buông tay, cặp hàm khi ăn và màng vây lúc thu mình. Chọn một trạng thái để so cả ba, bấm ảnh để xem ở kích thước gốc.</p>
+<nav aria-label="Chọn trạng thái" id="views"></nav>
+<div class="grid" id="gallery"></div>
+<p id="note" aria-live="polite"></p>
+<section class="showcase">
+<video controls muted loop playsinline preload="metadata" poster="idle-3.png" src="abyss.mp4"></video>
+<div><h2>Thử trên Mac</h2>
+<p>Mở <b>COghe - Abyss.app</b> trong thư mục <a href="../../../Builds/COghePetLife/">Builds/COghePetLife</a>. Mặc định là E3 đang giữ táo. Đoạn phim bên cạnh ghi hình trực tiếp từ Unity, đã ẩn giao diện và tắt tiếng.</p>
+<dl>
+<dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Chọn E0, E3 hoặc E9</dd>
+<dt><kbd>Kéo</kbd></dt><dd>Kéo thân hay đầu râu rồi buông. Chạm kính bên cạnh E0 để nó chạm lại.</dd>
+<dt><kbd>Space</kbd></dt><dd>Cho ăn. E3 còn cho kéo táo đến miệng.</dd>
+<dt><kbd>F</kbd></dt><dd>Khép hoặc xoè vây E9</dd>
+<dt><kbd>X</kbd> <kbd>B</kbd></dt><dd>Xem lõi hạt và đổi số điểm mô phỏng trên cùng hình thái</dd>
+<dt><kbd>C</kbd> <kbd>H</kbd></dt><dd>Đổi góc chính diện và ẩn giao diện</dd>
+<dt><kbd>R</kbd> <kbd>M</kbd></dt><dd>Đặt lại và bật/tắt âm thanh</dd>
+</dl></div>
+</section>
+<section>
+<h2>Độ đàn hồi và tốc độ khung hình</h2>
+<p>32 hạt chịu lực ở cả ba kỳ. Các điểm bổ sung chỉ điều khiển râu, màng vây và tua đáy. Bấm số hạt góc trái để chuyển qua lại giữa hai cấu hình khi COghe đang nghỉ.</p>
+<div class="scroll"><table><thead><tr><th>Hình thái</th><th>Lõi + phụ</th><th>FPS</th><th>P95 (ms)</th><th>Trên 33 ms</th></tr></thead><tbody id="timings"></tbody></table></div>
+<p><small>Mac M5 · Metal · 480 × 840 · giới hạn 60 FPS. Mỗi lượt bỏ 120 khung đầu, đo 400 khung tiếp theo, gồm thời gian chờ vẽ. Đo thêm ở 900 × 1576 với số hạt đầy đủ, cả ba đạt 59,70 FPS. Số đo trên Mac chưa cho biết hiệu năng di động.</small></p>
+<a href="README.md">Chi tiết kiểm thử</a> &nbsp;·&nbsp; <a href="../../../Studies/Abyss/README.md">Dựng lại bản thử</a> &nbsp;·&nbsp; <a href="../../ArtDirection/COghe/PetLife/2026-12-16/Abyss/review.html">Tranh chín kỳ</a>
+</section>
+</main>
+<script src="timings.js"></script>
+<script>
+const refs='../../ArtDirection/COghe/PetLife/2026-12-16/';
+const views=[
+ ['Đang nghỉ',['idle-0','idle-3','idle-9'],'Ảnh từ Unity Player. E0 có hai râu đi theo đầu. E3 thêm bốn chuỗi có quán tính. E9 có tám chuỗi và vòm vây rộng.'],
+ ['Tranh gốc',['a-abyss-first.png','a-abyss.png','Abyss/e7-e9.png'],'Tranh định hướng để đối chiếu. Cột cuối lấy phần E9 ở bên phải bộ tranh E7–E9.'],
+ ['Kéo thân',['stretch-0','stretch-3','stretch-9'],'Cùng một cú kéo chéo. Da nhận tác động từ cả 32 hạt.'],
+ ['X-ray',['xray-0','xray-3','xray-9'],'Các chấm trên thân là hạt vật lý, chấm tím là điểm phụ. Sơ đồ tách riêng khỏi lớp da để kiểm tra chuyển động.'],
+ ['Tương tác',['touch-0','bite-3','folded-9'],'E0 chạm kính, E3 ngoạm táo, E9 cuộn vây.'],
+ ['Chính diện',['front-alt-0','front-alt-3','front-alt-9'],'Góc chính diện với E3 và E9 ở mức ít điểm hơn. Đường biên vây vẫn giữ nguyên khi thay đổi số gân mô phỏng.']
+];
+const states=['E0','E3','E9'];
+function display(n){
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ document.querySelector('#gallery').innerHTML=views[n][1].map((s,i)=>{
+  const url=n===1?refs+s:s+'.png';
+  const text=n===1?'Concept':(n===5?[32,32,48]:[32,48,64])[i]+' điểm';
+  return '<figure><figcaption><b>'+states[i]+'</b><span>'+text+'</span></figcaption><a class="frame" href="'+url+'"><img class="'+(n===1&&i===2?'adult':'')+'" src="'+url+'" alt="'+states[i]+' · '+views[n][0]+'"></a></figure>'
+ }).join('');
+ document.querySelector('#note').textContent=views[n][2]
+}
+views.forEach(([title],i)=>{const button=document.createElement('button');button.textContent=title;button.onclick=()=>display(i);document.querySelector('#views').append(button)});
+display(0);
+document.querySelector('#timings').innerHTML=measurements.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+</script>
+</html>

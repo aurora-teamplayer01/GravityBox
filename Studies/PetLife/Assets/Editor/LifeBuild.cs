@@ -1,0 +1,97 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.SceneManagement;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+using GravityBox.Venom;
+#if UNITY_ANDROID
+using UnityEditor.Android;
+#endif
+
+namespace AlienPet.Abyss
+{
+    public static class LifeBuild
+    {
+        const string Id="house.suri.coghe.petlife";
+        static T Get<T>(string path) where T:UnityEngine.Object {
+            var o=AssetDatabase.LoadAssetAtPath<T>("Assets/"+path);
+            if(!o)throw new InvalidOperationException(path);
+            return o;
+        }
+        static void Install(VenomCampaign game=null){
+            var life=new GameObject("COghe • Pet Life").AddComponent<LifeGame>();
+            life.campaign=game;
+            if(game){
+                life.glassShader=Get<Shader>("PetLife/World/GlassHouse.shader");
+                if(ShaderUtil.ShaderHasError(life.glassShader))throw new InvalidOperationException(life.glassShader.name);
+                // Only the generated Pet Life copies lose the legacy Day Lab trim.
+                // Keep all panes, support components and the live pull HUD.
+                game.GetComponent<COgheGlassDepthStudy>().enabled=false;
+                foreach(var go in game.gameObject.scene.GetRootGameObjects())
+                    foreach(var r in go.GetComponentsInChildren<Renderer>(true)){
+                        string id=r.name;
+                        if(r.GetComponent<VenomSurfacePatch>() || id.StartsWith("Batched ") ||
+                            id.EndsWith(" (back glass)") || id=="Visible slippery coating" ||
+                            id=="Fan blade" || id.EndsWith(" housing") || id.EndsWith(" wind streak") ||
+                            id=="Fine rim" || id=="Exit mark" || id=="Exit label" || id=="Exit duct")
+                            r.enabled=false;
+                    }
+            }
+            life.skin=Get<Shader>("AbyssPlay/Skin.shader");
+            life.fins=Get<Shader>("AbyssPlay/Fronds.shader");
+            life.habitat=Get<Shader>("PetLife/World/Habitat.shader");
+            life.tasteShader=Get<Shader>("PetLife/Taste.shader");
+            life.shellShader=Get<Shader>("PetLife/World/Incubator.shader");
+            foreach(var shader in new[]{life.skin,life.fins,life.habitat,life.tasteShader,life.shellShader})
+                if(ShaderUtil.ShaderHasError(shader))throw new InvalidOperationException(shader.name);
+        }
+        public static void Build(){
+            var target=Enum.Parse<BuildTarget>(Environment.GetEnvironmentVariable("PET_TARGET"));
+            if(PlayerSettings.productName!="COghe"||EditorUserBuildSettings.activeBuildTarget!=target)
+                throw new InvalidOperationException("Use the Pet Life build script.");
+            var named=target==BuildTarget.Android?NamedBuildTarget.Android:target==BuildTarget.iOS?NamedBuildTarget.iOS:NamedBuildTarget.Standalone;
+            PlayerSettings.SetApplicationIdentifier(named,Id);
+            PlayerSettings.defaultInterfaceOrientation=UIOrientation.Portrait;
+            if(target!=BuildTarget.StandaloneOSX){
+                PlayerSettings.SetScriptingBackend(named,ScriptingImplementation.IL2CPP);
+                PlayerSettings.SetIl2CppCompilerConfiguration(named,Il2CppCompilerConfiguration.Release);
+            }
+#if UNITY_ANDROID
+            PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
+            PlayerSettings.Android.useCustomKeystore=false;
+            EditorUserBuildSettings.exportAsGoogleAndroidProject=false;
+            EditorUserBuildSettings.buildAppBundle=false;
+#endif
+            if(!AssetDatabase.IsValidFolder("Assets/Playable"))AssetDatabase.CreateFolder("Assets","Playable");
+            var home=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            Install();
+            var scenes=new string[LifeGame.Rooms.Length+1];
+            scenes[0]="Assets/Playable/COgheHome.unity";
+            if(!EditorSceneManager.SaveScene(home,scenes[0]))throw new InvalidOperationException("Home");
+            for(int i=0;i<LifeGame.Rooms.Length;i++){
+                int n=LifeGame.Rooms[i];
+                var room=EditorSceneManager.OpenScene($"Assets/_Game/Venom/SlimeTrial/COgheSlimeS{n}.unity");
+                var game=UnityEngine.Object.FindFirstObjectByType<VenomCampaign>();
+                if(!game||game.Definition.Id!="coghe.slime.s"+n||game.Definition.Order!=i+1||!COgheSlimeControl.Applies(game)||game.Definition.SceneSequence.Length!=LifeGame.Rooms.Length)throw new InvalidOperationException("S"+n);
+                foreach(var go in room.GetRootGameObjects()){
+                    foreach(var t in go.GetComponentsInChildren<Transform>(true)){
+                        if(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject)>0)throw new InvalidOperationException(t.name);
+                    }
+                }
+                game.AutoAdvance=false;
+                Install(game);
+                scenes[i+1]=$"Assets/Playable/COgheSlimeS{n}.unity";
+                if(!EditorSceneManager.SaveScene(room,scenes[i+1]))throw new InvalidOperationException("Room");
+            }
+            EditorBuildSettings.scenes=scenes.Select(x=>new EditorBuildSettingsScene(x,true)).ToArray();
+            EditorSceneManager.OpenScene(scenes[0]);
+            var result=BuildPipeline.BuildPlayer(scenes,Environment.GetEnvironmentVariable("ABYSS_OUTPUT"),target,BuildOptions.None);
+            if(result.summary.result!=BuildResult.Succeeded)throw new InvalidOperationException("Build failed");
+            Debug.Log("ABYSS_PLAY_OK Pet Life "+target);
+        }
+    }
+}

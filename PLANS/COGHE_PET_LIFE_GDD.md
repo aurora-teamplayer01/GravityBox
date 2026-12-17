@@ -1,28 +1,34 @@
 # COghe · Nuôi một sinh vật biết nhớ
 
-**Game Design Document 1.0 · 16/12/2026 · Nhánh `codex/coghe-pet-life` · Nền phát hành `5bdd3701`**
+[Bản chơi Unity và hướng dẫn thử](../Docs/Verification/COghePetLife/README.md) · [Ảnh trong game](../Docs/Verification/COghePetLife/review.html)
 
-> Lúc mới nở, COghe đỡ quả bóng của tôi bằng bụng rồi lăn kềnh. Hai tháng sau, nó tự lôi chính quả bóng ấy ra, mở một đôi cánh khổng lồ và hứng bóng bằng chiếc túi nhỏ ở cánh trái. Tôi biết cái túi ấy từ đâu mà có. Hồi bé, nó toàn đón trượt những cú tôi ném lệch trái.
+**Game Design Document 1.1 · 16/12/2026 · Nhánh `codex/coghe-pet-life` · Nền phát hành `5bdd3701`**
+
+> Hai đứa mình đều cho COghe tập đẩy lõi. Con của bạn vừa phá vỏ đã giương đôi càng lên cao. Con của mình chống hai nắm tay to tướng xuống đất rồi ngẩng lên. Nhớ hồi hai tay nó còn bé xíu, phải tì cả cằm xuống mới đứng vững.
 
 Đích thiết kế là để người chơi kể được một chuyện tương tự về **con của mình**. Bằng chứng tốt nhất là hai người nuôi cùng một giống, đến cùng cấp, cùng thích một môn, nhưng nhận ra đúng bé của mình khi bỏ màu, tên và mũ.
 
-**Phạm vi tài liệu.** Những lựa chọn dưới đây đã chốt với chủ dự án. Tên game thương mại còn mở. Các giá, số điểm, thời lượng còn lại, tên hình thái và cách gắn đặc điểm là đề xuất để thử. Đã có mô hình tính tiến trình và các bài thử số học. Game Unity trên nhánh này vẫn là bản gốc trong giai đoạn thiết kế.
+**Phạm vi tài liệu.** Bản thử Unity [Pet Life](../Studies/PetLife/Assets) có vòng chăm sóc, bốn môn tập, chín lần tiến hoá và album cục bộ. Mục 4 ghi luật và chi phí trong bản thử. Thời lượng buổi đầu, nhịp nuôi dài hạn và các tình huống minh hoạ là mục tiêu cần kiểm chứng với người chơi. Tên thương mại còn mở.
 
 | Quyết định | Luật sản phẩm |
 |---|---|
-| Một thú cưng đồng hành | Nuôi một cá thể từ E0 mới nở qua **9 lần** lột xác E1–E9. E1 trong 10 phút đầu, E9 sau khoảng 2–3 tháng chơi đều. Sau E9 giữ nguyên bé |
+| Một thú cưng đồng hành | Nuôi một cá thể từ E0 mới nở qua **9 lần** lột xác E1–E9. E1 trong 5 phút, E2 trong 10 phút từ lúc mở game, E9 sau khoảng 2–3 tháng chơi đều. Sau E9 giữ nguyên bé |
 | Bí mật tuyệt đối | Trước khi xác nhận chỉ hiện điều kiện đã đủ hoặc đang thiếu. Không hình bóng, phần cơ thể sắp mọc, bảng dự đoán, tên họ hoặc gợi ý kết quả |
 | Vắng chủ | Vắng chăm ≥72 giờ **và** ít nhất hai chỉ số về 0 thì kiệt sức. Hai lần chăm miễn phí cách nhau ≥60 phút để trở lại. Giữ cá thể, đồ, điểm và ký ức |
-| Hình dáng | Bốn môn và cách chăm cùng quyết định cơ thể. Mỗi lần lột xác chốt cấu trúc, màu có thể nhuộm lại. Chơi offline, ưu tiên sự khác biệt dễ nhìn và hành vi riêng |
+| Hình dáng | E1 định hình khung thân. Qua từng lần lột xác, bé lớn dần theo khung ấy, mang dấu của bốn môn và cách chăm. E8–E9 phô rõ nhất nét riêng từ nhỏ. Có thể nhuộm lại màu. Chơi offline, hai cá thể vẫn có thể giống nhau |
 | Cơ thể mới | Có hành động mới ở nhà, biểu diễn riêng trong bài tập. Lực, khối lượng và va chạm của bài tập giống nhau với mọi hình thái |
 | Thoát hộp | Chọn từ **20 màn Slime kéo thả S1–S20**. Không đưa 65 màn Spatial vào game nuôi pet. Nhánh phát hành cũ giữ nguyên |
-| Hình ảnh | Một sinh vật mềm từ hạt, phong cách quái vật comic 3D. Có thể ngầu, tinh nghịch hay đáng yêu. Đôi mắt và một dấu riêng đi cùng nó suốt đời |
+| Hình ảnh | **COghe Lab**. Thân mực đen trong buồng kính, mắt sáng, nanh và lưỡi. Hình thái trưởng thành có thể nổi bật nhờ khối thân, một đặc điểm riêng hoặc hai đặc điểm phối hợp. Một đến năm mắt đều là kết quả hợp lệ ở E9 |
+
+[Bản chạy phòng thí nghiệm](../Docs/Verification/COghePetLife/review.html) · [Quy tắc biến hình và cách thử](../Docs/Verification/COghePetLife/Lab/README.md). Bối cảnh mới thay thế Đèn vực sâu cho Pet Life. Giữ cùng hệ hạt, nhánh di truyền và chín lần tiến hoá. [Đề xuất cũ](pet-life/ABYSS.md).
 
 Đọc cùng [thiết kế cơ thể và album](pet-life/EVOLUTION.md), [bảng cân bằng và cách thử](pet-life/CHECKS.md), [mô phỏng có thể chạy lại](pet-life/balance.cjs). Các tài liệu này áp dụng riêng cho game nuôi pet. Đề án cũ trên main có năm nhu cầu, chỉ số Trí, xem trước và mười lần tiến hoá đã được thay thế trong phạm vi này.
 
 ## 1. Một ngày bên COghe
 
-**Lần mở đầu.** Vẫn qua bước riêng tư. Trong phòng thí nghiệm, một giọt mực ngoài hành tinh chạm vào mặt trong của kính. Khi người chơi đặt ngón tay lên, nó cố bắt chước dấu ngón rồi dính luôn vào đó. Mở cửa kính. Từ đây phòng thí nghiệm là nhà. Bỏ qua intro cũng đến cùng trạng thái E0, không sinh thêm cá thể.
+**Lần mở đầu.** Sau bước chọn nhóm tuổi, người chơi xem [Tín hiệu đầu tiên](../Docs/Verification/COghePetLife/FirstContact/FirstSignal.mp4). Một vật thể lướt qua thung lũng, rơi xuống và mở ra sáu cánh. COghe ngập ngừng rồi chủ động nhảy lên tay nhà khoa học. Cô mỉm cười, đưa bé về phòng lab và nghiêng bàn tay cho bé trượt vào ống nghiệm. Khi lọt qua vành kính, bé thu lại thành giọt mực. Máy quét làm lộ đôi mắt. Bé chào, phát hiện cổng sáng và nhảy qua. Cả đoạn kéo dài khoảng 17 giây. Bấm Skip ở bất cứ cảnh nào để vào phòng 1, hoặc chạm bé khi bé đã vào buồng. Sau ba lần thoát, chính nhu cầu của bé dẫn người chơi tới phần chăm sóc.
+
+**Dựng cảnh.** Phần truyện không lời, chạy bằng Unity với cùng cá thể E0. Từ 0 đến 2,15 giây là cảnh rơi. Đến 5,8 giây khoang mở, bé bật lên. Đến 8,16 giây cô và bé làm quen. Đến khoảng 10,84 giây camera đi theo giọt mực qua vành ống vào buồng kính. Cảnh tiếp dùng lại động tác đáp, chào và bật qua cổng. Chế độ giảm chuyển động đi thẳng tới lời chào. Hồ sơ đã chơi tiếp tục theo tiến độ đã lưu.
 
 **Mỗi lần trở về.** Camera ngang tầm mắt. COghe nhận ra người chơi, nhìn về một đồ vật cụ thể hoặc tự nặn hình thứ mình cần. Chạm vào hình để mang nó tới đúng phòng. Sau khi được chăm, nó tự chọn một cách đáp lại trong 1–2 giây. Người bận có thể dừng ở đây. Người muốn chơi lâu hơn đi tập, lấy tinh thạch, trở về với một cử chỉ vừa học.
 
@@ -30,23 +36,37 @@
 
 ### Buổi đầu tiên theo đồng hồ của người chơi
 
-Đo từ lúc vào Home sau thiết lập riêng tư. Không hẹn giờ bắt chờ. Trạng thái đầu theo thứ tự No / Sạch / Năng lượng / Vui là 45 / 45 / 90 / 45. Lần đầu tạm ngưng hao hụt tự nhiên tối đa 10 phút, vẫn trừ tiêu hao do tập. Bảng minh hoạ một đường đi, cho đổi thứ tự.
+**Ý đồ.** Người chơi biết cách giúp COghe trước khi học cách nuôi bé. Mỗi cảnh chỉ giới thiệu một thao tác. Khi người chơi thử điều khiển ở phòng 4, sự thay đổi trong hành vi có nguyên nhân trực tiếp từ ba phòng trước. Bé thể hiện nhu cầu qua nét mặt, động tác và hình táo. Kết thúc phần chăm là cơ hội chơi tiếp đúng căn phòng vừa bị chặn.
 
-| Phút | Người chơi làm | Phản hồi và kết quả mẫu |
+| Đồng hồ mẫu | Hành động | Phản hồi và tính năng mở ra |
 |---|---|---|
-| 0–1 | Chạm bé mới nở, kéo thử một bên má, thả ra | Bé rụt lại, nhào theo ngón. Hai râu khác độ cong, cụm đốm má được lưu từ đầu |
-| 1–2 | Bé nặn quả táo. Kéo táo tới miệng | No 45 → 80, +10 XP, Lv2. Mở bốn bài cơ bản. Bé hắt hơi, lộ một vệt bụi |
-| 2–3 | Quệt xà bông, xả, lau khô | Sạch 45 → 100, +10 XP. Lúc giũ nước, bé làm bóng lăn khỏi rổ |
-| 3–4 | Lăn hoặc búng bóng ba lần | Vui 45 → 85, +10 XP, Lv3. Lưu kiểu đón bóng. Bé có thể hụt mà vẫn vui |
-| 4–7 | Chọn hai lượt tập bất kỳ, kể cả cùng một bài | Mỗi lượt thắng +4 điểm chính, +1 phụ, 5 Drops, 1 tinh thạch. Còn 72 / 94 / 66 / 85. Nếu hụt, cho tập lại ngay |
-| 7–8 | Thấy các điều kiện đã đủ, giữ nút tiến hoá | Trừ 6 Drops và 2 tinh thạch, lưu E1 rồi mới diễn. Còn 4 Drops. Không tiết lộ gì trước khi chốt |
-| 8–10 | COghe tự mang bóng tới. Búng lại như lúc đầu | Lần này bé dùng phần vừa mọc. Trang đầu lưu hai cú đón bóng. Nếu chưa chơi bóng, lấy một món đã dùng thật |
+| 0:31 | Xem phim và cảnh bé tỉnh dậy | Vào thẳng Glass House. Các mục nhà, cửa hàng và tiến hoá chưa xuất hiện |
+| 0:45 | S1 · Kéo ngược rồi thả về phía lỗ sáng | +1 Drop. Thanh No 45 → 38 |
+| 1:47 | S5 · Luồn qua khe, lấy đà lên bậc | +1 Drop. No 38 → 31. Bàn tay gợi ý đổi hướng theo nơi bé bám |
+| 2:11 | S6 · Dùng đệm xanh bật qua | +3 Drops. No 31 → 24. Hoàn thành một lượt tập, nhận 1 tinh thạch và 5 điểm tập |
+| 2:33 | S13 · Thử kéo tiếp tại phòng 4 | Máy quay đến gần. Bé lắc đầu, nghĩ tới táo, hiện “COghe is hungry!”. Nếu chưa chạm, sau 4,5 giây bé chủ động báo đói |
+| 2:43 | Bấm về bếp, kéo quả táo duy nhất đến miệng | Bữa đầu miễn phí +55, No 79. +10 XP, **Lv2 mở phòng tắm** |
+| 3:16 | Ba lượt vuốt xoa xà phòng, xả rồi lau | Sạch 42 → 100. Tổng 20 XP. Mở trò chuyền bóng |
+| 3:48 | Tung hoặc lăn bóng ba lần | Vui 45 → 85. Tổng 30 XP, **Lv3 mở tập tự do, phòng 4 và E1** |
+| **4:15** | Giữ một giây để tiến hoá | Chi 3 Drops và 1 tinh thạch. Bé đổi dáng đứng. Chạm quà trống để chơi ngay |
+| 4:42 | Gõ hai nhịp cho bé đáp lại | Vui 100. Nút Try room 4 trở lại nơi đã bị đói |
+| 5:58 | Chơi Bank & Slide, giữ nhận điểm phụ | Phòng 4 dùng đúng luật và chi phí luyện tập. Gợi ý bài mới theo cách chơi bóng |
+| 7:13 | Đẩy lõi hoặc vẽ hình | Sau hai lần thắng thêm, tổng 15 điểm tập, 12 Drops và 2 tinh thạch. Năng lượng còn 54 |
+| 7:53 | Di chuyển theo nắng đủ 12 giây | Năng lượng lên 74. Gợi ý lần tiến hoá tiếp theo |
+| **8:20** | Lên E2 | Chi 6 Drops và 2 tinh thạch. Mở bong bóng và bài thứ hai của các môn đã qua bài đầu. Những phòng kính cũ vẫn giữ hạng |
 
-Nếu người chơi vào tập ngay Lv2, kết quả đưa về nhu cầu còn thiếu để đủ Lv3. Nếu bỏ qua trò bóng, không tự tạo ký ức giả. Không chèn quảng cáo, xin đánh giá, ép đặt tên hay chia sẻ trong đoạn này. Nếu chậm hơn 10 phút, người chơi vẫn làm tiếp bình thường.
+**Lúc chơi kính.** Chỉ hiển thị tiến độ, gợi ý thao tác, tạm dừng và chơi lại. Khi chạm, bàn tay mẫu nhường chỗ cho dự báo đường bay. Hướng gợi ý dựa vào vị trí hiện tại. Tạm dừng cho phép bật giảm chuyển động. Mỗi phòng chỉ tính khi cả 32 hạt đã thoát. Ba phòng cộng lại trừ 21 No, 3 Sạch và 12 Năng lượng. Nhận 1 điểm mỗi môn và thêm 1 điểm Linh hoạt. Chi phí này thay cho lượt tập thường đầu tiên. Bỏ dở hoặc thử lại phòng chưa xong đều miễn phí. Ở cảnh báo đói, không gửi lực hoặc trừ tài nguyên. Chỉ camera ở cảnh này đến gần, giảm chuyển động tắt thu phóng và lắc.
+
+**Lúc chăm.** Mỗi phòng đưa ra ngay hành động kế tiếp. Khi lên Lv3, có thể thử phòng 4 trước E1 hoặc tiến hoá ngay. Ở đường gợi ý, sau khi thắng phòng 4, tung bóng bổng gợi ý Core Push, lăn thấp gợi ý Shadow Print. Có thể tự chọn môn từ Train. Kỳ E2 luôn cần thêm hai lượt thắng sau E1. Các lần ăn sau dùng táo +35 như cũ. Bỏ qua hoạt cảnh vẫn được quà. Không yêu cầu xem quảng cáo, đánh giá hoặc chia sẻ.
+
+**Tiếp tục khi mở lại.** Hồ sơ v4 ghi riêng phòng hiện tại và từng vùng đã tắm. Trước khi chơi bóng xong, không hao nhu cầu theo đồng hồ hoặc tích kiệt sức khi vắng. Khi ứng dụng đóng giữa một phòng kính, tiếp tục từ đầu phòng đó. Hồ sơ v1–v3 đã qua intro giữ nguyên đường chơi riêng. Hồ sơ đã chọn tuổi nhưng chưa xem intro được tiếp tục từ cảnh gặp bé.
+
+Các mốc tính cả mở game, chọn tuổi và xem xong mỗi hoạt cảnh. [Mô phỏng và tình huống thử](pet-life/CHECKS.md) · [Hình ảnh và phim từ bản macOS](../Docs/Verification/COghePetLife/FirstContact/review.html)
 
 ### Màn hình và điều hướng
 
-- **Home** là mặc định. Trên cùng có chân dung kèm Lv, nút âm thanh/cài đặt và biểu tượng album. Chạm chân dung mở bốn nhu cầu. Ở giữa là COghe thật, cao khoảng nửa vùng nhìn. Bên dưới là ba nơi đến **Care · Train · Evolve**. Đồ chơi ở trong Care và dùng ngay trên sàn nhà.
+- **Home** là mặc định sau phần hướng dẫn. Trên cùng có chân dung kèm Lv, nút âm thanh/cài đặt và biểu tượng album. Chạm chân dung mở bốn nhu cầu. Ở giữa là COghe thật, cao khoảng nửa vùng nhìn. Bên dưới là ba nơi đến **Care · Train · Evolve**. Đồ chơi ở trong Care và dùng ngay trên sàn nhà.
+- **Ở nhà**, bé bò vài nhịp rồi dừng lại khám phá. Có lúc đuổi đốm sáng, hắt hơi, nghiêng đầu nghe, ngáp, nhún nhảy, ra hiệu điều mình cần, tự chải chuốt hoặc cúi chào. Vuốt trúng chỗ bé đang đứng để âu yếm. Bé dừng lại trong lúc chủ chạm. Khi kiệt sức hoặc bật giảm chuyển động, bé ở yên trên bệ. Đi lại tự phát không làm thay đổi tâm trạng, điểm hay tài nguyên.
 - **Care** mở ngăn gồm thức ăn, bồn tắm, giường, mặt trời, giỏ đồ chơi. Mỗi lần chỉ gợi ý một việc. Khi nhiều thanh thấp, ưu tiên phục hồi → đói → mệt → buồn → bẩn. Nhấn biểu tượng phòng khác luôn được, trừ lúc ngủ cần xác nhận đánh thức. Đồ mua nằm cùng ngăn sử dụng.
 - **Train** có bốn biểu tượng cơ thể. Mỗi môn hiện bài sẵn sàng gần nhất, bài đã mở và chi phí lượt tập. Vẫn xem được khi thiếu điều kiện. Nút khắc phục đưa tới táo hoặc vệt nắng, nhớ đúng bài để quay lại.
 - **Evolve** hiển thị bậc hiện tại, điều kiện, số còn thiếu và chi phí. Nếu có thể bấm vào dòng thiếu thì chỉ dẫn tới hoạt động liên quan. Không báo hành động đó sẽ tạo dáng gì. Album chỉ chứa ký ức đã xảy ra.
@@ -81,7 +101,7 @@ Bàn bếp bằng sứ ấm, tủ kính, cây nhỏ và một đĩa thức ăn. 
 | Món | Lv / Drops | No | Phản ứng thiết kế |
 |---|---|---:|---|
 | Táo | 1 / miễn phí, không hết | +35 | Ngoạm giòn, hai má tròn, thổi hạt lên thành ngôi sao |
-| Bánh táo | 3 / 2 | +50 | Nhắm mắt, hai râu quấn lấy mẩu bánh |
+| Bánh táo | 3 / 2 | +50 | Nhắm mắt, quấn râu quanh bánh hoặc ôm bằng hai bên má |
 | Kẹo cay | 6 / 3 | +55 | Phồng đỏ, hai cột hơi nhỏ rồi cười |
 | Kem | 9 / 3 | +60 | Đông lại một nhịp, rung như thạch |
 | Kẹo chanh | 12 / 4 | +65 | Mặt dúm, bật thành giọt tròn rồi nở lại |
@@ -91,15 +111,15 @@ Giá thử dùng tiền kiếm trong game. Cùng một món có ít nhất hai c
 
 ### Phòng tắm · đúng thứ tự, dễ thao tác
 
-Gạch men sáng, vịt nổi chậm và gương có hơi nước. Khi vào phòng, bé quay phần bẩn về phía tay người chơi. Chỉ tính vùng có thể chạm từ camera. Không yêu cầu cọ dưới nách vây hoặc sau lưng ngoài tầm nhìn.
+Trong buồng rửa của phòng thí nghiệm, camera đưa bé lại gần. Kéo dụng cụ đang sáng hoặc bắt đầu ngay trên người bé. Các điểm tiếp xúc bám theo đầu và thân khi bé cựa mình. Chỉ cần chăm phần thân chính nhìn thấy được, kể cả khi bé đã có gạc, vây hay xúc tu.
 
-| Bước | Cử chỉ và điều kiện qua bước | Biểu cảm |
+| Bước | Thao tác | Phản ứng của COghe |
 |---|---|---|
-| Xà bông | Kéo miếng xà bông trên 3 vùng thân rộng. Vùng đã đủ nổi bọt, không mất khi nhấc tay | Rụt người vì nhột, dùng râu thổi bong bóng |
-| Xả nước | Rê vòi qua bọt, trôi ≥85% thì nước cuốn nốt phần khuất | Khép mắt, trượt đầu xuống dòng nước, rung vây |
-| Lau khô | Kéo khăn qua hai nửa thân. Chốt Sạch = 100 một lần | Bé chui ra khỏi khăn, giũ giọt nước cuối thành dấu riêng |
+| Xà phòng | Xoa qua trán, má, hai bên thân và chân. Giữ yên miếng xà phòng không tăng lượng bọt. | Bé cười nhột, nghiêng theo tay. Bọt trắng xanh kết thành cụm trên da. |
+| Xả nước | Giữ vòi sen và di ngang trên đầu bé. Chỗ nào có nước chảy qua thì bọt trôi xuống và để lại giọt nước. | Bé khép mắt, phồng má và ngẩng lên hứng nước. |
+| Lau khô | Rê khăn qua các giọt nước trên cả hai nửa thân. Luôn tính kết quả đúng một lần. | Bé dụi vào khăn, giũ mình, nhún lên rồi cười lim dim. Ánh sáng lướt trên da. |
 
-Lưu bước và vùng đã xong, cho quay lại giữa chừng. Nếu rời phòng, các nhu cầu vẫn trôi. Chỉ lau khô hoàn tất mới trả kết quả. Dụng cụ sai nhún nhẹ và bé nhìn dụng cụ đúng. Tắm lại khi sạch chỉ để chơi.
+Mỗi bước có thanh tiến độ riêng. Nhấc tay khi đang tắm vẫn giữ phần đã làm trong phòng. Khi rời phòng hoặc mở lại game, hồ sơ lưu bước và các vùng hoàn tất. Chỉ sau khi lau khô mới tăng Sạch lên 100. Điểm trưởng thành phụ thuộc lượng sạch phục hồi và giới hạn sẵn có trong ngày. [Xem bản chạy trong Unity](../Docs/Verification/COghePetLife/Care/review.html).
 
 ### Phòng ngủ và sân nắng · cùng một thanh, hai cách sống
 
@@ -118,9 +138,9 @@ Từ đầu có bóng và vuốt ve. Mỗi lần chơi 10–30 giây. Được t
 | Món | Cách có dự kiến | Hai người chơi thế nào | Ký ức có thể trở lại |
 |---|---|---|---|
 | Bóng | Lv1, tặng | Ba cú lăn sệt hoặc búng bổng | Bên đón quen, độ cao, lần hụt ngộ nghĩnh |
-| Trống | Lv4, chơi cùng lần đầu | Gõ hai nhịp, bé đáp một nhịp | Nhịp chào lúc chủ trở về |
+| Trống | E1 hoặc Lv4, tặng | Gõ hai nhịp, bé đáp một nhịp | Nhịp chào lúc chủ trở về |
 | Kèn | Lv7, 8 Drops | Kéo qua ba phím, bé ngân theo | Đuôi ngân theo quãng ngắn hay dài |
-| Bong bóng | Lv10, tặng | Chạm giữ để thổi, buông để đỡ | Bé đẩy một bóng đến sát ống kính |
+| Bong bóng | E2 hoặc Lv10, tặng | Chạm giữ để thổi, buông để đỡ | Bé đẩy một bóng đến sát ống kính |
 | Con quay | Lv14, 10 Drops | Quệt cho quay, chạm để bé bắt chước | Hướng xoay khi vui |
 | Hộp nhạc | Lv18, tặng | Lên dây, vuốt bé theo nhịp | Giai điệu trước giấc ngủ |
 | Múa bóng đèn | Lv24, 14 Drops | Rê đèn cho bé nặn hình theo bóng | Hoa văn nó thích phô trên tường |
@@ -145,7 +165,9 @@ Không gieo cảm giác tội lỗi. Lời mời “A little care?” kèm hành
 
 **Mỗi trò cần tới thân mềm.** Nếu thay COghe bằng một viên bi mà vẫn chơi giống hệt, phải tìm lại vai trò của bé. Thời lượng mục tiêu 25–60 giây cho bài cơ bản, 60–90 giây cho bài phối hợp. Dạy một động tác, cho lặp ở hoàn cảnh khác, sau đó mới ghép. Không cần thắng mọi bài khó để được tiến hoá.
 
-### Bốn môn cơ bản mở cùng Lv2
+### Bốn môn cơ bản sau phần hướng dẫn
+
+Hồ sơ mới vào ba phòng kính lúc Lv1. Đến Lv3 sau khi chơi bóng, người chơi có thể tự chọn môn. Hồ sơ cũ đã qua intro vẫn mở bốn môn cơ bản từ Lv2.
 
 | Môn và trò | Động tác chính | Hoàn thành và thử lại | Bài nâng cao | COghe đem gì về nhà |
 |---|---|---|---|---|
@@ -156,7 +178,7 @@ Không gieo cảm giác tội lỗi. Lời mời “A little care?” kèm hành
 
 Một trò kiểm soát lực tức thời, một trò chọn quỹ đạo, một trò suy nghĩ không gian, một trò giữ nhịp dài. Sức bền là kỹ năng luyện vĩnh viễn. Năng lượng là trạng thái có thể phục hồi. Không lấy một chỉ số thay cho chỉ số kia.
 
-**Các bài tiếp theo.** Lv6 mở biến thể hai tình huống, Lv11 cho chọn cách giải, Lv17 phối hợp hai động tác, Lv25 có một trò thứ hai mỗi môn, Lv34 có hoạt động đôi giữa hai môn, Lv44 mở thử thách tự chọn. Bài mới cần Lv và hoàn thành bài dạy kỹ năng tiền đề trong chính môn đó. Bốn bài gốc vẫn chơi và nhận đủ thưởng. Bốn trò cơ bản vẫn cho 4+1 điểm và Drops sau E9. Mỗi môn có đề nghị chơi lại dựa trên cách tập gần đây, không buộc làm nhiệm vụ ngày.
+**Các bài tiếp theo.** E2 ở Lv3 hoặc Lv6 mở bài thứ hai nếu đã qua bài đầu cùng môn, Lv11 cho chọn cách giải, Lv17 phối hợp hai động tác, Lv25 có một trò thứ hai mỗi môn, Lv34 có hoạt động đôi giữa hai môn, Lv44 mở thử thách tự chọn. Bài mới cần Lv và hoàn thành bài dạy kỹ năng tiền đề trong chính môn đó. Bốn bài gốc vẫn chơi và nhận đủ thưởng. Bốn trò cơ bản vẫn cho 4+1 điểm và Drops sau E9. Mỗi môn đề nghị bài đã mở có ít lượt thắng tăng hạng nhất, ưu tiên bài sớm hơn khi bằng nhau, không buộc làm nhiệm vụ ngày.
 
 | Môn | Trò thứ hai | Bài phối hợp tự chọn |
 |---|---|---|
@@ -167,7 +189,9 @@ Một trò kiểm soát lực tức thời, một trò chọn quỹ đạo, mộ
 
 ### Chọn từ 20 bài Slime
 
-Các mã dưới đây lấy từ hồ sơ `Docs/LevelDesign/COghe/SlimeTrial/S*.md` và builder trên [main tại 8223e30e](https://github.com/aurora-teamplayer01/GravityBox/tree/8223e30e9354100915e439121fa9e1d95ab98720/Docs/LevelDesign/COghe/SlimeTrial). Đây là danh sách chọn cho sản xuất, chưa đưa scene sang nhánh mới. Mốc mở bên dưới ưu tiên điều kiện tiền đề của từng bài hơn mốc chung.
+Các mốc dưới đây là điều kiện ban đầu cho hồ sơ cũ. Hồ sơ mới học ba phòng đầu miễn phí trong phần dẫn nhập và chơi lại ở Lv3. S13 mở ở Lv3 sau S5 và S6. Các phòng từ thứ năm giữ điều kiện cũ.
+
+Bản thử dùng bảy bài kéo thả từ hồ sơ [Slime trên main tại 8223e30e](https://github.com/aurora-teamplayer01/GravityBox/tree/8223e30e9354100915e439121fa9e1d95ab98720/Docs/LevelDesign/COghe/SlimeTrial). Mốc mở theo [điều kiện của môn Linh hoạt](../Studies/PetLife/Assets/Model/PetLifeModel.cs).
 
 | Bài | Lv / cần qua | Lý do chọn | Tình huống cần giữ |
 |---|---|---|---|
@@ -179,13 +203,34 @@ Các mã dưới đây lấy từ hồ sơ `Docs/LevelDesign/COghe/SlimeTrial/S*
 | S11 · Hành lang gió | 17 / S1 | Thử gió ngang trong tình huống dễ sửa | Bám sàn rồi bật vào lại luồng gió |
 | S18 · Gió và nảy | 25 / S6 + S11 | Kết hợp gió nâng và nảy vào hốc | Rơi về sàn, vào lại cột gió, không khóa đường |
 
-Bốn bài thử đầu là S1, S5, S6, S13. Giữ S2, S3 và các bài nhiều cơ quan cho đợt sau nếu cần. Hai Boss dài S10, S20 không phải cửa chặn việc nuôi. Khi nhập lại Slime, kiểm kỹ `EndPull` trên main còn nhánh hủy khi thả ngoài vùng. Trong bản Pet, chạm khởi đầu hợp lệ thì giữ quyền kéo đến khi thả, kẹp lực ở trần. Hủy khi hệ điều hành hủy chạm, pause hoặc reset. Lực quá nhỏ và thả lúc đang bay phải có phản hồi rõ.
+Khi kiểm thử, ưu tiên S1, S5, S6 và S13. S10 và S20 không tham gia điều kiện tiến hoá. Với mỗi hình thể, kiểm tra cú kéo hợp lệ ra ngoài rìa rồi thả, giới hạn lực, tình huống hệ điều hành huỷ chạm, tạm dừng và chơi lại. Kiểm tra riêng thân mực khi chui khe và lúc phô diễn trở lại.
+
+### Chơi lại theo từng bài · 16/12/2026
+
+Độ khó có hai trục độc lập. Cấp chăm sóc và bài tiền đề mở kỹ năng mới. Hạng trong từng bài tạo biến thể của kỹ năng đã học. Có thể chơi Core Push ở hạng 5 rồi thử Twin Cores lần đầu ở hạng 1. Hạng không thay đổi sức mạnh, lực bật hoặc điều kiện tiến hoá của COghe.
+
+| Đã thắng và nhận thưởng ở đề hiện hành | Lần tới | Phòng Slime | Các bài khác |
+|---|---|---|---|
+| 0 | Hạng 1 | Thoát đủ 32 hạt | Đề gốc để tập động tác |
+| 1 | Hạng 2 | Nhặt 1 sao và thoát | Đổi bên, nhịp đầu hoặc nét khuôn |
+| 2 | Hạng 3 | 2 sao ở hai đoạn đường | Tăng độ chính xác, bài đôi có thể đổi động tác dẫn |
+| 3 | Hạng 4 | 2 vị trí khác và vùng bắt nhỏ hơn | Đổi pha, độ dài hoặc thêm nhánh |
+| 4 | Hạng 5 | Bắt 3 sao | Đề khó nhất trong giới hạn của bài |
+| Từ 5 | Hạng 5 · Mix | Xoay vòng 8 bộ ba sao cho mỗi phòng | Tiếp tục đổi đề, giữ trần tốc độ và độ chính xác |
+
+Mỗi bài lưu số lượt thắng được nhận thưởng ở hạng hiện hành. Thử lại, tạm dừng và bỏ cuộc không tạo đề mới. Kết thúc cả bài và nhận điểm bổ trợ mới tăng hạng. Trong **Pause → Play original**, chơi bài gốc vẫn nhận đủ tài nguyên và tính lượt tiến hoá, hạng giữ nguyên. Chuyển trong cùng lượt không trừ thêm phí. Không cộng thêm tài nguyên cho sao hoặc hạng. Lưu cũ chỉ có cờ đã qua nên được quy đổi thành một lượt thắng ở mỗi bài có cờ. Lượt đang chơi dở từ bản cũ giữ mục tiêu gốc.
+
+Ở phòng kính, sao nằm trên đường bay khả thi, không cản thân. Nhặt theo bất kỳ thứ tự nào. Đủ sao thì chỉ dẫn chuyển về phía lỗ. Thoát thiếu sao cho phép thử lại miễn phí với số sao đã có hoặc nhận thưởng như bài gốc. Các bài canh lực, vị trí, nhịp nới vùng trúng sau hai lần hụt liên tiếp tại một trạm. Bài tạo hình cho sửa từng ô và xoay tại chỗ. Không dùng giới hạn giờ, không cộng dồn độ khó do thua.
+
+Mục tiêu khi thử với người chơi là hiểu vì sao phải đổi cách xử lý ở lượt hai, nhận ra ngay vùng có tác dụng và không ngại thử lại sau khi hụt. Theo dõi số lần thử, thời gian hoàn thành, số người tự quay lại và tỷ lệ chuyển về bài gốc theo bài và hạng. Chưa thể kết luận mức độ hứng thú từ lượt chạy máy.
+
+[Xem đối chiếu 31 bài](../Docs/Verification/COghePetLife/Training/review.html) · [Thông số và mã bài](../Studies/PetLife/Assets/Training/README.md)
 
 ### Một lượt được tính như thế nào
 
 1. **Xem bài** miễn phí. Kiểm tra điều kiện lần nữa ở hành động hợp lệ đầu tiên. Ghi mã lượt và trừ No 4, Sạch 3, Năng lượng 12 cùng lúc. Xem hướng dẫn hoặc chạm UI chưa trừ. Thoát trước hành động không mất gì.
 2. **Trong lượt**, thử lại cùng bài sau hụt hoặc chọn Retry miễn phí, giữ mã lượt. Chuyển nền rồi quay lại cho tiếp tục từ trạm hoặc đầu bài đã trả phí. Chủ động bỏ bài sau khi đã bắt đầu thì kết thúc mã lượt, không thưởng. Nếu lỗi tải khiến không chơi được thì hoàn phí một lần. Không phát mệt giữa cú đang bay.
-3. **Hoàn thành** nhận 4 điểm môn chính, 1 điểm bổ trợ, 5 Drops và 1 tinh thạch. Bài gốc chốt bằng một động tác bổ trợ khoảng 5 giây, mặc định luyện môn yếu nhất trong ba môn còn lại. Cho chọn khác trước khi làm. Nếu bằng nhau, ưu tiên thứ tự Mạnh, Linh hoạt, Sáng tạo, Bền. Ví dụ sau khi chui hộp, nén người đẩy cửa mềm hoặc in hình lên bảng. Động tác này luôn hoàn thành được, có trợ giúp, không lấy lại phần thắng. Bài phối hợp cho điểm phụ đúng môn đã công bố.
+3. **Hoàn thành** nhận 4 điểm môn chính, 1 điểm bổ trợ và 5 Drops. Trước E9, mỗi lượt thắng còn cho 1 tinh thạch. Bài gốc chốt bằng một động tác bổ trợ khoảng 5 giây, mặc định luyện môn yếu nhất trong ba môn còn lại. Cho chọn khác trước khi làm. Nếu bằng nhau, ưu tiên thứ tự Mạnh, Linh hoạt, Sáng tạo, Bền. Ví dụ sau khi chui hộp, nén người đẩy cửa mềm hoặc in hình lên bảng. Động tác này luôn hoàn thành được, có trợ giúp, không lấy lại phần thắng. Bài phối hợp cho điểm phụ đúng môn đã công bố.
 4. **Nhận thưởng** một lần với mã lượt, kể cả khi đóng app ở động tác cuối. Bài đã thắng vẫn được chơi kiếm điểm ở lượt mới. Không dùng khoá trả thưởng một lần theo mã level cũ. Khi đủ điều kiện, về Home có thể lột xác, không tự biến hình.
 5. Ba lượt đầu làm mẫu với mục tiêu lớn. Sau hai lần hụt cùng thao tác, cho xem cử chỉ mẫu, bài S1 có quỹ đạo. Không tự chơi hộ. Bỏ đếm ngược trong các bài học, không xếp hạng bắt buộc.
 
@@ -193,33 +238,45 @@ Bốn bài thử đầu là S1, S5, S6, S13. Giữ S2, S3 và các bài nhiều 
 
 ## 4. Tiến hoá và kinh tế
 
-Mỗi bậc cần đủ trạng thái, cấp chăm, tổng điểm tập, sàn từng môn và chi phí. Lần đầu chỉ cần hai lượt thành công, từ lần thứ hai cần ít nhất bốn lượt **mới** sau khi lột xác. Điều này tránh người tích dư từ lâu bỏ qua hẳn một giai đoạn sống. Không giới hạn chỉ số tập theo bậc. Lột xác chỉ tiêu Drops và tinh thạch.
+**Mỗi hình thể có một quãng đời riêng.** Một lần thắng đủ cho phần tập của E1. Trước E9, bé cần thêm 79 lần thắng ở E8, kể cả khi đã tích dư điểm và tinh thạch. Nhịp tăng dựa trên số lần hoàn thành bài tập, không có đồng hồ bắt chờ giữa hai lần biến đổi.
 
-| Kỳ | Lv | XP tổng | Sàn mỗi môn | Tổng bốn môn | Drops / tinh thạch riêng kỳ | Ngày tham chiếu* | Thay đổi phải nhận ra sau khi chốt |
-|---|---:|---:|---:|---:|---:|---:|---|
-| E0 | 1 | 0 | 0 | 0 | 0 / 0 | 1 | Giọt mực, mặt, râu và dấu má |
-| E1 | 3 | 30 | 0 | 10 | 6 / 2 | 1 | Có phần cơ thể đầu tiên biết đón bóng |
-| E2 | 6 | 150 | 2 | 50 | 24 / 8 | 3 | Đổi dáng nghỉ và cách di chuyển, nhận ra từ xa |
-| E3 | 11 | 350 | 6 | 125 | 45 / 15 | 7 | Lộ hình quái vật rõ, tiếng chào riêng |
-| E4 | 17 | 590 | 11 | 225 | 60 / 20 | 12 | Hai bộ phận phối hợp, tạo cách dùng đồ mới |
-| E5 | 25 | 910 | 17 | 350 | 75 / 25 | 18 | Một nét cũ biến thành cơ quan mới, hiện vân dưới da |
-| E6 | 34 | 1.270 | 25 | 500 | 90 / 30 | 25 | Khung thân tái cấu trúc, nét sơ sinh quay lại dưới dạng lớn |
-| E7 | 44 | 1.670 | 35 | 700 | 120 / 40 | 35 | Tua hoặc vây phân nhánh, biết phối hợp theo nhịp chơi |
-| E8 | 56 | 2.150 | 46 | 930 | 138 / 46 | 47 | Dáng thu gọn và dáng phô diễn, chuyển trạng thái theo đồ chơi |
-| E9 | 70 | 2.710 | 60 | 1.200 | 162 / 54 | 60 | Thân trưởng thành, một màn biểu diễn từ ba ký ức của chính nó |
+Để tiến hoá, COghe phải thức, đã hồi phục, ở ngoài lượt tập và có **cả bốn thanh từ 60 trở lên**. Cấp chăm cùng XP, điểm tối thiểu từng môn và tổng bốn môn tính suốt đời. Lượt thắng mới chỉ tính trong kỳ hiện tại. Mỗi lần chốt, trừ đúng chi phí kỳ đó và đưa số lượt trong kỳ về 0. Giữ XP, điểm tập và tài nguyên dư.
 
-*Ngày trong kịch bản 2 phiên × 2 lượt thắng mỗi ngày, dùng táo và nắng, nhận đủ thưởng. Đây là lịch mô phỏng. Nếu cứ bốn lượt tính phí mới hoàn thành ba, E9 ở ngày 80. Kiểm tra mốc 10 phút cần người mới chơi thật. Xem [điều kiện và độ nhạy](pet-life/CHECKS.md).*
+**Người chơi phải nhận ra cùng một bé đang lớn.** E1 định khung thân, E2 định nét chính. Những kỳ sau giữ cả hai. Bé có thể lớn lên nhờ vai, mai hay càng, hoặc nổi bật nhờ một trong năm nét gồm xúc tu dưới thân, gạc, mang, vây lưng và gai mềm. E6 có thể thêm một nét phụ tương thích. Mỗi bé có tối đa hai nhóm trong năm nhóm này. Đổi môn vẫn làm thay đổi tỷ lệ cơ thể, màu nhấn và động tác. Số mắt, số chi và màu sắc không biểu thị độ mạnh hay giá trị của bé.
 
-**Ví tiền.** Mỗi lần thắng, để dành 3 trong 5 Drops cho kỳ kế tiếp cho tới khi đủ. Hai Drops còn lại dành mua đồ. Phần để dành vẫn nằm trong tổng tiền và có thể chủ động dùng sau khi biết sẽ thiếu bao nhiêu. Tinh thạch chỉ dùng tiến hoá, kiếm qua luyện tập, không bán theo mức hiếm. Theo đường chuẩn 240 lượt thắng thu 1.200 Drops và 240 tinh thạch, chi 720 Drops và 240 tinh thạch. Còn 480 Drops cho sở thích nếu chưa mua gì. Làm đồ và phòng đẹp là chỗ tiêu sau E9, chưa định giá tiền thật.
+**Điều đáng khoe là cách bé lớn lên.** Chẳng hạn, hai người cùng luyện Sức mạnh mở album cạnh nhau. Một người lật từ trang đôi vai mới nhô lên đến lúc bé chống hai nắm đấm lớn xuống sàn. Người kia khoe đôi càng vươn cao, mở rộng rồi cong ngược. Nhìn bóng ở E9 phải phân biệt được hai bé. Lần ngược về E2 phải thấy mầm của chính đặc điểm đó. Xem [quy tắc tạo dáng](pet-life/EVOLUTION.md#một-cá-thể-đi-suốt-chín-lần).
 
-**Giữ bí mật.** Bảng chỉ báo ví dụ “Level 6 ✓ · Care 4/4 ✓ · Training 45/50 · New wins ✓ · Crystals 7/8 · Drops 24/24”. Mở chi tiết mới thấy chỉ số nào dưới sàn. Nền luôn là chính COghe hiện tại. Khi đủ, nhấn giữ “Evolve” có xác nhận chi phí và lưu ý hình thể được giữ tới kỳ sau. Có thể quay ra. Không có thử dáng, gợi ý hình qua tên, bóng, màu viền, phần thưởng trong album trống hay câu chữ “tập thêm để mọc…”. Chỉ sau biến đổi mới giải thích hai ký ức đã góp phần tạo kết quả.
+| Đích | Lv | XP tổng | Sàn mỗi môn | Tổng bốn môn | Thắng mới | Drops | Tinh thạch | Ngày mẫu | Dấu hiệu để đội thiết kế đối chiếu sau khi mở |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| E0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | Giọt mực sơ sinh với hai tua cảm giác |
+| E1 | 3 | 30 | 0 | 5 | 1 | 3 | 1 | 1 | Lộ khung thân và thế đứng đầu tiên |
+| E2 | 3 | 30 | 0 | 15 | 2 | 6 | 2 | 1 | Nhú bộ phận đặc trưng hoặc bắt đầu nở khối thân |
+| E3 | 6 | 150 | 2 | 50 | 7 | 21 | 7 | 3 | Mầm dài ra, thấy rõ hơn hướng vươn của chi hoặc dáng vai |
+| E4 | 11 | 350 | 6 | 120 | 14 | 42 | 14 | 6 | Phân biệt rõ hơn dáng vươn cổ, xoè ngang hoặc tì thấp |
+| E5 | 17 | 590 | 11 | 230 | 22 | 66 | 22 | 12 | Nét chính sang bậc hai nếu có. Khối thân tiếp tục phát triển |
+| E6 | 25 | 910 | 19 | 390 | 32 | 96 | 32 | 20 | Một số bé nhú thêm nét phụ phù hợp với cơ thể và cách tập |
+| E7 | 34 | 1270 | 30 | 610 | 44 | 132 | 44 | 31 | Thân trưởng thành hơn, tư thế nhấn vào nét chính |
+| E8 | 49 | 1870 | 45 | 905 | 59 | 177 | 59 | 46 | Nét chính sang bậc ba nếu có. Dáng mở rộng hoặc vươn cao |
+| E9 | 70 | 2710 | 65 | 1300 | 79 | 237 | 79 | 65 | Dáng trưởng thành phô trọn nét riêng. Có bé đồ sộ nhờ vai và giáp, có bé xoè tới bốn cặp vây |
 
-**Sau E9.** Chủ vẫn chơi, nuôi, tích điểm không trần gameplay, mở biểu diễn với đồ mới và sưu tập các khoảnh khắc. Không tự trở về E0 để chơi lại. Không tiếp tục để dành tiền cho mốc chưa công bố. Tạm dừng cấp tinh thạch khi hết công dụng, công bố rõ ở sảnh. Lần cập nhật thêm kỳ mới dùng dữ liệu đã lưu và yêu cầu có lượt mới sau khi mở kỳ. Không tính lại ngoại hình cũ.
+**Tương thích.** Khi nạp hồ sơ v1/v2 đã đạt ít nhất E2, giữ bảng ngưỡng cũ đến E9 để bảo toàn chi phí và số lượt còn lại. Hồ sơ E0 và E1 chuyển sang bảng mới. Tặng bù đồ chơi của kỳ đã qua, giữ nguyên ví, lượt đang chơi và ký ức. Lưu v3 ghi lại lựa chọn bảng.
 
-## 5. Việc cần chứng minh trước khi làm đủ chín kỳ
+**Nhịp tham chiếu.** Cột ngày lấy từ [mô phỏng](pet-life/CHECKS.md) hai phiên, mỗi phiên thắng hai lượt, chăm bằng vật phẩm miễn phí và tiến hoá ngay khi đủ. Từ E0 đến E9 cần tối thiểu **260 lượt thắng** theo bảng mới. Thắng đều 3–4 lượt/ngày cho kết quả khoảng **65–87 ngày**. Thiếu XP, bỏ lượt, thiếu điểm một môn hoặc tiêu vào quỹ có thể kéo dài thời gian này.
 
-**Bản thử đầu** có một đường đi liên tục từ nở đến E1, đủ bốn thanh, táo và một món trả phí, ba bước tắm, ngủ thường, sân nắng, bóng, bốn môn cơ bản, lưu và khôi phục, một album xem tại máy. Có bốn hướng cơ thể, một cách ghép chung đủ sáu cặp lai từ các chi đã làm, và một trường hợp cân bằng. Chưa bán đồ thật, chưa gọi quảng cáo thật, chưa xuất ảnh công khai. Thử nhiều mốc bằng đồng hồ và hồ sơ QA riêng.
+**Ví tiền.** Một lượt thắng trước E9 có giá trị 5 Drops và 1 tinh thạch. Hệ thống để dành 3 Drops trong số đó tới khi đủ chi phí kỳ tới. Thắng 260 lượt thu 1.300 Drops và 260 tinh thạch. Chín lần biến đổi tiêu 780 Drops và 260 tinh thạch, còn 520 Drops nếu chưa mua gì. Số tinh thạch cần cho từng kỳ bằng số lượt thắng mới của kỳ ấy. Kiểm tra cả hai điều kiện để người chơi không thể dùng số dư cũ bỏ qua giai đoạn tập.
 
-**Bản thử thứ hai** thêm bậc E2–E3, động tác riêng từng cặp lai, trống và kèn, kiểm chứng S5/S6/S13, hai phiên phục hồi, thử thiết bị yếu và trải nghiệm thật nhiều ngày. Chỉ mở rộng E4–E9 khi người chơi nhận lại đúng bé và thích quay lại vì muốn tương tác. [Bàn giao kỹ thuật, các tiêu chí thử và số liệu](pet-life/CHECKS.md) ghi rõ bằng chứng cần có.
+**Giữ bí mật.** Màn tiến hoá chỉ hiện COghe hiện tại, các ngưỡng, số đã đạt và chi phí. Khi đủ, giữ “Hold to evolve” một giây. Game kiểm tra lại, lưu giao dịch rồi mới chạy [hoạt cảnh nở trứng](pet-life/EVOLUTION.md#4-đạo-diễn-lần-lột-xác). Bỏ qua hoặc xem lại từ album không làm đổi kết quả hay trừ tiền lần nữa.
 
-**Câu hỏi khi xem buổi thử.** Nếu giấu các con số, người chơi có đọc được COghe đang cần gì? Sau khi lớn, họ có tự tìm món đồ muốn thử lại? Khi đưa ảnh cho bạn, họ nói về màu mũ hay kể một chuyện hai đứa đã cùng làm? Câu trả lời quyết định đợt tiếp theo ưu tiên thêm đồ, thêm trò hay làm lại dáng.
+**Chân dung trong Album.** Mở biểu tượng máy ảnh để xem trọn hình thái đang chọn. Vuốt xoay. Dải chấm màu lưu lại môn tập trội qua các kỳ đã đạt. Tên chân dung dựa trên khung và bộ phận đã biểu hiện. Gợi ý thao tác mờ dần sau ba giây để người chơi có thể chụp màn hình. Chạm để trở về. Không cần đăng nhập, không hiển thị mã nở hay tự gửi dữ liệu. [Bốn chân dung E9](../Docs/Verification/COghePetLife/Lab/portraits.jpg).
+
+**Dữ liệu cũ.** Giữ kỳ đã đạt, điểm, ví, số lượt trong kỳ và các trang album của hồ sơ Pet Life hợp lệ trên máy. Mốc mới áp dụng từ lần tiến hoá tiếp theo. Một bé đã ở E8 vẫn ở E8 dù chưa đạt ngưỡng mới của E8. Ngoại hình trên trang cũ dựng theo gen đã lưu với bộ chi tiết mới. Không cần kết nối mạng.
+
+**Sau E9.** COghe ở lại hình thái trưởng thành. Người chơi vẫn có thể chăm, tập, nhuộm màu và xem lại album. Mỗi lần thắng tiếp tục cộng 4 điểm môn chính, 1 điểm môn phụ và 5 Drops. Dừng cấp tinh thạch và trích quỹ.
+
+## 5. Những điều còn cần chứng minh với người chơi
+
+**Buổi đầu.** Đo từ lúc mở game tới cuối hoạt cảnh E1, E2. Ghi riêng số lần thử lại, số người biết chơi quà vừa mở và số người nhận ra đặc điểm mới khi bỏ nhãn cấp. Kiểm tra họ có tìm thấy nút xem lại và hiểu rằng xem lại không tốn tài nguyên.
+
+**Nuôi lâu dài.** Đặt các bé cùng môn cạnh nhau, giấu màu, nhãn tuổi và hiệu ứng. Chủ có nhận ra bé nhà mình trong nhóm? Nhìn hai dáng E8 và E9, họ có chỉ được dáng lớn hơn và chi tiết khiến họ muốn khoe? Thử cả dáng chỉ hai mắt với bộ vai lớn, dáng có một chi nổi bật và dáng pha trộn. Dùng lịch tập một môn, đổi môn giữa chừng và hồ sơ từ bản cũ. [Bảng kiểm](pet-life/CHECKS.md) tách các phép tính đã chạy khỏi trải nghiệm cần quan sát.
+
+**Câu hỏi khi xem buổi thử.** Nếu giấu các con số, người chơi có đọc được COghe đang cần gì? Sau khi lớn, họ có tự tìm món đồ muốn thử lại? Khi đưa ảnh cho bạn, họ nói về màu da hay kể một chuyện hai đứa đã cùng làm? Câu trả lời quyết định đợt tiếp theo ưu tiên thêm đồ, thêm trò hay làm lại dáng.

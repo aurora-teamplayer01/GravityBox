@@ -1,0 +1,6265 @@
+{
+  "size": 96,
+  "reviewIfBothAbove": 0.93,
+  "alignmentPx": 2,
+  "specimens": 10000,
+  "clipped": [],
+  "E0": {
+    "specimens": 100,
+    "clipped": [],
+    "all": {
+      "pairs": 4950,
+      "flagged": 2,
+      "nativeFlagged": 3,
+      "median": 0.678682,
+      "closest": [
+        {
+          "a": "F10-N34-E0",
+          "b": "F10-N84-E0",
+          "front": 0.975794,
+          "angle": 0.986712,
+          "nativeFront": 0.976608,
+          "nativeAngle": 0.986977
+        },
+        {
+          "a": "F10-N27-E0",
+          "b": "F10-N99-E0",
+          "front": 0.949839,
+          "angle": 0.979679,
+          "nativeFront": 0.952381,
+          "nativeAngle": 0.980556
+        },
+        {
+          "a": "F10-N24-E0",
+          "b": "F10-N96-E0",
+          "front": 0.916535,
+          "angle": 0.944113,
+          "nativeFront": 0.917891,
+          "nativeAngle": 0.944241
+        },
+        {
+          "a": "F10-N26-E0",
+          "b": "F10-N72-E0",
+          "front": 0.911207,
+          "angle": 0.958191,
+          "nativeFront": 0.911972,
+          "nativeAngle": 0.958175
+        },
+        {
+          "a": "F10-N10-E0",
+          "b": "F10-N99-E0",
+          "front": 0.904215,
+          "angle": 0.938201,
+          "nativeFront": 0.897887,
+          "nativeAngle": 0.937443
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 4950,
+      "flagged": 2,
+      "nativeFlagged": 3,
+      "median": 0.678682,
+      "closest": [
+        {
+          "a": "F10-N34-E0",
+          "b": "F10-N84-E0",
+          "front": 0.975794,
+          "angle": 0.986712,
+          "nativeFront": 0.976608,
+          "nativeAngle": 0.986977
+        },
+        {
+          "a": "F10-N27-E0",
+          "b": "F10-N99-E0",
+          "front": 0.949839,
+          "angle": 0.979679,
+          "nativeFront": 0.952381,
+          "nativeAngle": 0.980556
+        },
+        {
+          "a": "F10-N24-E0",
+          "b": "F10-N96-E0",
+          "front": 0.916535,
+          "angle": 0.944113,
+          "nativeFront": 0.917891,
+          "nativeAngle": 0.944241
+        },
+        {
+          "a": "F10-N26-E0",
+          "b": "F10-N72-E0",
+          "front": 0.911207,
+          "angle": 0.958191,
+          "nativeFront": 0.911972,
+          "nativeAngle": 0.958175
+        },
+        {
+          "a": "F10-N10-E0",
+          "b": "F10-N99-E0",
+          "front": 0.904215,
+          "angle": 0.938201,
+          "nativeFront": 0.897887,
+          "nativeAngle": 0.937443
+        }
+      ]
+    },
+    "sameSeed": null,
+    "families": {
+      "F10": {
+        "pairs": 4950,
+        "flagged": 2,
+        "nativeFlagged": 3,
+        "median": 0.678682,
+        "closest": [
+          {
+            "a": "F10-N34-E0",
+            "b": "F10-N84-E0",
+            "front": 0.975794,
+            "angle": 0.986712,
+            "nativeFront": 0.976608,
+            "nativeAngle": 0.986977
+          },
+          {
+            "a": "F10-N27-E0",
+            "b": "F10-N99-E0",
+            "front": 0.949839,
+            "angle": 0.979679,
+            "nativeFront": 0.952381,
+            "nativeAngle": 0.980556
+          },
+          {
+            "a": "F10-N24-E0",
+            "b": "F10-N96-E0",
+            "front": 0.916535,
+            "angle": 0.944113,
+            "nativeFront": 0.917891,
+            "nativeAngle": 0.944241
+          },
+          {
+            "a": "F10-N26-E0",
+            "b": "F10-N72-E0",
+            "front": 0.911207,
+            "angle": 0.958191,
+            "nativeFront": 0.911972,
+            "nativeAngle": 0.958175
+          },
+          {
+            "a": "F10-N10-E0",
+            "b": "F10-N99-E0",
+            "front": 0.904215,
+            "angle": 0.938201,
+            "nativeFront": 0.897887,
+            "nativeAngle": 0.937443
+          }
+        ]
+      }
+    }
+  },
+  "E1": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 17,
+      "nativeFlagged": 26,
+      "median": 0.572981,
+      "closest": [
+        {
+          "a": "F00-N55-E1",
+          "b": "F00-N73-E1",
+          "front": 0.974877,
+          "angle": 0.983571,
+          "nativeFront": 0.977217,
+          "nativeAngle": 0.984202
+        },
+        {
+          "a": "F06-N17-E1",
+          "b": "F06-N72-E1",
+          "front": 0.977716,
+          "angle": 0.968519,
+          "nativeFront": 0.976266,
+          "nativeAngle": 0.969181
+        },
+        {
+          "a": "F00-N34-E1",
+          "b": "F00-N84-E1",
+          "front": 0.970244,
+          "angle": 0.968182,
+          "nativeFront": 0.969308,
+          "nativeAngle": 0.967667
+        },
+        {
+          "a": "F05-N53-E1",
+          "b": "F05-N87-E1",
+          "front": 0.961762,
+          "angle": 0.966908,
+          "nativeFront": 0.961384,
+          "nativeAngle": 0.968852
+        },
+        {
+          "a": "F10-N53-E1",
+          "b": "F10-N87-E1",
+          "front": 0.959028,
+          "angle": 0.959211,
+          "nativeFront": 0.957246,
+          "nativeAngle": 0.966332
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 15,
+      "nativeFlagged": 23,
+      "median": 0.563194,
+      "closest": [
+        {
+          "a": "F00-N55-E1",
+          "b": "F00-N73-E1",
+          "front": 0.974877,
+          "angle": 0.983571,
+          "nativeFront": 0.977217,
+          "nativeAngle": 0.984202
+        },
+        {
+          "a": "F06-N17-E1",
+          "b": "F06-N72-E1",
+          "front": 0.977716,
+          "angle": 0.968519,
+          "nativeFront": 0.976266,
+          "nativeAngle": 0.969181
+        },
+        {
+          "a": "F00-N34-E1",
+          "b": "F00-N84-E1",
+          "front": 0.970244,
+          "angle": 0.968182,
+          "nativeFront": 0.969308,
+          "nativeAngle": 0.967667
+        },
+        {
+          "a": "F05-N53-E1",
+          "b": "F05-N87-E1",
+          "front": 0.961762,
+          "angle": 0.966908,
+          "nativeFront": 0.961384,
+          "nativeAngle": 0.968852
+        },
+        {
+          "a": "F10-N53-E1",
+          "b": "F10-N87-E1",
+          "front": 0.959028,
+          "angle": 0.959211,
+          "nativeFront": 0.957246,
+          "nativeAngle": 0.966332
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 2,
+      "nativeFlagged": 3,
+      "median": 0.780022,
+      "closest": [
+        {
+          "a": "F08-N37-E1",
+          "b": "F09-N37-E1",
+          "front": 0.939895,
+          "angle": 0.936073,
+          "nativeFront": 0.937592,
+          "nativeAngle": 0.938281
+        },
+        {
+          "a": "F08-N60-E1",
+          "b": "F09-N60-E1",
+          "front": 0.934245,
+          "angle": 0.936728,
+          "nativeFront": 0.932891,
+          "nativeAngle": 0.940096
+        },
+        {
+          "a": "F03-N35-E1",
+          "b": "F06-N35-E1",
+          "front": 0.9208,
+          "angle": 0.919648,
+          "nativeFront": 0.921552,
+          "nativeAngle": 0.932343
+        },
+        {
+          "a": "F03-N05-E1",
+          "b": "F06-N05-E1",
+          "front": 0.9288,
+          "angle": 0.917644,
+          "nativeFront": 0.925553,
+          "nativeAngle": 0.920112
+        },
+        {
+          "a": "F02-N80-E1",
+          "b": "F07-N80-E1",
+          "front": 0.914972,
+          "angle": 0.918926,
+          "nativeFront": 0.917151,
+          "nativeAngle": 0.916325
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 3,
+        "nativeFlagged": 4,
+        "median": 0.563798,
+        "closest": [
+          {
+            "a": "F00-N55-E1",
+            "b": "F00-N73-E1",
+            "front": 0.974877,
+            "angle": 0.983571,
+            "nativeFront": 0.977217,
+            "nativeAngle": 0.984202
+          },
+          {
+            "a": "F00-N34-E1",
+            "b": "F00-N84-E1",
+            "front": 0.970244,
+            "angle": 0.968182,
+            "nativeFront": 0.969308,
+            "nativeAngle": 0.967667
+          },
+          {
+            "a": "F00-N17-E1",
+            "b": "F00-N72-E1",
+            "front": 0.935171,
+            "angle": 0.943779,
+            "nativeFront": 0.93631,
+            "nativeAngle": 0.944989
+          },
+          {
+            "a": "F00-N33-E1",
+            "b": "F00-N53-E1",
+            "front": 0.927389,
+            "angle": 0.942019,
+            "nativeFront": 0.932401,
+            "nativeAngle": 0.944531
+          },
+          {
+            "a": "F00-N38-E1",
+            "b": "F00-N49-E1",
+            "front": 0.915359,
+            "angle": 0.929631,
+            "nativeFront": 0.928318,
+            "nativeAngle": 0.939635
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.535549,
+        "closest": [
+          {
+            "a": "F01-N17-E1",
+            "b": "F01-N72-E1",
+            "front": 0.909754,
+            "angle": 0.972421,
+            "nativeFront": 0.973872,
+            "nativeAngle": 0.970687
+          },
+          {
+            "a": "F01-N33-E1",
+            "b": "F01-N53-E1",
+            "front": 0.888264,
+            "angle": 0.917708,
+            "nativeFront": 0.914673,
+            "nativeAngle": 0.927801
+          },
+          {
+            "a": "F01-N10-E1",
+            "b": "F01-N99-E1",
+            "front": 0.88747,
+            "angle": 0.899463,
+            "nativeFront": 0.888889,
+            "nativeAngle": 0.916804
+          },
+          {
+            "a": "F01-N55-E1",
+            "b": "F01-N73-E1",
+            "front": 0.872204,
+            "angle": 0.884314,
+            "nativeFront": 0.876336,
+            "nativeAngle": 0.909091
+          },
+          {
+            "a": "F01-N34-E1",
+            "b": "F01-N84-E1",
+            "front": 0.869878,
+            "angle": 0.891852,
+            "nativeFront": 0.89534,
+            "nativeAngle": 0.918919
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.572002,
+        "closest": [
+          {
+            "a": "F02-N17-E1",
+            "b": "F02-N72-E1",
+            "front": 0.900588,
+            "angle": 0.916131,
+            "nativeFront": 0.908567,
+            "nativeAngle": 0.918057
+          },
+          {
+            "a": "F02-N55-E1",
+            "b": "F02-N73-E1",
+            "front": 0.899622,
+            "angle": 0.910682,
+            "nativeFront": 0.90875,
+            "nativeAngle": 0.918074
+          },
+          {
+            "a": "F02-N33-E1",
+            "b": "F02-N87-E1",
+            "front": 0.896518,
+            "angle": 0.91141,
+            "nativeFront": 0.894397,
+            "nativeAngle": 0.921852
+          },
+          {
+            "a": "F02-N26-E1",
+            "b": "F02-N72-E1",
+            "front": 0.889964,
+            "angle": 0.945083,
+            "nativeFront": 0.897017,
+            "nativeAngle": 0.940916
+          },
+          {
+            "a": "F02-N33-E1",
+            "b": "F02-N53-E1",
+            "front": 0.884671,
+            "angle": 0.922209,
+            "nativeFront": 0.899929,
+            "nativeAngle": 0.942878
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 2,
+        "nativeFlagged": 3,
+        "median": 0.57813,
+        "closest": [
+          {
+            "a": "F03-N53-E1",
+            "b": "F03-N87-E1",
+            "front": 0.952096,
+            "angle": 0.952838,
+            "nativeFront": 0.954942,
+            "nativeAngle": 0.954681
+          },
+          {
+            "a": "F03-N83-E1",
+            "b": "F03-N98-E1",
+            "front": 0.950629,
+            "angle": 0.937662,
+            "nativeFront": 0.948225,
+            "nativeAngle": 0.943736
+          },
+          {
+            "a": "F03-N71-E1",
+            "b": "F03-N74-E1",
+            "front": 0.926429,
+            "angle": 0.917539,
+            "nativeFront": 0.934237,
+            "nativeAngle": 0.916435
+          },
+          {
+            "a": "F03-N34-E1",
+            "b": "F03-N41-E1",
+            "front": 0.916994,
+            "angle": 0.907624,
+            "nativeFront": 0.927336,
+            "nativeAngle": 0.921875
+          },
+          {
+            "a": "F03-N59-E1",
+            "b": "F03-N70-E1",
+            "front": 0.904596,
+            "angle": 0.924543,
+            "nativeFront": 0.904864,
+            "nativeAngle": 0.939295
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 2,
+        "median": 0.563175,
+        "closest": [
+          {
+            "a": "F04-N83-E1",
+            "b": "F04-N98-E1",
+            "front": 0.93916,
+            "angle": 0.951883,
+            "nativeFront": 0.945827,
+            "nativeAngle": 0.953632
+          },
+          {
+            "a": "F04-N17-E1",
+            "b": "F04-N72-E1",
+            "front": 0.910084,
+            "angle": 0.9721,
+            "nativeFront": 0.964573,
+            "nativeAngle": 0.970732
+          },
+          {
+            "a": "F04-N27-E1",
+            "b": "F04-N99-E1",
+            "front": 0.898,
+            "angle": 0.919679,
+            "nativeFront": 0.91746,
+            "nativeAngle": 0.938838
+          },
+          {
+            "a": "F04-N26-E1",
+            "b": "F04-N72-E1",
+            "front": 0.881063,
+            "angle": 0.908908,
+            "nativeFront": 0.878106,
+            "nativeAngle": 0.905929
+          },
+          {
+            "a": "F04-N59-E1",
+            "b": "F04-N70-E1",
+            "front": 0.876031,
+            "angle": 0.916523,
+            "nativeFront": 0.881383,
+            "nativeAngle": 0.938409
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 2,
+        "nativeFlagged": 2,
+        "median": 0.570291,
+        "closest": [
+          {
+            "a": "F05-N53-E1",
+            "b": "F05-N87-E1",
+            "front": 0.961762,
+            "angle": 0.966908,
+            "nativeFront": 0.961384,
+            "nativeAngle": 0.968852
+          },
+          {
+            "a": "F05-N83-E1",
+            "b": "F05-N98-E1",
+            "front": 0.93264,
+            "angle": 0.94717,
+            "nativeFront": 0.946472,
+            "nativeAngle": 0.961857
+          },
+          {
+            "a": "F05-N38-E1",
+            "b": "F05-N49-E1",
+            "front": 0.891274,
+            "angle": 0.921716,
+            "nativeFront": 0.892601,
+            "nativeAngle": 0.924576
+          },
+          {
+            "a": "F05-N55-E1",
+            "b": "F05-N73-E1",
+            "front": 0.854753,
+            "angle": 0.900267,
+            "nativeFront": 0.864234,
+            "nativeAngle": 0.901738
+          },
+          {
+            "a": "F05-N27-E1",
+            "b": "F05-N99-E1",
+            "front": 0.852561,
+            "angle": 0.89585,
+            "nativeFront": 0.862731,
+            "nativeAngle": 0.897224
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 2,
+        "nativeFlagged": 2,
+        "median": 0.572414,
+        "closest": [
+          {
+            "a": "F06-N17-E1",
+            "b": "F06-N72-E1",
+            "front": 0.977716,
+            "angle": 0.968519,
+            "nativeFront": 0.976266,
+            "nativeAngle": 0.969181
+          },
+          {
+            "a": "F06-N27-E1",
+            "b": "F06-N99-E1",
+            "front": 0.932219,
+            "angle": 0.932998,
+            "nativeFront": 0.941217,
+            "nativeAngle": 0.942213
+          },
+          {
+            "a": "F06-N83-E1",
+            "b": "F06-N98-E1",
+            "front": 0.907382,
+            "angle": 0.917317,
+            "nativeFront": 0.914427,
+            "nativeAngle": 0.917331
+          },
+          {
+            "a": "F06-N53-E1",
+            "b": "F06-N87-E1",
+            "front": 0.880492,
+            "angle": 0.902803,
+            "nativeFront": 0.87894,
+            "nativeAngle": 0.91679
+          },
+          {
+            "a": "F06-N59-E1",
+            "b": "F06-N70-E1",
+            "front": 0.879443,
+            "angle": 0.908086,
+            "nativeFront": 0.87834,
+            "nativeAngle": 0.92792
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.565364,
+        "closest": [
+          {
+            "a": "F07-N55-E1",
+            "b": "F07-N73-E1",
+            "front": 0.953642,
+            "angle": 0.950764,
+            "nativeFront": 0.950113,
+            "nativeAngle": 0.954969
+          },
+          {
+            "a": "F07-N55-E1",
+            "b": "F07-N98-E1",
+            "front": 0.8612,
+            "angle": 0.86074,
+            "nativeFront": 0.852092,
+            "nativeAngle": 0.866766
+          },
+          {
+            "a": "F07-N73-E1",
+            "b": "F07-N98-E1",
+            "front": 0.848236,
+            "angle": 0.855191,
+            "nativeFront": 0.836808,
+            "nativeAngle": 0.856287
+          },
+          {
+            "a": "F07-N53-E1",
+            "b": "F07-N87-E1",
+            "front": 0.846497,
+            "angle": 0.879256,
+            "nativeFront": 0.869081,
+            "nativeAngle": 0.916105
+          },
+          {
+            "a": "F07-N37-E1",
+            "b": "F07-N77-E1",
+            "front": 0.838899,
+            "angle": 0.865276,
+            "nativeFront": 0.844241,
+            "nativeAngle": 0.871492
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.571518,
+        "closest": [
+          {
+            "a": "F08-N38-E1",
+            "b": "F08-N49-E1",
+            "front": 0.93081,
+            "angle": 0.919875,
+            "nativeFront": 0.932515,
+            "nativeAngle": 0.923077
+          },
+          {
+            "a": "F08-N26-E1",
+            "b": "F08-N72-E1",
+            "front": 0.891126,
+            "angle": 0.913758,
+            "nativeFront": 0.893483,
+            "nativeAngle": 0.913819
+          },
+          {
+            "a": "F08-N17-E1",
+            "b": "F08-N72-E1",
+            "front": 0.891016,
+            "angle": 0.923512,
+            "nativeFront": 0.92678,
+            "nativeAngle": 0.920544
+          },
+          {
+            "a": "F08-N41-E1",
+            "b": "F08-N84-E1",
+            "front": 0.890749,
+            "angle": 0.916912,
+            "nativeFront": 0.910265,
+            "nativeAngle": 0.918474
+          },
+          {
+            "a": "F08-N22-E1",
+            "b": "F08-N85-E1",
+            "front": 0.886417,
+            "angle": 0.869679,
+            "nativeFront": 0.885901,
+            "nativeAngle": 0.918987
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 2,
+        "nativeFlagged": 5,
+        "median": 0.558326,
+        "closest": [
+          {
+            "a": "F09-N53-E1",
+            "b": "F09-N87-E1",
+            "front": 0.955165,
+            "angle": 0.958709,
+            "nativeFront": 0.968728,
+            "nativeAngle": 0.966368
+          },
+          {
+            "a": "F09-N83-E1",
+            "b": "F09-N98-E1",
+            "front": 0.948909,
+            "angle": 0.956331,
+            "nativeFront": 0.952453,
+            "nativeAngle": 0.957547
+          },
+          {
+            "a": "F09-N24-E1",
+            "b": "F09-N96-E1",
+            "front": 0.91946,
+            "angle": 0.924018,
+            "nativeFront": 0.917817,
+            "nativeAngle": 0.934145
+          },
+          {
+            "a": "F09-N38-E1",
+            "b": "F09-N49-E1",
+            "front": 0.917112,
+            "angle": 0.936232,
+            "nativeFront": 0.930178,
+            "nativeAngle": 0.943987
+          },
+          {
+            "a": "F09-N71-E1",
+            "b": "F09-N74-E1",
+            "front": 0.916236,
+            "angle": 0.916433,
+            "nativeFront": 0.927526,
+            "nativeAngle": 0.937861
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 2,
+        "nativeFlagged": 3,
+        "median": 0.539276,
+        "closest": [
+          {
+            "a": "F10-N53-E1",
+            "b": "F10-N87-E1",
+            "front": 0.959028,
+            "angle": 0.959211,
+            "nativeFront": 0.957246,
+            "nativeAngle": 0.966332
+          },
+          {
+            "a": "F10-N34-E1",
+            "b": "F10-N84-E1",
+            "front": 0.94197,
+            "angle": 0.945205,
+            "nativeFront": 0.945767,
+            "nativeAngle": 0.945775
+          },
+          {
+            "a": "F10-N17-E1",
+            "b": "F10-N26-E1",
+            "front": 0.91999,
+            "angle": 0.938002,
+            "nativeFront": 0.927027,
+            "nativeAngle": 0.937964
+          },
+          {
+            "a": "F10-N24-E1",
+            "b": "F10-N96-E1",
+            "front": 0.918545,
+            "angle": 0.941094,
+            "nativeFront": 0.927386,
+            "nativeAngle": 0.954955
+          },
+          {
+            "a": "F10-N22-E1",
+            "b": "F10-N85-E1",
+            "front": 0.903004,
+            "angle": 0.933759,
+            "nativeFront": 0.901763,
+            "nativeAngle": 0.933759
+          }
+        ]
+      }
+    }
+  },
+  "E2": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 10,
+      "nativeFlagged": 19,
+      "median": 0.625208,
+      "closest": [
+        {
+          "a": "F01-N17-E2",
+          "b": "F01-N72-E2",
+          "front": 0.971229,
+          "angle": 0.971623,
+          "nativeFront": 0.971724,
+          "nativeAngle": 0.972669
+        },
+        {
+          "a": "F00-N55-E2",
+          "b": "F00-N73-E2",
+          "front": 0.967531,
+          "angle": 0.97262,
+          "nativeFront": 0.980542,
+          "nativeAngle": 0.973647
+        },
+        {
+          "a": "F09-N53-E2",
+          "b": "F09-N87-E2",
+          "front": 0.962406,
+          "angle": 0.969545,
+          "nativeFront": 0.968652,
+          "nativeAngle": 0.969516
+        },
+        {
+          "a": "F04-N17-E2",
+          "b": "F04-N72-E2",
+          "front": 0.961468,
+          "angle": 0.954639,
+          "nativeFront": 0.957767,
+          "nativeAngle": 0.968821
+        },
+        {
+          "a": "F03-N53-E2",
+          "b": "F03-N87-E2",
+          "front": 0.953836,
+          "angle": 0.949697,
+          "nativeFront": 0.954516,
+          "nativeAngle": 0.948875
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 10,
+      "nativeFlagged": 19,
+      "median": 0.615469,
+      "closest": [
+        {
+          "a": "F01-N17-E2",
+          "b": "F01-N72-E2",
+          "front": 0.971229,
+          "angle": 0.971623,
+          "nativeFront": 0.971724,
+          "nativeAngle": 0.972669
+        },
+        {
+          "a": "F00-N55-E2",
+          "b": "F00-N73-E2",
+          "front": 0.967531,
+          "angle": 0.97262,
+          "nativeFront": 0.980542,
+          "nativeAngle": 0.973647
+        },
+        {
+          "a": "F09-N53-E2",
+          "b": "F09-N87-E2",
+          "front": 0.962406,
+          "angle": 0.969545,
+          "nativeFront": 0.968652,
+          "nativeAngle": 0.969516
+        },
+        {
+          "a": "F04-N17-E2",
+          "b": "F04-N72-E2",
+          "front": 0.961468,
+          "angle": 0.954639,
+          "nativeFront": 0.957767,
+          "nativeAngle": 0.968821
+        },
+        {
+          "a": "F03-N53-E2",
+          "b": "F03-N87-E2",
+          "front": 0.953836,
+          "angle": 0.949697,
+          "nativeFront": 0.954516,
+          "nativeAngle": 0.948875
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.739419,
+      "closest": [
+        {
+          "a": "F08-N44-E2",
+          "b": "F09-N44-E2",
+          "front": 0.918047,
+          "angle": 0.913625,
+          "nativeFront": 0.91684,
+          "nativeAngle": 0.913818
+        },
+        {
+          "a": "F08-N86-E2",
+          "b": "F09-N86-E2",
+          "front": 0.906373,
+          "angle": 0.924374,
+          "nativeFront": 0.908333,
+          "nativeAngle": 0.925706
+        },
+        {
+          "a": "F08-N34-E2",
+          "b": "F09-N34-E2",
+          "front": 0.904907,
+          "angle": 0.901767,
+          "nativeFront": 0.909211,
+          "nativeAngle": 0.912593
+        },
+        {
+          "a": "F03-N77-E2",
+          "b": "F06-N77-E2",
+          "front": 0.900177,
+          "angle": 0.906581,
+          "nativeFront": 0.902861,
+          "nativeAngle": 0.902842
+        },
+        {
+          "a": "F08-N37-E2",
+          "b": "F09-N37-E2",
+          "front": 0.916134,
+          "angle": 0.899115,
+          "nativeFront": 0.91488,
+          "nativeAngle": 0.904533
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 2,
+        "median": 0.615074,
+        "closest": [
+          {
+            "a": "F00-N55-E2",
+            "b": "F00-N73-E2",
+            "front": 0.967531,
+            "angle": 0.97262,
+            "nativeFront": 0.980542,
+            "nativeAngle": 0.973647
+          },
+          {
+            "a": "F00-N17-E2",
+            "b": "F00-N72-E2",
+            "front": 0.92899,
+            "angle": 0.924337,
+            "nativeFront": 0.929012,
+            "nativeAngle": 0.924592
+          },
+          {
+            "a": "F00-N33-E2",
+            "b": "F00-N53-E2",
+            "front": 0.92047,
+            "angle": 0.919603,
+            "nativeFront": 0.914248,
+            "nativeAngle": 0.932825
+          },
+          {
+            "a": "F00-N34-E2",
+            "b": "F00-N84-E2",
+            "front": 0.906028,
+            "angle": 0.962043,
+            "nativeFront": 0.951093,
+            "nativeAngle": 0.960334
+          },
+          {
+            "a": "F00-N38-E2",
+            "b": "F00-N49-E2",
+            "front": 0.921234,
+            "angle": 0.886106,
+            "nativeFront": 0.918235,
+            "nativeAngle": 0.922095
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.58133,
+        "closest": [
+          {
+            "a": "F01-N17-E2",
+            "b": "F01-N72-E2",
+            "front": 0.971229,
+            "angle": 0.971623,
+            "nativeFront": 0.971724,
+            "nativeAngle": 0.972669
+          },
+          {
+            "a": "F01-N33-E2",
+            "b": "F01-N53-E2",
+            "front": 0.873478,
+            "angle": 0.910987,
+            "nativeFront": 0.90085,
+            "nativeAngle": 0.917945
+          },
+          {
+            "a": "F01-N59-E2",
+            "b": "F01-N70-E2",
+            "front": 0.856904,
+            "angle": 0.907739,
+            "nativeFront": 0.866407,
+            "nativeAngle": 0.923137
+          },
+          {
+            "a": "F01-N55-E2",
+            "b": "F01-N73-E2",
+            "front": 0.850546,
+            "angle": 0.865774,
+            "nativeFront": 0.848767,
+            "nativeAngle": 0.88806
+          },
+          {
+            "a": "F01-N10-E2",
+            "b": "F01-N99-E2",
+            "front": 0.846398,
+            "angle": 0.883072,
+            "nativeFront": 0.852752,
+            "nativeAngle": 0.917192
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.631266,
+        "closest": [
+          {
+            "a": "F02-N33-E2",
+            "b": "F02-N53-E2",
+            "front": 0.895707,
+            "angle": 0.917867,
+            "nativeFront": 0.900062,
+            "nativeAngle": 0.939495
+          },
+          {
+            "a": "F02-N55-E2",
+            "b": "F02-N73-E2",
+            "front": 0.891401,
+            "angle": 0.895786,
+            "nativeFront": 0.890469,
+            "nativeAngle": 0.902665
+          },
+          {
+            "a": "F02-N17-E2",
+            "b": "F02-N72-E2",
+            "front": 0.885431,
+            "angle": 0.913622,
+            "nativeFront": 0.884883,
+            "nativeAngle": 0.913192
+          },
+          {
+            "a": "F02-N59-E2",
+            "b": "F02-N70-E2",
+            "front": 0.871004,
+            "angle": 0.905947,
+            "nativeFront": 0.875387,
+            "nativeAngle": 0.925926
+          },
+          {
+            "a": "F02-N53-E2",
+            "b": "F02-N87-E2",
+            "front": 0.868605,
+            "angle": 0.893536,
+            "nativeFront": 0.879087,
+            "nativeAngle": 0.915132
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 3,
+        "median": 0.633143,
+        "closest": [
+          {
+            "a": "F03-N53-E2",
+            "b": "F03-N87-E2",
+            "front": 0.953836,
+            "angle": 0.949697,
+            "nativeFront": 0.954516,
+            "nativeAngle": 0.948875
+          },
+          {
+            "a": "F03-N34-E2",
+            "b": "F03-N41-E2",
+            "front": 0.930162,
+            "angle": 0.924924,
+            "nativeFront": 0.931608,
+            "nativeAngle": 0.926534
+          },
+          {
+            "a": "F03-N59-E2",
+            "b": "F03-N70-E2",
+            "front": 0.912088,
+            "angle": 0.919381,
+            "nativeFront": 0.916109,
+            "nativeAngle": 0.928123
+          },
+          {
+            "a": "F03-N71-E2",
+            "b": "F03-N74-E2",
+            "front": 0.91032,
+            "angle": 0.915935,
+            "nativeFront": 0.922188,
+            "nativeAngle": 0.918109
+          },
+          {
+            "a": "F03-N33-E2",
+            "b": "F03-N87-E2",
+            "front": 0.896795,
+            "angle": 0.915261,
+            "nativeFront": 0.89559,
+            "nativeAngle": 0.923024
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.601185,
+        "closest": [
+          {
+            "a": "F04-N17-E2",
+            "b": "F04-N72-E2",
+            "front": 0.961468,
+            "angle": 0.954639,
+            "nativeFront": 0.957767,
+            "nativeAngle": 0.968821
+          },
+          {
+            "a": "F04-N27-E2",
+            "b": "F04-N99-E2",
+            "front": 0.895645,
+            "angle": 0.90538,
+            "nativeFront": 0.917018,
+            "nativeAngle": 0.919713
+          },
+          {
+            "a": "F04-N59-E2",
+            "b": "F04-N70-E2",
+            "front": 0.884568,
+            "angle": 0.901049,
+            "nativeFront": 0.884159,
+            "nativeAngle": 0.921759
+          },
+          {
+            "a": "F04-N83-E2",
+            "b": "F04-N98-E2",
+            "front": 0.871051,
+            "angle": 0.884773,
+            "nativeFront": 0.920986,
+            "nativeAngle": 0.933975
+          },
+          {
+            "a": "F04-N33-E2",
+            "b": "F04-N87-E2",
+            "front": 0.8709,
+            "angle": 0.886164,
+            "nativeFront": 0.877564,
+            "nativeAngle": 0.895167
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 2,
+        "median": 0.603847,
+        "closest": [
+          {
+            "a": "F05-N53-E2",
+            "b": "F05-N87-E2",
+            "front": 0.931326,
+            "angle": 0.962051,
+            "nativeFront": 0.946771,
+            "nativeAngle": 0.961652
+          },
+          {
+            "a": "F05-N83-E2",
+            "b": "F05-N98-E2",
+            "front": 0.90026,
+            "angle": 0.92818,
+            "nativeFront": 0.932576,
+            "nativeAngle": 0.934718
+          },
+          {
+            "a": "F05-N26-E2",
+            "b": "F05-N72-E2",
+            "front": 0.85845,
+            "angle": 0.877826,
+            "nativeFront": 0.866479,
+            "nativeAngle": 0.884474
+          },
+          {
+            "a": "F05-N10-E2",
+            "b": "F05-N35-E2",
+            "front": 0.862608,
+            "angle": 0.853198,
+            "nativeFront": 0.861666,
+            "nativeAngle": 0.885364
+          },
+          {
+            "a": "F05-N08-E2",
+            "b": "F05-N12-E2",
+            "front": 0.871711,
+            "angle": 0.85216,
+            "nativeFront": 0.883736,
+            "nativeAngle": 0.940387
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 2,
+        "median": 0.628475,
+        "closest": [
+          {
+            "a": "F06-N17-E2",
+            "b": "F06-N72-E2",
+            "front": 0.91019,
+            "angle": 0.962233,
+            "nativeFront": 0.96181,
+            "nativeAngle": 0.963105
+          },
+          {
+            "a": "F06-N83-E2",
+            "b": "F06-N98-E2",
+            "front": 0.902573,
+            "angle": 0.902054,
+            "nativeFront": 0.901925,
+            "nativeAngle": 0.90099
+          },
+          {
+            "a": "F06-N27-E2",
+            "b": "F06-N99-E2",
+            "front": 0.94303,
+            "angle": 0.900472,
+            "nativeFront": 0.943731,
+            "nativeAngle": 0.93448
+          },
+          {
+            "a": "F06-N59-E2",
+            "b": "F06-N70-E2",
+            "front": 0.869582,
+            "angle": 0.897781,
+            "nativeFront": 0.876357,
+            "nativeAngle": 0.911189
+          },
+          {
+            "a": "F06-N38-E2",
+            "b": "F06-N49-E2",
+            "front": 0.869411,
+            "angle": 0.893672,
+            "nativeFront": 0.872582,
+            "nativeAngle": 0.896907
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.617764,
+        "closest": [
+          {
+            "a": "F07-N55-E2",
+            "b": "F07-N73-E2",
+            "front": 0.941569,
+            "angle": 0.951192,
+            "nativeFront": 0.940516,
+            "nativeAngle": 0.950384
+          },
+          {
+            "a": "F07-N55-E2",
+            "b": "F07-N98-E2",
+            "front": 0.853024,
+            "angle": 0.854465,
+            "nativeFront": 0.845625,
+            "nativeAngle": 0.855718
+          },
+          {
+            "a": "F07-N73-E2",
+            "b": "F07-N98-E2",
+            "front": 0.844189,
+            "angle": 0.84913,
+            "nativeFront": 0.84128,
+            "nativeAngle": 0.847682
+          },
+          {
+            "a": "F07-N35-E2",
+            "b": "F07-N68-E2",
+            "front": 0.827236,
+            "angle": 0.907348,
+            "nativeFront": 0.856885,
+            "nativeAngle": 0.902624
+          },
+          {
+            "a": "F07-N37-E2",
+            "b": "F07-N77-E2",
+            "front": 0.825962,
+            "angle": 0.824302,
+            "nativeFront": 0.845238,
+            "nativeAngle": 0.868613
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.638181,
+        "closest": [
+          {
+            "a": "F08-N38-E2",
+            "b": "F08-N49-E2",
+            "front": 0.926002,
+            "angle": 0.903489,
+            "nativeFront": 0.923793,
+            "nativeAngle": 0.91411
+          },
+          {
+            "a": "F08-N17-E2",
+            "b": "F08-N72-E2",
+            "front": 0.890913,
+            "angle": 0.912117,
+            "nativeFront": 0.917108,
+            "nativeAngle": 0.914807
+          },
+          {
+            "a": "F08-N26-E2",
+            "b": "F08-N72-E2",
+            "front": 0.875579,
+            "angle": 0.921755,
+            "nativeFront": 0.875076,
+            "nativeAngle": 0.921555
+          },
+          {
+            "a": "F08-N22-E2",
+            "b": "F08-N85-E2",
+            "front": 0.872907,
+            "angle": 0.866941,
+            "nativeFront": 0.875658,
+            "nativeAngle": 0.909567
+          },
+          {
+            "a": "F08-N73-E2",
+            "b": "F08-N98-E2",
+            "front": 0.863727,
+            "angle": 0.87675,
+            "nativeFront": 0.847726,
+            "nativeAngle": 0.871528
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 3,
+        "nativeFlagged": 6,
+        "median": 0.614707,
+        "closest": [
+          {
+            "a": "F09-N53-E2",
+            "b": "F09-N87-E2",
+            "front": 0.962406,
+            "angle": 0.969545,
+            "nativeFront": 0.968652,
+            "nativeAngle": 0.969516
+          },
+          {
+            "a": "F09-N33-E2",
+            "b": "F09-N87-E2",
+            "front": 0.943086,
+            "angle": 0.95083,
+            "nativeFront": 0.941932,
+            "nativeAngle": 0.95638
+          },
+          {
+            "a": "F09-N83-E2",
+            "b": "F09-N98-E2",
+            "front": 0.940416,
+            "angle": 0.957965,
+            "nativeFront": 0.951412,
+            "nativeAngle": 0.960223
+          },
+          {
+            "a": "F09-N33-E2",
+            "b": "F09-N53-E2",
+            "front": 0.928127,
+            "angle": 0.944161,
+            "nativeFront": 0.93617,
+            "nativeAngle": 0.947505
+          },
+          {
+            "a": "F09-N38-E2",
+            "b": "F09-N49-E2",
+            "front": 0.924538,
+            "angle": 0.911069,
+            "nativeFront": 0.931224,
+            "nativeAngle": 0.947717
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.615119,
+        "closest": [
+          {
+            "a": "F10-N53-E2",
+            "b": "F10-N87-E2",
+            "front": 0.939777,
+            "angle": 0.960572,
+            "nativeFront": 0.947336,
+            "nativeAngle": 0.961146
+          },
+          {
+            "a": "F10-N24-E2",
+            "b": "F10-N96-E2",
+            "front": 0.89897,
+            "angle": 0.930399,
+            "nativeFront": 0.899341,
+            "nativeAngle": 0.950331
+          },
+          {
+            "a": "F10-N22-E2",
+            "b": "F10-N85-E2",
+            "front": 0.894662,
+            "angle": 0.915458,
+            "nativeFront": 0.902965,
+            "nativeAngle": 0.912409
+          },
+          {
+            "a": "F10-N17-E2",
+            "b": "F10-N26-E2",
+            "front": 0.885697,
+            "angle": 0.918902,
+            "nativeFront": 0.908941,
+            "nativeAngle": 0.924386
+          },
+          {
+            "a": "F10-N27-E2",
+            "b": "F10-N99-E2",
+            "front": 0.878931,
+            "angle": 0.953335,
+            "nativeFront": 0.9279,
+            "nativeAngle": 0.955112
+          }
+        ]
+      }
+    }
+  },
+  "E3": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 5,
+      "nativeFlagged": 16,
+      "median": 0.633613,
+      "closest": [
+        {
+          "a": "F00-N55-E3",
+          "b": "F00-N73-E3",
+          "front": 0.972985,
+          "angle": 0.955643,
+          "nativeFront": 0.973404,
+          "nativeAngle": 0.957055
+        },
+        {
+          "a": "F06-N17-E3",
+          "b": "F06-N72-E3",
+          "front": 0.952109,
+          "angle": 0.970348,
+          "nativeFront": 0.9609,
+          "nativeAngle": 0.969574
+        },
+        {
+          "a": "F01-N17-E3",
+          "b": "F01-N72-E3",
+          "front": 0.976798,
+          "angle": 0.949484,
+          "nativeFront": 0.976233,
+          "nativeAngle": 0.963977
+        },
+        {
+          "a": "F00-N34-E3",
+          "b": "F00-N84-E3",
+          "front": 0.948178,
+          "angle": 0.952719,
+          "nativeFront": 0.947394,
+          "nativeAngle": 0.952325
+        },
+        {
+          "a": "F07-N55-E3",
+          "b": "F07-N73-E3",
+          "front": 0.931341,
+          "angle": 0.938642,
+          "nativeFront": 0.938038,
+          "nativeAngle": 0.941068
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 5,
+      "nativeFlagged": 16,
+      "median": 0.627514,
+      "closest": [
+        {
+          "a": "F00-N55-E3",
+          "b": "F00-N73-E3",
+          "front": 0.972985,
+          "angle": 0.955643,
+          "nativeFront": 0.973404,
+          "nativeAngle": 0.957055
+        },
+        {
+          "a": "F06-N17-E3",
+          "b": "F06-N72-E3",
+          "front": 0.952109,
+          "angle": 0.970348,
+          "nativeFront": 0.9609,
+          "nativeAngle": 0.969574
+        },
+        {
+          "a": "F01-N17-E3",
+          "b": "F01-N72-E3",
+          "front": 0.976798,
+          "angle": 0.949484,
+          "nativeFront": 0.976233,
+          "nativeAngle": 0.963977
+        },
+        {
+          "a": "F00-N34-E3",
+          "b": "F00-N84-E3",
+          "front": 0.948178,
+          "angle": 0.952719,
+          "nativeFront": 0.947394,
+          "nativeAngle": 0.952325
+        },
+        {
+          "a": "F07-N55-E3",
+          "b": "F07-N73-E3",
+          "front": 0.931341,
+          "angle": 0.938642,
+          "nativeFront": 0.938038,
+          "nativeAngle": 0.941068
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.692597,
+      "closest": [
+        {
+          "a": "F08-N37-E3",
+          "b": "F09-N37-E3",
+          "front": 0.907747,
+          "angle": 0.89723,
+          "nativeFront": 0.904626,
+          "nativeAngle": 0.897468
+        },
+        {
+          "a": "F08-N11-E3",
+          "b": "F09-N11-E3",
+          "front": 0.880812,
+          "angle": 0.886598,
+          "nativeFront": 0.883102,
+          "nativeAngle": 0.895122
+        },
+        {
+          "a": "F08-N60-E3",
+          "b": "F09-N60-E3",
+          "front": 0.874579,
+          "angle": 0.879991,
+          "nativeFront": 0.90176,
+          "nativeAngle": 0.904881
+        },
+        {
+          "a": "F08-N44-E3",
+          "b": "F09-N44-E3",
+          "front": 0.893283,
+          "angle": 0.872138,
+          "nativeFront": 0.893592,
+          "nativeAngle": 0.876933
+        },
+        {
+          "a": "F08-N34-E3",
+          "b": "F09-N34-E3",
+          "front": 0.869518,
+          "angle": 0.879009,
+          "nativeFront": 0.886183,
+          "nativeAngle": 0.881935
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 2,
+        "nativeFlagged": 2,
+        "median": 0.63512,
+        "closest": [
+          {
+            "a": "F00-N55-E3",
+            "b": "F00-N73-E3",
+            "front": 0.972985,
+            "angle": 0.955643,
+            "nativeFront": 0.973404,
+            "nativeAngle": 0.957055
+          },
+          {
+            "a": "F00-N34-E3",
+            "b": "F00-N84-E3",
+            "front": 0.948178,
+            "angle": 0.952719,
+            "nativeFront": 0.947394,
+            "nativeAngle": 0.952325
+          },
+          {
+            "a": "F00-N17-E3",
+            "b": "F00-N72-E3",
+            "front": 0.919932,
+            "angle": 0.910776,
+            "nativeFront": 0.918367,
+            "nativeAngle": 0.917008
+          },
+          {
+            "a": "F00-N26-E3",
+            "b": "F00-N72-E3",
+            "front": 0.897325,
+            "angle": 0.89955,
+            "nativeFront": 0.90026,
+            "nativeAngle": 0.903651
+          },
+          {
+            "a": "F00-N33-E3",
+            "b": "F00-N53-E3",
+            "front": 0.875634,
+            "angle": 0.910816,
+            "nativeFront": 0.912442,
+            "nativeAngle": 0.928658
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.565619,
+        "closest": [
+          {
+            "a": "F01-N17-E3",
+            "b": "F01-N72-E3",
+            "front": 0.976798,
+            "angle": 0.949484,
+            "nativeFront": 0.976233,
+            "nativeAngle": 0.963977
+          },
+          {
+            "a": "F01-N33-E3",
+            "b": "F01-N53-E3",
+            "front": 0.866003,
+            "angle": 0.905582,
+            "nativeFront": 0.881807,
+            "nativeAngle": 0.902322
+          },
+          {
+            "a": "F01-N87-E3",
+            "b": "F01-N98-E3",
+            "front": 0.848029,
+            "angle": 0.846905,
+            "nativeFront": 0.86639,
+            "nativeAngle": 0.884024
+          },
+          {
+            "a": "F01-N47-E3",
+            "b": "F01-N86-E3",
+            "front": 0.844006,
+            "angle": 0.845839,
+            "nativeFront": 0.847792,
+            "nativeAngle": 0.866178
+          },
+          {
+            "a": "F01-N22-E3",
+            "b": "F01-N63-E3",
+            "front": 0.840374,
+            "angle": 0.851053,
+            "nativeFront": 0.849263,
+            "nativeAngle": 0.868268
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.643206,
+        "closest": [
+          {
+            "a": "F02-N33-E3",
+            "b": "F02-N53-E3",
+            "front": 0.896567,
+            "angle": 0.906379,
+            "nativeFront": 0.899213,
+            "nativeAngle": 0.925014
+          },
+          {
+            "a": "F02-N55-E3",
+            "b": "F02-N73-E3",
+            "front": 0.887424,
+            "angle": 0.885201,
+            "nativeFront": 0.886972,
+            "nativeAngle": 0.892285
+          },
+          {
+            "a": "F02-N32-E3",
+            "b": "F02-N76-E3",
+            "front": 0.881917,
+            "angle": 0.897873,
+            "nativeFront": 0.893412,
+            "nativeAngle": 0.911735
+          },
+          {
+            "a": "F02-N47-E3",
+            "b": "F02-N86-E3",
+            "front": 0.89338,
+            "angle": 0.8791,
+            "nativeFront": 0.909498,
+            "nativeAngle": 0.900168
+          },
+          {
+            "a": "F02-N22-E3",
+            "b": "F02-N63-E3",
+            "front": 0.865977,
+            "angle": 0.871099,
+            "nativeFront": 0.873057,
+            "nativeAngle": 0.882498
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 4,
+        "median": 0.657379,
+        "closest": [
+          {
+            "a": "F03-N83-E3",
+            "b": "F03-N98-E3",
+            "front": 0.919282,
+            "angle": 0.922799,
+            "nativeFront": 0.938331,
+            "nativeAngle": 0.931116
+          },
+          {
+            "a": "F03-N59-E3",
+            "b": "F03-N70-E3",
+            "front": 0.919444,
+            "angle": 0.91081,
+            "nativeFront": 0.917124,
+            "nativeAngle": 0.919198
+          },
+          {
+            "a": "F03-N71-E3",
+            "b": "F03-N74-E3",
+            "front": 0.896188,
+            "angle": 0.897412,
+            "nativeFront": 0.904905,
+            "nativeAngle": 0.904287
+          },
+          {
+            "a": "F03-N60-E3",
+            "b": "F03-N69-E3",
+            "front": 0.900181,
+            "angle": 0.893291,
+            "nativeFront": 0.896939,
+            "nativeAngle": 0.908981
+          },
+          {
+            "a": "F03-N53-E3",
+            "b": "F03-N87-E3",
+            "front": 0.882439,
+            "angle": 0.930615,
+            "nativeFront": 0.948732,
+            "nativeAngle": 0.943128
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.610872,
+        "closest": [
+          {
+            "a": "F04-N83-E3",
+            "b": "F04-N98-E3",
+            "front": 0.896463,
+            "angle": 0.909435,
+            "nativeFront": 0.894292,
+            "nativeAngle": 0.911281
+          },
+          {
+            "a": "F04-N27-E3",
+            "b": "F04-N99-E3",
+            "front": 0.873067,
+            "angle": 0.90101,
+            "nativeFront": 0.894923,
+            "nativeAngle": 0.909091
+          },
+          {
+            "a": "F04-N17-E3",
+            "b": "F04-N72-E3",
+            "front": 0.862703,
+            "angle": 0.910744,
+            "nativeFront": 0.949786,
+            "nativeAngle": 0.956288
+          },
+          {
+            "a": "F04-N35-E3",
+            "b": "F04-N68-E3",
+            "front": 0.863737,
+            "angle": 0.860106,
+            "nativeFront": 0.868002,
+            "nativeAngle": 0.893631
+          },
+          {
+            "a": "F04-N59-E3",
+            "b": "F04-N70-E3",
+            "front": 0.852655,
+            "angle": 0.886707,
+            "nativeFront": 0.864153,
+            "nativeAngle": 0.90117
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.612468,
+        "closest": [
+          {
+            "a": "F05-N53-E3",
+            "b": "F05-N87-E3",
+            "front": 0.929845,
+            "angle": 0.924235,
+            "nativeFront": 0.927284,
+            "nativeAngle": 0.938472
+          },
+          {
+            "a": "F05-N83-E3",
+            "b": "F05-N98-E3",
+            "front": 0.870566,
+            "angle": 0.896334,
+            "nativeFront": 0.90036,
+            "nativeAngle": 0.904393
+          },
+          {
+            "a": "F05-N08-E3",
+            "b": "F05-N12-E3",
+            "front": 0.858182,
+            "angle": 0.883585,
+            "nativeFront": 0.875349,
+            "nativeAngle": 0.919921
+          },
+          {
+            "a": "F05-N31-E3",
+            "b": "F05-N62-E3",
+            "front": 0.868723,
+            "angle": 0.834675,
+            "nativeFront": 0.876658,
+            "nativeAngle": 0.882423
+          },
+          {
+            "a": "F05-N60-E3",
+            "b": "F05-N69-E3",
+            "front": 0.834309,
+            "angle": 0.834994,
+            "nativeFront": 0.851264,
+            "nativeAngle": 0.852564
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.645748,
+        "closest": [
+          {
+            "a": "F06-N17-E3",
+            "b": "F06-N72-E3",
+            "front": 0.952109,
+            "angle": 0.970348,
+            "nativeFront": 0.9609,
+            "nativeAngle": 0.969574
+          },
+          {
+            "a": "F06-N27-E3",
+            "b": "F06-N99-E3",
+            "front": 0.9066,
+            "angle": 0.93625,
+            "nativeFront": 0.926647,
+            "nativeAngle": 0.936896
+          },
+          {
+            "a": "F06-N35-E3",
+            "b": "F06-N68-E3",
+            "front": 0.874947,
+            "angle": 0.920108,
+            "nativeFront": 0.894028,
+            "nativeAngle": 0.93377
+          },
+          {
+            "a": "F06-N83-E3",
+            "b": "F06-N98-E3",
+            "front": 0.861527,
+            "angle": 0.88908,
+            "nativeFront": 0.883358,
+            "nativeAngle": 0.892377
+          },
+          {
+            "a": "F06-N47-E3",
+            "b": "F06-N86-E3",
+            "front": 0.859353,
+            "angle": 0.883937,
+            "nativeFront": 0.874568,
+            "nativeAngle": 0.890139
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.625273,
+        "closest": [
+          {
+            "a": "F07-N55-E3",
+            "b": "F07-N73-E3",
+            "front": 0.931341,
+            "angle": 0.938642,
+            "nativeFront": 0.938038,
+            "nativeAngle": 0.941068
+          },
+          {
+            "a": "F07-N53-E3",
+            "b": "F07-N98-E3",
+            "front": 0.8886,
+            "angle": 0.858714,
+            "nativeFront": 0.889321,
+            "nativeAngle": 0.880896
+          },
+          {
+            "a": "F07-N55-E3",
+            "b": "F07-N98-E3",
+            "front": 0.844412,
+            "angle": 0.842423,
+            "nativeFront": 0.840847,
+            "nativeAngle": 0.846963
+          },
+          {
+            "a": "F07-N37-E3",
+            "b": "F07-N77-E3",
+            "front": 0.839923,
+            "angle": 0.861603,
+            "nativeFront": 0.835244,
+            "nativeAngle": 0.87178
+          },
+          {
+            "a": "F07-N49-E3",
+            "b": "F07-N61-E3",
+            "front": 0.835177,
+            "angle": 0.834959,
+            "nativeFront": 0.854824,
+            "nativeAngle": 0.858774
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.650238,
+        "closest": [
+          {
+            "a": "F08-N08-E3",
+            "b": "F08-N12-E3",
+            "front": 0.919784,
+            "angle": 0.902996,
+            "nativeFront": 0.934224,
+            "nativeAngle": 0.939593
+          },
+          {
+            "a": "F08-N38-E3",
+            "b": "F08-N49-E3",
+            "front": 0.922978,
+            "angle": 0.89618,
+            "nativeFront": 0.924155,
+            "nativeAngle": 0.906378
+          },
+          {
+            "a": "F08-N17-E3",
+            "b": "F08-N72-E3",
+            "front": 0.894195,
+            "angle": 0.895242,
+            "nativeFront": 0.904739,
+            "nativeAngle": 0.904651
+          },
+          {
+            "a": "F08-N73-E3",
+            "b": "F08-N98-E3",
+            "front": 0.861781,
+            "angle": 0.874444,
+            "nativeFront": 0.856082,
+            "nativeAngle": 0.873786
+          },
+          {
+            "a": "F08-N35-E3",
+            "b": "F08-N99-E3",
+            "front": 0.861531,
+            "angle": 0.872379,
+            "nativeFront": 0.857708,
+            "nativeAngle": 0.879128
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 4,
+        "median": 0.63474,
+        "closest": [
+          {
+            "a": "F09-N53-E3",
+            "b": "F09-N87-E3",
+            "front": 0.927733,
+            "angle": 0.96324,
+            "nativeFront": 0.963062,
+            "nativeAngle": 0.964
+          },
+          {
+            "a": "F09-N83-E3",
+            "b": "F09-N98-E3",
+            "front": 0.90425,
+            "angle": 0.937629,
+            "nativeFront": 0.938626,
+            "nativeAngle": 0.945048
+          },
+          {
+            "a": "F09-N71-E3",
+            "b": "F09-N74-E3",
+            "front": 0.927281,
+            "angle": 0.903226,
+            "nativeFront": 0.924974,
+            "nativeAngle": 0.922668
+          },
+          {
+            "a": "F09-N24-E3",
+            "b": "F09-N96-E3",
+            "front": 0.902902,
+            "angle": 0.908755,
+            "nativeFront": 0.910793,
+            "nativeAngle": 0.910396
+          },
+          {
+            "a": "F09-N33-E3",
+            "b": "F09-N53-E3",
+            "front": 0.905115,
+            "angle": 0.902808,
+            "nativeFront": 0.935937,
+            "nativeAngle": 0.937222
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.620032,
+        "closest": [
+          {
+            "a": "F10-N53-E3",
+            "b": "F10-N87-E3",
+            "front": 0.925143,
+            "angle": 0.954509,
+            "nativeFront": 0.937467,
+            "nativeAngle": 0.956546
+          },
+          {
+            "a": "F10-N27-E3",
+            "b": "F10-N99-E3",
+            "front": 0.90321,
+            "angle": 0.921461,
+            "nativeFront": 0.917808,
+            "nativeAngle": 0.944384
+          },
+          {
+            "a": "F10-N22-E3",
+            "b": "F10-N85-E3",
+            "front": 0.881908,
+            "angle": 0.896714,
+            "nativeFront": 0.883319,
+            "nativeAngle": 0.898451
+          },
+          {
+            "a": "F10-N34-E3",
+            "b": "F10-N84-E3",
+            "front": 0.875539,
+            "angle": 0.918223,
+            "nativeFront": 0.900913,
+            "nativeAngle": 0.917093
+          },
+          {
+            "a": "F10-N24-E3",
+            "b": "F10-N96-E3",
+            "front": 0.872403,
+            "angle": 0.889034,
+            "nativeFront": 0.878636,
+            "nativeAngle": 0.919679
+          }
+        ]
+      }
+    }
+  },
+  "E4": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 2,
+      "nativeFlagged": 9,
+      "median": 0.619204,
+      "closest": [
+        {
+          "a": "F09-N83-E4",
+          "b": "F09-N98-E4",
+          "front": 0.932123,
+          "angle": 0.937905,
+          "nativeFront": 0.9426,
+          "nativeAngle": 0.938462
+        },
+        {
+          "a": "F06-N17-E4",
+          "b": "F06-N72-E4",
+          "front": 0.931594,
+          "angle": 0.967673,
+          "nativeFront": 0.963421,
+          "nativeAngle": 0.969915
+        },
+        {
+          "a": "F00-N34-E4",
+          "b": "F00-N84-E4",
+          "front": 0.924538,
+          "angle": 0.944863,
+          "nativeFront": 0.941152,
+          "nativeAngle": 0.944022
+        },
+        {
+          "a": "F07-N55-E4",
+          "b": "F07-N73-E4",
+          "front": 0.930552,
+          "angle": 0.92128,
+          "nativeFront": 0.924918,
+          "nativeAngle": 0.92614
+        },
+        {
+          "a": "F09-N53-E4",
+          "b": "F09-N87-E4",
+          "front": 0.914721,
+          "angle": 0.947326,
+          "nativeFront": 0.96172,
+          "nativeAngle": 0.958609
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 2,
+      "nativeFlagged": 9,
+      "median": 0.615407,
+      "closest": [
+        {
+          "a": "F09-N83-E4",
+          "b": "F09-N98-E4",
+          "front": 0.932123,
+          "angle": 0.937905,
+          "nativeFront": 0.9426,
+          "nativeAngle": 0.938462
+        },
+        {
+          "a": "F06-N17-E4",
+          "b": "F06-N72-E4",
+          "front": 0.931594,
+          "angle": 0.967673,
+          "nativeFront": 0.963421,
+          "nativeAngle": 0.969915
+        },
+        {
+          "a": "F00-N34-E4",
+          "b": "F00-N84-E4",
+          "front": 0.924538,
+          "angle": 0.944863,
+          "nativeFront": 0.941152,
+          "nativeAngle": 0.944022
+        },
+        {
+          "a": "F07-N55-E4",
+          "b": "F07-N73-E4",
+          "front": 0.930552,
+          "angle": 0.92128,
+          "nativeFront": 0.924918,
+          "nativeAngle": 0.92614
+        },
+        {
+          "a": "F09-N53-E4",
+          "b": "F09-N87-E4",
+          "front": 0.914721,
+          "angle": 0.947326,
+          "nativeFront": 0.96172,
+          "nativeAngle": 0.958609
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.654468,
+      "closest": [
+        {
+          "a": "F08-N37-E4",
+          "b": "F09-N37-E4",
+          "front": 0.862062,
+          "angle": 0.874074,
+          "nativeFront": 0.863243,
+          "nativeAngle": 0.870076
+        },
+        {
+          "a": "F08-N60-E4",
+          "b": "F09-N60-E4",
+          "front": 0.849814,
+          "angle": 0.87596,
+          "nativeFront": 0.856674,
+          "nativeAngle": 0.87733
+        },
+        {
+          "a": "F03-N35-E4",
+          "b": "F06-N35-E4",
+          "front": 0.845231,
+          "angle": 0.882989,
+          "nativeFront": 0.816765,
+          "nativeAngle": 0.861943
+        },
+        {
+          "a": "F04-N09-E4",
+          "b": "F05-N09-E4",
+          "front": 0.844778,
+          "angle": 0.862919,
+          "nativeFront": 0.854253,
+          "nativeAngle": 0.871948
+        },
+        {
+          "a": "F08-N44-E4",
+          "b": "F09-N44-E4",
+          "front": 0.840655,
+          "angle": 0.843735,
+          "nativeFront": 0.84713,
+          "nativeAngle": 0.85363
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 2,
+        "median": 0.656183,
+        "closest": [
+          {
+            "a": "F00-N34-E4",
+            "b": "F00-N84-E4",
+            "front": 0.924538,
+            "angle": 0.944863,
+            "nativeFront": 0.941152,
+            "nativeAngle": 0.944022
+          },
+          {
+            "a": "F00-N55-E4",
+            "b": "F00-N73-E4",
+            "front": 0.970853,
+            "angle": 0.900794,
+            "nativeFront": 0.971602,
+            "nativeAngle": 0.95322
+          },
+          {
+            "a": "F00-N54-E4",
+            "b": "F00-N97-E4",
+            "front": 0.874164,
+            "angle": 0.870839,
+            "nativeFront": 0.898968,
+            "nativeAngle": 0.888301
+          },
+          {
+            "a": "F00-N38-E4",
+            "b": "F00-N49-E4",
+            "front": 0.888912,
+            "angle": 0.863257,
+            "nativeFront": 0.904421,
+            "nativeAngle": 0.897959
+          },
+          {
+            "a": "F00-N09-E4",
+            "b": "F00-N37-E4",
+            "front": 0.866793,
+            "angle": 0.860509,
+            "nativeFront": 0.871903,
+            "nativeAngle": 0.885104
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.536781,
+        "closest": [
+          {
+            "a": "F01-N17-E4",
+            "b": "F01-N72-E4",
+            "front": 0.908359,
+            "angle": 0.961549,
+            "nativeFront": 0.954816,
+            "nativeAngle": 0.962358
+          },
+          {
+            "a": "F01-N22-E4",
+            "b": "F01-N63-E4",
+            "front": 0.827543,
+            "angle": 0.852007,
+            "nativeFront": 0.838638,
+            "nativeAngle": 0.866379
+          },
+          {
+            "a": "F01-N87-E4",
+            "b": "F01-N98-E4",
+            "front": 0.821255,
+            "angle": 0.839751,
+            "nativeFront": 0.842645,
+            "nativeAngle": 0.866781
+          },
+          {
+            "a": "F01-N47-E4",
+            "b": "F01-N86-E4",
+            "front": 0.814161,
+            "angle": 0.831162,
+            "nativeFront": 0.837428,
+            "nativeAngle": 0.856871
+          },
+          {
+            "a": "F01-N10-E4",
+            "b": "F01-N99-E4",
+            "front": 0.802621,
+            "angle": 0.839863,
+            "nativeFront": 0.802191,
+            "nativeAngle": 0.853425
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.619294,
+        "closest": [
+          {
+            "a": "F02-N37-E4",
+            "b": "F02-N77-E4",
+            "front": 0.901469,
+            "angle": 0.883969,
+            "nativeFront": 0.908056,
+            "nativeAngle": 0.899036
+          },
+          {
+            "a": "F02-N59-E4",
+            "b": "F02-N70-E4",
+            "front": 0.876505,
+            "angle": 0.906624,
+            "nativeFront": 0.878773,
+            "nativeAngle": 0.90678
+          },
+          {
+            "a": "F02-N48-E4",
+            "b": "F02-N55-E4",
+            "front": 0.897184,
+            "angle": 0.867335,
+            "nativeFront": 0.905058,
+            "nativeAngle": 0.885636
+          },
+          {
+            "a": "F02-N22-E4",
+            "b": "F02-N63-E4",
+            "front": 0.87248,
+            "angle": 0.858066,
+            "nativeFront": 0.877531,
+            "nativeAngle": 0.87812
+          },
+          {
+            "a": "F02-N04-E4",
+            "b": "F02-N19-E4",
+            "front": 0.860795,
+            "angle": 0.856726,
+            "nativeFront": 0.852965,
+            "nativeAngle": 0.852323
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.649228,
+        "closest": [
+          {
+            "a": "F03-N08-E4",
+            "b": "F03-N12-E4",
+            "front": 0.889409,
+            "angle": 0.905591,
+            "nativeFront": 0.911266,
+            "nativeAngle": 0.936792
+          },
+          {
+            "a": "F03-N53-E4",
+            "b": "F03-N87-E4",
+            "front": 0.887593,
+            "angle": 0.924853,
+            "nativeFront": 0.923158,
+            "nativeAngle": 0.928324
+          },
+          {
+            "a": "F03-N60-E4",
+            "b": "F03-N69-E4",
+            "front": 0.878368,
+            "angle": 0.886054,
+            "nativeFront": 0.882731,
+            "nativeAngle": 0.893477
+          },
+          {
+            "a": "F03-N34-E4",
+            "b": "F03-N41-E4",
+            "front": 0.875302,
+            "angle": 0.888982,
+            "nativeFront": 0.88856,
+            "nativeAngle": 0.901679
+          },
+          {
+            "a": "F03-N59-E4",
+            "b": "F03-N70-E4",
+            "front": 0.873052,
+            "angle": 0.897222,
+            "nativeFront": 0.870906,
+            "nativeAngle": 0.903041
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.588175,
+        "closest": [
+          {
+            "a": "F04-N17-E4",
+            "b": "F04-N72-E4",
+            "front": 0.859609,
+            "angle": 0.906847,
+            "nativeFront": 0.949881,
+            "nativeAngle": 0.954038
+          },
+          {
+            "a": "F04-N87-E4",
+            "b": "F04-N98-E4",
+            "front": 0.848493,
+            "angle": 0.835081,
+            "nativeFront": 0.868852,
+            "nativeAngle": 0.871795
+          },
+          {
+            "a": "F04-N12-E4",
+            "b": "F04-N57-E4",
+            "front": 0.831966,
+            "angle": 0.835083,
+            "nativeFront": 0.82879,
+            "nativeAngle": 0.835145
+          },
+          {
+            "a": "F04-N35-E4",
+            "b": "F04-N68-E4",
+            "front": 0.818801,
+            "angle": 0.838335,
+            "nativeFront": 0.866627,
+            "nativeAngle": 0.884848
+          },
+          {
+            "a": "F04-N27-E4",
+            "b": "F04-N99-E4",
+            "front": 0.818137,
+            "angle": 0.886211,
+            "nativeFront": 0.869741,
+            "nativeAngle": 0.896531
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.592836,
+        "closest": [
+          {
+            "a": "F05-N53-E4",
+            "b": "F05-N87-E4",
+            "front": 0.876514,
+            "angle": 0.893121,
+            "nativeFront": 0.894047,
+            "nativeAngle": 0.908169
+          },
+          {
+            "a": "F05-N83-E4",
+            "b": "F05-N98-E4",
+            "front": 0.873024,
+            "angle": 0.868557,
+            "nativeFront": 0.876667,
+            "nativeAngle": 0.888687
+          },
+          {
+            "a": "F05-N31-E4",
+            "b": "F05-N62-E4",
+            "front": 0.860201,
+            "angle": 0.852151,
+            "nativeFront": 0.884564,
+            "nativeAngle": 0.884787
+          },
+          {
+            "a": "F05-N30-E4",
+            "b": "F05-N46-E4",
+            "front": 0.876354,
+            "angle": 0.845284,
+            "nativeFront": 0.912653,
+            "nativeAngle": 0.912272
+          },
+          {
+            "a": "F05-N37-E4",
+            "b": "F05-N77-E4",
+            "front": 0.840947,
+            "angle": 0.855568,
+            "nativeFront": 0.853197,
+            "nativeAngle": 0.8671
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.630045,
+        "closest": [
+          {
+            "a": "F06-N17-E4",
+            "b": "F06-N72-E4",
+            "front": 0.931594,
+            "angle": 0.967673,
+            "nativeFront": 0.963421,
+            "nativeAngle": 0.969915
+          },
+          {
+            "a": "F06-N27-E4",
+            "b": "F06-N99-E4",
+            "front": 0.903927,
+            "angle": 0.902511,
+            "nativeFront": 0.901794,
+            "nativeAngle": 0.929342
+          },
+          {
+            "a": "F06-N81-E4",
+            "b": "F06-N98-E4",
+            "front": 0.882094,
+            "angle": 0.876603,
+            "nativeFront": 0.878965,
+            "nativeAngle": 0.888079
+          },
+          {
+            "a": "F06-N49-E4",
+            "b": "F06-N61-E4",
+            "front": 0.858735,
+            "angle": 0.872365,
+            "nativeFront": 0.862682,
+            "nativeAngle": 0.891604
+          },
+          {
+            "a": "F06-N35-E4",
+            "b": "F06-N68-E4",
+            "front": 0.851906,
+            "angle": 0.900165,
+            "nativeFront": 0.894937,
+            "nativeAngle": 0.930841
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.594803,
+        "closest": [
+          {
+            "a": "F07-N55-E4",
+            "b": "F07-N73-E4",
+            "front": 0.930552,
+            "angle": 0.92128,
+            "nativeFront": 0.924918,
+            "nativeAngle": 0.92614
+          },
+          {
+            "a": "F07-N49-E4",
+            "b": "F07-N61-E4",
+            "front": 0.846018,
+            "angle": 0.854221,
+            "nativeFront": 0.858599,
+            "nativeAngle": 0.866894
+          },
+          {
+            "a": "F07-N37-E4",
+            "b": "F07-N77-E4",
+            "front": 0.842786,
+            "angle": 0.867688,
+            "nativeFront": 0.849154,
+            "nativeAngle": 0.879369
+          },
+          {
+            "a": "F07-N42-E4",
+            "b": "F07-N65-E4",
+            "front": 0.826779,
+            "angle": 0.829214,
+            "nativeFront": 0.823976,
+            "nativeAngle": 0.83727
+          },
+          {
+            "a": "F07-N35-E4",
+            "b": "F07-N68-E4",
+            "front": 0.822688,
+            "angle": 0.880994,
+            "nativeFront": 0.826356,
+            "nativeAngle": 0.880538
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.651236,
+        "closest": [
+          {
+            "a": "F08-N08-E4",
+            "b": "F08-N12-E4",
+            "front": 0.895945,
+            "angle": 0.926812,
+            "nativeFront": 0.900627,
+            "nativeAngle": 0.932028
+          },
+          {
+            "a": "F08-N38-E4",
+            "b": "F08-N49-E4",
+            "front": 0.889261,
+            "angle": 0.873839,
+            "nativeFront": 0.884964,
+            "nativeAngle": 0.884702
+          },
+          {
+            "a": "F08-N55-E4",
+            "b": "F08-N73-E4",
+            "front": 0.861616,
+            "angle": 0.877345,
+            "nativeFront": 0.862335,
+            "nativeAngle": 0.88314
+          },
+          {
+            "a": "F08-N73-E4",
+            "b": "F08-N98-E4",
+            "front": 0.855581,
+            "angle": 0.856779,
+            "nativeFront": 0.852376,
+            "nativeAngle": 0.860316
+          },
+          {
+            "a": "F08-N78-E4",
+            "b": "F08-N94-E4",
+            "front": 0.85209,
+            "angle": 0.87448,
+            "nativeFront": 0.852193,
+            "nativeAngle": 0.867759
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 3,
+        "median": 0.646458,
+        "closest": [
+          {
+            "a": "F09-N83-E4",
+            "b": "F09-N98-E4",
+            "front": 0.932123,
+            "angle": 0.937905,
+            "nativeFront": 0.9426,
+            "nativeAngle": 0.938462
+          },
+          {
+            "a": "F09-N53-E4",
+            "b": "F09-N87-E4",
+            "front": 0.914721,
+            "angle": 0.947326,
+            "nativeFront": 0.96172,
+            "nativeAngle": 0.958609
+          },
+          {
+            "a": "F09-N38-E4",
+            "b": "F09-N49-E4",
+            "front": 0.904488,
+            "angle": 0.911866,
+            "nativeFront": 0.908629,
+            "nativeAngle": 0.918803
+          },
+          {
+            "a": "F09-N13-E4",
+            "b": "F09-N42-E4",
+            "front": 0.888043,
+            "angle": 0.895211,
+            "nativeFront": 0.887794,
+            "nativeAngle": 0.899438
+          },
+          {
+            "a": "F09-N71-E4",
+            "b": "F09-N74-E4",
+            "front": 0.912565,
+            "angle": 0.884229,
+            "nativeFront": 0.913767,
+            "nativeAngle": 0.909345
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.599673,
+        "closest": [
+          {
+            "a": "F10-N37-E4",
+            "b": "F10-N77-E4",
+            "front": 0.909878,
+            "angle": 0.89961,
+            "nativeFront": 0.909009,
+            "nativeAngle": 0.920063
+          },
+          {
+            "a": "F10-N27-E4",
+            "b": "F10-N99-E4",
+            "front": 0.89025,
+            "angle": 0.948392,
+            "nativeFront": 0.913692,
+            "nativeAngle": 0.944857
+          },
+          {
+            "a": "F10-N34-E4",
+            "b": "F10-N84-E4",
+            "front": 0.884076,
+            "angle": 0.905916,
+            "nativeFront": 0.883862,
+            "nativeAngle": 0.911485
+          },
+          {
+            "a": "F10-N53-E4",
+            "b": "F10-N87-E4",
+            "front": 0.877246,
+            "angle": 0.902528,
+            "nativeFront": 0.922672,
+            "nativeAngle": 0.943747
+          },
+          {
+            "a": "F10-N60-E4",
+            "b": "F10-N69-E4",
+            "front": 0.854026,
+            "angle": 0.897286,
+            "nativeFront": 0.877816,
+            "nativeAngle": 0.899844
+          }
+        ]
+      }
+    }
+  },
+  "E5": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 3,
+      "nativeFlagged": 8,
+      "median": 0.641834,
+      "closest": [
+        {
+          "a": "F01-N17-E5",
+          "b": "F01-N72-E5",
+          "front": 0.972299,
+          "angle": 0.963813,
+          "nativeFront": 0.971762,
+          "nativeAngle": 0.966645
+        },
+        {
+          "a": "F06-N17-E5",
+          "b": "F06-N72-E5",
+          "front": 0.960808,
+          "angle": 0.96595,
+          "nativeFront": 0.958443,
+          "nativeAngle": 0.966017
+        },
+        {
+          "a": "F04-N17-E5",
+          "b": "F04-N72-E5",
+          "front": 0.953363,
+          "angle": 0.945205,
+          "nativeFront": 0.951996,
+          "nativeAngle": 0.956697
+        },
+        {
+          "a": "F03-N08-E5",
+          "b": "F03-N12-E5",
+          "front": 0.929661,
+          "angle": 0.932714,
+          "nativeFront": 0.93658,
+          "nativeAngle": 0.935154
+        },
+        {
+          "a": "F07-N55-E5",
+          "b": "F07-N73-E5",
+          "front": 0.938007,
+          "angle": 0.925485,
+          "nativeFront": 0.935881,
+          "nativeAngle": 0.927317
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 3,
+      "nativeFlagged": 8,
+      "median": 0.639187,
+      "closest": [
+        {
+          "a": "F01-N17-E5",
+          "b": "F01-N72-E5",
+          "front": 0.972299,
+          "angle": 0.963813,
+          "nativeFront": 0.971762,
+          "nativeAngle": 0.966645
+        },
+        {
+          "a": "F06-N17-E5",
+          "b": "F06-N72-E5",
+          "front": 0.960808,
+          "angle": 0.96595,
+          "nativeFront": 0.958443,
+          "nativeAngle": 0.966017
+        },
+        {
+          "a": "F04-N17-E5",
+          "b": "F04-N72-E5",
+          "front": 0.953363,
+          "angle": 0.945205,
+          "nativeFront": 0.951996,
+          "nativeAngle": 0.956697
+        },
+        {
+          "a": "F03-N08-E5",
+          "b": "F03-N12-E5",
+          "front": 0.929661,
+          "angle": 0.932714,
+          "nativeFront": 0.93658,
+          "nativeAngle": 0.935154
+        },
+        {
+          "a": "F07-N55-E5",
+          "b": "F07-N73-E5",
+          "front": 0.938007,
+          "angle": 0.925485,
+          "nativeFront": 0.935881,
+          "nativeAngle": 0.927317
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.662845,
+      "closest": [
+        {
+          "a": "F03-N56-E5",
+          "b": "F08-N56-E5",
+          "front": 0.834213,
+          "angle": 0.842687,
+          "nativeFront": 0.820495,
+          "nativeAngle": 0.810911
+        },
+        {
+          "a": "F08-N37-E5",
+          "b": "F09-N37-E5",
+          "front": 0.833656,
+          "angle": 0.86298,
+          "nativeFront": 0.83369,
+          "nativeAngle": 0.865854
+        },
+        {
+          "a": "F03-N28-E5",
+          "b": "F06-N28-E5",
+          "front": 0.833402,
+          "angle": 0.843073,
+          "nativeFront": 0.84155,
+          "nativeAngle": 0.843651
+        },
+        {
+          "a": "F03-N04-E5",
+          "b": "F08-N04-E5",
+          "front": 0.824707,
+          "angle": 0.828076,
+          "nativeFront": 0.796334,
+          "nativeAngle": 0.799006
+        },
+        {
+          "a": "F03-N98-E5",
+          "b": "F06-N98-E5",
+          "front": 0.823765,
+          "angle": 0.840658,
+          "nativeFront": 0.818565,
+          "nativeAngle": 0.840496
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 2,
+        "median": 0.648878,
+        "closest": [
+          {
+            "a": "F00-N34-E5",
+            "b": "F00-N84-E5",
+            "front": 0.918319,
+            "angle": 0.916733,
+            "nativeFront": 0.933888,
+            "nativeAngle": 0.948302
+          },
+          {
+            "a": "F00-N08-E5",
+            "b": "F00-N12-E5",
+            "front": 0.888973,
+            "angle": 0.885021,
+            "nativeFront": 0.906823,
+            "nativeAngle": 0.908295
+          },
+          {
+            "a": "F00-N47-E5",
+            "b": "F00-N86-E5",
+            "front": 0.876004,
+            "angle": 0.876055,
+            "nativeFront": 0.885589,
+            "nativeAngle": 0.897004
+          },
+          {
+            "a": "F00-N22-E5",
+            "b": "F00-N63-E5",
+            "front": 0.874607,
+            "angle": 0.874561,
+            "nativeFront": 0.878964,
+            "nativeAngle": 0.871897
+          },
+          {
+            "a": "F00-N64-E5",
+            "b": "F00-N90-E5",
+            "front": 0.871042,
+            "angle": 0.870773,
+            "nativeFront": 0.878359,
+            "nativeAngle": 0.885163
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.577932,
+        "closest": [
+          {
+            "a": "F01-N17-E5",
+            "b": "F01-N72-E5",
+            "front": 0.972299,
+            "angle": 0.963813,
+            "nativeFront": 0.971762,
+            "nativeAngle": 0.966645
+          },
+          {
+            "a": "F01-N41-E5",
+            "b": "F01-N84-E5",
+            "front": 0.85462,
+            "angle": 0.892597,
+            "nativeFront": 0.874552,
+            "nativeAngle": 0.898907
+          },
+          {
+            "a": "F01-N22-E5",
+            "b": "F01-N63-E5",
+            "front": 0.852276,
+            "angle": 0.863112,
+            "nativeFront": 0.867769,
+            "nativeAngle": 0.87013
+          },
+          {
+            "a": "F01-N87-E5",
+            "b": "F01-N98-E5",
+            "front": 0.845376,
+            "angle": 0.853229,
+            "nativeFront": 0.853042,
+            "nativeAngle": 0.877572
+          },
+          {
+            "a": "F01-N34-E5",
+            "b": "F01-N84-E5",
+            "front": 0.840407,
+            "angle": 0.862589,
+            "nativeFront": 0.839178,
+            "nativeAngle": 0.864362
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.661316,
+        "closest": [
+          {
+            "a": "F02-N48-E5",
+            "b": "F02-N55-E5",
+            "front": 0.924653,
+            "angle": 0.908758,
+            "nativeFront": 0.932951,
+            "nativeAngle": 0.906295
+          },
+          {
+            "a": "F02-N30-E5",
+            "b": "F02-N46-E5",
+            "front": 0.896811,
+            "angle": 0.904773,
+            "nativeFront": 0.919822,
+            "nativeAngle": 0.925859
+          },
+          {
+            "a": "F02-N22-E5",
+            "b": "F02-N63-E5",
+            "front": 0.900431,
+            "angle": 0.896356,
+            "nativeFront": 0.908844,
+            "nativeAngle": 0.897606
+          },
+          {
+            "a": "F02-N37-E5",
+            "b": "F02-N77-E5",
+            "front": 0.896355,
+            "angle": 0.915978,
+            "nativeFront": 0.897128,
+            "nativeAngle": 0.912516
+          },
+          {
+            "a": "F02-N81-E5",
+            "b": "F02-N87-E5",
+            "front": 0.926965,
+            "angle": 0.891734,
+            "nativeFront": 0.927364,
+            "nativeAngle": 0.908973
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 2,
+        "median": 0.693923,
+        "closest": [
+          {
+            "a": "F03-N08-E5",
+            "b": "F03-N12-E5",
+            "front": 0.929661,
+            "angle": 0.932714,
+            "nativeFront": 0.93658,
+            "nativeAngle": 0.935154
+          },
+          {
+            "a": "F03-N87-E5",
+            "b": "F03-N98-E5",
+            "front": 0.929141,
+            "angle": 0.923355,
+            "nativeFront": 0.945586,
+            "nativeAngle": 0.928477
+          },
+          {
+            "a": "F03-N60-E5",
+            "b": "F03-N69-E5",
+            "front": 0.932805,
+            "angle": 0.919304,
+            "nativeFront": 0.936377,
+            "nativeAngle": 0.925666
+          },
+          {
+            "a": "F03-N53-E5",
+            "b": "F03-N87-E5",
+            "front": 0.918455,
+            "angle": 0.932026,
+            "nativeFront": 0.938997,
+            "nativeAngle": 0.931139
+          },
+          {
+            "a": "F03-N83-E5",
+            "b": "F03-N98-E5",
+            "front": 0.936103,
+            "angle": 0.916919,
+            "nativeFront": 0.944692,
+            "nativeAngle": 0.917241
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.621691,
+        "closest": [
+          {
+            "a": "F04-N17-E5",
+            "b": "F04-N72-E5",
+            "front": 0.953363,
+            "angle": 0.945205,
+            "nativeFront": 0.951996,
+            "nativeAngle": 0.956697
+          },
+          {
+            "a": "F04-N87-E5",
+            "b": "F04-N98-E5",
+            "front": 0.8691,
+            "angle": 0.884755,
+            "nativeFront": 0.875512,
+            "nativeAngle": 0.896961
+          },
+          {
+            "a": "F04-N07-E5",
+            "b": "F04-N66-E5",
+            "front": 0.873601,
+            "angle": 0.858308,
+            "nativeFront": 0.877905,
+            "nativeAngle": 0.859012
+          },
+          {
+            "a": "F04-N27-E5",
+            "b": "F04-N99-E5",
+            "front": 0.853024,
+            "angle": 0.896471,
+            "nativeFront": 0.874009,
+            "nativeAngle": 0.893791
+          },
+          {
+            "a": "F04-N51-E5",
+            "b": "F04-N92-E5",
+            "front": 0.859531,
+            "angle": 0.844951,
+            "nativeFront": 0.789928,
+            "nativeAngle": 0.811608
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.611476,
+        "closest": [
+          {
+            "a": "F05-N83-E5",
+            "b": "F05-N98-E5",
+            "front": 0.880756,
+            "angle": 0.896362,
+            "nativeFront": 0.904322,
+            "nativeAngle": 0.899454
+          },
+          {
+            "a": "F05-N30-E5",
+            "b": "F05-N46-E5",
+            "front": 0.901639,
+            "angle": 0.874751,
+            "nativeFront": 0.905952,
+            "nativeAngle": 0.915349
+          },
+          {
+            "a": "F05-N53-E5",
+            "b": "F05-N87-E5",
+            "front": 0.867165,
+            "angle": 0.919949,
+            "nativeFront": 0.909311,
+            "nativeAngle": 0.923747
+          },
+          {
+            "a": "F05-N08-E5",
+            "b": "F05-N12-E5",
+            "front": 0.865564,
+            "angle": 0.894819,
+            "nativeFront": 0.877542,
+            "nativeAngle": 0.900344
+          },
+          {
+            "a": "F05-N37-E5",
+            "b": "F05-N77-E5",
+            "front": 0.858211,
+            "angle": 0.900238,
+            "nativeFront": 0.852806,
+            "nativeAngle": 0.897364
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.653672,
+        "closest": [
+          {
+            "a": "F06-N17-E5",
+            "b": "F06-N72-E5",
+            "front": 0.960808,
+            "angle": 0.96595,
+            "nativeFront": 0.958443,
+            "nativeAngle": 0.966017
+          },
+          {
+            "a": "F06-N81-E5",
+            "b": "F06-N98-E5",
+            "front": 0.934944,
+            "angle": 0.91006,
+            "nativeFront": 0.938737,
+            "nativeAngle": 0.915233
+          },
+          {
+            "a": "F06-N27-E5",
+            "b": "F06-N99-E5",
+            "front": 0.905962,
+            "angle": 0.920882,
+            "nativeFront": 0.911754,
+            "nativeAngle": 0.919837
+          },
+          {
+            "a": "F06-N08-E5",
+            "b": "F06-N12-E5",
+            "front": 0.895142,
+            "angle": 0.913308,
+            "nativeFront": 0.898761,
+            "nativeAngle": 0.923688
+          },
+          {
+            "a": "F06-N32-E5",
+            "b": "F06-N76-E5",
+            "front": 0.878007,
+            "angle": 0.894376,
+            "nativeFront": 0.897574,
+            "nativeAngle": 0.901355
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.64263,
+        "closest": [
+          {
+            "a": "F07-N55-E5",
+            "b": "F07-N73-E5",
+            "front": 0.938007,
+            "angle": 0.925485,
+            "nativeFront": 0.935881,
+            "nativeAngle": 0.927317
+          },
+          {
+            "a": "F07-N53-E5",
+            "b": "F07-N98-E5",
+            "front": 0.884558,
+            "angle": 0.863692,
+            "nativeFront": 0.880252,
+            "nativeAngle": 0.882325
+          },
+          {
+            "a": "F07-N37-E5",
+            "b": "F07-N77-E5",
+            "front": 0.862448,
+            "angle": 0.876035,
+            "nativeFront": 0.864974,
+            "nativeAngle": 0.872268
+          },
+          {
+            "a": "F07-N60-E5",
+            "b": "F07-N69-E5",
+            "front": 0.85717,
+            "angle": 0.858941,
+            "nativeFront": 0.8638,
+            "nativeAngle": 0.86271
+          },
+          {
+            "a": "F07-N22-E5",
+            "b": "F07-N63-E5",
+            "front": 0.854049,
+            "angle": 0.851747,
+            "nativeFront": 0.852364,
+            "nativeAngle": 0.829871
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.676082,
+        "closest": [
+          {
+            "a": "F08-N08-E5",
+            "b": "F08-N12-E5",
+            "front": 0.928359,
+            "angle": 0.925232,
+            "nativeFront": 0.932223,
+            "nativeAngle": 0.924227
+          },
+          {
+            "a": "F08-N87-E5",
+            "b": "F08-N98-E5",
+            "front": 0.914904,
+            "angle": 0.910297,
+            "nativeFront": 0.928634,
+            "nativeAngle": 0.935961
+          },
+          {
+            "a": "F08-N17-E5",
+            "b": "F08-N72-E5",
+            "front": 0.890268,
+            "angle": 0.885878,
+            "nativeFront": 0.89106,
+            "nativeAngle": 0.88412
+          },
+          {
+            "a": "F08-N41-E5",
+            "b": "F08-N84-E5",
+            "front": 0.88349,
+            "angle": 0.894519,
+            "nativeFront": 0.88713,
+            "nativeAngle": 0.89496
+          },
+          {
+            "a": "F08-N48-E5",
+            "b": "F08-N73-E5",
+            "front": 0.900498,
+            "angle": 0.879247,
+            "nativeFront": 0.916417,
+            "nativeAngle": 0.898184
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.641818,
+        "closest": [
+          {
+            "a": "F09-N53-E5",
+            "b": "F09-N87-E5",
+            "front": 0.924092,
+            "angle": 0.966999,
+            "nativeFront": 0.954727,
+            "nativeAngle": 0.968735
+          },
+          {
+            "a": "F09-N33-E5",
+            "b": "F09-N53-E5",
+            "front": 0.921997,
+            "angle": 0.908529,
+            "nativeFront": 0.923644,
+            "nativeAngle": 0.937678
+          },
+          {
+            "a": "F09-N33-E5",
+            "b": "F09-N87-E5",
+            "front": 0.90563,
+            "angle": 0.906574,
+            "nativeFront": 0.929626,
+            "nativeAngle": 0.940419
+          },
+          {
+            "a": "F09-N83-E5",
+            "b": "F09-N98-E5",
+            "front": 0.895134,
+            "angle": 0.924179,
+            "nativeFront": 0.933702,
+            "nativeAngle": 0.922613
+          },
+          {
+            "a": "F09-N32-E5",
+            "b": "F09-N76-E5",
+            "front": 0.89425,
+            "angle": 0.886313,
+            "nativeFront": 0.904492,
+            "nativeAngle": 0.904239
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.607554,
+        "closest": [
+          {
+            "a": "F10-N27-E5",
+            "b": "F10-N99-E5",
+            "front": 0.897537,
+            "angle": 0.934051,
+            "nativeFront": 0.914309,
+            "nativeAngle": 0.934662
+          },
+          {
+            "a": "F10-N53-E5",
+            "b": "F10-N87-E5",
+            "front": 0.900858,
+            "angle": 0.894451,
+            "nativeFront": 0.902733,
+            "nativeAngle": 0.91464
+          },
+          {
+            "a": "F10-N20-E5",
+            "b": "F10-N71-E5",
+            "front": 0.890714,
+            "angle": 0.888176,
+            "nativeFront": 0.902001,
+            "nativeAngle": 0.888121
+          },
+          {
+            "a": "F10-N37-E5",
+            "b": "F10-N77-E5",
+            "front": 0.896139,
+            "angle": 0.883,
+            "nativeFront": 0.916044,
+            "nativeAngle": 0.92284
+          },
+          {
+            "a": "F10-N34-E5",
+            "b": "F10-N84-E5",
+            "front": 0.866301,
+            "angle": 0.903316,
+            "nativeFront": 0.893121,
+            "nativeAngle": 0.901578
+          }
+        ]
+      }
+    }
+  },
+  "E6": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 3,
+      "nativeFlagged": 4,
+      "median": 0.629803,
+      "closest": [
+        {
+          "a": "F01-N17-E6",
+          "b": "F01-N72-E6",
+          "front": 0.947073,
+          "angle": 0.958422,
+          "nativeFront": 0.944878,
+          "nativeAngle": 0.958678
+        },
+        {
+          "a": "F06-N17-E6",
+          "b": "F06-N72-E6",
+          "front": 0.942922,
+          "angle": 0.957901,
+          "nativeFront": 0.943324,
+          "nativeAngle": 0.958166
+        },
+        {
+          "a": "F09-N53-E6",
+          "b": "F09-N87-E6",
+          "front": 0.940309,
+          "angle": 0.95572,
+          "nativeFront": 0.95617,
+          "nativeAngle": 0.956808
+        },
+        {
+          "a": "F10-N53-E6",
+          "b": "F10-N87-E6",
+          "front": 0.922701,
+          "angle": 0.914941,
+          "nativeFront": 0.923268,
+          "nativeAngle": 0.941336
+        },
+        {
+          "a": "F10-N27-E6",
+          "b": "F10-N99-E6",
+          "front": 0.911733,
+          "angle": 0.924152,
+          "nativeFront": 0.911361,
+          "nativeAngle": 0.937788
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 3,
+      "nativeFlagged": 4,
+      "median": 0.62493,
+      "closest": [
+        {
+          "a": "F01-N17-E6",
+          "b": "F01-N72-E6",
+          "front": 0.947073,
+          "angle": 0.958422,
+          "nativeFront": 0.944878,
+          "nativeAngle": 0.958678
+        },
+        {
+          "a": "F06-N17-E6",
+          "b": "F06-N72-E6",
+          "front": 0.942922,
+          "angle": 0.957901,
+          "nativeFront": 0.943324,
+          "nativeAngle": 0.958166
+        },
+        {
+          "a": "F09-N53-E6",
+          "b": "F09-N87-E6",
+          "front": 0.940309,
+          "angle": 0.95572,
+          "nativeFront": 0.95617,
+          "nativeAngle": 0.956808
+        },
+        {
+          "a": "F10-N53-E6",
+          "b": "F10-N87-E6",
+          "front": 0.922701,
+          "angle": 0.914941,
+          "nativeFront": 0.923268,
+          "nativeAngle": 0.941336
+        },
+        {
+          "a": "F10-N27-E6",
+          "b": "F10-N99-E6",
+          "front": 0.911733,
+          "angle": 0.924152,
+          "nativeFront": 0.911361,
+          "nativeAngle": 0.937788
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.670459,
+      "closest": [
+        {
+          "a": "F08-N34-E6",
+          "b": "F09-N34-E6",
+          "front": 0.88203,
+          "angle": 0.884153,
+          "nativeFront": 0.880307,
+          "nativeAngle": 0.885467
+        },
+        {
+          "a": "F08-N60-E6",
+          "b": "F09-N60-E6",
+          "front": 0.88,
+          "angle": 0.896145,
+          "nativeFront": 0.882866,
+          "nativeAngle": 0.896825
+        },
+        {
+          "a": "F08-N37-E6",
+          "b": "F09-N37-E6",
+          "front": 0.880513,
+          "angle": 0.875909,
+          "nativeFront": 0.88238,
+          "nativeAngle": 0.891529
+        },
+        {
+          "a": "F08-N73-E6",
+          "b": "F09-N73-E6",
+          "front": 0.869103,
+          "angle": 0.877577,
+          "nativeFront": 0.872787,
+          "nativeAngle": 0.884907
+        },
+        {
+          "a": "F08-N44-E6",
+          "b": "F09-N44-E6",
+          "front": 0.867174,
+          "angle": 0.86193,
+          "nativeFront": 0.883937,
+          "nativeAngle": 0.885321
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.644458,
+        "closest": [
+          {
+            "a": "F00-N55-E6",
+            "b": "F00-N73-E6",
+            "front": 0.898583,
+            "angle": 0.924674,
+            "nativeFront": 0.949199,
+            "nativeAngle": 0.928287
+          },
+          {
+            "a": "F00-N38-E6",
+            "b": "F00-N49-E6",
+            "front": 0.887363,
+            "angle": 0.896505,
+            "nativeFront": 0.891006,
+            "nativeAngle": 0.894812
+          },
+          {
+            "a": "F00-N34-E6",
+            "b": "F00-N84-E6",
+            "front": 0.869266,
+            "angle": 0.881206,
+            "nativeFront": 0.868084,
+            "nativeAngle": 0.888732
+          },
+          {
+            "a": "F00-N09-E6",
+            "b": "F00-N37-E6",
+            "front": 0.859786,
+            "angle": 0.863026,
+            "nativeFront": 0.857567,
+            "nativeAngle": 0.876515
+          },
+          {
+            "a": "F00-N20-E6",
+            "b": "F00-N52-E6",
+            "front": 0.841524,
+            "angle": 0.843011,
+            "nativeFront": 0.858655,
+            "nativeAngle": 0.854391
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.545252,
+        "closest": [
+          {
+            "a": "F01-N17-E6",
+            "b": "F01-N72-E6",
+            "front": 0.947073,
+            "angle": 0.958422,
+            "nativeFront": 0.944878,
+            "nativeAngle": 0.958678
+          },
+          {
+            "a": "F01-N22-E6",
+            "b": "F01-N63-E6",
+            "front": 0.832091,
+            "angle": 0.82337,
+            "nativeFront": 0.841277,
+            "nativeAngle": 0.84546
+          },
+          {
+            "a": "F01-N87-E6",
+            "b": "F01-N98-E6",
+            "front": 0.808492,
+            "angle": 0.809895,
+            "nativeFront": 0.813629,
+            "nativeAngle": 0.840517
+          },
+          {
+            "a": "F01-N47-E6",
+            "b": "F01-N86-E6",
+            "front": 0.803794,
+            "angle": 0.806515,
+            "nativeFront": 0.82128,
+            "nativeAngle": 0.856986
+          },
+          {
+            "a": "F01-N59-E6",
+            "b": "F01-N70-E6",
+            "front": 0.78092,
+            "angle": 0.814404,
+            "nativeFront": 0.782855,
+            "nativeAngle": 0.826606
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.644018,
+        "closest": [
+          {
+            "a": "F02-N32-E6",
+            "b": "F02-N76-E6",
+            "front": 0.901276,
+            "angle": 0.891704,
+            "nativeFront": 0.905577,
+            "nativeAngle": 0.898174
+          },
+          {
+            "a": "F02-N20-E6",
+            "b": "F02-N52-E6",
+            "front": 0.878601,
+            "angle": 0.890229,
+            "nativeFront": 0.889772,
+            "nativeAngle": 0.895771
+          },
+          {
+            "a": "F02-N21-E6",
+            "b": "F02-N32-E6",
+            "front": 0.908495,
+            "angle": 0.868773,
+            "nativeFront": 0.907514,
+            "nativeAngle": 0.885527
+          },
+          {
+            "a": "F02-N37-E6",
+            "b": "F02-N77-E6",
+            "front": 0.86518,
+            "angle": 0.866776,
+            "nativeFront": 0.869122,
+            "nativeAngle": 0.875643
+          },
+          {
+            "a": "F02-N27-E6",
+            "b": "F02-N99-E6",
+            "front": 0.859282,
+            "angle": 0.861146,
+            "nativeFront": 0.867415,
+            "nativeAngle": 0.881341
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.676743,
+        "closest": [
+          {
+            "a": "F03-N53-E6",
+            "b": "F03-N87-E6",
+            "front": 0.906226,
+            "angle": 0.925021,
+            "nativeFront": 0.946616,
+            "nativeAngle": 0.938609
+          },
+          {
+            "a": "F03-N60-E6",
+            "b": "F03-N69-E6",
+            "front": 0.910427,
+            "angle": 0.902448,
+            "nativeFront": 0.910976,
+            "nativeAngle": 0.915228
+          },
+          {
+            "a": "F03-N08-E6",
+            "b": "F03-N12-E6",
+            "front": 0.916683,
+            "angle": 0.89763,
+            "nativeFront": 0.917652,
+            "nativeAngle": 0.917343
+          },
+          {
+            "a": "F03-N59-E6",
+            "b": "F03-N70-E6",
+            "front": 0.867348,
+            "angle": 0.890184,
+            "nativeFront": 0.897574,
+            "nativeAngle": 0.888505
+          },
+          {
+            "a": "F03-N49-E6",
+            "b": "F03-N61-E6",
+            "front": 0.864074,
+            "angle": 0.897098,
+            "nativeFront": 0.870148,
+            "nativeAngle": 0.895821
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.595321,
+        "closest": [
+          {
+            "a": "F04-N17-E6",
+            "b": "F04-N72-E6",
+            "front": 0.854026,
+            "angle": 0.904704,
+            "nativeFront": 0.921264,
+            "nativeAngle": 0.951696
+          },
+          {
+            "a": "F04-N27-E6",
+            "b": "F04-N99-E6",
+            "front": 0.850091,
+            "angle": 0.8664,
+            "nativeFront": 0.866758,
+            "nativeAngle": 0.888889
+          },
+          {
+            "a": "F04-N96-E6",
+            "b": "F04-N97-E6",
+            "front": 0.82758,
+            "angle": 0.824443,
+            "nativeFront": 0.833148,
+            "nativeAngle": 0.831199
+          },
+          {
+            "a": "F04-N83-E6",
+            "b": "F04-N98-E6",
+            "front": 0.822252,
+            "angle": 0.84171,
+            "nativeFront": 0.820388,
+            "nativeAngle": 0.843952
+          },
+          {
+            "a": "F04-N12-E6",
+            "b": "F04-N57-E6",
+            "front": 0.813899,
+            "angle": 0.818263,
+            "nativeFront": 0.826488,
+            "nativeAngle": 0.833506
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.594904,
+        "closest": [
+          {
+            "a": "F05-N53-E6",
+            "b": "F05-N87-E6",
+            "front": 0.897844,
+            "angle": 0.910798,
+            "nativeFront": 0.899431,
+            "nativeAngle": 0.909708
+          },
+          {
+            "a": "F05-N74-E6",
+            "b": "F05-N99-E6",
+            "front": 0.849678,
+            "angle": 0.846187,
+            "nativeFront": 0.834731,
+            "nativeAngle": 0.83466
+          },
+          {
+            "a": "F05-N83-E6",
+            "b": "F05-N98-E6",
+            "front": 0.839299,
+            "angle": 0.834669,
+            "nativeFront": 0.837619,
+            "nativeAngle": 0.842408
+          },
+          {
+            "a": "F05-N09-E6",
+            "b": "F05-N37-E6",
+            "front": 0.828289,
+            "angle": 0.856737,
+            "nativeFront": 0.83726,
+            "nativeAngle": 0.863351
+          },
+          {
+            "a": "F05-N31-E6",
+            "b": "F05-N62-E6",
+            "front": 0.818075,
+            "angle": 0.8385,
+            "nativeFront": 0.816439,
+            "nativeAngle": 0.836744
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.652389,
+        "closest": [
+          {
+            "a": "F06-N17-E6",
+            "b": "F06-N72-E6",
+            "front": 0.942922,
+            "angle": 0.957901,
+            "nativeFront": 0.943324,
+            "nativeAngle": 0.958166
+          },
+          {
+            "a": "F06-N27-E6",
+            "b": "F06-N99-E6",
+            "front": 0.909406,
+            "angle": 0.903796,
+            "nativeFront": 0.918251,
+            "nativeAngle": 0.922532
+          },
+          {
+            "a": "F06-N49-E6",
+            "b": "F06-N61-E6",
+            "front": 0.863446,
+            "angle": 0.877773,
+            "nativeFront": 0.883625,
+            "nativeAngle": 0.895465
+          },
+          {
+            "a": "F06-N18-E6",
+            "b": "F06-N42-E6",
+            "front": 0.855812,
+            "angle": 0.857747,
+            "nativeFront": 0.874159,
+            "nativeAngle": 0.878385
+          },
+          {
+            "a": "F06-N14-E6",
+            "b": "F06-N65-E6",
+            "front": 0.853031,
+            "angle": 0.861323,
+            "nativeFront": 0.876997,
+            "nativeAngle": 0.870968
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.609569,
+        "closest": [
+          {
+            "a": "F07-N55-E6",
+            "b": "F07-N73-E6",
+            "front": 0.906451,
+            "angle": 0.924162,
+            "nativeFront": 0.916968,
+            "nativeAngle": 0.926448
+          },
+          {
+            "a": "F07-N26-E6",
+            "b": "F07-N32-E6",
+            "front": 0.861682,
+            "angle": 0.841163,
+            "nativeFront": 0.851823,
+            "nativeAngle": 0.852029
+          },
+          {
+            "a": "F07-N49-E6",
+            "b": "F07-N61-E6",
+            "front": 0.869122,
+            "angle": 0.837503,
+            "nativeFront": 0.876888,
+            "nativeAngle": 0.874688
+          },
+          {
+            "a": "F07-N53-E6",
+            "b": "F07-N98-E6",
+            "front": 0.82898,
+            "angle": 0.836,
+            "nativeFront": 0.859285,
+            "nativeAngle": 0.84815
+          },
+          {
+            "a": "F07-N01-E6",
+            "b": "F07-N09-E6",
+            "front": 0.816542,
+            "angle": 0.81825,
+            "nativeFront": 0.819213,
+            "nativeAngle": 0.816128
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.661016,
+        "closest": [
+          {
+            "a": "F08-N08-E6",
+            "b": "F08-N12-E6",
+            "front": 0.899098,
+            "angle": 0.894232,
+            "nativeFront": 0.906589,
+            "nativeAngle": 0.910405
+          },
+          {
+            "a": "F08-N38-E6",
+            "b": "F08-N49-E6",
+            "front": 0.898187,
+            "angle": 0.891844,
+            "nativeFront": 0.901216,
+            "nativeAngle": 0.898426
+          },
+          {
+            "a": "F08-N17-E6",
+            "b": "F08-N72-E6",
+            "front": 0.887145,
+            "angle": 0.871018,
+            "nativeFront": 0.886243,
+            "nativeAngle": 0.879466
+          },
+          {
+            "a": "F08-N33-E6",
+            "b": "F08-N83-E6",
+            "front": 0.867837,
+            "angle": 0.86099,
+            "nativeFront": 0.874724,
+            "nativeAngle": 0.885775
+          },
+          {
+            "a": "F08-N65-E6",
+            "b": "F08-N76-E6",
+            "front": 0.857308,
+            "angle": 0.871961,
+            "nativeFront": 0.86054,
+            "nativeAngle": 0.87612
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.635901,
+        "closest": [
+          {
+            "a": "F09-N53-E6",
+            "b": "F09-N87-E6",
+            "front": 0.940309,
+            "angle": 0.95572,
+            "nativeFront": 0.95617,
+            "nativeAngle": 0.956808
+          },
+          {
+            "a": "F09-N38-E6",
+            "b": "F09-N49-E6",
+            "front": 0.876876,
+            "angle": 0.902014,
+            "nativeFront": 0.888889,
+            "nativeAngle": 0.909783
+          },
+          {
+            "a": "F09-N32-E6",
+            "b": "F09-N76-E6",
+            "front": 0.881303,
+            "angle": 0.874549,
+            "nativeFront": 0.89137,
+            "nativeAngle": 0.881092
+          },
+          {
+            "a": "F09-N00-E6",
+            "b": "F09-N17-E6",
+            "front": 0.872891,
+            "angle": 0.885064,
+            "nativeFront": 0.87909,
+            "nativeAngle": 0.89957
+          },
+          {
+            "a": "F09-N22-E6",
+            "b": "F09-N63-E6",
+            "front": 0.858187,
+            "angle": 0.85585,
+            "nativeFront": 0.869403,
+            "nativeAngle": 0.865711
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.607162,
+        "closest": [
+          {
+            "a": "F10-N53-E6",
+            "b": "F10-N87-E6",
+            "front": 0.922701,
+            "angle": 0.914941,
+            "nativeFront": 0.923268,
+            "nativeAngle": 0.941336
+          },
+          {
+            "a": "F10-N27-E6",
+            "b": "F10-N99-E6",
+            "front": 0.911733,
+            "angle": 0.924152,
+            "nativeFront": 0.911361,
+            "nativeAngle": 0.937788
+          },
+          {
+            "a": "F10-N60-E6",
+            "b": "F10-N69-E6",
+            "front": 0.88224,
+            "angle": 0.882557,
+            "nativeFront": 0.894881,
+            "nativeAngle": 0.883348
+          },
+          {
+            "a": "F10-N25-E6",
+            "b": "F10-N71-E6",
+            "front": 0.874734,
+            "angle": 0.869535,
+            "nativeFront": 0.870693,
+            "nativeAngle": 0.867342
+          },
+          {
+            "a": "F10-N37-E6",
+            "b": "F10-N77-E6",
+            "front": 0.857218,
+            "angle": 0.862031,
+            "nativeFront": 0.873588,
+            "nativeAngle": 0.886313
+          }
+        ]
+      }
+    }
+  },
+  "E7": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 0,
+      "nativeFlagged": 2,
+      "median": 0.607126,
+      "closest": [
+        {
+          "a": "F01-N17-E7",
+          "b": "F01-N72-E7",
+          "front": 0.923372,
+          "angle": 0.941699,
+          "nativeFront": 0.920393,
+          "nativeAngle": 0.945841
+        },
+        {
+          "a": "F06-N17-E7",
+          "b": "F06-N72-E7",
+          "front": 0.920889,
+          "angle": 0.95,
+          "nativeFront": 0.921776,
+          "nativeAngle": 0.951265
+        },
+        {
+          "a": "F09-N53-E7",
+          "b": "F09-N87-E7",
+          "front": 0.921489,
+          "angle": 0.90694,
+          "nativeFront": 0.94088,
+          "nativeAngle": 0.953807
+        },
+        {
+          "a": "F00-N55-E7",
+          "b": "F00-N73-E7",
+          "front": 0.931494,
+          "angle": 0.905439,
+          "nativeFront": 0.955756,
+          "nativeAngle": 0.933967
+        },
+        {
+          "a": "F03-N53-E7",
+          "b": "F03-N87-E7",
+          "front": 0.90813,
+          "angle": 0.899045,
+          "nativeFront": 0.906635,
+          "nativeAngle": 0.914741
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 0,
+      "nativeFlagged": 2,
+      "median": 0.602607,
+      "closest": [
+        {
+          "a": "F01-N17-E7",
+          "b": "F01-N72-E7",
+          "front": 0.923372,
+          "angle": 0.941699,
+          "nativeFront": 0.920393,
+          "nativeAngle": 0.945841
+        },
+        {
+          "a": "F06-N17-E7",
+          "b": "F06-N72-E7",
+          "front": 0.920889,
+          "angle": 0.95,
+          "nativeFront": 0.921776,
+          "nativeAngle": 0.951265
+        },
+        {
+          "a": "F09-N53-E7",
+          "b": "F09-N87-E7",
+          "front": 0.921489,
+          "angle": 0.90694,
+          "nativeFront": 0.94088,
+          "nativeAngle": 0.953807
+        },
+        {
+          "a": "F00-N55-E7",
+          "b": "F00-N73-E7",
+          "front": 0.931494,
+          "angle": 0.905439,
+          "nativeFront": 0.955756,
+          "nativeAngle": 0.933967
+        },
+        {
+          "a": "F03-N53-E7",
+          "b": "F03-N87-E7",
+          "front": 0.90813,
+          "angle": 0.899045,
+          "nativeFront": 0.906635,
+          "nativeAngle": 0.914741
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.648104,
+      "closest": [
+        {
+          "a": "F08-N35-E7",
+          "b": "F09-N35-E7",
+          "front": 0.881772,
+          "angle": 0.88001,
+          "nativeFront": 0.892368,
+          "nativeAngle": 0.900166
+        },
+        {
+          "a": "F08-N60-E7",
+          "b": "F09-N60-E7",
+          "front": 0.876501,
+          "angle": 0.878991,
+          "nativeFront": 0.871895,
+          "nativeAngle": 0.879072
+        },
+        {
+          "a": "F08-N37-E7",
+          "b": "F09-N37-E7",
+          "front": 0.879666,
+          "angle": 0.876134,
+          "nativeFront": 0.879277,
+          "nativeAngle": 0.873792
+        },
+        {
+          "a": "F08-N34-E7",
+          "b": "F09-N34-E7",
+          "front": 0.873639,
+          "angle": 0.875144,
+          "nativeFront": 0.87399,
+          "nativeAngle": 0.88507
+        },
+        {
+          "a": "F08-N73-E7",
+          "b": "F09-N73-E7",
+          "front": 0.881865,
+          "angle": 0.869863,
+          "nativeFront": 0.881818,
+          "nativeAngle": 0.877193
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.668334,
+        "closest": [
+          {
+            "a": "F00-N55-E7",
+            "b": "F00-N73-E7",
+            "front": 0.931494,
+            "angle": 0.905439,
+            "nativeFront": 0.955756,
+            "nativeAngle": 0.933967
+          },
+          {
+            "a": "F00-N09-E7",
+            "b": "F00-N37-E7",
+            "front": 0.874223,
+            "angle": 0.882091,
+            "nativeFront": 0.877523,
+            "nativeAngle": 0.885448
+          },
+          {
+            "a": "F00-N02-E7",
+            "b": "F00-N71-E7",
+            "front": 0.884349,
+            "angle": 0.868462,
+            "nativeFront": 0.884517,
+            "nativeAngle": 0.867415
+          },
+          {
+            "a": "F00-N38-E7",
+            "b": "F00-N49-E7",
+            "front": 0.878855,
+            "angle": 0.855024,
+            "nativeFront": 0.885395,
+            "nativeAngle": 0.879577
+          },
+          {
+            "a": "F00-N08-E7",
+            "b": "F00-N12-E7",
+            "front": 0.852234,
+            "angle": 0.860587,
+            "nativeFront": 0.853468,
+            "nativeAngle": 0.862268
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.535469,
+        "closest": [
+          {
+            "a": "F01-N17-E7",
+            "b": "F01-N72-E7",
+            "front": 0.923372,
+            "angle": 0.941699,
+            "nativeFront": 0.920393,
+            "nativeAngle": 0.945841
+          },
+          {
+            "a": "F01-N22-E7",
+            "b": "F01-N63-E7",
+            "front": 0.806809,
+            "angle": 0.823356,
+            "nativeFront": 0.823729,
+            "nativeAngle": 0.834449
+          },
+          {
+            "a": "F01-N27-E7",
+            "b": "F01-N99-E7",
+            "front": 0.766891,
+            "angle": 0.761308,
+            "nativeFront": 0.765014,
+            "nativeAngle": 0.802028
+          },
+          {
+            "a": "F01-N47-E7",
+            "b": "F01-N86-E7",
+            "front": 0.761019,
+            "angle": 0.775729,
+            "nativeFront": 0.774668,
+            "nativeAngle": 0.827784
+          },
+          {
+            "a": "F01-N32-E7",
+            "b": "F01-N36-E7",
+            "front": 0.75799,
+            "angle": 0.788533,
+            "nativeFront": 0.767884,
+            "nativeAngle": 0.800708
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.631579,
+        "closest": [
+          {
+            "a": "F02-N32-E7",
+            "b": "F02-N76-E7",
+            "front": 0.874126,
+            "angle": 0.871279,
+            "nativeFront": 0.885644,
+            "nativeAngle": 0.881568
+          },
+          {
+            "a": "F02-N35-E7",
+            "b": "F02-N99-E7",
+            "front": 0.86451,
+            "angle": 0.85071,
+            "nativeFront": 0.869234,
+            "nativeAngle": 0.882272
+          },
+          {
+            "a": "F02-N86-E7",
+            "b": "F02-N91-E7",
+            "front": 0.854428,
+            "angle": 0.849689,
+            "nativeFront": 0.855895,
+            "nativeAngle": 0.858341
+          },
+          {
+            "a": "F02-N20-E7",
+            "b": "F02-N52-E7",
+            "front": 0.848888,
+            "angle": 0.849294,
+            "nativeFront": 0.850036,
+            "nativeAngle": 0.866518
+          },
+          {
+            "a": "F02-N74-E7",
+            "b": "F02-N99-E7",
+            "front": 0.849498,
+            "angle": 0.848059,
+            "nativeFront": 0.844556,
+            "nativeAngle": 0.832061
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.621848,
+        "closest": [
+          {
+            "a": "F03-N53-E7",
+            "b": "F03-N87-E7",
+            "front": 0.90813,
+            "angle": 0.899045,
+            "nativeFront": 0.906635,
+            "nativeAngle": 0.914741
+          },
+          {
+            "a": "F03-N60-E7",
+            "b": "F03-N69-E7",
+            "front": 0.847261,
+            "angle": 0.873597,
+            "nativeFront": 0.850617,
+            "nativeAngle": 0.886994
+          },
+          {
+            "a": "F03-N08-E7",
+            "b": "F03-N12-E7",
+            "front": 0.842105,
+            "angle": 0.825583,
+            "nativeFront": 0.844557,
+            "nativeAngle": 0.883784
+          },
+          {
+            "a": "F03-N38-E7",
+            "b": "F03-N49-E7",
+            "front": 0.823965,
+            "angle": 0.867334,
+            "nativeFront": 0.834695,
+            "nativeAngle": 0.876301
+          },
+          {
+            "a": "F03-N87-E7",
+            "b": "F03-N98-E7",
+            "front": 0.830235,
+            "angle": 0.815035,
+            "nativeFront": 0.841566,
+            "nativeAngle": 0.854071
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.582439,
+        "closest": [
+          {
+            "a": "F04-N17-E7",
+            "b": "F04-N72-E7",
+            "front": 0.861097,
+            "angle": 0.893062,
+            "nativeFront": 0.900104,
+            "nativeAngle": 0.939897
+          },
+          {
+            "a": "F04-N12-E7",
+            "b": "F04-N57-E7",
+            "front": 0.803841,
+            "angle": 0.811119,
+            "nativeFront": 0.802172,
+            "nativeAngle": 0.807872
+          },
+          {
+            "a": "F04-N27-E7",
+            "b": "F04-N99-E7",
+            "front": 0.802076,
+            "angle": 0.846953,
+            "nativeFront": 0.839945,
+            "nativeAngle": 0.877964
+          },
+          {
+            "a": "F04-N68-E7",
+            "b": "F04-N70-E7",
+            "front": 0.796333,
+            "angle": 0.828608,
+            "nativeFront": 0.775298,
+            "nativeAngle": 0.811518
+          },
+          {
+            "a": "F04-N02-E7",
+            "b": "F04-N25-E7",
+            "front": 0.786471,
+            "angle": 0.812028,
+            "nativeFront": 0.79463,
+            "nativeAngle": 0.823958
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.582203,
+        "closest": [
+          {
+            "a": "F05-N53-E7",
+            "b": "F05-N87-E7",
+            "front": 0.818377,
+            "angle": 0.87675,
+            "nativeFront": 0.864063,
+            "nativeAngle": 0.87624
+          },
+          {
+            "a": "F05-N09-E7",
+            "b": "F05-N37-E7",
+            "front": 0.81465,
+            "angle": 0.841786,
+            "nativeFront": 0.815002,
+            "nativeAngle": 0.846314
+          },
+          {
+            "a": "F05-N27-E7",
+            "b": "F05-N99-E7",
+            "front": 0.812892,
+            "angle": 0.826087,
+            "nativeFront": 0.821146,
+            "nativeAngle": 0.86653
+          },
+          {
+            "a": "F05-N74-E7",
+            "b": "F05-N99-E7",
+            "front": 0.811988,
+            "angle": 0.831325,
+            "nativeFront": 0.791411,
+            "nativeAngle": 0.817441
+          },
+          {
+            "a": "F05-N11-E7",
+            "b": "F05-N73-E7",
+            "front": 0.761791,
+            "angle": 0.767768,
+            "nativeFront": 0.757499,
+            "nativeAngle": 0.766275
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.608028,
+        "closest": [
+          {
+            "a": "F06-N17-E7",
+            "b": "F06-N72-E7",
+            "front": 0.920889,
+            "angle": 0.95,
+            "nativeFront": 0.921776,
+            "nativeAngle": 0.951265
+          },
+          {
+            "a": "F06-N27-E7",
+            "b": "F06-N99-E7",
+            "front": 0.89745,
+            "angle": 0.923537,
+            "nativeFront": 0.904116,
+            "nativeAngle": 0.92963
+          },
+          {
+            "a": "F06-N22-E7",
+            "b": "F06-N63-E7",
+            "front": 0.833,
+            "angle": 0.862016,
+            "nativeFront": 0.823256,
+            "nativeAngle": 0.856462
+          },
+          {
+            "a": "F06-N53-E7",
+            "b": "F06-N87-E7",
+            "front": 0.826294,
+            "angle": 0.847013,
+            "nativeFront": 0.874178,
+            "nativeAngle": 0.896111
+          },
+          {
+            "a": "F06-N57-E7",
+            "b": "F06-N75-E7",
+            "front": 0.819726,
+            "angle": 0.87345,
+            "nativeFront": 0.825205,
+            "nativeAngle": 0.873837
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.581214,
+        "closest": [
+          {
+            "a": "F07-N26-E7",
+            "b": "F07-N32-E7",
+            "front": 0.844129,
+            "angle": 0.845672,
+            "nativeFront": 0.826158,
+            "nativeAngle": 0.841174
+          },
+          {
+            "a": "F07-N55-E7",
+            "b": "F07-N73-E7",
+            "front": 0.838818,
+            "angle": 0.89325,
+            "nativeFront": 0.903479,
+            "nativeAngle": 0.905631
+          },
+          {
+            "a": "F07-N49-E7",
+            "b": "F07-N61-E7",
+            "front": 0.836583,
+            "angle": 0.832132,
+            "nativeFront": 0.861145,
+            "nativeAngle": 0.848315
+          },
+          {
+            "a": "F07-N21-E7",
+            "b": "F07-N72-E7",
+            "front": 0.803769,
+            "angle": 0.841049,
+            "nativeFront": 0.813623,
+            "nativeAngle": 0.846861
+          },
+          {
+            "a": "F07-N60-E7",
+            "b": "F07-N69-E7",
+            "front": 0.802384,
+            "angle": 0.834455,
+            "nativeFront": 0.815061,
+            "nativeAngle": 0.83209
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.622179,
+        "closest": [
+          {
+            "a": "F08-N38-E7",
+            "b": "F08-N49-E7",
+            "front": 0.872193,
+            "angle": 0.880854,
+            "nativeFront": 0.869983,
+            "nativeAngle": 0.885163
+          },
+          {
+            "a": "F08-N33-E7",
+            "b": "F08-N83-E7",
+            "front": 0.863138,
+            "angle": 0.858809,
+            "nativeFront": 0.867635,
+            "nativeAngle": 0.878995
+          },
+          {
+            "a": "F08-N08-E7",
+            "b": "F08-N12-E7",
+            "front": 0.861275,
+            "angle": 0.852721,
+            "nativeFront": 0.86755,
+            "nativeAngle": 0.883744
+          },
+          {
+            "a": "F08-N49-E7",
+            "b": "F08-N61-E7",
+            "front": 0.848029,
+            "angle": 0.849689,
+            "nativeFront": 0.847274,
+            "nativeAngle": 0.860957
+          },
+          {
+            "a": "F08-N38-E7",
+            "b": "F08-N61-E7",
+            "front": 0.846979,
+            "angle": 0.852814,
+            "nativeFront": 0.850323,
+            "nativeAngle": 0.854789
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.609395,
+        "closest": [
+          {
+            "a": "F09-N53-E7",
+            "b": "F09-N87-E7",
+            "front": 0.921489,
+            "angle": 0.90694,
+            "nativeFront": 0.94088,
+            "nativeAngle": 0.953807
+          },
+          {
+            "a": "F09-N38-E7",
+            "b": "F09-N49-E7",
+            "front": 0.868286,
+            "angle": 0.891153,
+            "nativeFront": 0.867176,
+            "nativeAngle": 0.893187
+          },
+          {
+            "a": "F09-N12-E7",
+            "b": "F09-N69-E7",
+            "front": 0.856601,
+            "angle": 0.857926,
+            "nativeFront": 0.864665,
+            "nativeAngle": 0.871911
+          },
+          {
+            "a": "F09-N32-E7",
+            "b": "F09-N76-E7",
+            "front": 0.843708,
+            "angle": 0.861955,
+            "nativeFront": 0.858202,
+            "nativeAngle": 0.86239
+          },
+          {
+            "a": "F09-N00-E7",
+            "b": "F09-N17-E7",
+            "front": 0.83855,
+            "angle": 0.85556,
+            "nativeFront": 0.84295,
+            "nativeAngle": 0.883324
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.593127,
+        "closest": [
+          {
+            "a": "F10-N53-E7",
+            "b": "F10-N87-E7",
+            "front": 0.920292,
+            "angle": 0.890428,
+            "nativeFront": 0.918121,
+            "nativeAngle": 0.934129
+          },
+          {
+            "a": "F10-N27-E7",
+            "b": "F10-N99-E7",
+            "front": 0.867393,
+            "angle": 0.934468,
+            "nativeFront": 0.884788,
+            "nativeAngle": 0.930939
+          },
+          {
+            "a": "F10-N08-E7",
+            "b": "F10-N69-E7",
+            "front": 0.858435,
+            "angle": 0.860033,
+            "nativeFront": 0.868064,
+            "nativeAngle": 0.870911
+          },
+          {
+            "a": "F10-N09-E7",
+            "b": "F10-N37-E7",
+            "front": 0.841971,
+            "angle": 0.894761,
+            "nativeFront": 0.84952,
+            "nativeAngle": 0.895267
+          },
+          {
+            "a": "F10-N08-E7",
+            "b": "F10-N60-E7",
+            "front": 0.836009,
+            "angle": 0.866653,
+            "nativeFront": 0.842962,
+            "nativeAngle": 0.884459
+          }
+        ]
+      }
+    }
+  },
+  "E8": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 1,
+      "nativeFlagged": 4,
+      "median": 0.649857,
+      "closest": [
+        {
+          "a": "F09-N53-E8",
+          "b": "F09-N87-E8",
+          "front": 0.935607,
+          "angle": 0.9327,
+          "nativeFront": 0.952419,
+          "nativeAngle": 0.953227
+        },
+        {
+          "a": "F06-N27-E8",
+          "b": "F06-N99-E8",
+          "front": 0.92597,
+          "angle": 0.934138,
+          "nativeFront": 0.93516,
+          "nativeAngle": 0.938489
+        },
+        {
+          "a": "F10-N27-E8",
+          "b": "F10-N99-E8",
+          "front": 0.915603,
+          "angle": 0.944867,
+          "nativeFront": 0.926745,
+          "nativeAngle": 0.946006
+        },
+        {
+          "a": "F06-N17-E8",
+          "b": "F06-N72-E8",
+          "front": 0.913714,
+          "angle": 0.934127,
+          "nativeFront": 0.931457,
+          "nativeAngle": 0.952634
+        },
+        {
+          "a": "F06-N18-E8",
+          "b": "F06-N42-E8",
+          "front": 0.909122,
+          "angle": 0.911434,
+          "nativeFront": 0.924468,
+          "nativeAngle": 0.917387
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 1,
+      "nativeFlagged": 4,
+      "median": 0.644698,
+      "closest": [
+        {
+          "a": "F09-N53-E8",
+          "b": "F09-N87-E8",
+          "front": 0.935607,
+          "angle": 0.9327,
+          "nativeFront": 0.952419,
+          "nativeAngle": 0.953227
+        },
+        {
+          "a": "F06-N27-E8",
+          "b": "F06-N99-E8",
+          "front": 0.92597,
+          "angle": 0.934138,
+          "nativeFront": 0.93516,
+          "nativeAngle": 0.938489
+        },
+        {
+          "a": "F10-N27-E8",
+          "b": "F10-N99-E8",
+          "front": 0.915603,
+          "angle": 0.944867,
+          "nativeFront": 0.926745,
+          "nativeAngle": 0.946006
+        },
+        {
+          "a": "F06-N17-E8",
+          "b": "F06-N72-E8",
+          "front": 0.913714,
+          "angle": 0.934127,
+          "nativeFront": 0.931457,
+          "nativeAngle": 0.952634
+        },
+        {
+          "a": "F06-N18-E8",
+          "b": "F06-N42-E8",
+          "front": 0.909122,
+          "angle": 0.911434,
+          "nativeFront": 0.924468,
+          "nativeAngle": 0.917387
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.701222,
+      "closest": [
+        {
+          "a": "F08-N37-E8",
+          "b": "F09-N37-E8",
+          "front": 0.891879,
+          "angle": 0.904675,
+          "nativeFront": 0.895529,
+          "nativeAngle": 0.906235
+        },
+        {
+          "a": "F08-N11-E8",
+          "b": "F09-N11-E8",
+          "front": 0.8965,
+          "angle": 0.88946,
+          "nativeFront": 0.893102,
+          "nativeAngle": 0.902894
+        },
+        {
+          "a": "F08-N73-E8",
+          "b": "F09-N73-E8",
+          "front": 0.89863,
+          "angle": 0.889082,
+          "nativeFront": 0.900516,
+          "nativeAngle": 0.906686
+        },
+        {
+          "a": "F08-N86-E8",
+          "b": "F09-N86-E8",
+          "front": 0.884406,
+          "angle": 0.892672,
+          "nativeFront": 0.882805,
+          "nativeAngle": 0.89636
+        },
+        {
+          "a": "F08-N35-E8",
+          "b": "F09-N35-E8",
+          "front": 0.881175,
+          "angle": 0.904266,
+          "nativeFront": 0.891245,
+          "nativeAngle": 0.901575
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.652005,
+        "closest": [
+          {
+            "a": "F00-N27-E8",
+            "b": "F00-N99-E8",
+            "front": 0.865166,
+            "angle": 0.889691,
+            "nativeFront": 0.864022,
+            "nativeAngle": 0.891608
+          },
+          {
+            "a": "F00-N02-E8",
+            "b": "F00-N71-E8",
+            "front": 0.861979,
+            "angle": 0.867055,
+            "nativeFront": 0.863786,
+            "nativeAngle": 0.859982
+          },
+          {
+            "a": "F00-N09-E8",
+            "b": "F00-N37-E8",
+            "front": 0.860058,
+            "angle": 0.860846,
+            "nativeFront": 0.862056,
+            "nativeAngle": 0.879613
+          },
+          {
+            "a": "F00-N17-E8",
+            "b": "F00-N72-E8",
+            "front": 0.859922,
+            "angle": 0.886784,
+            "nativeFront": 0.886,
+            "nativeAngle": 0.919791
+          },
+          {
+            "a": "F00-N17-E8",
+            "b": "F00-N21-E8",
+            "front": 0.85538,
+            "angle": 0.866492,
+            "nativeFront": 0.850958,
+            "nativeAngle": 0.884511
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.569285,
+        "closest": [
+          {
+            "a": "F01-N17-E8",
+            "b": "F01-N72-E8",
+            "front": 0.883962,
+            "angle": 0.89678,
+            "nativeFront": 0.926331,
+            "nativeAngle": 0.939518
+          },
+          {
+            "a": "F01-N02-E8",
+            "b": "F01-N71-E8",
+            "front": 0.845824,
+            "angle": 0.818268,
+            "nativeFront": 0.842289,
+            "nativeAngle": 0.8208
+          },
+          {
+            "a": "F01-N60-E8",
+            "b": "F01-N69-E8",
+            "front": 0.8018,
+            "angle": 0.799589,
+            "nativeFront": 0.804459,
+            "nativeAngle": 0.797218
+          },
+          {
+            "a": "F01-N47-E8",
+            "b": "F01-N86-E8",
+            "front": 0.796907,
+            "angle": 0.848831,
+            "nativeFront": 0.80701,
+            "nativeAngle": 0.83727
+          },
+          {
+            "a": "F01-N25-E8",
+            "b": "F01-N52-E8",
+            "front": 0.808834,
+            "angle": 0.793765,
+            "nativeFront": 0.822485,
+            "nativeAngle": 0.814853
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.68314,
+        "closest": [
+          {
+            "a": "F02-N55-E8",
+            "b": "F02-N73-E8",
+            "front": 0.888321,
+            "angle": 0.888073,
+            "nativeFront": 0.886208,
+            "nativeAngle": 0.888597
+          },
+          {
+            "a": "F02-N32-E8",
+            "b": "F02-N76-E8",
+            "front": 0.882471,
+            "angle": 0.905653,
+            "nativeFront": 0.895456,
+            "nativeAngle": 0.907905
+          },
+          {
+            "a": "F02-N20-E8",
+            "b": "F02-N52-E8",
+            "front": 0.875463,
+            "angle": 0.903753,
+            "nativeFront": 0.880815,
+            "nativeAngle": 0.903549
+          },
+          {
+            "a": "F02-N25-E8",
+            "b": "F02-N52-E8",
+            "front": 0.879007,
+            "angle": 0.873716,
+            "nativeFront": 0.873259,
+            "nativeAngle": 0.876179
+          },
+          {
+            "a": "F02-N86-E8",
+            "b": "F02-N91-E8",
+            "front": 0.872642,
+            "angle": 0.889116,
+            "nativeFront": 0.872708,
+            "nativeAngle": 0.887056
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.680765,
+        "closest": [
+          {
+            "a": "F03-N60-E8",
+            "b": "F03-N69-E8",
+            "front": 0.907293,
+            "angle": 0.905992,
+            "nativeFront": 0.908534,
+            "nativeAngle": 0.910534
+          },
+          {
+            "a": "F03-N81-E8",
+            "b": "F03-N83-E8",
+            "front": 0.900995,
+            "angle": 0.883857,
+            "nativeFront": 0.910442,
+            "nativeAngle": 0.895375
+          },
+          {
+            "a": "F03-N08-E8",
+            "b": "F03-N12-E8",
+            "front": 0.890628,
+            "angle": 0.883231,
+            "nativeFront": 0.893515,
+            "nativeAngle": 0.902148
+          },
+          {
+            "a": "F03-N58-E8",
+            "b": "F03-N76-E8",
+            "front": 0.877527,
+            "angle": 0.887269,
+            "nativeFront": 0.879026,
+            "nativeAngle": 0.888323
+          },
+          {
+            "a": "F03-N25-E8",
+            "b": "F03-N71-E8",
+            "front": 0.873207,
+            "angle": 0.885098,
+            "nativeFront": 0.885319,
+            "nativeAngle": 0.886846
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.617209,
+        "closest": [
+          {
+            "a": "F04-N17-E8",
+            "b": "F04-N72-E8",
+            "front": 0.876215,
+            "angle": 0.945336,
+            "nativeFront": 0.913475,
+            "nativeAngle": 0.945711
+          },
+          {
+            "a": "F04-N27-E8",
+            "b": "F04-N99-E8",
+            "front": 0.845856,
+            "angle": 0.888046,
+            "nativeFront": 0.870513,
+            "nativeAngle": 0.901989
+          },
+          {
+            "a": "F04-N09-E8",
+            "b": "F04-N37-E8",
+            "front": 0.834777,
+            "angle": 0.837761,
+            "nativeFront": 0.832859,
+            "nativeAngle": 0.83946
+          },
+          {
+            "a": "F04-N18-E8",
+            "b": "F04-N42-E8",
+            "front": 0.840305,
+            "angle": 0.82957,
+            "nativeFront": 0.833333,
+            "nativeAngle": 0.822588
+          },
+          {
+            "a": "F04-N55-E8",
+            "b": "F04-N73-E8",
+            "front": 0.825884,
+            "angle": 0.829545,
+            "nativeFront": 0.823529,
+            "nativeAngle": 0.82902
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.610297,
+        "closest": [
+          {
+            "a": "F05-N53-E8",
+            "b": "F05-N87-E8",
+            "front": 0.918519,
+            "angle": 0.869694,
+            "nativeFront": 0.91678,
+            "nativeAngle": 0.91092
+          },
+          {
+            "a": "F05-N09-E8",
+            "b": "F05-N37-E8",
+            "front": 0.844524,
+            "angle": 0.847724,
+            "nativeFront": 0.839129,
+            "nativeAngle": 0.85679
+          },
+          {
+            "a": "F05-N74-E8",
+            "b": "F05-N99-E8",
+            "front": 0.834214,
+            "angle": 0.84331,
+            "nativeFront": 0.821537,
+            "nativeAngle": 0.817084
+          },
+          {
+            "a": "F05-N27-E8",
+            "b": "F05-N99-E8",
+            "front": 0.827646,
+            "angle": 0.870588,
+            "nativeFront": 0.843226,
+            "nativeAngle": 0.875419
+          },
+          {
+            "a": "F05-N60-E8",
+            "b": "F05-N69-E8",
+            "front": 0.81508,
+            "angle": 0.864161,
+            "nativeFront": 0.841431,
+            "nativeAngle": 0.863001
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 2,
+        "median": 0.677556,
+        "closest": [
+          {
+            "a": "F06-N27-E8",
+            "b": "F06-N99-E8",
+            "front": 0.92597,
+            "angle": 0.934138,
+            "nativeFront": 0.93516,
+            "nativeAngle": 0.938489
+          },
+          {
+            "a": "F06-N17-E8",
+            "b": "F06-N72-E8",
+            "front": 0.913714,
+            "angle": 0.934127,
+            "nativeFront": 0.931457,
+            "nativeAngle": 0.952634
+          },
+          {
+            "a": "F06-N18-E8",
+            "b": "F06-N42-E8",
+            "front": 0.909122,
+            "angle": 0.911434,
+            "nativeFront": 0.924468,
+            "nativeAngle": 0.917387
+          },
+          {
+            "a": "F06-N49-E8",
+            "b": "F06-N61-E8",
+            "front": 0.853095,
+            "angle": 0.880344,
+            "nativeFront": 0.888056,
+            "nativeAngle": 0.914212
+          },
+          {
+            "a": "F06-N10-E8",
+            "b": "F06-N51-E8",
+            "front": 0.852176,
+            "angle": 0.86655,
+            "nativeFront": 0.851515,
+            "nativeAngle": 0.866756
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.633388,
+        "closest": [
+          {
+            "a": "F07-N55-E8",
+            "b": "F07-N73-E8",
+            "front": 0.910253,
+            "angle": 0.878472,
+            "nativeFront": 0.910123,
+            "nativeAngle": 0.896734
+          },
+          {
+            "a": "F07-N21-E8",
+            "b": "F07-N72-E8",
+            "front": 0.84364,
+            "angle": 0.873016,
+            "nativeFront": 0.855565,
+            "nativeAngle": 0.877925
+          },
+          {
+            "a": "F07-N49-E8",
+            "b": "F07-N61-E8",
+            "front": 0.867805,
+            "angle": 0.843416,
+            "nativeFront": 0.869842,
+            "nativeAngle": 0.862329
+          },
+          {
+            "a": "F07-N26-E8",
+            "b": "F07-N32-E8",
+            "front": 0.855098,
+            "angle": 0.84259,
+            "nativeFront": 0.859656,
+            "nativeAngle": 0.867476
+          },
+          {
+            "a": "F07-N60-E8",
+            "b": "F07-N69-E8",
+            "front": 0.841121,
+            "angle": 0.88073,
+            "nativeFront": 0.853394,
+            "nativeAngle": 0.874178
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.67408,
+        "closest": [
+          {
+            "a": "F08-N12-E8",
+            "b": "F08-N69-E8",
+            "front": 0.89338,
+            "angle": 0.891012,
+            "nativeFront": 0.906857,
+            "nativeAngle": 0.900397
+          },
+          {
+            "a": "F08-N38-E8",
+            "b": "F08-N49-E8",
+            "front": 0.885629,
+            "angle": 0.892318,
+            "nativeFront": 0.888266,
+            "nativeAngle": 0.893387
+          },
+          {
+            "a": "F08-N25-E8",
+            "b": "F08-N71-E8",
+            "front": 0.884306,
+            "angle": 0.869853,
+            "nativeFront": 0.886448,
+            "nativeAngle": 0.881319
+          },
+          {
+            "a": "F08-N08-E8",
+            "b": "F08-N12-E8",
+            "front": 0.867481,
+            "angle": 0.879151,
+            "nativeFront": 0.885294,
+            "nativeAngle": 0.892192
+          },
+          {
+            "a": "F08-N04-E8",
+            "b": "F08-N72-E8",
+            "front": 0.864564,
+            "angle": 0.863016,
+            "nativeFront": 0.864511,
+            "nativeAngle": 0.86222
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 1,
+        "nativeFlagged": 1,
+        "median": 0.65421,
+        "closest": [
+          {
+            "a": "F09-N53-E8",
+            "b": "F09-N87-E8",
+            "front": 0.935607,
+            "angle": 0.9327,
+            "nativeFront": 0.952419,
+            "nativeAngle": 0.953227
+          },
+          {
+            "a": "F09-N23-E8",
+            "b": "F09-N24-E8",
+            "front": 0.872246,
+            "angle": 0.860822,
+            "nativeFront": 0.871815,
+            "nativeAngle": 0.863001
+          },
+          {
+            "a": "F09-N38-E8",
+            "b": "F09-N49-E8",
+            "front": 0.859513,
+            "angle": 0.897672,
+            "nativeFront": 0.862389,
+            "nativeAngle": 0.905923
+          },
+          {
+            "a": "F09-N32-E8",
+            "b": "F09-N76-E8",
+            "front": 0.858178,
+            "angle": 0.877657,
+            "nativeFront": 0.867612,
+            "nativeAngle": 0.884546
+          },
+          {
+            "a": "F09-N00-E8",
+            "b": "F09-N17-E8",
+            "front": 0.855962,
+            "angle": 0.890536,
+            "nativeFront": 0.861491,
+            "nativeAngle": 0.892489
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.626919,
+        "closest": [
+          {
+            "a": "F10-N27-E8",
+            "b": "F10-N99-E8",
+            "front": 0.915603,
+            "angle": 0.944867,
+            "nativeFront": 0.926745,
+            "nativeAngle": 0.946006
+          },
+          {
+            "a": "F10-N53-E8",
+            "b": "F10-N87-E8",
+            "front": 0.893811,
+            "angle": 0.936411,
+            "nativeFront": 0.926302,
+            "nativeAngle": 0.936208
+          },
+          {
+            "a": "F10-N09-E8",
+            "b": "F10-N37-E8",
+            "front": 0.871665,
+            "angle": 0.871825,
+            "nativeFront": 0.874123,
+            "nativeAngle": 0.867876
+          },
+          {
+            "a": "F10-N11-E8",
+            "b": "F10-N46-E8",
+            "front": 0.854859,
+            "angle": 0.860304,
+            "nativeFront": 0.85973,
+            "nativeAngle": 0.858111
+          },
+          {
+            "a": "F10-N38-E8",
+            "b": "F10-N49-E8",
+            "front": 0.854851,
+            "angle": 0.875484,
+            "nativeFront": 0.858567,
+            "nativeAngle": 0.877971
+          }
+        ]
+      }
+    }
+  },
+  "E9": {
+    "specimens": 1100,
+    "clipped": [],
+    "all": {
+      "pairs": 59950,
+      "flagged": 0,
+      "nativeFlagged": 5,
+      "median": 0.647804,
+      "closest": [
+        {
+          "a": "F06-N27-E9",
+          "b": "F06-N99-E9",
+          "front": 0.928462,
+          "angle": 0.922883,
+          "nativeFront": 0.93922,
+          "nativeAngle": 0.9416
+        },
+        {
+          "a": "F03-N53-E9",
+          "b": "F03-N87-E9",
+          "front": 0.921528,
+          "angle": 0.931674,
+          "nativeFront": 0.951456,
+          "nativeAngle": 0.934287
+        },
+        {
+          "a": "F10-N27-E9",
+          "b": "F10-N99-E9",
+          "front": 0.915264,
+          "angle": 0.917528,
+          "nativeFront": 0.916187,
+          "nativeAngle": 0.930689
+        },
+        {
+          "a": "F10-N53-E9",
+          "b": "F10-N87-E9",
+          "front": 0.914976,
+          "angle": 0.935237,
+          "nativeFront": 0.913971,
+          "nativeAngle": 0.932546
+        },
+        {
+          "a": "F00-N55-E9",
+          "b": "F00-N73-E9",
+          "front": 0.912912,
+          "angle": 0.910128,
+          "nativeFront": 0.952798,
+          "nativeAngle": 0.92765
+        }
+      ]
+    },
+    "sameFamily": {
+      "pairs": 54450,
+      "flagged": 0,
+      "nativeFlagged": 5,
+      "median": 0.645175,
+      "closest": [
+        {
+          "a": "F06-N27-E9",
+          "b": "F06-N99-E9",
+          "front": 0.928462,
+          "angle": 0.922883,
+          "nativeFront": 0.93922,
+          "nativeAngle": 0.9416
+        },
+        {
+          "a": "F03-N53-E9",
+          "b": "F03-N87-E9",
+          "front": 0.921528,
+          "angle": 0.931674,
+          "nativeFront": 0.951456,
+          "nativeAngle": 0.934287
+        },
+        {
+          "a": "F10-N27-E9",
+          "b": "F10-N99-E9",
+          "front": 0.915264,
+          "angle": 0.917528,
+          "nativeFront": 0.916187,
+          "nativeAngle": 0.930689
+        },
+        {
+          "a": "F10-N53-E9",
+          "b": "F10-N87-E9",
+          "front": 0.914976,
+          "angle": 0.935237,
+          "nativeFront": 0.913971,
+          "nativeAngle": 0.932546
+        },
+        {
+          "a": "F00-N55-E9",
+          "b": "F00-N73-E9",
+          "front": 0.912912,
+          "angle": 0.910128,
+          "nativeFront": 0.952798,
+          "nativeAngle": 0.92765
+        }
+      ]
+    },
+    "sameSeed": {
+      "pairs": 5500,
+      "flagged": 0,
+      "nativeFlagged": 0,
+      "median": 0.669263,
+      "closest": [
+        {
+          "a": "F03-N28-E9",
+          "b": "F06-N28-E9",
+          "front": 0.871079,
+          "angle": 0.866978,
+          "nativeFront": 0.860537,
+          "nativeAngle": 0.878311
+        },
+        {
+          "a": "F03-N01-E9",
+          "b": "F06-N01-E9",
+          "front": 0.865239,
+          "angle": 0.867526,
+          "nativeFront": 0.851113,
+          "nativeAngle": 0.876352
+        },
+        {
+          "a": "F03-N77-E9",
+          "b": "F06-N77-E9",
+          "front": 0.861034,
+          "angle": 0.873157,
+          "nativeFront": 0.860818,
+          "nativeAngle": 0.868966
+        },
+        {
+          "a": "F03-N18-E9",
+          "b": "F06-N18-E9",
+          "front": 0.858378,
+          "angle": 0.868251,
+          "nativeFront": 0.855687,
+          "nativeAngle": 0.869618
+        },
+        {
+          "a": "F03-N83-E9",
+          "b": "F06-N83-E9",
+          "front": 0.856012,
+          "angle": 0.857583,
+          "nativeFront": 0.84703,
+          "nativeAngle": 0.846482
+        }
+      ]
+    },
+    "families": {
+      "F00": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.676516,
+        "closest": [
+          {
+            "a": "F00-N55-E9",
+            "b": "F00-N73-E9",
+            "front": 0.912912,
+            "angle": 0.910128,
+            "nativeFront": 0.952798,
+            "nativeAngle": 0.92765
+          },
+          {
+            "a": "F00-N17-E9",
+            "b": "F00-N21-E9",
+            "front": 0.895702,
+            "angle": 0.894463,
+            "nativeFront": 0.89737,
+            "nativeAngle": 0.897445
+          },
+          {
+            "a": "F00-N38-E9",
+            "b": "F00-N49-E9",
+            "front": 0.886168,
+            "angle": 0.887636,
+            "nativeFront": 0.889201,
+            "nativeAngle": 0.891701
+          },
+          {
+            "a": "F00-N09-E9",
+            "b": "F00-N37-E9",
+            "front": 0.883345,
+            "angle": 0.896897,
+            "nativeFront": 0.88722,
+            "nativeAngle": 0.894408
+          },
+          {
+            "a": "F00-N17-E9",
+            "b": "F00-N72-E9",
+            "front": 0.880741,
+            "angle": 0.875631,
+            "nativeFront": 0.8879,
+            "nativeAngle": 0.901646
+          }
+        ]
+      },
+      "F01": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.582737,
+        "closest": [
+          {
+            "a": "F01-N17-E9",
+            "b": "F01-N72-E9",
+            "front": 0.911439,
+            "angle": 0.89021,
+            "nativeFront": 0.930509,
+            "nativeAngle": 0.9365
+          },
+          {
+            "a": "F01-N22-E9",
+            "b": "F01-N63-E9",
+            "front": 0.857982,
+            "angle": 0.835585,
+            "nativeFront": 0.860516,
+            "nativeAngle": 0.847669
+          },
+          {
+            "a": "F01-N02-E9",
+            "b": "F01-N71-E9",
+            "front": 0.84607,
+            "angle": 0.82204,
+            "nativeFront": 0.846881,
+            "nativeAngle": 0.823555
+          },
+          {
+            "a": "F01-N87-E9",
+            "b": "F01-N98-E9",
+            "front": 0.818249,
+            "angle": 0.825486,
+            "nativeFront": 0.822773,
+            "nativeAngle": 0.851121
+          },
+          {
+            "a": "F01-N25-E9",
+            "b": "F01-N52-E9",
+            "front": 0.842907,
+            "angle": 0.814115,
+            "nativeFront": 0.848903,
+            "nativeAngle": 0.815789
+          }
+        ]
+      },
+      "F02": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.693132,
+        "closest": [
+          {
+            "a": "F02-N20-E9",
+            "b": "F02-N52-E9",
+            "front": 0.90438,
+            "angle": 0.898144,
+            "nativeFront": 0.901028,
+            "nativeAngle": 0.899115
+          },
+          {
+            "a": "F02-N32-E9",
+            "b": "F02-N76-E9",
+            "front": 0.888742,
+            "angle": 0.890361,
+            "nativeFront": 0.906138,
+            "nativeAngle": 0.893844
+          },
+          {
+            "a": "F02-N86-E9",
+            "b": "F02-N91-E9",
+            "front": 0.88517,
+            "angle": 0.887415,
+            "nativeFront": 0.883311,
+            "nativeAngle": 0.88559
+          },
+          {
+            "a": "F02-N21-E9",
+            "b": "F02-N76-E9",
+            "front": 0.905899,
+            "angle": 0.883713,
+            "nativeFront": 0.918975,
+            "nativeAngle": 0.891901
+          },
+          {
+            "a": "F02-N03-E9",
+            "b": "F02-N18-E9",
+            "front": 0.878984,
+            "angle": 0.880585,
+            "nativeFront": 0.88042,
+            "nativeAngle": 0.879694
+          }
+        ]
+      },
+      "F03": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.696559,
+        "closest": [
+          {
+            "a": "F03-N53-E9",
+            "b": "F03-N87-E9",
+            "front": 0.921528,
+            "angle": 0.931674,
+            "nativeFront": 0.951456,
+            "nativeAngle": 0.934287
+          },
+          {
+            "a": "F03-N58-E9",
+            "b": "F03-N76-E9",
+            "front": 0.91174,
+            "angle": 0.897479,
+            "nativeFront": 0.9125,
+            "nativeAngle": 0.899676
+          },
+          {
+            "a": "F03-N81-E9",
+            "b": "F03-N83-E9",
+            "front": 0.923416,
+            "angle": 0.896166,
+            "nativeFront": 0.925398,
+            "nativeAngle": 0.900454
+          },
+          {
+            "a": "F03-N25-E9",
+            "b": "F03-N71-E9",
+            "front": 0.890479,
+            "angle": 0.886434,
+            "nativeFront": 0.900538,
+            "nativeAngle": 0.887077
+          },
+          {
+            "a": "F03-N54-E9",
+            "b": "F03-N59-E9",
+            "front": 0.882183,
+            "angle": 0.882442,
+            "nativeFront": 0.860395,
+            "nativeAngle": 0.889605
+          }
+        ]
+      },
+      "F04": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.603181,
+        "closest": [
+          {
+            "a": "F04-N27-E9",
+            "b": "F04-N99-E9",
+            "front": 0.868372,
+            "angle": 0.872922,
+            "nativeFront": 0.878363,
+            "nativeAngle": 0.893282
+          },
+          {
+            "a": "F04-N17-E9",
+            "b": "F04-N72-E9",
+            "front": 0.872932,
+            "angle": 0.865975,
+            "nativeFront": 0.903953,
+            "nativeAngle": 0.933365
+          },
+          {
+            "a": "F04-N96-E9",
+            "b": "F04-N97-E9",
+            "front": 0.854856,
+            "angle": 0.841993,
+            "nativeFront": 0.853873,
+            "nativeAngle": 0.849143
+          },
+          {
+            "a": "F04-N87-E9",
+            "b": "F04-N98-E9",
+            "front": 0.832669,
+            "angle": 0.821105,
+            "nativeFront": 0.8443,
+            "nativeAngle": 0.859865
+          },
+          {
+            "a": "F04-N68-E9",
+            "b": "F04-N70-E9",
+            "front": 0.814345,
+            "angle": 0.861459,
+            "nativeFront": 0.814644,
+            "nativeAngle": 0.850746
+          }
+        ]
+      },
+      "F05": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.603998,
+        "closest": [
+          {
+            "a": "F05-N74-E9",
+            "b": "F05-N99-E9",
+            "front": 0.865396,
+            "angle": 0.860434,
+            "nativeFront": 0.847752,
+            "nativeAngle": 0.837182
+          },
+          {
+            "a": "F05-N23-E9",
+            "b": "F05-N54-E9",
+            "front": 0.861623,
+            "angle": 0.837589,
+            "nativeFront": 0.868997,
+            "nativeAngle": 0.861698
+          },
+          {
+            "a": "F05-N27-E9",
+            "b": "F05-N99-E9",
+            "front": 0.837095,
+            "angle": 0.849312,
+            "nativeFront": 0.843819,
+            "nativeAngle": 0.853741
+          },
+          {
+            "a": "F05-N09-E9",
+            "b": "F05-N37-E9",
+            "front": 0.836343,
+            "angle": 0.839169,
+            "nativeFront": 0.835699,
+            "nativeAngle": 0.84955
+          },
+          {
+            "a": "F05-N23-E9",
+            "b": "F05-N59-E9",
+            "front": 0.830201,
+            "angle": 0.828899,
+            "nativeFront": 0.741975,
+            "nativeAngle": 0.783052
+          }
+        ]
+      },
+      "F06": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.674165,
+        "closest": [
+          {
+            "a": "F06-N27-E9",
+            "b": "F06-N99-E9",
+            "front": 0.928462,
+            "angle": 0.922883,
+            "nativeFront": 0.93922,
+            "nativeAngle": 0.9416
+          },
+          {
+            "a": "F06-N17-E9",
+            "b": "F06-N72-E9",
+            "front": 0.90652,
+            "angle": 0.938607,
+            "nativeFront": 0.92128,
+            "nativeAngle": 0.940493
+          },
+          {
+            "a": "F06-N18-E9",
+            "b": "F06-N42-E9",
+            "front": 0.913676,
+            "angle": 0.898033,
+            "nativeFront": 0.923684,
+            "nativeAngle": 0.909539
+          },
+          {
+            "a": "F06-N23-E9",
+            "b": "F06-N54-E9",
+            "front": 0.897406,
+            "angle": 0.889572,
+            "nativeFront": 0.910724,
+            "nativeAngle": 0.897338
+          },
+          {
+            "a": "F06-N54-E9",
+            "b": "F06-N96-E9",
+            "front": 0.869081,
+            "angle": 0.866587,
+            "nativeFront": 0.879704,
+            "nativeAngle": 0.86374
+          }
+        ]
+      },
+      "F07": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.634275,
+        "closest": [
+          {
+            "a": "F07-N55-E9",
+            "b": "F07-N73-E9",
+            "front": 0.906092,
+            "angle": 0.910303,
+            "nativeFront": 0.917166,
+            "nativeAngle": 0.914181
+          },
+          {
+            "a": "F07-N26-E9",
+            "b": "F07-N32-E9",
+            "front": 0.885944,
+            "angle": 0.884899,
+            "nativeFront": 0.88642,
+            "nativeAngle": 0.888756
+          },
+          {
+            "a": "F07-N33-E9",
+            "b": "F07-N83-E9",
+            "front": 0.870364,
+            "angle": 0.873385,
+            "nativeFront": 0.869821,
+            "nativeAngle": 0.87
+          },
+          {
+            "a": "F07-N33-E9",
+            "b": "F07-N81-E9",
+            "front": 0.87573,
+            "angle": 0.861844,
+            "nativeFront": 0.877511,
+            "nativeAngle": 0.867755
+          },
+          {
+            "a": "F07-N49-E9",
+            "b": "F07-N61-E9",
+            "front": 0.879922,
+            "angle": 0.860576,
+            "nativeFront": 0.887194,
+            "nativeAngle": 0.878812
+          }
+        ]
+      },
+      "F08": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.688279,
+        "closest": [
+          {
+            "a": "F08-N12-E9",
+            "b": "F08-N69-E9",
+            "front": 0.927447,
+            "angle": 0.900619,
+            "nativeFront": 0.928182,
+            "nativeAngle": 0.922315
+          },
+          {
+            "a": "F08-N38-E9",
+            "b": "F08-N49-E9",
+            "front": 0.900716,
+            "angle": 0.889921,
+            "nativeFront": 0.893379,
+            "nativeAngle": 0.894836
+          },
+          {
+            "a": "F08-N33-E9",
+            "b": "F08-N83-E9",
+            "front": 0.896372,
+            "angle": 0.887898,
+            "nativeFront": 0.912101,
+            "nativeAngle": 0.909913
+          },
+          {
+            "a": "F08-N08-E9",
+            "b": "F08-N12-E9",
+            "front": 0.902428,
+            "angle": 0.886015,
+            "nativeFront": 0.901672,
+            "nativeAngle": 0.898978
+          },
+          {
+            "a": "F08-N17-E9",
+            "b": "F08-N72-E9",
+            "front": 0.889974,
+            "angle": 0.883379,
+            "nativeFront": 0.888154,
+            "nativeAngle": 0.881407
+          }
+        ]
+      },
+      "F09": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 1,
+        "median": 0.625515,
+        "closest": [
+          {
+            "a": "F09-N53-E9",
+            "b": "F09-N87-E9",
+            "front": 0.91337,
+            "angle": 0.904838,
+            "nativeFront": 0.947646,
+            "nativeAngle": 0.945998
+          },
+          {
+            "a": "F09-N00-E9",
+            "b": "F09-N17-E9",
+            "front": 0.876431,
+            "angle": 0.892695,
+            "nativeFront": 0.874071,
+            "nativeAngle": 0.894928
+          },
+          {
+            "a": "F09-N17-E9",
+            "b": "F09-N21-E9",
+            "front": 0.853633,
+            "angle": 0.898986,
+            "nativeFront": 0.874607,
+            "nativeAngle": 0.897166
+          },
+          {
+            "a": "F09-N38-E9",
+            "b": "F09-N49-E9",
+            "front": 0.852177,
+            "angle": 0.871031,
+            "nativeFront": 0.854086,
+            "nativeAngle": 0.883668
+          },
+          {
+            "a": "F09-N24-E9",
+            "b": "F09-N54-E9",
+            "front": 0.857367,
+            "angle": 0.850897,
+            "nativeFront": 0.870753,
+            "nativeAngle": 0.870905
+          }
+        ]
+      },
+      "F10": {
+        "pairs": 4950,
+        "flagged": 0,
+        "nativeFlagged": 0,
+        "median": 0.610183,
+        "closest": [
+          {
+            "a": "F10-N27-E9",
+            "b": "F10-N99-E9",
+            "front": 0.915264,
+            "angle": 0.917528,
+            "nativeFront": 0.916187,
+            "nativeAngle": 0.930689
+          },
+          {
+            "a": "F10-N53-E9",
+            "b": "F10-N87-E9",
+            "front": 0.914976,
+            "angle": 0.935237,
+            "nativeFront": 0.913971,
+            "nativeAngle": 0.932546
+          },
+          {
+            "a": "F10-N60-E9",
+            "b": "F10-N69-E9",
+            "front": 0.890005,
+            "angle": 0.879533,
+            "nativeFront": 0.886586,
+            "nativeAngle": 0.878283
+          },
+          {
+            "a": "F10-N09-E9",
+            "b": "F10-N37-E9",
+            "front": 0.857875,
+            "angle": 0.849979,
+            "nativeFront": 0.8608,
+            "nativeAngle": 0.855708
+          },
+          {
+            "a": "F10-N11-E9",
+            "b": "F10-N46-E9",
+            "front": 0.861503,
+            "angle": 0.847461,
+            "nativeFront": 0.861265,
+            "nativeAngle": 0.860764
+          }
+        ]
+      }
+    }
+  },
+  "totals": {
+    "pairs": 544500,
+    "flagged": 43,
+    "nativeFlagged": 96
+  }
+}

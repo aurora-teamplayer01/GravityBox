@@ -1,0 +1,186 @@
+using UnityEngine;
+using static UnityEngine.Mathf;
+using static AlienPet.Abyss.PetUI;
+
+namespace AlienPet.Abyss
+{
+    public sealed partial class LifeGame
+    {
+        float refusedAt=-10, chamberScale;
+        bool showGraduation;
+        void BeginGlassStory(){
+            if(m.StartGlassStory())ResumeGlassStory();
+        }
+        void ResumeGlassStory(){
+            // Each saved step owns its next destination. The fourth chamber
+            // is a view of the real room, with no live attempt until Lv 3.
+            if(d.Opening<=4){
+                skill=1;lesson=d.Opening-1;
+                OpenLesson();
+            }else{
+                toy=0;
+                Go(d.Opening==5?Page.Kitchen:d.Opening==6?Page.Bath:Page.Toys);
+            }
+        }
+        void OpeningSound(){
+            if(Round("note",351,48,d.Sound?Mint:Dim)){
+                d.Sound=!d.Sound;m.Save();
+                if(d.Sound)PlayMusic();else{voice.Stop();music.Stop();}
+            }
+            if(!d.Sound)ui.Line(341,37,362,58,2,Peach);
+        }
+        void GlassPause(){
+            Caption("Take your time. Retries are free.",299);
+            if(Button("Continue",45,372,300,58,Mint)||back){
+                if(campaign.Owner.Paused)campaign.Owner.TogglePause();
+                Go(Page.Slime);return;
+            }
+            if(Button("Start this room again",45,447,300,58)){
+                if(campaign.Owner.Paused)campaign.Owner.TogglePause();
+                Go(Page.Slime);RetryRoom();return;
+            }
+            if(Button(d.Reduced?"Reduced motion   On":"Reduced motion   Off",45,522,300,58)){
+                d.Reduced=!d.Reduced;m.Save();
+            }
+            OpeningSound();
+        }
+        void FinishGlassRoom(){
+            if(finishAt==0){
+                finishAt=clock+1.25f;
+                Sound("game_win");
+            }
+            float f=Clamp01(1-(finishAt-clock)/1.25f);
+            Card(56,28,278,63);
+            ui.Text(lesson==2?"All three!":"Through the glass!",195,59,21,White,true);
+            Card(62,731,266,65);
+            for(int k=0;k<3;k++){
+                float x=108+k*36;
+                ui.Icon("star",x,763,23+(d.Reduced||k!=lesson?0:7*Sin(f*PI)),k<=lesson?Gold:Rim);
+            }
+            ui.Icon("drop",234,763,22,Mint);
+            ui.Text(lesson==2?"+3":"+1",265,763,18,Mint,true);
+            // Let the player see why the next launch will be refused.
+            float food=(float)d.Need[0]-7*(d.Reduced?1:SmoothStep(0,1,f*1.8f));
+            Card(95,105,200,47);
+            ui.Icon("apple",125,128,21,Peach);
+            Meter(148,124,92,food*.01f,food<25?Peach:Gold);
+            ui.Text(RoundToInt(food).ToString(),268,128,15,White,true);
+            Stars(195,702,f,Gold);
+            if(clock<finishAt)return;
+            if(m.CompleteGlassRoom(lesson))ResumeGlassStory();
+            else finishAt=clock+1;
+        }
+        // Only the idle preview of room four uses this framing. The live
+        // lesson later loads its own camera with normal aiming coordinates.
+        Vector2 HungerCloseup(float t){
+            var lens=campaign.Owner.View;
+            var centre=campaign.Slime.Centre();
+            if(lens.orthographic && !d.Reduced){
+                float f=SmoothStep(0,1,t/.56f);
+                if(chamberScale<=0)chamberScale=lens.orthographicSize;
+                lens.orthographicSize=chamberScale/Lerp(1,2.65f,f);
+                var projected=lens.WorldToScreenPoint(centre);
+                var pixel=ui.Pixel(195,461);
+                var focus=lens.ScreenToWorldPoint(new Vector3(pixel.x,pixel.y,projected.z));
+                lens.transform.position+=(centre-focus)*f;
+            }
+            return ui.Local(lens.WorldToScreenPoint(centre));
+        }
+        void HungryGlass(){
+            Card(70,20,250,55);
+            ui.Text("Bank & Slide",195,37,17,White,true);
+            ui.Text("Room 4",195,59,12,Gold,true);
+            bool asked=refusedAt>=0;
+            if(!asked){
+                Footer("Pull COghe back to jump");
+                // Also prompt a player who waits for instructions.
+                if(!(p.Down && p.Y>80 && p.Y<750) && clock<4.5f && !back)return;
+                refusedAt=clock;
+                Sound("creature_hmph");
+            }
+            float t=clock-refusedAt;
+            if(t>.6f && (Button("Take me to the kitchen",37,735,316,62,Mint)||back)){
+                if(m.NoticeHunger())Travel(0,Page.Kitchen);
+                return;
+            }
+            Card(39,109,312,98);
+            ui.Icon("apple",83,156,39,Peach);
+            ui.Text("COghe is hungry!",217,137,20,White,true);
+            Meter(128,164,177,(float)d.Need[0]/100,Peach,10);
+            ui.Text("Let's eat before we jump.",218,188,13,Peach,true);
+            var body=HungerCloseup(t);
+            float lift=d.Reduced?65:Lerp(65,126,SmoothStep(0,1,t/.56f));
+            float x=Clamp(body.x,40,350),y=Clamp(body.y-lift,246,660);
+            float pulse=d.Reduced?0:Sin(t*4.7f);
+            ui.Dot(x,y+25,5,Navy);ui.Dot(x,y+38,3,Navy);
+            ui.Glow(x,y,45,Alpha(Gold,.22f));
+            ui.Dot(x,y,25,White);ui.Dot(x,y,23,Navy);
+            ui.Icon("apple",x,y,27+2*pulse,Peach);
+            if(p.Down&&p.Y>220&&p.Y<722&&t>1){
+                // Repeat the shake, never arm a launch or hide the CTA.
+                hungerRepeat=clock;
+                Sound("creature_hm",.45f);
+            }
+        }
+        float hungerRepeat=-10;
+        void HungryFace(float elapsed){
+            float t=clock-Max(refusedAt,hungerRepeat);
+            float shake=d.Reduced?0:Wave(t,.12f,.46f,1.38f);
+            float side=shake*Sin(5*PI*(t-.12f));
+            cloud.Look=-.85f*side;
+            pet.ClosedEyes=Max(Blinking(),shake*.76f);
+            pet.PetFace=new Vector4(1,-.32f,-.47f,0);
+            pet.PetMouth=mouth.To(new Vector4(.13f+.3f*shake,-.94f,.3f,0),28,elapsed);
+            pet.PetSkull=skull.To(new Vector4(.19f*side,-.052f,-9,21*side),49,elapsed);
+            pet.PetTorso=body.To(new Vector4(.58f,.06f,.035f,.1f*side),24,elapsed);
+            pet.PetGesture=new Vector4(-.8f,side,.1f,0);
+        }
+        void CareSwipe(float x0,float y0,float x1,float y1){
+            if(p.Held||clock<.45f)return;
+            float t=d.Reduced?.65f:Repeat(clock-.45f,2.25f)/1.8f;
+            if(t>1)return;
+            float f=SmoothStep(0,1,t);
+            float x=Lerp(x0,x1,f),y=Lerp(y0,y1,f);
+            float opacity=d.Reduced?.8f:Clamp01(Sin(t*PI)*2.7f);
+            for(int i=1;i<=6;i++){
+                float a=i/7f;
+                ui.Dot(Lerp(x0,x1,a),Lerp(y0,y1,a),2.4f,Alpha(Gold,opacity*.9f));
+            }
+            LessonHand(x,y,opacity);
+        }
+        void FirstMeal(){
+            if(d.Opening==6){
+                Caption("Level 2    ·    Wash station unlocked",189,Mint);
+                if(Button("Give me a bath",38,692,314,62,Mint))Go(Page.Bath);
+                return;
+            }
+            Caption("Drag the apple to my mouth",189,White);
+            Card(105,554,180,149);
+            if(Hit(88,538,214,183))drag=0;
+            ui.Icon("apple",195,599,50,drag==0?Dim:Peach);
+            ui.Text("First meal",195,649,20,White,true);
+            ui.Text("Free    +55",195,678,15,Mint,true);
+            if(drag!=0){CareSwipe(195,583,195,422);return;}
+            if(p.Up){
+                if(p.In(75,275,240,254)){far=travel>314;Eat(0,false);}
+                else Say("A little closer!","creature_hm",false);
+                drag=-1;return;
+            }
+            ui.Glow(p.X,p.Y,56,Alpha(Peach,.4f));Food(0,p.X,p.Y);
+        }
+        void FirstUnlock(){
+            room=5;py=468;factor=.86f;
+            Title("Level 3!",63);
+            Caption("We make a great team.",102,Mint);
+            Stars(195,322,Repeat(clock*.64f,1),Gold);
+            Card(24,512,342,145);
+            ui.Icon("arrow",69,559,31,Mint);
+            ui.Text("Room 4 unlocked",217,546,20,White,true);
+            ui.Text("Bank & Slide",217,574,16,Mint,true);
+            ui.Line(48,601,342,601,1,Rim);
+            ui.Text("First evolution ready!",195,629,17,Gold,true);
+            if(Button("Evolve to E1",34,683,322,58,Lilac)){Go(Page.Evolve);return;}
+            if(Button("Try room 4",34,755,322,52)){FollowStep(Page.Train);return;}
+        }
+    }
+}

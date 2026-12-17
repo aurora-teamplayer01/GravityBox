@@ -1,0 +1,2 @@
+4c894c5681800447310da8468822a7452c6e6d218f4009fdff3d7b46f45b5192  COghe-Abyss-Crown-macOS.zip
+1cf207d192285c4cd0954c97f4d9c316c8d238348bcbd4cd09ed205ce37ce630  COghe-Abyss-Evolution-arm64.apk

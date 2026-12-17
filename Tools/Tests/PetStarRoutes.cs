@@ -1,0 +1,64 @@
+using System;
+using System.IO;
+using System.Globalization;
+using UnityEngine;
+using AlienPet.Abyss;
+
+// Replay the measured centreline of the 32 particles. These tests exercise
+// all pickup arrangements on actual flight samples, not the solver itself.
+class PetStarRoutes
+{
+    static void Check(bool ok,string why){if(!ok)throw new Exception(why);}
+    static float F(string x)=>float.Parse(x,CultureInfo.InvariantCulture);
+    // Alternate middle star in S5. The 32-particle body can settle at
+    // either edge of the short runway after sliding below the partition.
+    // Sample both measured arcs, including the earlier high takeoff.
+    static void NarrowPassage(){
+        foreach(var launch in new[]{
+            new[]{new Vector2(.3009f,-.1068f),new Vector2(.3732f,-.0333f),new Vector2(.4453f,.0154f)},
+            new[]{new Vector2(.3231f,-.2442f),new Vector2(.3910f,-.1382f),new Vector2(.4527f,-.0561f)}}){
+            var trail=new StarTrail(1,4,0);
+            for(int i=0;i<launch.Length;i++)trail.Sample(launch[i],true,.05f*i);
+            Check(trail.Mask==2,"S5 alternate star near the step");
+        }
+    }
+    public static void Main(string[] args){
+        NarrowPassage();
+        int[] rooms={1,5,6,13,4,11,18};
+        int scenarios=0;
+        foreach(var path in args){
+            var rows=File.ReadAllLines(path);
+            Check(Array.Exists(rows,x=>x.StartsWith("PET_SLIME_PASS rooms=7")),"incomplete capture "+path);
+            for(int j=0;j<rooms.Length;j++){
+                for(int clears=1;clears<=11;clears++){
+                    var t=new StarTrail(j,clears,0);
+                    int n=clears==1?1:clears<4?2:3;
+                    Check(!t.Complete&&t.Count==n,"rank count");
+                    Check(!t.Sample(t.At[0],false,0),"cannot collect before launch");
+                    t.Retry();
+                    // No cross-room sweep after a teleport or reset.
+                    var p=t.At[0];
+                    t.Sample(p+Vector2.up,false,0);
+                    t.Retry();
+                    Check(!t.Sample(p-Vector2.up,true,1),"teleport");
+                    t=new StarTrail(j,clears,0);
+                    string prefix="ROOM_TRACE "+rooms[j]+" ";
+                    foreach(string row in rows){
+                        if(!row.StartsWith(prefix,StringComparison.Ordinal))continue;
+                        string[] w=row.Split(' ');
+                        if(t.Sample(new Vector2(F(w[4]),F(w[5])),true,F(w[3]))){
+                            var restored=new StarTrail(j,clears,t.Mask);
+                            restored.Retry();
+                            Check(restored.Mask==t.Mask && restored.At[0]==t.At[0],"restore");
+                        }
+                        if(t.Complete)break;
+                    }
+                    Check(t.Complete && t.Mask==(1<<n)-1,$"S{rooms[j]} clears {clears} mask {t.Mask} / {path}");
+                    Check(!t.Sample(p,true,99),"duplicate");
+                    scenarios++;
+                }
+            }
+        }
+        Console.WriteLine($"PET_ROUTES_PASS {scenarios} pickup layouts from {args.Length} flight logs. Saved progress, resets and duplicate catches passed.");
+    }
+}

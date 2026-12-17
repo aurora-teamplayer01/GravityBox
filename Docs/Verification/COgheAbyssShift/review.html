@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061619">
+<title>COghe · Đèn vực sâu · Chuyển hình khi chơi</title>
+<style>
+:root{color-scheme:dark;--paper:#eaf8f3;--ink:#061619;--mint:#87efd8;--soft:#a4c5c4;--gold:#f1c792;--line:#284347;--shell:#0b2227}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse 80% 550px at 14% -5%,#134747,transparent),linear-gradient(165deg,#071a1e,#041115 67%,#092327);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,44px) 32px}
+header,nav,.row,.group,footer,.brand,.dialogbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header,footer{padding:18px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-weight:650;font-size:21px;letter-spacing:-.04em}
+.brand svg{width:27px;height:30px;color:var(--mint);filter:drop-shadow(0 0 8px #48ffdb70)}
+.brand span{font-size:14px;font-weight:500;color:#b2d6d3;letter-spacing:0}
+nav{gap:20px}
+a{color:var(--mint);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+section{scroll-margin-top:24px}
+.hero{padding:30px 0 24px}
+small,kbd,.step{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(37px,5.2vw,64px);margin:8px 0 12px}
+h2{font-size:clamp(27px,3.2vw,37px);margin:6px 0 12px}
+h3{font-size:20px}
+p,dd,footer{color:var(--soft)}
+.hero p{max-width:700px;font-size:clamp(16px,1.6vw,18px)}
+.watch{display:flex;align-items:center;gap:10px;border-radius:30px;background:var(--mint);color:var(--ink);font-size:15px;font-weight:600;padding:12px 20px;white-space:nowrap}
+.watch:hover{text-decoration:none;filter:brightness(1.08)}
+.watch svg{width:14px;fill:currentColor}
+button{font:inherit;font-size:14px;cursor:pointer;appearance:none;background:none;border:0;color:inherit}
+.group{display:inline-flex;gap:2px;background:#06181ccc;border:1px solid var(--line);padding:4px;border-radius:30px}
+.group button,.dialogbar button{padding:8px 15px;border-radius:28px;color:#c7dedd;font-weight:550}
+.group button:hover,.dialogbar button:hover{background:#1c4044}
+.group button[aria-pressed=true]{color:var(--ink);background:var(--mint)}
+.controls{margin-bottom:16px}
+#stage button{min-width:57px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.shot{display:block;padding:0;border:1px solid var(--line);background:linear-gradient(150deg,#103136,#092025);border-radius:19px;text-align:left;overflow:hidden;min-width:0;transition:border-color .2s}
+.shot:hover{border-color:var(--mint)}
+.window{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:1.56;background:#061418;width:100%}
+.window img{display:block;position:absolute;left:50%;top:-56%;height:640%;width:auto;transform:translateX(-50%);pointer-events:none}
+.window span{display:none;color:var(--soft);font-size:14px}
+.missing .window img,.missing .expand{display:none}
+.missing .window span{display:block}
+.expand{position:absolute;bottom:10px;right:10px;width:30px;height:30px;padding:7px;border-radius:50%;background:#061518bb;color:#d1f3ef}
+.shot:hover .expand{background:var(--mint);color:var(--ink)}
+.description{display:block;padding:16px 18px 19px}
+.caption{display:flex;align-items:center;gap:12px;font-weight:600;font-size:clamp(17px,1.7vw,20px);letter-spacing:-.025em}
+.step{color:var(--mint)}
+.detail{display:block;color:var(--soft);margin-top:6px;line-height:1.55;font-size:15px;text-wrap:pretty}
+.hint{margin:12px 0 0;color:#91b3b5;font-size:14px}
+#more{margin-top:30px}
+#more .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gallery.full .window{aspect-ratio:9/16}
+#gallery.full .window img{width:100%;height:100%;top:0;object-fit:contain}
+#movie{margin:36px 0 28px;padding:32px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:center}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:22px;background:#020a10;border:1px solid var(--line)}
+#speed{margin:14px 0 22px}
+#moments{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#moments button{padding:7px 12px;border:1px solid var(--line);border-radius:24px;color:var(--mint)}
+#movie p{max-width:44ch}
+dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:12px 16px;margin:16px 0 0;font-size:15px}
+dd{margin:0}
+kbd{display:inline-block;background:#0b2a30;border:1px solid #305159;color:var(--mint);border-radius:6px;padding:3px 7px;letter-spacing:0}
+footer{padding:0}
+dialog{background:#0a2025;color:var(--paper);padding:12px;border-radius:18px;border:1px solid var(--line);max-width:96vw;max-height:96dvh;box-shadow:0 24px 96px #0007}
+dialog::backdrop{background:#01090eea}
+dialog img{display:block;width:auto;max-width:100%;max-height:calc(95dvh - 93px);object-fit:contain;margin:auto;border-radius:10px}
+.dialogbar{font-size:14px;margin-bottom:10px;gap:6px}
+.dialogbar button{background:var(--shell);padding:8px 12px;min-width:36px}
+.dialogbar strong{font-size:14px;margin:0 6px;flex:1}
+@media(max-width:860px){
+  .grid{gap:10px}
+  .description{padding:12px}
+  .caption{gap:7px}
+  .detail{font-size:14px}
+  #movie{grid-template-columns: minmax(210px,38%) 1fr}
+}
+@media(max-width:680px){
+  header,footer{gap:10px}
+  nav{font-size:13px}
+  .hero{padding:20px 0}
+  .controls{gap:8px}
+  .group button{padding:8px 11px;font-size:13px}
+  #stage button{min-width:40px}
+  .grid,#more .grid{grid-template-columns:1fr;gap:14px}
+  .window,#more .window{aspect-ratio:1.85}
+  #gallery.full #more .grid{max-width:none}
+  .description{padding:15px}
+  .caption{gap:12px;font-size:19px}
+  #movie{display:flex;flex-direction:column;align-items:stretch;margin-top:24px;padding:24px 0}
+  video{max-height:72dvh;width:auto;max-width:100%;align-self:center}
+  #speed{margin:14px 0 24px}
+  .dialogbar strong{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M9 13Q7 1 18 3Q25 4 24 10M3 22C3 17 7 13 15 13S27 17 27 22C27 30 3 30 3 22Z"/>
+      <circle cx="24" cy="10" r="3" fill="currentColor"/><path d="M10 20v2M20 20v2" stroke-width="3"/>
+    </svg>
+    COghe <span>Đèn vực sâu</span>
+  </div>
+  <nav aria-label="Tài liệu"><a href="#movie">Video</a><a href="README.md">Cách thử</a><a href="results.txt">Nhật ký chạy thử</a></nav>
+</header>
+<section class="hero">
+  <small>S1 &nbsp; / &nbsp; BÁM KÍNH</small>
+  <h1>Một cơ thể, hai trạng thái</h1>
+  <div class="row">
+    <p>COghe giữ dáng quái vật khi nghỉ và khi ngắm. Buông tay, cơ thể chảy theo đà phóng. Khi dừng ở chỗ đủ rộng, các hạt tụ lại thành hình.</p>
+    <a class="watch" href="#movie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z"/></svg>Xem chuyển động</a>
+  </div>
+</section>
+<section id="gallery" aria-label="So sánh theo mốc tiến hoá">
+  <div class="row controls">
+    <div class="group" id="stage" role="group" aria-label="Mốc tiến hoá của ảnh">
+      <button aria-pressed="false">E0</button><button aria-pressed="true">E3</button><button aria-pressed="false">E9</button>
+    </div>
+    <div class="group" id="view" role="group" aria-label="Khung hình">
+      <button aria-pressed="true">Cận cảnh</button><button aria-pressed="false">Cả màn</button>
+    </div>
+  </div>
+  <div class="grid" id="sequence"></div>
+  <p class="hint">Chạm vào ảnh để mở toàn cảnh. Dùng phím ← và → để chuyển ảnh. <button id="melt" style="color:var(--mint);text-decoration:underline">Xem lúc vây thu vào</button></p>
+  <div id="more">
+    <h2>Qua khe, bật nảy và thoát hộp</h2>
+    <div class="grid" id="rooms"></div>
+  </div>
+</section>
+<section id="movie" aria-label="Bản ghi và điều khiển">
+  <video controls muted loop playsinline preload="metadata" poster="E3/S1-monster.png" src="play.mp4" aria-label="Video chơi thử COghe"> <a href="play.mp4">Mở video</a> </video>
+  <div>
+    <small>VIDEO &nbsp; / &nbsp; UNITY &nbsp; / &nbsp; E3</small>
+    <h2>Theo dõi từng nhịp biến hình</h2>
+    <p>Thử tốc độ 0,25× để xem thời điểm đầu và thân COghe hoà vào nhau. Các nút E0, E3 và E9 ở trên chỉ đổi bộ ảnh.</p>
+    <div id="moments" role="group" aria-label="Đến khoảnh khắc">
+      <button data-at="1.04">Bật khỏi sàn</button>
+      <button data-at="1.66">Bám tường</button>
+      <button data-at="7.26">Qua hầm</button>
+      <button data-at="16.56">Bật nảy</button>
+      <button data-at="18.10">Qua lỗ</button>
+    </div>
+    <div class="group" id="speed" role="group" aria-label="Tốc độ phát video">
+      <button data-rate="0.25" aria-pressed="false">0,25×</button><button data-rate="0.5" aria-pressed="false">0,5×</button><button data-rate="1" aria-pressed="true">1×</button>
+    </div>
+    <h3>Chơi thử trên macOS</h3>
+    <p style="margin-top:9px">Nhấn trong vùng chơi, kéo ngược hướng muốn phóng rồi thả tay.</p>
+    <dl>
+      <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Chọn lần lượt S1, S5 hoặc S6.</dd>
+      <dt><kbd>E</kbd></dt><dd>Đổi giữa E0, E3 và E9.</dd>
+      <dt><kbd>X</kbd></dt><dd>Hiện hoặc ẩn các hạt bên trong.</dd>
+      <dt><kbd>V</kbd></dt><dd>Bật hoặc tắt ô cận cảnh.</dd>
+      <dt><kbd>R</kbd></dt><dd>Chơi lại màn hiện tại.</dd>
+      <dt><kbd>P</kbd></dt><dd>Tạm dừng hoặc chơi tiếp.</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <span>COghe · Đèn vực sâu</span>
+  <nav aria-label="Tệp đi kèm"><a href="play.mp4">Mở tệp video</a><a href="README.md">README.md</a><a href="results.txt">results.txt</a></nav>
+</footer>
+</main>
+<dialog aria-labelledby="frameTitle">
+  <div class="dialogbar"><strong id="frameTitle" aria-live="polite"></strong><button id="prev" aria-label="Ảnh trước">←</button><button id="next" aria-label="Ảnh sau">→</button><button id="close">Đóng ×</button></div>
+  <img alt="">
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const shots = [
+  ['S1-monster.png','01','Giữ dáng','Quan sát đầu và vây trước khi phóng.'],
+  ['S1-liquid.png','02','Hoá lỏng','Theo dõi thân kéo dài theo hướng bay.'],
+  ['S1-reformed.png','03','Tụ hình','So lại dáng đầu khi COghe đã bám chắc.'],
+  ['S5-tunnel.png','S5','Luồn qua khe','Quan sát phần thân ép mỏng dưới trần thấp.'],
+  ['S6-bounce.png','S6','Bật nảy','Theo dõi độ co giãn khi chạm đệm và đổi hướng.'],
+  ['S1-returned.png','S1','Thoát hộp','Vây mở lại sau khi cả 32 hạt ra ngoài.'],
+  ['S1-melt.png','S1','Thu vây','']
+];
+const dialog = $('dialog'), movie = $('video');
+let stage = 'E3', index = 0;
+function radioGroup(selector, callback) {
+  const buttons = [...document.querySelectorAll(selector+' button')];
+  buttons.forEach((button,i) => button.onclick = () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    callback(button,i);
+  });
+}
+function openFrame(n) {
+  index = (n + shots.length) % shots.length;
+  const [file,,name] = shots[index];
+  const caption = stage+' · '+file.split('-')[0]+' · '+name;
+  $('#frameTitle').textContent = caption;
+  $('dialog img').alt = caption;
+  $('dialog img').src = stage+'/'+file;
+  if (!dialog.open) dialog.showModal();
+}
+function showStage(next) {
+  stage = next;
+  $('#sequence').replaceChildren();
+  $('#rooms').replaceChildren();
+  shots.slice(0,6).forEach(([file,number,name,detail],i) => {
+    const shot = document.createElement('button');
+    shot.className = 'shot';
+    shot.innerHTML = '<span class="window"><img alt=""><span>Chưa có ảnh</span><svg aria-hidden="true" class="expand" fill="none" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg></span>'+
+      '<span class="description"><span class="caption"><span class="step">'+number+'</span>'+name+'</span><span class="detail">'+detail+'</span></span>';
+    const image = shot.querySelector('img');
+    image.alt = stage+' · '+file.split('-')[0]+' · '+name;
+    image.onerror = () => { shot.classList.add('missing'); shot.disabled = true; };
+    // Unity records 720 × 1280. The centered detail pane begins at y=112 and spans 200 px.
+    image.src = stage+'/'+file;
+    shot.onclick = () => openFrame(i);
+    $(i < 3 ? '#sequence' : '#rooms').append(shot);
+  });
+}
+radioGroup('#stage', button => showStage(button.textContent));
+radioGroup('#view', (_,i) => $('#gallery').classList.toggle('full',i === 1));
+radioGroup('#speed', button => { movie.playbackRate = Number(button.dataset.rate); });
+for(const button of document.querySelectorAll('#moments button')){
+  button.onclick=()=>{movie.currentTime=Number(button.dataset.at);movie.play().catch(()=>{});};
+}
+movie.onratechange = () => document.querySelectorAll('#speed button').forEach(button =>
+  button.setAttribute('aria-pressed', String(Number(button.dataset.rate) === movie.playbackRate)));
+$('.watch').onclick = () => movie.play().catch(() => {});
+$('#prev').onclick = () => openFrame(index - 1);
+$('#melt').onclick = () => openFrame(6);
+$('#next').onclick = () => openFrame(index + 1);
+$('#close').onclick = () => dialog.close();
+dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+dialog.onkeydown = event => {
+  if (event.key === 'ArrowLeft') openFrame(index - 1);
+  if (event.key === 'ArrowRight') openFrame(index + 1);
+};
+showStage(stage);
+</script>
+</body>
+</html>

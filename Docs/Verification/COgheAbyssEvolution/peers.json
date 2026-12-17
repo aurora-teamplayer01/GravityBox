@@ -1,0 +1,96 @@
+{
+  "size": 96,
+  "reviewIfBothAbove": 0.93,
+  "alignmentPx": 2,
+  "specimens": 10000,
+  "uniqueMaskPairs": 10000,
+  "clipped": [],
+  "totals": {
+    "pairs": 495000,
+    "flagged": 15,
+    "nativeFlagged": 26
+  },
+  "closest": [
+    {
+      "a": "F07-N9329-E9",
+      "b": "F07-N9361-E9",
+      "front": 0.979696,
+      "angle": 0.975625,
+      "nativeFront": 0.979017,
+      "nativeAngle": 0.974164
+    },
+    {
+      "a": "F07-N6808-E9",
+      "b": "F07-N6858-E9",
+      "front": 0.977684,
+      "angle": 0.975083,
+      "nativeFront": 0.978342,
+      "nativeAngle": 0.976457
+    },
+    {
+      "a": "F07-N425-E9",
+      "b": "F07-N460-E9",
+      "front": 0.957164,
+      "angle": 0.9599,
+      "nativeFront": 0.953794,
+      "nativeAngle": 0.957887
+    },
+    {
+      "a": "F07-N544-E9",
+      "b": "F07-N588-E9",
+      "front": 0.959747,
+      "angle": 0.955082,
+      "nativeFront": 0.95964,
+      "nativeAngle": 0.955565
+    },
+    {
+      "a": "F07-N7370-E9",
+      "b": "F07-N7376-E9",
+      "front": 0.948052,
+      "angle": 0.947428,
+      "nativeFront": 0.948185,
+      "nativeAngle": 0.946339
+    },
+    {
+      "a": "F07-N845-E9",
+      "b": "F07-N890-E9",
+      "front": 0.96056,
+      "angle": 0.945882,
+      "nativeFront": 0.960143,
+      "nativeAngle": 0.945926
+    },
+    {
+      "a": "F07-N2252-E9",
+      "b": "F07-N2288-E9",
+      "front": 0.958625,
+      "angle": 0.942121,
+      "nativeFront": 0.955643,
+      "nativeAngle": 0.939649
+    },
+    {
+      "a": "F07-N9646-E9",
+      "b": "F07-N9669-E9",
+      "front": 0.964393,
+      "angle": 0.940634,
+      "nativeFront": 0.964075,
+      "nativeAngle": 0.956373
+    },
+    {
+      "a": "F07-N4326-E9",
+      "b": "F07-N4339-E9",
+      "front": 0.965538,
+      "angle": 0.939335,
+      "nativeFront": 0.966892,
+      "nativeAngle": 0.967434
+    },
+    {
+      "a": "F07-N9091-E9",
+      "b": "F07-N9097-E9",
+      "front": 0.936486,
+      "angle": 0.943094,
+      "nativeFront": 0.948537,
+      "nativeAngle": 0.941355
+    }
+  ],
+  "sampling": "100 disjoint groups of 100 consecutive birth keys, both views, F07 E9"
+}

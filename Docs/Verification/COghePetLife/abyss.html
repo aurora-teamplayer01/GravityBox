@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Đèn vực sâu</title>
+<style>
+:root{color-scheme:dark;--sea:#7df3d9;--dim:#acc5cc}*{box-sizing:border-box}
+body{margin:0 auto;background:radial-gradient(ellipse 65% 460px at 82% 0,#123d47,transparent),#06141e;color:#effcf8;font:16px/1.55 system-ui,sans-serif}
+main,header,nav,footer{max-width:1230px;margin:auto;padding:0 4%}
+header{padding-top:52px}small{font-weight:750;letter-spacing:.17em;color:var(--sea)}
+h1{font-size:clamp(39px,6vw,77px);line-height:1.03;margin:17px 0 20px;letter-spacing:-.04em}
+p{color:var(--dim);max-width:740px;font-size:1.03em}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:30px auto 22px}
+button{cursor:pointer;border-radius:32px;border:1px solid #35616c;font:600 15px system-ui;color:#dcfbf4;background:#102634;padding:12px 21px}
+button[aria-pressed=true],button:hover{background:var(--sea);color:#08212b;border-color:transparent}
+section{display:grid;gap:26px 19px;grid-template-columns:repeat(auto-fit,minmax(min(218px,43%),1fr))}
+figure{margin:0;min-width:0}figure img{display:block;width:100%;height:auto;max-height:670px;object-fit:contain;background:#0004;border-radius:18px;border:1px solid #2d5056;cursor:zoom-in}
+figcaption{display:flex;gap:12px;align-items:baseline;font-size:.95em;font-weight:660;margin:11px 0 0}
+i{font:600 13px ui-monospace,monospace;color:var(--sea)}
+footer{font-size:.9em;color:var(--dim);padding:42px 4% 55px}a{color:var(--sea)}
+dialog{border:none;background:transparent;overflow:visible;padding:0}dialog::backdrop{background:#01090eef}
+dialog img{max-height:88vh;max-width:93vw;border-radius:16px;cursor:zoom-out;display:block}
+dialog div{text-align:center;margin-top:6px;font-weight:700}
+@media(max-width:550px){section{gap:19px 9px}figcaption{font-size:13px;gap:6px}button{font-size:14px;padding:10px 12px}}
+.performance{display:flex;align-items:center;gap:clamp(20px,5vw,80px);margin:28px 0 36px;padding:22px;border:1px solid #305465;background:#071e2ac9;border-radius:28px;flex-wrap:wrap}
+video{width:min(100%,310px);height:auto;aspect-ratio:1/2;max-height:70vh;border-radius:19px;background:#041319;object-fit:contain}
+.performance>div{flex:1 1 260px}.performance a{display:inline-block;padding:9px 14px;border:1px solid #35616c;border-radius:19px;margin:0 5px 6px 0;text-decoration:none;font-size:14px;font-weight:640}
+.performance h2{font-size:clamp(24px,3vw,44px);line-height:1.15;letter-spacing:-.03em;margin:13px 0}
+@media(max-width:680px){.performance{justify-content:center;padding:15px}}
+</style>
+<header><small>PET LIFE &nbsp; / &nbsp; UNITY &nbsp; / &nbsp; 16.12.2026</small>
+<h1>COghe · Đèn vực sâu</h1>
+<p>Chăm một giọt mực để khám phá con quái vật của riêng mình. Đây là ảnh chụp trực tiếp từ bản chơi. Chọn một ảnh để phóng to, dùng phím mũi tên để xem tiếp.</p>
+<div class="performance">
+<video src="Motion/COghe.mp4" poster="Motion/cuddle.jpg" controls playsinline preload="metadata" aria-label="Chuyển động trong game trên macOS"></video>
+<div><small>CHUYỂN ĐỘNG · BẢN MACOS</small>
+<h2>Chạm nhẹ, rồi vuốt thử</h2>
+<p>Chạm một bên má để COghe nghiêng đầu nhìn theo. Vuốt ngang để bé nhắm mắt cười. Khi ăn, hãy để ý má phồng lên rồi cổ khẽ chuyển động.</p>
+<p>Đoạn sau hé lộ ba lần tiến hoá trên hồ sơ thử nghiệm. Âm thanh được ghép từ các tệp trong game theo đúng lúc phát.</p>
+<a href="Motion/COghe.mp4">Xem video</a> <a href="Motion/README.md">Kết quả kiểm tra</a>
+</div></div></header>
+<nav></nav><main><p id="note"></p><section></section></main>
+<footer><a href="README.md">Hướng dẫn chơi và kiểm thử</a> &nbsp; · &nbsp; Hồ sơ thử nghiệm độc lập với dữ liệu của người chơi.</footer>
+<dialog aria-label="Ảnh phóng to"><img alt=""><div></div></dialog>
+<script>
+const panels=[
+["Chăm sóc","Một buổi đầu cùng COghe, từ gặp mặt đến ăn táo, tắm và chơi với nhau.",[
+["02-home","Ở nhà"],["03-kitchen","Cho ăn"],["04-bath","Tắm ba bước"],["clean","Lau khô"],["05-play","Chuyền bóng"],["18-shop","Tủ đồ chơi"],["00-age","Quyền riêng tư"],["01-meet","Chạm vào giọt mực"]]],
+["Luyện tập","Chọn kỹ năng rồi chọn bài. Chạm hụt khi xem bài không mất năng lượng. Chơi lại trong cùng lượt miễn phí.",[
+["06-train","Bốn môn"],["07-map","Bài đã mở"],["08-exercise","Đẩy lõi"],["09-bonus","Kỹ năng bổ trợ"],["10-win","Nhận thưởng"],["11-evolve","Điều kiện tiến hoá"]]],
+["31 bài","Bảy bài kéo và thả dùng hệ vật lý Slime. 24 bài còn lại gồm các biến thể và thử thách phối hợp.",[
+...["Core Push","Twin Cores","Counterweight","Switch Press","Cloud Freight","Mold & Move","Vault Run"].map((t,i)=>["lesson-0-"+i,t]),
+...[1,5,6,13,4,11,18].map((n,i)=>["slime"+(i+1),"Slime · S"+n]),
+...["Drift Pads","Star Catch","Slipstream"].map((t,i)=>["lesson-1-"+(i+7),t]),
+...["Shadow Print","Bent Ink","Mirror Gate","Echo Walls","Living Bridge","Shape & Leap","Ink Circuit"].map((t,i)=>["lesson-2-"+i,t]),
+...["Star Ferry","Long Waves","Crosscurrent","Twin Stars","Ring Swing","Star Press","Tidal Relay"].map((t,i)=>["lesson-3-"+i,t])]],
+["Android","Ảnh bản trước khi cập nhật chuyển động trên máy tính bảng Android 16 giả lập. Thử vuốt, thưởng, mở lại game và giữ tiến độ khi cập nhật APK.",[
+["android-final","Giữ Lv3 sau cập nhật"],["android-clean","Đã tắm xong"],["android-ball","Chơi bóng · +40 Joy"]]],
+["Xem trước E1–E9","Có tiết lộ hình thái. E1 đến từ hai lượt tập Sức mạnh. Từ E2, hồ sơ QA được tăng tốc và thiên về Sáng tạo. Đây là một tuyến mẫu trong nhiều khả năng.",[
+["12-bloom","Biến đổi"],["13-e1","E1 · Dáng đầu tiên"],["14-album","Album"],["15-dye","Đổi màu"],["16-sun","Phơi nắng"],["17-sleep","Đi ngủ"],...Array.from({length:8},(_,i)=>["home-e"+(i+2),"E"+(i+2)]),["19-e9","Vương miện vực sâu"],["adult-slime","E9 trong bài S5"]]]
+];
+const q=x=>document.querySelector(x),dlg=q('dialog');let group,sel;
+function enlarge(i){
+ let rows=panels[group][2];sel=(i+rows.length)%rows.length;
+ const [file,name]=rows[sel];q('dialog img').src='screens/'+file+'.png';q('dialog img').alt=name;q('dialog div').textContent=name;
+ if(!dlg.open)dlg.showModal()
+}
+function render(k){
+ group=k;let [title,about,rows]=panels[k];q('#note').textContent=about;
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',k===j));
+ q('section').innerHTML=rows.map(([file,name],i)=>'<figure><a href="screens/'+file+'.png"><img loading="lazy" src="screens/'+file+'.png" alt="'+name+'"></a><figcaption><i>'+String(i+1).padStart(2,"0")+'</i>'+name+'</figcaption></figure>').join('');
+ document.querySelectorAll('figure a').forEach((a,i)=>a.onclick=e=>{e.preventDefault();enlarge(i)})
+}
+panels.forEach(([title],k)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>render(k);q('nav').append(b)});
+dlg.onclick=()=>dlg.close();window.addEventListener('keydown',e=>{if(dlg.open&&['ArrowLeft','ArrowRight'].includes(e.key))enlarge(sel+(e.key==='ArrowLeft'?-1:1))});render(0)
+</script></html>

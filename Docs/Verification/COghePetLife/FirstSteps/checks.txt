@@ -1,0 +1,151 @@
+COghe Lab · E0 → E2 · 16/12/2026 · Unity 6000.3.19f1 / macOS
+Bản macOS, hồ sơ thử riêng. Thời gian ước tính bằng mô hình, chưa đo trên người mới hoặc điện thoại.
+Mốc bắt đầu tính từ lúc mở game, mốc kết thúc tính hết hoạt cảnh.
+
+01  BẢN MACOS
+ABYSS_PLAY_OK Pet Life StandaloneOSX
+df2943bf6d3d03c585e49fdef98045ede7f85aab970e5692107c20ea42f06678  COghe-macOS.zip
+PET_PREVIEW Fresh E0, temporary session
+02  ĐẦU VÀO TRÊN HỒ SƠ MỚI
+PET_SCREEN home Home stage=0 xp=0 needs=45,45,90,45 energy=90 coins=0 steps=0
+PET_SCREEN apple Kitchen stage=0 xp=10 needs=80,45,90,45 energy=90 coins=0 steps=0
+PET_SCREEN washed Bath stage=0 xp=20 needs=80,100,90,45 energy=90 coins=0 steps=0
+PET_SCREEN play Toys stage=0 xp=30 needs=80,100,90,85 energy=90 coins=0 steps=0
+PET_SCREEN try-0 Exercise stage=0 xp=30 needs=80,100,90,85 energy=90 coins=0 steps=0
+PET_SCREEN win-1-1 Win stage=0 xp=30 needs=76,97,78,85 energy=78 coins=5 steps=1
+PET_SCREEN ready-1 Evolve stage=0 xp=30 needs=76,97,78,85 energy=78 coins=5 steps=1
+PET_SCREEN egg-1 Reveal stage=1 xp=30 needs=76,97,78,85 energy=78 coins=2 steps=0
+PET_SCREEN emerge-1 Reveal stage=1 xp=30 needs=76,97,78,85 energy=78 coins=2 steps=0
+PET_SCREEN gift-1 Reveal stage=1 xp=30 needs=76,97,78,85 energy=78 coins=2 steps=0
+PET_EARLY_MOLT E1 XP=30 statTotal=5 drops=2 crystals=0 needs=76,97,78,85
+PET_SCREEN toy-1 Toys stage=1 xp=30 needs=76,97,78,85 energy=78 coins=2 steps=0
+PET_SCREEN try-2 Exercise stage=1 xp=30 needs=76,97,78,100 energy=78 coins=2 steps=0
+PET_SCREEN win-2-1 Win stage=1 xp=30 needs=72,94,66,100 energy=66 coins=7 steps=1
+PET_SCREEN try-3 Exercise stage=1 xp=30 needs=72,94,66,100 energy=66 coins=7 steps=1
+PET_SCREEN win-2-2 Win stage=1 xp=30 needs=68,91,54,100 energy=54 coins=12 steps=2
+PET_SCREEN sun Sun stage=1 xp=30 needs=68,91,54,100 energy=54 coins=12 steps=2
+PET_SCREEN charged Sun stage=1 xp=30 needs=68,91,74,100 energy=74 coins=12 steps=2
+PET_SCREEN ready-2 Evolve stage=1 xp=30 needs=68,91,74,100 energy=74 coins=12 steps=2
+PET_SCREEN egg-2 Reveal stage=2 xp=30 needs=68,91,74,100 energy=74 coins=6 steps=0
+PET_SCREEN emerge-2 Reveal stage=2 xp=30 needs=68,91,74,100 energy=74 coins=6 steps=0
+PET_SCREEN gift-2 Reveal stage=2 xp=30 needs=68,91,74,100 energy=74 coins=6 steps=0
+PET_EARLY_MOLT E2 XP=30 statTotal=15 drops=6 crystals=0 needs=68,91,74,100
+PET_SCREEN toy-2 Toys stage=2 xp=30 needs=68,91,74,100 energy=74 coins=6 steps=0
+PET_SCREEN new-drill Map stage=2 xp=30 needs=68,91,74,100 energy=74 coins=6 steps=0
+PET_OPENING_PASS E0 to E2 with 3 wins, 1 sun, both gifts and new drill
+stream,h264,540,1080,28.833333
+stream,aac,28.833333
+
+03  KIỂM TRA HỒ SƠ VÀ ĐIỀU KHIỂN
+Opening: 16 single-sport routes with default and fixed bonus. Model budget including meet and reveals: E1 257s, E2 550s.
+v1 migrated: E0/E1 new prices, existing E2-E9 kept old goals, prices and pending run.
+v2 migrated: E0/E1 new prices, existing E2-E9 kept old goals, prices and pending run.
+Family 0, 96 identical training histories: 4 frames, 44 body + eye + organ combinations
+Family 1, 96 identical training histories: 4 frames, 59 body + eye + organ combinations
+Family 2, 96 identical training histories: 4 frames, 57 body + eye + organ combinations
+Family 3, 96 identical training histories: 4 frames, 52 body + eye + organ combinations
+Family 4, 96 identical training histories: 4 frames, 47 body + eye + organ combinations
+Family 5, 96 identical training histories: 4 frames, 57 body + eye + organ combinations
+Family 6, 96 identical training histories: 4 frames, 49 body + eye + organ combinations
+Family 7, 96 identical training histories: 4 frames, 58 body + eye + organ combinations
+Family 8, 96 identical training histories: 4 frames, 61 body + eye + organ combinations
+Family 9, 96 identical training histories: 4 frames, 55 body + eye + organ combinations
+Family 10, 96 identical training histories: 4 frames, 69 body + eye + organ combinations
+E9: 225 combinations, 11 body plans; 1-5 eyes [90,265,80,50,27], 0-2 accents [83,352,77], 450 without octopus arms
+512 histories, 550 body, eye and organ combinations before variation of proportions
+Single sport False, fail every 0 -> day 1/1/3/6/12/20/31/46/65
+Single sport True, fail every 0 -> day 1/1/3/6/12/20/31/46/65
+Single sport False, fail every 4 -> day 1/1/4/8/16/26/41/61/87
+Single sport True, fail every 4 -> day 1/1/4/8/16/26/41/61/87
+PASS 134093 Pet Life assertions
+24 non-Slime lessons, 1728 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+
+04  CÁC LƯỢT CHẠY LẠI TRÊN BẢN CUỐI
+Một lượt hạng 5 ở bản trước bị hụt sao giữa S5. Đã dời điểm từ (426, −86) về (396, −68) mm và thêm hai quỹ đạo vào PetStarRoutes.cs.
+bash Tools/Tests/PetPlayer.sh all
+PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+PET_LESSONS_PASS played=24 claimed=120 E0
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+bash Tools/Tests/PetPlayer.sh ranks
+PET_GLASS_PASS S1 E0 430x860 energy=88 agility=+4 drops=+5
+PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+PET_LESSONS_PASS played=24 claimed=120 E0
+PET_LESSONS_PASS played=24 claimed=120 E9
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+PET_ROUTES_PASS 154 pickup layouts from 2 flight logs. Saved progress, resets and duplicate catches passed.
+bash Tools/Tests/PetPlayer.sh motion
+PET_MOTION_PASS hatch, interrupt, 9 reveals, replay/skip/reduced, 6 foods, full, E9 idle
+PET_ACT_PASS frames=2709
+bash Tools/Tests/PetPlayer.sh forms
+PET_FORMS_PASS 40 lineage portraits, 30 E9 comparisons
+
+05  DIỆN TÍCH BÓNG DÁNG TẠI GÓC HOME / PIXEL
+Đối chiếu ảnh Unity ở 432 × 864. Đã tách bảng chỉ dẫn E0/E1 khỏi nền. Diện tích ảnh còn phụ thuộc tư thế và ánh sáng.
+line-0 [11608, 15508, 18742, 20670, 24202, 30274, 37257, 45446, 57030, 67509] peak E9 E9/E0 5.82 drops >3% []
+line-1 [10293, 13391, 16416, 18712, 22741, 27384, 33620, 38742, 45298, 52842] peak E9 E9/E0 5.13 drops >3% []
+line-2 [11483, 12966, 14312, 14431, 16888, 20698, 25795, 30988, 40239, 47170] peak E9 E9/E0 4.11 drops >3% []
+line-3 [11355, 12219, 15163, 20262, 26012, 35641, 44420, 54542, 68446, 80996] peak E9 E9/E0 7.13 drops >3% []
+E9_same_training 60 pairs, median IoU 0.5938 flagged 0 closest (0.7953, 'kin-3-0', 'kin-3-2')
+E9_all 435 pairs, median IoU 0.5411 flagged 0 closest (0.8379, 'kin-2-4', 'kin-4-5')
+
+06  MÔ PHỎNG
+node PLANS/pet-life/balance.cjs · Có kiểm tra 64 tổ hợp chọn môn qua ba lần tập.
+
+Ước tính buổi đầu, tính cả mở game và xem trọn hai lần biến đổi.
+Kịch bản cơ sở tính 4 s mở game, 7 s mỗi quyết định, 3 s mỗi thao tác ngoài bài,
+45 s mỗi bài cộng 8 s sửa một lần hụt và 8 s ngoài vùng nắng trong buổi phơi.
+Chặng | Giây | Cộng dồn
+Mở game, chọn tuổi, gặp bé | 24.00 | 0m24s
+Cho ăn | 20.00 | 0m44s
+Xà phòng, xả, lau | 33.00 | 1m17s
+Ba lượt bóng | 31.61 | 1m49s
+Chọn và tập lượt 1 | 63.00 | 2m52s
+Nhận thưởng 1 | 12.07 | 3m04s
+Xem điều kiện, giữ để tiến hoá | 21.00 | 3m25s
+Xem trọn E1 | 6.50 | 3m31s
+Thử trống | 27.37 | 3m59s
+Chọn và tập lượt 2 | 63.00 | 5m02s
+Nhận thưởng 2 | 12.07 | 5m14s
+Chọn và tập lượt 3 | 63.00 | 6m17s
+Nhận thưởng 3 | 12.07 | 6m29s
+Theo nắng | 40.00 | 7m09s
+Xem điều kiện, giữ để tiến hoá | 21.00 | 7m30s
+Xem trọn E2 | 6.50 | 7m36s
+Kịch bản | E1 | E2 | Số giây còn dư so với 300 s / 600 s
+Nhanh, không chơi trống | 1m47s | 3m37s | 193 / 383
+Cơ sở, không chơi trống | 3m31s | 7m09s | 89 / 171
+Cơ sở, thử trống | 3m31s | 7m36s | 89 / 144
+Tự chọn môn và bài cả ba lượt | 3m51s | 8m36s | 69 / 84
+Thử lại cả bài đầu | 4m19s | 8m24s | 41 / 96
+Chậm, hụt hai lần mỗi bài | 4m49s | 10m34s | 11 / -34
+Mốc | Lv | XP | Sàn | Tổng | Lượt mới tối thiểu | Drops | Thạch
+E1 | 3 | 30 | 0 | 5 | 1 | 3 | 1
+E2 | 3 | 30 | 0 | 15 | 2 | 6 | 2
+E3 | 6 | 150 | 2 | 50 | 7 | 21 | 7
+E4 | 11 | 350 | 6 | 120 | 14 | 42 | 14
+E5 | 17 | 590 | 11 | 230 | 22 | 66 | 22
+E6 | 25 | 910 | 19 | 390 | 32 | 96 | 32
+E7 | 34 | 1270 | 30 | 610 | 44 | 132 | 44
+E8 | 49 | 1870 | 45 | 905 | 59 | 177 | 59
+E9 | 70 | 2710 | 65 | 1300 | 79 | 237 | 79
+1 lượt/ngày 1 2 9 23 45 77 121 180 259
+2 lượt/ngày 1 2 5 12 23 39 61 91 130
+3 lượt/ngày 1 1 4 8 16 26 41 61 87
+4 lượt/ngày 1 1 3 6 12 20 31 46 65
+6 lượt/ngày 1 1 3 5 9 14 22 32 45
+8 lượt/ngày 1 1 2 5 8 13 18 26 38
+4 lượt, trượt mỗi lượt thứ tư 1 1 4 8 16 26 41 61 87
+4 lượt, chỉ Linh hoạt 1 1 3 6 12 20 31 46 65
+Chỉ Linh hoạt, điểm phụ cố định 1 1 Chăm sóc, Điểm sàn
+Chi 2/5 Drops 1 1 3 6 12 20 31 46 65
+Chi 3/5 Drops, bỏ qua quỹ 1 2 4 9 18 30 46 68 98

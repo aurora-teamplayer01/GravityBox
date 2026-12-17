@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe Lab · Phòng quan sát</title>
+<style>
+:root{color-scheme:dark;--foam:#96f4de;--muted:#a7bfc9;--edge:#294454;--deep:#0a1723}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 24% 13%,#15404a,transparent 43%),var(--deep);color:#f4fbfb;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main,header,footer{max-width:1210px;margin:auto;padding:0 clamp(18px,4vw,60px)}
+header,footer{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:22px}
+header{border-bottom:1px solid var(--edge)}header b{font-size:19px}header b:before{content:'';display:inline-block;width:10px;height:10px;margin:0 12px 1px 0;border-radius:50%;background:var(--foam);box-shadow:0 0 18px #65ffe6}a{color:var(--foam);text-decoration:none}a:hover{text-decoration:underline}small{font-weight:650;color:var(--foam);letter-spacing:.13em}
+.hero{display:grid;grid-template-columns:1fr minmax(240px,350px);gap:7vw;align-items:center;padding:38px 0 58px}
+h1,h2,p{margin:0}h1{font-size:clamp(39px,4.8vw,70px);letter-spacing:-.05em;line-height:1.1;margin:16px 0 20px}h2{font-size:clamp(27px,3vw,41px);letter-spacing:-.03em;line-height:1.2;margin:10px 0 12px}
+p,footer,figcaption{color:var(--muted)}p{max-width:62ch}
+video{width:100%;display:block;max-height:78svh;aspect-ratio:1/2;border-radius:24px;box-shadow:0 20px 54px #010c16;object-fit:contain;background:#05101b}
+nav{margin:22px 0;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid #ffffff28}
+button{padding:14px 6px 14px 0;border:0;border-bottom:1px solid #ffffff28;text-align:left;font:600 15px/1.4 system-ui;background:none;color:inherit;cursor:pointer}
+button i{color:var(--foam);font:500 13px ui-monospace,monospace;padding-right:.7rem}
+button:hover,button[aria-current=true]{color:var(--foam);background:#61e8cd0c}
+.download{display:inline-block;color:#0c2431;border-radius:14px;font-weight:700;background:var(--foam);padding:11px 20px;margin-right:16px}
+.strip{width:100%;border-radius:18px;display:block;margin:24px 0 14px}
+.forms{padding-bottom:52px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;margin:24px 0 55px}
+figure{margin:0}figure img{width:100%;border-radius:15px;display:block}figcaption{font-size:15px;padding-top:8px}footer{border-top:1px solid var(--edge);padding-bottom:42px;font-size:14px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:24px}button{font-size:14px}button i{display:block}}
+@media(max-width:690px){.hero{grid-template-columns:1fr;gap:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}header small{font-size:10px}video{max-width:340px;margin:auto;scroll-margin-top:8px}button i{display:inline}.download{font-size:14px}}
+.lineage{overflow:auto;margin:20px 0}.lineage .strip,.stages{min-width:880px;margin:0}.stages{display:grid;grid-template-columns:repeat(10,1fr);color:var(--foam);text-align:center;padding-bottom:8px}.note{font-size:.9rem;margin-top:9px}
+.grow{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grow figure{margin:0}.grow canvas{display:block;width:100%;border-radius:12px}
+.grow figcaption{margin-top:6px;text-align:center;font-size:14px}
+.compare{display:flex;gap:20px;align-items:center;margin:15px 0 24px;max-width:100%}
+.compare input{width:100%;min-width:0;height:40px;accent-color:var(--foam);cursor:ew-resize}
+.compare output{font-size:24px;min-width:2em;color:var(--foam);font-variant-numeric:tabular-nums}
+@media(max-width:690px){.grow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><b>COghe Lab</b><a href="FirstContact/review.html">Intro mới ↗</a><a href="Training/review.html">So sánh 31 bài luyện tập ↗</a><small>UNITY · macOS</small></header>
+<main>
+<section class="hero" id="glass">
+<div><small>GLASS HOUSE &nbsp; / &nbsp; S1</small>
+<h1>COghe lấy đà.</h1>
+<p>Nhìn theo mắt COghe lúc bạn kéo tay. Bé hạ người, nhắm vào cửa sáng rồi bật thành một giọt mực. Ở cuối clip, một COghe trưởng thành thử lại cùng cú bật.</p>
+<nav aria-label="Xem từng phản ứng">
+<button data-at="0"><i>00:00</i>Glass House · E0</button><button data-at="2.70"><i>00:03</i>Đón quả táo</button>
+<button data-at="5.70"><i>00:06</i>Tung bóng</button><button data-at="8.70"><i>00:09</i>Tắm và lau khô</button>
+<button data-at="12.70"><i>00:13</i>Rúc vào chăn</button><button data-at="17.70"><i>00:18</i>Tìm nắng</button>
+<button data-at="21.70"><i>00:22</i>Ngân theo kèn</button><button data-at="25.70"><i>00:26</i>Gồng sức · E3</button>
+<button data-at="28.70"><i>00:29</i>Nâng hàng</button><button data-at="31.70"><i>00:32</i>Vẽ và bắc cầu</button>
+<button data-at="37.53"><i>00:38</i>Nhảy qua bệ</button><button data-at="40.53"><i>00:41</i>Lướt và đu dây</button>
+<button data-at="46.50"><i>00:47</i>Glass House · E9</button>
+</nav>
+<a class="download" href="Lab/Expressions.mp4">Tải clip · 49 giây ↗</a> <a href="#compare">So sánh S1 ↓</a>
+</div>
+<video id="response" controls playsinline preload="metadata" poster="Lab/stills/s1-adult.png" src="Lab/Expressions.mp4" aria-label="Thao tác chăm sóc và luyện tập trong bản Unity"><track kind="subtitles" srclang="vi" label="Tiếng Việt" src="Lab/Expressions.vi.vtt"></video>
+</section>
+<section class="forms" id="compare">
+<small>BUỒNG KÍNH &nbsp; / &nbsp; 32 HẠT</small>
+<h2>Cùng một cú kéo qua hai hình thái</h2>
+<p>Hai ảnh đầu chụp ở cùng kích thước màn hình. Hai ảnh cuối là lúc giữ lực ở 95%. Chọn ảnh để xem rõ nét mặt.</p>
+<div class="grid"><figure><a href="Lab/stills/s1-original.png"><img src="Lab/stills/s1-original.png" alt="Buồng kính cũ"></a><figcaption>Buồng kính cũ</figcaption></figure><figure><a href="Lab/stills/slime1.png"><img src="Lab/stills/slime1.png" alt="Glass House mới"></a><figcaption>Glass House mới</figcaption></figure><figure><a href="Lab/stills/s1-aim.png"><img src="Lab/stills/s1-aim.png" alt="Lấy đà · E0"></a><figcaption>Lấy đà · E0</figcaption></figure><figure><a href="Lab/stills/s1-adult.png"><img src="Lab/stills/s1-adult.png" alt="Lấy đà · E9"></a><figcaption>Lấy đà · E9</figcaption></figure></div>
+<p>Clip quay bằng hồ sơ thử trên macOS. Xem thêm ở <a href="Lab/stills/s1-tall.png">tỷ lệ điện thoại dài</a> và <a href="Lab/stills/s1-tablet.png">tỷ lệ máy tính bảng</a>.</p>
+</section>
+<section class="forms" style="padding-top:36px"><small>CHÂN DUNG &nbsp; / &nbsp; 01</small>
+<h1>Nhận ra COghe của bạn?</h1>
+<p>Bốn bé cùng đạt E9. Một bé đội gạc, một bé giương gai, một bé cuộn tám xúc tu. Bé cuối xòe giáp thành một chiếc quạt lớn.</p>
+<a href="Lab/portraits.jpg"><img class="strip" alt="Bốn chân dung chụp từ Album trong Unity" src="Lab/portraits.jpg"></a>
+<p>Trong Album, chọn kỳ đã mở rồi bấm máy ảnh. Kéo để xoay, đợi dòng hướng dẫn biến mất rồi chụp màn hình. Chạm một lần để trở về.</p>
+<a href="#growth">Kéo để so từng cấp ↘</a> &nbsp; · &nbsp; <a href="#kin">So 30 bé E9 ↘</a></section>
+<section class="hero">
+<div><small>PHÒNG QUAN SÁT &nbsp; / &nbsp; 02</small>
+<h1>Từ một giọt mực<br>đến quái vật E9</h1>
+<p>Chạm vào má, COghe rụt cổ rồi nhe răng. Thử vuốt thêm một cái, bé lại nhắm mắt và dụi vào tay. Chọn một đoạn bên dưới để xem phản ứng trong game.</p>
+<nav aria-label="Chuyển cảnh">
+<button data-t="0"><i>00:00</i>Thức dậy</button><button data-t="4.03"><i>00:04</i>Chạm và vuốt</button>
+<button data-t="7.04"><i>00:07</i>Ăn táo</button><button data-t="10.04"><i>00:10</i>Đón bóng</button>
+<button data-t="13.04"><i>00:13</i>Tắm bọt</button><button data-t="17.04"><i>00:17</i>Đi ngủ</button>
+<button data-t="22.04"><i>00:22</i>E1 · Mở mắt</button><button data-t="32.14"><i>00:32</i>E3 · Lướt</button>
+<button data-t="42.24"><i>00:42</i>E9 · Phá vỏ</button><button data-t="50.34"><i>00:50</i>Về nhà</button>
+</nav>
+<a class="download" href="Lab/COghe.mp4">Sinh hoạt · 52 giây ↗</a> <a href="Lab/Growth.mp4">Chín lần tiến hoá ↗</a>
+</div>
+<video id="daily" controls playsinline preload="metadata" poster="Lab/poster.png" src="Lab/COghe.mp4" aria-label="Bản quay trong Unity dài 52 giây"></video>
+</section>
+<section class="forms"><small>TIẾN HOÁ &nbsp; / &nbsp; 03</small>
+<h2>Trong quả trứng có gì?</h2>
+<p>COghe co mình lại. Sau ba nhịp rung, ánh sáng rọi qua những đường nứt trên vỏ. Khối mực vươn lên và từng bộ phận mới mở ra.</p>
+<a href="Lab/Growth.mp4" aria-label="Xem video chín lần tiến hoá"><img src="Lab/hatch.jpg" class="strip" alt="Sáu khoảnh khắc từ E8 đến E9 khi vỏ trứng vỡ và cơ thể mới vươn ra"></a>
+<a href="Lab/Growth.mp4">▶ Xem đủ 9 lần biến đổi · 1 phút 33 giây</a>
+<p class="note">Hồ sơ quay phim được cấp đủ tài nguyên để xem liền mạch. Có thể bật phụ đề tiếng Việt để xem chi phí từng kỳ.</p></section>
+<section class="forms"><small>HÌNH THÁI &nbsp; / &nbsp; 04</small>
+<h2 id="growth">Bốn cách nuôi, bốn dáng trưởng thành</h2>
+<p>Kéo từ E0 đến E9 để nhìn dáng gốc lớn lên. Bộ mẫu theo thời gian này dùng bốn hồ sơ riêng, khác bốn chân dung phía trên.</p>
+<div class="grow">
+<figure><canvas width="424" height="364"></canvas><figcaption>Sức mạnh</figcaption></figure>
+<figure><canvas width="424" height="364"></canvas><figcaption>Linh hoạt</figcaption></figure>
+<figure><canvas width="424" height="364"></canvas><figcaption>Sáng tạo</figcaption></figure>
+<figure><canvas width="424" height="364"></canvas><figcaption>Sức bền</figcaption></figure>
+</div>
+<label class="compare"><output for="age" id="step">E9</output><input id="age" aria-label="Kỳ tiến hoá" type="range" value="9" min="0" max="9" step="1"></label>
+<p>Mỗi hàng là một hồ sơ từ E0 đến E9. Lần lượt từ trên xuống là sức mạnh, linh hoạt, sáng tạo và sức bền. Chọn ảnh để phóng to.</p>
+<div class="lineage"><div class="stages"><b>E0</b><b>E1</b><b>E2</b><b>E3</b><b>E4</b><b>E5</b><b>E6</b><b>E7</b><b>E8</b><b>E9</b></div>
+<a href="Lab/lineages.jpg"><img id="strip" src="Lab/lineages.jpg" class="strip" alt="Bốn hướng luyện tập trong Unity, mỗi hàng là mười hình thái từ sơ sinh tới E9"></a></div>
+<p>Mỗi bé giữ khung thân từ E1. Quan sát vai, chiều dài cổ, dấu trán, cách gai lưng phân nhánh và các lớp giáp mở dần. Khi tập, tất cả vẫn dùng cùng 32 hạt vật lý.</p>
+<a href="Lab/forms.jpg">Xem cận cảnh E0, E1, E3 và E9 ↗</a> &nbsp; · &nbsp; <a href="Lab/README.md">Cách thử</a></section>
+<section class="forms" id="kin"><small>CÙNG LUYỆN TẬP &nbsp; / &nbsp; 05</small>
+<h2>Cùng tập một môn, lớn lên có giống nhau?</h2>
+<p>Ở mỗi hàng trong bốn hàng đầu, sáu bé được cấp cùng lịch điểm. Các hàng lần lượt là sức mạnh, linh hoạt, sáng tạo và sức bền. Hàng cuối là sáu cách ghép hai môn.</p>
+<a href="Lab/kin.jpg"><img src="Lab/kin.jpg" class="strip" loading="lazy" alt="Ba mươi cá thể E9 trong phòng quan sát"></a>
+<p>Thử nhìn bóng để kiểm tra xem khi bỏ màu và mắt, bạn còn nhận ra bé nào.</p>
+<a href="Lab/kin-outline.png">Bóng 30 bé E9 ↗</a> &nbsp; · &nbsp; <a href="Lab/lineages-outline.png">Bóng qua từng kỳ ↗</a></section>
+<section><small>SINH HOẠT &nbsp; / &nbsp; 06</small><h2>Bên trong phòng thí nghiệm</h2>
+<p>Chọn ảnh để xem toàn màn hình. Các ảnh được chụp từ bản chạy macOS với hồ sơ thử riêng.</p>
+<div class="grid"></div></section>
+</main>
+<footer><span>16.12.2026 &nbsp; · &nbsp; 540 × 1080 &nbsp; · &nbsp; 30 hình/giây</span><a href="abyss.html">Xem bản Đèn vực sâu trước đây ↗</a></footer>
+<script>
+const shots=[
+['01-meet','Gặp COghe'],['02-home','Phòng quan sát'],['03-kitchen','Dinh dưỡng'],['04-bath','Tắm và làm sạch'],
+['05-play','Chơi bóng'],['16-sun','Đèn phơi nắng'],['17-sleep','Buồng ngủ'],['06-train','Khu luyện tập'],
+['catch','Đón bóng'],['horn','Ngân theo kèn'],['lift','Nâng hàng'],['drift','Chạm bệ'],
+['lesson-0-0','Sức mạnh'],['slime4','Linh hoạt'],['lesson-2-0','Sáng tạo'],['lesson-3-4','Sức bền'],
+['11-evolve','Điều kiện tiến hoá'],['14-album','Ký ức'],['19-e9','Hình thái E9'],['slime9','E9 trong phòng kính']
+]
+const grid=document.querySelector('.grid')
+for(const [id,title] of shots){
+  const figure=document.createElement('figure')
+  const link=document.createElement('a')
+  const picture=new Image()
+  picture.src=link.href='Lab/stills/'+id+'.png'
+  picture.loading='lazy'
+  picture.alt=title
+  link.append(picture)
+  const caption=document.createElement('figcaption')
+  caption.textContent=title
+  figure.append(link,caption)
+  grid.append(figure)
+}
+const daily=document.querySelector('#daily'),response=document.querySelector('#response')
+function chapters(video,other,key){
+  const buttons=[...document.querySelectorAll('button[data-'+key+']')]
+  video.addEventListener('play',()=>other.pause())
+  for(const b of buttons)b.onclick=()=>{
+    video.currentTime=Number(b.dataset[key])
+    video.play()
+    if(matchMedia('(max-width:690px)').matches)video.scrollIntoView({block:'center'})
+  }
+  video.addEventListener('timeupdate',()=>{
+    buttons.forEach((b,i)=>b.setAttribute('aria-current',video.currentTime>=Number(b.dataset[key])&&(!buttons[i+1]||video.currentTime<Number(buttons[i+1].dataset[key]))))
+  })
+}
+chapters(response,daily,'at')
+chapters(daily,response,'t')
+</script>
+<script>
+const source=document.getElementById('strip'),age=document.getElementById('age')
+function compare(){
+  const stage=Number(age.value)
+  document.getElementById('step').textContent='E'+stage
+  age.setAttribute('aria-valuetext','E'+stage)
+  document.querySelectorAll('.grow canvas').forEach((c,row)=>{
+    c.getContext('2d').drawImage(source,4+stage*428,4+row*368,424,364,0,0,424,364)
+  })
+}
+source.addEventListener('load',compare)
+if(source.naturalWidth)compare()
+age.addEventListener('input',compare)
+</script>
+</html>

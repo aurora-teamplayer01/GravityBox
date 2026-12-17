@@ -1,0 +1,61 @@
+COghe Lab · Pet Life     /     Phòng luyện tập
+16/12/2026  ·  macOS  ·  Unity 6000.3.19f1
+
+Các lượt chạy dùng hồ sơ QA riêng. Mở cấp chăm sóc và hồi nhu cầu trong hồ sơ này để thử đủ từng bài. Khung hình mô phỏng không phải chỉ số hiệu năng trên điện thoại. Chưa đo mức độ hứng thú với người chơi.
+
+ABYSS_PLAY_OK Pet Life StandaloneOSX
+5438bc66df767e265ae4830c0b0bbe85e70dffc38f2cf89ee41a887ae845e752  Builds/COghePetLife/COghe-macOS.zip
+
+Mô hình và cử chỉ  /  PetLife.sh, PetGestures.sh
+PASS 132681 Pet Life assertions
+24 non-Slime lessons, 1728 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+
+Bài gốc  /  PetPlayer.sh all
+PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+PET_LESSONS_PASS played=24 claimed=120 E0
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+
+Chơi lại, chuyển về bài gốc, nhận thưởng đúng một lần  /  PetPlayer.sh ranks
+
+Trong bài thử thiếu sao, một sao được cố ý đặt ngoài đường phóng của hồ sơ QA để kiểm tra nhánh xử lý khi chỉ bắt được 2/3 sao.
+PET_MISSED_PASS two stars retained, exit retry and original payout
+PET_GLASS_PASS S1 E0 430x860 energy=88 agility=+4 drops=+5
+PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+PET_LESSONS_PASS played=24 claimed=120 E0
+PET_LESSONS_PASS played=24 claimed=120 E9
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+PET_ROUTES_PASS 154 pickup layouts from 2 flight logs. Saved progress, resets and duplicate catches passed.
+
+Nhặt sao qua điều khiển trong game  /  E0 hạng 5, E9 Mix
+
+Hai lượt thực tế mỗi phòng. Dùng lại các mẫu quỹ đạo từ hai lượt để kiểm tra riêng vùng thu sao ở 11 bố trí × 7 phòng × 2 hồ sơ.
+PET_TRAIL S1 clears=4 collected=3/3
+PET_TRAIL S5 clears=4 collected=3/3
+PET_TRAIL S6 clears=4 collected=3/3
+PET_TRAIL S13 clears=4 collected=3/3
+PET_TRAIL S4 clears=4 collected=3/3
+PET_TRAIL S11 clears=4 collected=3/3
+PET_TRAIL S18 clears=4 collected=3/3
+PET_TRAIL S1 clears=9 collected=3/3
+PET_TRAIL S5 clears=9 collected=3/3
+PET_TRAIL S6 clears=9 collected=3/3
+PET_TRAIL S13 clears=9 collected=3/3
+PET_TRAIL S4 clears=9 collected=3/3
+PET_TRAIL S11 clears=9 collected=3/3
+PET_TRAIL S18 clears=9 collected=3/3
+
+S1 tạm dừng, quay lại, chơi lại và nhận thưởng  /  PetPlayer.sh glass
+PET_GLASS_PASS S1 E0 430x860 energy=88 agility=+4 drops=+5
+PET_GLASS_PASS S1 E9 540x1080 energy=88 agility=+4 drops=+5
+PET_GLASS_PASS S1 E0 720x1280 energy=88 agility=+4 drops=+5
+PET_GLASS_PASS S1 E0 720x1612 energy=88 agility=+4 drops=+5
+PET_GLASS_PASS S1 E0 768x1024 energy=88 agility=+4 drops=+5
+
+Trích 8 bài  /  PetPlayer.sh training-film
+rank-film-gallery-slime 0 80
+training-reel 80 750
+830 frames, 23 audio cues, 27.67 seconds Workout.mp4
+stream|codec_name=h264|width=540|height=1080|duration=27.666667|nb_frames=830
+stream|codec_name=aac|duration=27.666667|nb_frames=1193

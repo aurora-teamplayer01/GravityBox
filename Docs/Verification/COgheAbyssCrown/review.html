@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Đèn vực sâu · E6 – E9</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--highlight:#9df6dd;--line:#203b45}
+body{margin:0;color:#f0fcfa;font-family:system-ui,sans-serif;background:radial-gradient(ellipse at 45% -10%,#10333d,transparent 47%),#040f18}
+main{max-width:1180px;margin:0 auto;padding:clamp(16px,4vw,52px)}
+header,.nav,.rail,figure>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--highlight);font-size:12px;letter-spacing:2.2px;text-transform:uppercase;font-weight:bold}
+header small{letter-spacing:1px;color:#a8c4cb}
+h1{font-size:clamp(30px,4.6vw,58px);line-height:1.12;letter-spacing:-.04em;font-weight:650;margin:30px 0 10px}
+p{color:#abc4cc;font-size:15px;line-height:1.6;margin:8px 0 18px}
+button{font:inherit;cursor:pointer;background:#102733;color:#abc6d2;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+button:hover,button:focus-visible,button[aria-pressed=true]{color:white;border-color:var(--highlight)}
+button[aria-pressed=true]{background:#123b3e;color:var(--highlight)}
+.nav{margin:28px 0 16px;flex-wrap:wrap}
+.controls{display:flex;gap:6px}
+h2{font-size:clamp(20px,2.5vw,28px);margin:0}
+h2 span{font-size:.62em;opacity:.72;font-weight:normal;margin-left:8px}
+#gallery{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#gallery.compare{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin:auto}
+figure{border:1px solid var(--line);border-radius:16px;background:#091c27;overflow:hidden;margin:0}
+img{display:block;width:100%;height:auto;aspect-ratio:1}
+figure>div{padding:14px;font-weight:650;color:#e5fdfc}
+figure small{color:#9cbbc4;font-weight:500}
+figure:last-child{border-color:#459283}
+figure:last-child small{color:var(--highlight)}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:24px;gap:10px}
+.rail button{padding:0 0 10px;overflow:hidden;font-size:14px}
+.rail img{margin-bottom:8px}
+.rail span{opacity:.75;font-size:12px;display:block;margin-top:3px}
+footer{margin:28px auto 0;border-top:1px solid var(--line);padding-top:20px}
+details{margin:16px 0}summary{cursor:pointer;color:var(--highlight)}details img{aspect-ratio:auto;border-radius:14px}footer a{color:var(--highlight)}
+@media(max-width:740px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{grid-template-columns:repeat(3,minmax(0,1fr))}figure>div{padding:10px;font-size:14px}.rail button{font-size:12px}.rail span{display:none}header{letter-spacing:1px}.controls button{font-size:14px;padding:9px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header>COghe • Đèn vực sâu <small>Unity / 11 họ</small></header>
+<h1>Những lần lột xác cuối</h1>
+<p>Chọn một họ để theo dõi COghe từ E6 đến E9. Cùng mã nở, tư thế và cách chăm sóc. Mỗi họ có một lịch luyện tập riêng.</p>
+<section class="nav"><h2 id="family" aria-live="polite"></h2><div class="controls"><button id="levels">E6 → E9</button><button id="compare">So E9 cũ và mới</button></div></section>
+<div id="gallery"></div>
+<p id="detail"></p>
+<div class="rail" id="rail" aria-label="Chọn họ tiến hóa"></div>
+<footer><strong>32 hạt chịu lực suốt quá trình tiến hóa</strong><p>Số hạt hiển thị bên trên gồm cả hạt lõi và hạt phụ điều khiển chi. Các chi thu vào khi cơ thể hóa lỏng. Hình trích từ bản Unity chạy trên Mac ở cấu hình điện thoại.</p><details><summary>8 cá thể cùng luyện Sức bền</summary><p>Cùng là Bastion ở E9. Từng cặp phiến giáp thay đổi bề rộng, độ nghiêng và độ vươn theo mã nở.</p><img src="Bastion.png" alt="Tám biến thể mai khác nhau" loading="lazy"></details>
+<details><summary>Từ hình thái nghỉ đến một dòng mực</summary><p>Ba ảnh đầu ở S5 cho thấy lúc nghỉ, lúc bật và lúc chui qua khe. Ảnh cuối là lúc Bastion đã bám lên tường trong S1.</p><a href="S5.png"><img src="S5.png" alt="Bastion trên sân tập" loading="lazy"></a></details>
+<a href="./README.md">Xem cách đo và kết quả thử nghiệm</a></footer>
+</main>
+<script>
+const families=[
+['Ironjaw','Sức mạnh','Sừng cuộn vào trong. Các đốt sừng sáng dần và đôi ngạnh thấp ôm hai bên vai.'],
+['Skyray','Linh hoạt','Vây mảnh vuốt về sau. Hai dải đuôi dài lệch nhịp với chuyển động của đầu.'],
+['Inkbloom','Sáng tạo','Tán cánh mở thành hoa, lộ đốm phát quang hình mắt và tua cong dưới cằm.'],
+['Bastion','Sức bền','Các phiến giáp đan thành mai cao. Đường sáng bẻ góc chạy ngang qua từng tầng.'],
+['Stormhorn','Mạnh + Linh hoạt','Gạc vươn cao rồi tách hướng, thêm một đôi nhánh ngang thấp ở thái dương.'],
+['Inkclaw','Mạnh + Sáng tạo','Hai cặp mấu móc vươn cao giữa đôi càng, bao quanh chỏm sáng ở giữa.'],
+['Cragback','Mạnh + Bền','Cặp nanh từ dưới hàm cuộn lên. Dãy gai lưng nổi dần phía sau đầu.'],
+['Silkwing','Linh hoạt + Sáng tạo','Cánh trên xẻ ngọn, cặp đuôi dưới uốn ngược. Mắt cánh bắt màu của chỉ số thứ hai.'],
+['Tideguard','Linh hoạt + Bền','Vây lượn qua hai bên cổ dài, dải dưới ôm lấy đuôi cuộn.'],
+['Spiralight','Sáng tạo + Bền','Sống mai xếp thành những lớp sóng cong phía sau mắt.'],
+['Eclipse','Cân bằng','Cung ngoài khép quanh hai sừng giữa, cặp lưỡi liềm ngắn mở dưới hàm.']
+];
+const $=id=>document.getElementById(id);
+let active=0,compare=false;
+function draw(){
+  const f=families[active];
+  $('family').innerHTML=f[0]+' <span>'+f[1]+'</span>';
+  $('detail').textContent=f[2];
+  $('levels').setAttribute('aria-pressed',!compare);
+  $('compare').setAttribute('aria-pressed',compare);
+  $('gallery').className=compare?'compare':'';
+  $('gallery').innerHTML=(compare?['old',9]:[6,7,8,9]).map(s=>{
+    const title=s==='old'?'E9 cũ':compare?'E9 mới':'E'+s;
+    return '<figure><img alt="'+f[0]+' '+title+'" src="./forms/'+active+'-'+s+'.png"><div>'+title+'<small>'+({old:64,6:64,7:72,8:80,9:96}[s])+' hạt</small></div></figure>'
+  }).join('');
+  Array.from($('rail').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===active));
+}
+families.forEach(([name,stat],i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<img alt="" src="./forms/'+i+'-9.png">'+name+'<span>'+stat+'</span>';
+  b.onclick=()=>{active=i;draw()};$('rail').append(b)
+});
+$('levels').onclick=()=>{compare=false;draw()};
+$('compare').onclick=()=>{compare=true;draw()};
+draw();
+</script>
+</body></html>

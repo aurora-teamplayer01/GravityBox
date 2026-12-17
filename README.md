@@ -1,6 +1,110 @@
-# Alien Pet: Escape Puzzle
+# COghe Lab · Pet Life
 
-> **Nhánh thiết kế nuôi pet** · [GDD COghe](PLANS/COGHE_PET_LIFE_GDD.md) · [Cơ thể và ký ức](PLANS/pet-life/EVOLUTION.md) · [Mô phỏng và kiểm chứng](PLANS/pet-life/CHECKS.md). Nhánh `codex/coghe-pet-life` tách từ bản phát hành `5bdd3701`. Phần bên dưới và game Unity hiện có mô tả bản nền Escape Puzzle.
+**Bản chơi thử macOS · 17/12/2026 · `codex/coghe-pet-life`**
+
+Nuôi một sinh vật ngoài hành tinh từ giọt mực đầu tiên trong buồng kính. Cách bạn chăm sóc và những môn COghe luyện tập sẽ ảnh hưởng đến hình dáng, màu sắc và cử chỉ của bé qua **9 lần tiến hoá**. Hình thái tiếp theo được giữ bí mật đến lúc biến đổi.
+
+[![Chân dung bốn COghe trưởng thành trong Unity](Docs/Verification/COghePetLife/Lab/portraits.jpg)](Docs/Verification/COghePetLife/review.html)
+
+*Bốn cá thể E9 chụp từ Album trong Unity. [30 hình thái E9](Docs/Verification/COghePetLife/Lab/kin.jpg) · [Dáng qua từng kỳ](Docs/Verification/COghePetLife/Lab/lineages.jpg)*
+
+[Video cả 9 lần tiến hoá](Docs/Verification/COghePetLife/Lab/Growth.mp4) · [40 hình thái](Docs/Verification/COghePetLife/Lab/lineages.jpg) · [Video 52 giây](Docs/Verification/COghePetLife/Lab/COghe.mp4) · [Phòng trưng bày](Docs/Verification/COghePetLife/review.html) · [Thiết kế game](PLANS/COGHE_PET_LIFE_GDD.md) · [Kết quả kiểm thử](Docs/Verification/COghePetLife/Lab/checks.txt)
+
+[Phim mở đầu · Tín hiệu đầu tiên](Docs/Verification/COghePetLife/FirstContact/FirstSignal.mp4) · [Năm cảnh quay trong Unity](Docs/Verification/COghePetLife/FirstContact/Signal.jpg)
+
+**COghe ở nhà** · [Xem từng cử chỉ](Docs/Verification/COghePetLife/Care/review.html) · [Video 47 giây](Docs/Verification/COghePetLife/Care/Care.mp4) · [Kết quả kiểm tra](Docs/Verification/COghePetLife/Care/checks.txt)
+
+**Từ phòng kính về nhà** · [Kịch bản và hình ảnh trong game](Docs/Verification/COghePetLife/FirstContact/review.html) · [Video intro và lượt chăm đầu](Docs/Verification/COghePetLife/FirstContact/FirstContact.mp4) · [Kết quả kiểm tra](Docs/Verification/COghePetLife/FirstContact/checks.txt)
+
+**31 bài luyện tập trong phòng thí nghiệm** · [So sánh từng bài](Docs/Verification/COghePetLife/Training/review.html) · [Xem 8 bài hạng 5](Docs/Verification/COghePetLife/Training/Workout.mp4) · [Kiểm tra tiến độ và thao tác](Docs/Verification/COghePetLife/Training/checks.txt)
+
+Chơi lại một bài đã nhận thưởng để thử hạng tiếp theo. Hạng 5 tiếp tục đổi đề ở chế độ Mix. Mỗi bài có hạng riêng, kể cả sau khi COghe tiến hoá. **Pause → Play original** cho chơi lại bài gốc, nhận đủ thưởng và giữ hạng. Mỗi bài đã qua ở hồ sơ cũ được ghi nhận một lần thắng vì trước đây game chỉ lưu cờ hoàn thành.
+
+**Glass House và biểu cảm mới** · [Xem 49 giây trong game](Docs/Verification/COghePetLife/Lab/Expressions.mp4) · [So sánh trước và sau](Docs/Verification/COghePetLife/review.html#compare) · [Kết quả kiểm tra](Docs/Verification/COghePetLife/Lab/GlassHouse.txt)
+
+Hồ sơ mới vào thẳng Glass House sau intro. Sau buổi chăm đầu, chơi lại qua **Train → Agility → Glass House**. Kéo chậm để quan sát COghe ngước mắt theo hướng bật và hạ người khi tăng lực. Ở nhà, thử đưa táo tới gần rồi rút ra, đưa khăn qua hai má hoặc chơi ba nốt kèn để nghe bé đáp lại.
+
+## Chơi thử đến lần tiến hoá thứ hai
+
+**Vào thẳng Home trên Mac.** Mở `Builds/COghePetLife/COghe - Care Lab.command`. Lượt thử này mở sẵn sáu món ăn và chín đồ chơi, có 500 Drops tạm thời. Để bé tự bò, chạm vào bé rồi vuốt nhẹ. Vào **Clean**, xoa xà phòng lên trán và thân, kéo vòi sen qua lớp bọt rồi lau các giọt nước bằng khăn. Đóng game để kết thúc hồ sơ tạm.
+
+**Thử từ E0 và giữ nguyên hồ sơ cũ.** Mở `Builds/COghePetLife/COghe - Fresh Start.command`. Phiên này chỉ ở trong bộ nhớ, đóng game là kết thúc. Mở `COghe.app` trực tiếp để chơi tiếp hồ sơ chính.
+
+Game dùng tiếng Anh, chơi ngoại tuyến và lưu tiến độ trên máy. Hồ sơ Pet Life độc lập với Alien Pet: Escape Puzzle. Mở [phòng trưng bày](Docs/Verification/COghePetLife/review.html) từ máy để chọn cảnh trong video. Các lần biến hình E1, E3 và E9 bắt đầu ở **00:22**, **00:32** và **00:42**.
+
+1. **Gặp COghe.** Chọn nhóm tuổi. Một khoang tàu rơi xuống thung lũng. COghe nhảy vào lòng bàn tay nhà khoa học. Cô đưa bé về phòng thí nghiệm, nghiêng bàn tay cho bé trượt vào ống. Sau khi quét, bé chào người chơi và nhảy qua cổng. Chọn **Skip** bất cứ lúc nào để vào phòng đầu. Phim và đoạn chào kéo dài tổng cộng gần 17 giây.
+2. **Thoát ba phòng kính.** Kéo ngược hướng muốn bật rồi thả. Đi qua khe ở phòng hai và dùng đệm xanh ở phòng ba. Mỗi lần vượt phòng đều lưu tiến độ. Ba phòng tính chung một lượt tập.
+3. **Bé đói.** Thử kéo khi vào phòng bốn. COghe lắc đầu, hiện quả táo và rủ bạn vào bếp. Bữa đầu miễn phí. Kéo táo tới miệng để lên cấp 2 và mở phòng tắm.
+4. **Làm quen.** Xoa xà phòng, xả và lau. Chơi ba lượt bóng. Cấp 3 mở cửa phòng bốn cùng bảng luyện tập và lần tiến hoá đầu tiên. Giữ nút một giây để lên E1 và nhận trống.
+5. **Trở lại phòng bốn.** Chạm **Try room 4**, thắng Bank & Slide rồi thử môn bé gợi ý. Theo vệt nắng để hồi năng lượng. Lên E2 và nhận bong bóng. Có thể vào Train tự chọn môn.
+
+Thời gian mẫu đến E1 là **4 phút 15 giây**, đến E2 là **8 phút 20 giây** từ khi mở game. Đây là ước tính. Trước khi kết thúc bài bóng đầu tiên, hồ sơ mới giữ nguyên nhu cầu khi nghỉ. Hồ sơ đã qua intro cũ tiếp tục chơi tự do.
+
+## Có gì trong bản phòng thí nghiệm?
+
+| Phần chơi | Nội dung |
+| --- | --- |
+| Chăm sóc | 8 khu, từ buồng quan sát đến phòng tiến hoá. Theo dõi độ no, vệ sinh, năng lượng và niềm vui. Có 6 món ăn, 9 đồ chơi, đèn phơi nắng và buồng ngủ. |
+| Luyện tập | [31 bài](Studies/PetLife/Assets/Training/README.md) gồm 7 sức mạnh, 10 linh hoạt, 7 sáng tạo và 7 sức bền. Môn linh hoạt có 7 bài kéo thả thoát hộp từ bản Slime. |
+| Tiến hoá | E0 là sơ sinh. Các mốc E1–E9 kết hợp cấp chăm sóc, điểm luyện tập, lượt thắng và tài nguyên. Có 11 họ hình dáng. Album lưu từng hình thái. Nhuộm lại màu vẫn giữ cấu trúc cơ thể. |
+| Chuyển động | COghe cuộn mình thành trứng. Vỏ rung ba nhịp, rạn sáng rồi vỡ tung. Từ khối mực, thân mới vươn lên, các chi mở ra và COghe chào chủ. |
+
+Khung thân hình thành ở E1. Từ E2, có cá thể mọc gạc, có con phát triển mang, vây, gai hoặc xúc tu, có con dồn sức lớn vào mai hay đôi tay. E6 có thể xuất hiện thêm một đặc điểm tương thích. E8 và E9 là lúc các nét riêng phát triển rõ nhất. Số mắt phụ thuộc từng cá thể, từ một tới năm. Môn tập từng kỳ để lại dấu vết ở bề ngang thân, chiều cao cổ, độ uốn và chân đế. Cả E0 và E9 dùng **32 hạt vật lý**. Chi tiết trang trí giữ nguyên lực kéo và va chạm. Xem [cách tính hình thái](PLANS/pet-life/EVOLUTION.md) và [cảnh phá vỏ](Docs/Verification/COghePetLife/Lab/README.md).
+
+**Chụp chân dung.** Vào Album, chọn một lần tiến hoá rồi bấm biểu tượng máy ảnh. Vuốt để xoay, đợi dòng hướng dẫn mờ đi rồi dùng tính năng chụp màn hình trên thiết bị. Chạm để trở lại đúng trang đang xem. Mỗi chấm màu phía dưới ghi lại môn tập trội của một kỳ đã mở. Chế độ này hoạt động tại máy và không tự đăng ảnh.
+
+Mỗi kỳ E1–E9 cần lần lượt **1, 2, 7, 14, 22, 32, 44, 59 và 79 lượt thắng mới**. Giá mỗi kỳ bằng số lượt đó tính theo tinh thạch và gấp ba tính theo Drops. Cần đạt cả cấp chăm sóc, nhu cầu và điểm luyện tập. Với lịch mô phỏng 3–4 lượt thắng mỗi ngày, E9 rơi vào ngày 65–87. Hồ sơ v1/v2 giữ gen, tiến độ và tài nguyên. Nếu đã lên E2 trước khi cập nhật, hồ sơ tiếp tục dùng bảng chi phí cũ. Các quà từ kỳ đã đạt được mở ngay. Album dựng lại ngoại hình từ gen đã lưu theo quy tắc mới.
+
+## Build và mở trên macOS
+
+Dùng Unity **6000.3.19f1** cài qua Unity Hub, Python 3, Git, `rsync` và `tar`. Chạy từ thư mục gốc của repo. Script lấy bảy bài Slime từ lịch sử Git. Nếu lệnh đầu báo thiếu commit, tải đầy đủ lịch sử của `origin/main` trước khi build.
+
+```sh
+git cat-file -e '8223e30e9354100915e439121fa9e1d95ab98720^{commit}'
+python3 Tools/build-pet-life.py
+open Builds/COghePetLife/COghe.app
+```
+
+[Script build](Tools/build-pet-life.py) tạo dự án Unity riêng ở `Artifacts/PetLifeUnity`. Lần build sau có thể ghi đè các chỉnh sửa ở đó. Sửa mã tại [PetLife](Studies/PetLife/Assets), [AbyssPlay](Studies/AbyssPlay/Assets) và [Abyss](Studies/Abyss/Assets/Abyss). Dự án Unity ở thư mục gốc vẫn là bản nền Escape Puzzle.
+
+## Kiểm thử
+
+Bản macOS đã qua **134.123 kiểm tra logic**, 31 bài luyện tập và 9 lần tiến hoá. Bảy bài Slime đã được giải ở cả E0 lẫn E9. Các bài thử chuyển động gồm xem lại, bỏ qua, giảm chuyển động và phản ứng với sáu món ăn.
+
+| Lệnh | Phạm vi |
+| --- | --- |
+| `Tools/Tests/PetLife.sh` | Tiến độ, chi phí, lưu dữ liệu và mô phỏng luyện tập |
+| `Tools/Tests/PetGestures.sh` | 1.728 lượt luyện tập và 72 lượt với đồ chơi ở 15, 30, 60 và 120 Hz mô phỏng |
+| `Tools/Tests/PetGlassIntro.sh` | 2.550 kiểm tra cho kịch bản phòng kính và quay lại sau khi tắt app |
+| `Tools/Tests/PetPlayer.sh intro` và `intro-tablet` | Từ chọn tuổi qua ba phòng kính, chăm sóc, E1, mở phòng 4 và E2. Lượt tablet thử cả Skip, chơi lại và thả rơi táo |
+| `Tools/Tests/PetPlayer.sh roam` | Hai hướng bò, xoay, vuốt, nghỉ, phục hồi, tâm trạng ở E0 và E9 |
+| `Tools/Tests/PetPlayer.sh wash` | Ba bước tắm, nhấc tay, vào lại, XP và chế độ giảm chuyển động ở tỷ lệ điện thoại và tablet |
+| `Tools/Tests/PetPlayer.sh toys` | Chín đồ chơi ở E0, E9 và E9 giảm chuyển động, cả ngắt giữa chừng và chống cộng điểm trùng |
+| `Tools/Tests/PetPlayer.sh care-film` | Ghi Home, phòng tắm, ba món ăn, ba đồ chơi và giấc ngủ. Để tạo lại âm thanh tắm dùng `python3 Tools/audio/pet_bath.py` |
+| `Tools/Tests/PetPlayer.sh intro-film` | Xuất video qua E1 và tiếp tục kiểm tra đến E2 |
+| `Tools/Tests/PetPlayer.sh first-steps` | Lộ trình cũ cho hồ sơ chơi tự do |
+| `Tools/Tests/PetPlayer.sh all` | Chạy bản macOS với hồ sơ thử riêng, từ buổi đầu đến toàn bộ bài tập |
+| `Tools/Tests/PetPlayer.sh ranks` | Hạng 5 ở E0 và E9, chơi gốc, lưu sao, kiểm tra lại 154 trường hợp từ đường bay thật |
+| `Tools/Tests/PetPlayer.sh training-film` | Xuất đoạn phim bài tập. Sau khi chạy all và ranks, chạy `python3 Tools/Tests/PetTrainingGallery.py` để cập nhật ảnh |
+| `Tools/Tests/PetPlayer.sh motion` | Kiểm tra hoạt ảnh, tiến hoá và hành vi khi ngắt chuyển động |
+| `Tools/Tests/PetPlayer.sh glass` | Kéo, tạm dừng, thử lại, thoát và nhận thưởng ở S1 với năm kích thước khung hình |
+| `Tools/Tests/PetPlayer.sh expressions` | Ghép phim chăm sóc, bài tập và hai cú bật ở S1 từ E0 và E9. Chạy `reel` trước để cập nhật cảnh sinh hoạt |
+| `Tools/Tests/PetPlayer.sh forms` | Chụp 40 mốc lớn lên, 30 cá thể E9 và 4 chân dung |
+| `python3 Tools/Tests/PetSilhouettes.py --strict` | So sánh bóng dáng ở góc nhìn Home sau khi chạy forms |
+| `Tools/Tests/PetPlayer.sh growth` | Quay đủ chín lần tiến hoá và ghép âm thanh trong game |
+
+Hai lệnh đầu cần Mono và `csc`. Các lệnh PetPlayer cần bản macOS đã build, lưu ảnh và log ở `Artifacts/PetLifeRuns`. Lệnh growth cần thêm FFmpeg. [Hướng dẫn build Android và kiểm thử chi tiết](Docs/Verification/COghePetLife/README.md) · [Mô phỏng cân bằng](PLANS/pet-life/CHECKS.md).
+
+**Giới hạn hiện tại.** Hình thái mới đã kiểm tra trên macOS. Bản trước thay đổi này đã [đo E0–E9 trên iPhone 13 Pro Max](Docs/Verification/COghePetLife/iPhone/README.md) trong phòng quan sát và cảnh tiến hoá. Chưa kiểm tra nhiệt độ sau 20 phút chơi liên tục. Kết quả Android trước đây thuộc bản Đèn vực sâu. Pet Life chưa có lưu đám mây, thanh toán hay quảng cáo thật. Gỡ ứng dụng hoặc xoá dữ liệu có thể làm mất hồ sơ.
+
+---
+
+## Alien Pet: Escape Puzzle
+
+Pet Life tách từ bản phát hành `5bdd3701`. Phần lưu trữ dưới đây mô tả chiến dịch giải đố 65 màn, các bản thử cũ và công cụ phát hành của dự án gốc.
+
+<details>
+<summary>Xem tài liệu và lịch sử của Escape Puzzle</summary>
 
 **App Store handoff, 16/11/2026:** [Kế hoạch và bộ bàn giao iPhone/iPad](Docs/Marketing/AlienPet/AppStore/2026-11-16/START-HERE.md) · [Xem icon và screenshot layouts](Docs/Marketing/AlienPet/AppStore/2026-11-16/review.html). Includes English metadata, approved icon C, 10 draft screenshot layouts, portable rendering/validation tools and iOS release/QA instructions. Branch **IOS** now configures real iOS AdMob/Firebase, linked Analytics and separate EU/US UMP messages; 20 source tests and an unsigned native Release build passed. Use `bash Tools/build-alienpet-ios-store.sh 1.0.0 1` with unused version/build. Screenshot sources still need iOS replacement; IAP, signing and native TestFlight QA gates remain pending. This is not an App Store-ready binary.
 
@@ -365,3 +469,5 @@ At the time of the pilot release, the normal build contained the existing 60-lev
 - **Glass depth test (29/09/2026):** V2 level 01 compares Original / A lighting / B materials / C lab background. Mac build: `Builds/GlassDepth/macOS/COghe.app`. [Comparison and verification](Docs/Verification/COgheGlassDepth/README.md). Experimental presentation; other levels keep their current art.
 
 - **Selected C + specimen numbers (29/09/2026):** C selected for the level-01 glass pilot; normal play hides A/B/C controls. All 30 V2 enclosures have a small numbered plastic tag. Mac: `Builds/GlassLab/macOS/COghe.app`. [Verification](Docs/Verification/COgheSpecimenPlates/README.md).
+
+</details>

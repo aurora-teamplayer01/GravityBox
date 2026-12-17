@@ -1,0 +1,150 @@
+----- E0 -----
+ABYSS_COMPARE coghe.slime.s1 E0 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S1 captureHz=30 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S1-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.053
+ABYSS_PLAY_PHASE S1-liquid shot=1 weight=0.968 confined=False flying=True speed=1.778 freeGrip=0.000
+ABYSS_PLAY_PHASE S1-reformed shot=1 weight=0.032 confined=False flying=False speed=0.005 freeGrip=0.567
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=6 flyingFrames=12 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.133 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=1A45BD0D frames=95 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S1-returned shot=2 weight=0.000 confined=False flying=False speed=0.297 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=126 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s5 E0 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S5 captureHz=30 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S5-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.067
+ABYSS_PLAY_PHASE S5-liquid shot=1 weight=0.968 confined=False flying=True speed=1.846 freeGrip=0.000
+ABYSS_PLAY_PHASE S5-tunnel shot=2 weight=1.000 confined=True flying=True speed=2.491 freeGrip=0.000
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=19 flyingFrames=31 maxStep=0.362 confined=6 confinedInTunnel=2 minTunnel=1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=9.467 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0322 trajectory=EE278054 frames=285 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S5-returned shot=4 weight=0.000 confined=False flying=False speed=0.263 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=316 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s6 E0 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S6 captureHz=30 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S6-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.067
+ABYSS_PLAY_PHASE S6-liquid shot=1 weight=0.968 confined=False flying=True speed=1.729 freeGrip=0.000
+ABYSS_PLAY_PHASE S6-bounce shot=1 weight=1.000 confined=False flying=True speed=2.616 freeGrip=0.000
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=47 flyingFrames=50 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.267 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=6BED979A frames=99 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S6-returned shot=1 weight=0.000 confined=False flying=True speed=0.339 freeGrip=0.000
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=130 swaps=0 changed=0
+
+----- E3 -----
+ABYSS_COMPARE coghe.slime.s1 E3 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S1 captureHz=60 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S1-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.037
+ABYSS_PLAY_PHASE S1-liquid shot=1 weight=0.968 confined=False flying=True speed=1.778 freeGrip=0.000
+ABYSS_PLAY_PHASE S1-reformed shot=1 weight=0.032 confined=False flying=False speed=0.004 freeGrip=0.567
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=12 flyingFrames=26 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.150 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=A9C64770 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S1-returned shot=2 weight=0.000 confined=False flying=False speed=0.265 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s5 E3 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S5 captureHz=60 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S5-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.033
+ABYSS_PLAY_PHASE S5-liquid shot=1 weight=0.968 confined=False flying=True speed=1.846 freeGrip=0.000
+ABYSS_PLAY_PHASE S5-tunnel shot=2 weight=1.000 confined=True flying=True speed=2.511 freeGrip=0.000
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=40 flyingFrames=66 maxStep=0.251 confined=14 confinedInTunnel=5 minTunnel=0.942 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=10.233 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0316 trajectory=10B615EE frames=615 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S5-returned shot=4 weight=0.000 confined=False flying=False speed=0.259 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=677 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s6 E3 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S6 captureHz=60 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S6-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.033
+ABYSS_PLAY_PHASE S6-liquid shot=1 weight=0.968 confined=False flying=True speed=1.729 freeGrip=0.000
+ABYSS_PLAY_PHASE S6-bounce shot=1 weight=1.000 confined=False flying=True speed=2.629 freeGrip=0.000
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=86 flyingFrames=93 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.100 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=3549FA5B frames=187 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S6-returned shot=1 weight=0.000 confined=False flying=True speed=0.247 freeGrip=0.000
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=249 swaps=0 changed=0
+
+----- E9 -----
+ABYSS_COMPARE coghe.slime.s1 E9 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S1 captureHz=30 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S1-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.053
+ABYSS_PLAY_PHASE S1-liquid shot=1 weight=0.968 confined=False flying=True speed=1.778 freeGrip=0.000
+ABYSS_PLAY_PHASE S1-reformed shot=1 weight=0.032 confined=False flying=False speed=0.005 freeGrip=0.567
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=6 flyingFrames=12 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.133 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=1A45BD0D frames=95 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S1-returned shot=2 weight=0.000 confined=False flying=False speed=0.297 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=126 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s5 E9 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S5 captureHz=30 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S5-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.067
+ABYSS_PLAY_PHASE S5-liquid shot=1 weight=0.968 confined=False flying=True speed=1.846 freeGrip=0.000
+ABYSS_PLAY_PHASE S5-tunnel shot=2 weight=1.000 confined=True flying=True speed=2.491 freeGrip=0.000
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=19 flyingFrames=31 maxStep=0.362 confined=6 confinedInTunnel=2 minTunnel=1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=9.467 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0322 trajectory=1A0A643A frames=285 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S5-returned shot=4 weight=0.000 confined=False flying=False speed=0.331 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=316 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s6 E9 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S6 captureHz=30 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S6-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.067
+ABYSS_PLAY_PHASE S6-liquid shot=1 weight=0.968 confined=False flying=True speed=1.729 freeGrip=0.000
+ABYSS_PLAY_PHASE S6-bounce shot=1 weight=1.000 confined=False flying=True speed=2.632 freeGrip=0.000
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=45 flyingFrames=48 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.167 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=3D4099ED frames=96 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S6-returned shot=1 weight=0.000 confined=False flying=True speed=0.248 freeGrip=0.000
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=127 swaps=0 changed=0
+
+----- Retry -----
+ABYSS_COMPARE coghe.slime.s1 E9 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S1 captureHz=30 fixed=0.008333 size=720x1612
+ABYSS_PLAY_RETRY S1 edgeLaunch=True retry=True
+ABYSS_PLAY_PHASE S1-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.067
+ABYSS_PLAY_PHASE S1-liquid shot=1 weight=0.968 confined=False flying=True speed=1.778 freeGrip=0.000
+ABYSS_PLAY_PHASE S1-reformed shot=1 weight=0.032 confined=False flying=False speed=0.004 freeGrip=0.567
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=6 flyingFrames=12 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.133 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=0972D53B frames=95 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S1-returned shot=2 weight=0.000 confined=False flying=False speed=0.296 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=161 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s5 E9 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S5 captureHz=30 fixed=0.008333 size=720x1612
+ABYSS_PLAY_PHASE S5-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.067
+ABYSS_PLAY_PHASE S5-liquid shot=1 weight=0.968 confined=False flying=True speed=1.846 freeGrip=0.000
+ABYSS_PLAY_PHASE S5-tunnel shot=2 weight=1.000 confined=True flying=True speed=2.491 freeGrip=0.000
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=19 flyingFrames=31 maxStep=0.362 confined=6 confinedInTunnel=2 minTunnel=1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=11.767 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0318 trajectory=DD9BDBDB frames=354 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S5-returned shot=4 weight=0.000 confined=False flying=False speed=0.256 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=385 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s6 E9 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S6 captureHz=30 fixed=0.008333 size=720x1612
+ABYSS_PLAY_PHASE S6-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.067
+ABYSS_PLAY_PHASE S6-liquid shot=1 weight=0.968 confined=False flying=True speed=1.729 freeGrip=0.000
+ABYSS_PLAY_PHASE S6-bounce shot=1 weight=1.000 confined=False flying=True speed=2.635 freeGrip=0.000
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=41 flyingFrames=44 maxStep=0.293 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.033 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=49C369F4 frames=92 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S6-returned shot=1 weight=0.000 confined=False flying=False speed=0.242 freeGrip=0.000
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=123 swaps=0 changed=0
+
+----- Film -----
+ABYSS_COMPARE coghe.slime.s1 E3 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S1 captureHz=60 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S1-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.037
+ABYSS_PLAY_PHASE S1-liquid shot=1 weight=0.968 confined=False flying=True speed=1.778 freeGrip=0.000
+ABYSS_PLAY_PHASE S1-reformed shot=1 weight=0.032 confined=False flying=False speed=0.004 freeGrip=0.567
+ABYSS_PLAY_HYBRID S1 pass=True liquidDelay=0.133 recovery=0.567 liquidFrames=12 flyingFrames=26 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=-1.000
+ABYSS_PLAY_RESULT S1 pass=True reason=complete elapsed=3.150 launches=2 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0000 trajectory=A9C64770 frames=190 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S1-returned shot=2 weight=0.000 confined=False flying=False speed=0.265 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=252 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s5 E3 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S5 captureHz=60 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S5-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.033
+ABYSS_PLAY_PHASE S5-liquid shot=1 weight=0.968 confined=False flying=True speed=1.846 freeGrip=0.000
+ABYSS_PLAY_PHASE S5-tunnel shot=2 weight=1.000 confined=True flying=True speed=2.511 freeGrip=0.000
+ABYSS_PLAY_HYBRID S5 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=38 flyingFrames=65 maxStep=0.245 confined=12 confinedInTunnel=5 minTunnel=0.942 bounce=-1.000
+ABYSS_PLAY_RESULT S5 pass=True reason=complete elapsed=10.083 launches=4 escaped=32 bounces=0 rest=0.0676 lowestInTunnel=0.0316 trajectory=E0A1D016 frames=606 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S5-returned shot=4 weight=0.000 confined=False flying=False speed=0.250 freeGrip=0.000
+ABYSS_PLAY_COMPARE ticks=668 swaps=0 changed=0
+ABYSS_COMPARE coghe.slime.s6 E3 style=Shift n=32 fixed=0.008333334
+ABYSS_PLAY_BEGIN S6 captureHz=60 fixed=0.008333 size=720x1280
+ABYSS_PLAY_PHASE S6-monster shot=0 weight=0.000 confined=False flying=False speed=0.001 freeGrip=1.033
+ABYSS_PLAY_PHASE S6-liquid shot=1 weight=0.968 confined=False flying=True speed=1.729 freeGrip=0.000
+ABYSS_PLAY_PHASE S6-bounce shot=1 weight=1.000 confined=False flying=True speed=2.629 freeGrip=0.000
+ABYSS_PLAY_HYBRID S6 pass=True liquidDelay=0.133 recovery=-1.000 liquidFrames=90 flyingFrames=97 maxStep=0.151 confined=0 confinedInTunnel=0 minTunnel=-1.000 bounce=1.000
+ABYSS_PLAY_RESULT S6 pass=True reason=complete elapsed=3.167 launches=1 escaped=32 bounces=1 rest=0.0676 lowestInTunnel=0.0000 trajectory=49254FD8 frames=191 lost=False cancel= failure=
+ABYSS_PLAY_PHASE S6-returned shot=1 weight=0.000 confined=False flying=True speed=0.248 freeGrip=0.000
+ABYSS_PLAY_DONE passed=3 failed=0
+ABYSS_PLAY_COMPARE ticks=253 swaps=0 changed=0

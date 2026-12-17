@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Ba quái vật trong nhà</title>
+<style>
+:root{color-scheme:dark;--ink:#101317;--page:#f0f0e8;--low:#adb6bf;--line:#343940;--lemon:#e0fa96}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--page);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+main{max-width:1230px;padding:0 clamp(16px,4vw,56px) 60px;margin:auto}
+header,nav,.picker,.name,footer,.tools,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:18px 0 16px}
+b.logo{font-weight:860;font-size:21px;letter-spacing:-.06em}
+header span,.mono{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--low)}
+h1{font-size:clamp(28px,3.3vw,46px);letter-spacing:-.04em;line-height:1.14;margin:26px 0 9px}
+p{margin:0;color:var(--low)}
+.intro{font-size:clamp(15px,1.5vw,18px);max-width:850px}
+nav{padding:21px 0 16px}
+button,a{font:inherit;color:inherit;cursor:pointer;text-underline-offset:3px}
+button{border:1px solid var(--line);background:transparent;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:600}
+button:hover{background:#33393e}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+button[aria-pressed=true]{background:var(--page);border-color:var(--page);color:var(--ink)}
+.tools,.picker{justify-content:flex-start;gap:6px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,25px)}
+article{min-width:0}
+.name{justify-content:flex-start;gap:11px;margin:0 0 10px;flex-wrap:nowrap}
+.letter{font:700 16px/1.2 ui-monospace,monospace;color:var(--accent)}
+h2,h3{margin:0;line-height:1.3;letter-spacing:-.025em}
+h2{font-size:clamp(18px,1.85vw,24px)}
+.art{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:auto;aspect-ratio:var(--ratio, 70 / 100);padding:0;background:#080a0d;border:1px solid #ffffff19;overflow:hidden;border-radius:14px;cursor:zoom-in}
+.art:hover{border-color:var(--accent);background:#0c1016}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.mono-view .art img,.mono-view #large{filter:grayscale(1)}
+.art::after{content:'↗';font-size:17px;display:grid;place-items:center;position:absolute;bottom:10px;right:10px;width:28px;height:28px;border-radius:8px;background:#181e25be;color:#fff}
+.caption{margin:14px 0 6px;color:var(--accent)}
+article p,section p{font-size:15px}
+article p strong{color:var(--page)}
+section{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+section h2{margin-bottom:9px}
+section p{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details p{margin-top:9px}
+summary{font-weight:640;cursor:pointer}
+em{font-style:normal;color:var(--lemon)}
+footer{color:var(--low);margin-top:28px;font-size:13px}
+a{color:#dbe5e8;text-decoration-color:#777}
+a:hover{color:var(--lemon)}
+dialog{width:fit-content;max-width:98vw;max-height:97svh;background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;margin:auto}
+dialog::backdrop{background:#030409ed}
+#large{display:block;max-width:93vw;width:auto;height:calc(95svh - 106px);object-fit:contain;margin:auto;border-radius:8px}
+.actions{padding:4px 0;gap:6px}
+.actions button{padding:6px 10px}
+#title{font-weight:650;font-size:15px}
+#link{font-size:13px}
+@media (max-width:790px){main{padding-inline:14px}#grid{gap:10px}h2{font-size:18px}.name{gap:6px}.art{height:auto}article p{font-size:14px}.mono{font-size:10px}}
+@media (max-width:620px){#grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 2px 10px}article{flex:0 0 min(83vw,46svh);scroll-snap-align:center}h2{font-size:20px}h1{margin-top:19px}button{font-size:13px;padding:8px 11px}nav{gap:9px;padding:16px 0}header span{font-size:10px}.intro{font-size:15px}.name{gap:9px}header{padding:12px 0}.art{border-radius:11px}.art::after{width:25px;height:25px;bottom:6px;right:6px}}
+@media (max-width:620px) and (orientation:landscape){article{flex-basis:55vw}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="logo">COghe</b><span>Pet Life &nbsp; / &nbsp; Mỹ thuật &nbsp; / &nbsp; 16.12.2026</span></header>
+<h1>Chỉ hiền với chủ.</h1>
+<p style="margin-bottom:10px"><a href="Abyss/review.html">Đã chọn A · Đèn vực sâu — Xem 9 lần tiến hoá và sơ đồ hạt ↗</a></p>
+<p class="intro">Ba cách COghe lấy cùng một quả táo. Chuyển về lúc mới nở để tìm nét còn giữ lại sau khi lớn. Chạm tranh để phóng to.</p>
+<nav aria-label="Xem concept"><div class="picker"><button id="feed" aria-pressed="true">Lớn lên · Giờ ăn</button><button id="young" aria-pressed="false">Mới nở · Chạm kính</button></div>
+<div class="tools"><button id="grey" aria-pressed="false">Đen trắng</button><button id="original">Xem bản Unity cũ</button></div></nav>
+<div id="grid"></div>
+<section>
+<h2>Chọn theo điều muốn người chơi nhớ</h2>
+<p><em>Đã chọn A · Đèn vực sâu.</em> Đèn trên hai râu lệch, vây xanh và mắt hổ phách làm nổi bật sinh vật khi căn phòng tối. B giữ lợi thế về đường nét khi thu nhỏ, C có nét riêng ở cách hai mắt hoạt động độc lập.</p>
+</section>
+<section>
+<h2>Từ tranh sang game</h2>
+<details open><summary>Giữ vẻ kỳ dị mà vẫn muốn chạm vào</summary>
+<p>Ở bản Unity cũ, tủ bếp, quả táo và viền nút cùng giành sự chú ý với đôi mắt. Trong cả ba phương án, vùng sáng phía sau tách dáng đen khỏi căn phòng. Bóng bám sát bàn tạo sức nặng. Ánh mắt dẫn người chơi tới vật có thể chạm.</p>
+<p>Khi chủ về, để con vật giả vờ ngủ, rồi một chiếc râu lặng lẽ mò tới chỗ ngón tay cũ. Khi đói, cho nó chủ động tìm quả táo. Khi no, nó khép miệng và đẩy quả táo về. Trong sinh hoạt bình thường, giữ hàm răng khép, tránh hù bất chợt. Sự thân thiết nằm ở chỗ nó bắt đầu tin người chơi.</p>
+</details>
+<details><summary>Ba cách dựng trên cùng cơ thể 32 hạt</summary>
+<p><strong>A · Ánh đèn vực sâu.</strong> Dùng màu phản chiếu vẽ sẵn cho thân, đường sáng theo góc nhìn ở mép vây và mặt nạ phát sáng cho gân. Đèn râu và gân thở chung nhịp. Thử bỏ khúc xạ thật và giới hạn lớp trong suốt. Khi thu nhỏ, giữ hai giọt đèn, bỏ gân li ti.</p>
+<p><strong>B · Bóng đói.</strong> Chia ánh sáng trên thân thành ba mảng. Bám vệt cọ vào da để khi kéo nó không trôi. Tạo hàm dưới bằng dải mực nối vào chân thay vì dùng bóng đổ thật. Hàm dùng để diễn, điểm nhận thức ăn vẫn theo quả táo. Kiểm tra nét mảnh ở râu và độ tương phản khi nền tối.</p>
+<p><strong>C · Vỏ rạn.</strong> Tách vỏ thành mảnh cứng, mỗi mảnh đi theo một vùng trên thân mềm. Vẽ vân rạn trong vật liệu, giữ đường xoáy lớn. Chừa khe cho mắt di chuyển khi thân co. Cần thử va xuyên giữa vỏ và mí trước khi thêm nhiều mảnh.</p>
+<p>Giữ 32 hạt lõi và lực điều khiển trong bài tập. Chỉ thử thêm các chuỗi phụ ở nhà, tối đa 64 hạt cả lõi theo <a href="../../../../../PLANS/pet-life/CHECKS.md">kế hoạch kỹ thuật</a>. Bản thử hiện có giới hạn khi dựng lỗ xuyên và nếp lõm sâu. Các khe lớn trong tranh cần ghép bằng những phần hình ảnh riêng.</p>
+</details>
+<details><summary>Để chín lần tiến hoá tạo ra chín kỷ niệm</summary>
+<p>Giữ mắt, cụm đốm và kiểu lệch râu của từng cá thể. Mỗi lần lớn chọn một thay đổi lớn đủ nhận ra khi tắt màu. Thử cùng B với bốn thói quen tập luyện. Bé thiên sức mạnh mọc hàm dày hình nêm. Bé linh hoạt kéo bóng thành roi. Bé sáng tạo bện bóng thành giỏ. Bé bền bỉ cuộn thành lò xo giữ lực.</p>
+<p>Thói quen của chủ quyết định chi tiết. Ví dụ, hay chuyền bóng lệch trái thì vệt mực bên ấy học cách hứng bóng. Lúc chủ chạm lại, nó tự trình diễn. Tranh ở đây là ví dụ nội bộ, trong game vẫn giữ kín kết quả trước khi lột xác. <a href="../../../../../PLANS/pet-life/EVOLUTION.md">Xem thiết kế tiến hoá</a>.</p>
+</details>
+<details><summary>Cần kiểm tra gì trước khi chốt đồ hoạ?</summary>
+<p>Thử một cảnh 15 giây trên OPPO và iPhone. Cho COghe thở, nhìn theo táo, bị kéo lệch, ăn rồi tựa vào ngón tay. So với cùng chuyển động ở bản cũ. Xem ở độ sáng thấp, giữ vùng mắt rõ khi kéo hết cỡ, kiểm tra bóng bám bàn và mức hao thời gian GPU. Đây là đề xuất kiểm thử, chưa có số đo cho các phong cách mới.</p>
+<p>Cho người chơi xem từng dáng một giây, đảo thứ tự giữa các lượt. Hỏi họ nhớ gì, muốn chạm vào đâu, có muốn nuôi con này không. Sau đó cho ghép ảnh mới nở với ảnh lúc lớn khi đã tắt màu. Nếu người chơi chỉ nhớ căn phòng hoặc tưởng nhân vật là kẻ thù, cần chỉnh lại.</p>
+</details>
+</section>
+<section>
+<h2>Đối chiếu với game mobile</h2>
+<p><a href="https://play.google.com/store/apps/details?id=me.pou.app3d">Pou 3D</a> đặt việc cho ăn và chăm sinh vật ngoài hành tinh vào sinh hoạt hằng ngày. <a href="https://play.google.com/store/apps/details?id=com.bigbluebubble.singingmonsters.full">My Singing Monsters</a> cho từng loài một vai trò âm nhạc. Bài học cho COghe là mỗi bộ phận lạ cần có một hành động riêng để người chơi nhận ra nó khi cùng làm một việc quen thuộc.</p>
+<p style="margin-top:10px">Với A, tham khảo cảm giác bất an khi khám phá dưới biển của <a href="https://play.google.com/store/apps/details?id=com.BlackSaltGames.DREDGE">DREDGE</a>. Với B, tham khảo cách <a href="https://play.google.com/store/apps/details?id=com.voidpet.dungeon">Voidpet Dungeon</a> gắn cảm xúc với quái vật tiến hoá. Với C, xem cách <a href="https://play.google.com/store/apps/details?id=com.headup.truberbrook">Trüberbrook</a> dựng bối cảnh thu nhỏ thủ công và cách <a href="https://play.google.com/store/apps/details?id=com.yumyumyukyuk.clayjamfree">Clay Jam</a> dùng đất sét thật. Về hiệu năng, <a href="https://unity.com/blog/bringing-my-talking-tom-friends-2-to-life">Outfit7 và Unity</a> mô tả cách điều chỉnh hiệu ứng theo từng nhóm máy.</p>
+</section>
+<footer><span>Tranh định hướng bằng ImageGen · Ảnh Unity cũ lấy từ Comic Particle Lab trên main</span><span><a href="PROMPTS.md">Prompt và nguồn ảnh</a> &nbsp;·&nbsp; <a href="../../../../../PLANS/COGHE_PET_LIFE_GDD.md">GDD</a></span></footer>
+</main>
+<dialog id="viewer" aria-labelledby="title">
+<div class="actions"><span id="title"></span><button id="close" aria-label="Đóng">Đóng ×</button></div>
+<img id="large" alt="">
+<div class="actions"><button id="prev" aria-label="Mẫu trước">←</button><button id="flip">Đổi cảnh</button><a id="link" href="unity-reference.png" target="_blank" rel="noopener">Ảnh gốc ↗</a><button id="next" aria-label="Mẫu tiếp theo">→</button></div>
+</dialog>
+<script>
+const styles=[
+ {file:"a-abyss",name:"Đèn vực sâu",label:"3D · Phát quang sinh học",accent:"#6be6d9",
+ body:["Tua mực cuộn quả táo. Hai cánh miệng hé dọc, lộ ánh lửa dưới lớp da lạnh. Khi nhận ra chủ, đèn trên râu sáng dần.","Hai giọt đèn soi đầu ngón tay. Màng vây còn khép và đường ráp giữa mặt chỉ hé một vệt cam."],
+ note:"Ấn tượng nhất về ánh sáng. Cần giản lược vân và phản xạ trên máy yếu."},
+ {file:"b-noir",name:"Bóng đói",label:"Comic 3D · Mực và bóng",accent:"#ffc181",
+ body:["Nó nhìn quả táo, còn vũng mực dưới chân đã lén mọc răng. Thử huýt sáo xem cái bóng có chịu nhả ra không.","Nó chỉ có một mắt. Khi chủ chạm kính, một sợi mực bò khỏi vũng đen và thử bắt chước dấu tay."],
+ note:"Dễ nhận ra từ xa. Khó nhất là giữ râu và vệt mực liền nét khi kéo."},
+ {file:"c-porcelain",name:"Vỏ rạn",label:"Gothic · Mô hình thủ công",accent:"#ebbfed",
+ body:["Mắt trên vẫn lim dim. Mắt dưới đã bò tới kiểm tra quả táo. Vỏ lớn ôm lấy thân, giữ lại đường xoắn từ ngày đầu.","Chỉ đội một mảnh vỏ sứ. Một mắt lườm chủ, mắt kia tò mò dõi theo sợi mực tới tận mặt kính."],
+ note:"Tính cách rõ nhất. Cần giữ mảnh sứ cứng không xuyên qua thân mềm."}
+];
+const get=id=>document.getElementById(id);
+const viewer=get("viewer"), grid=get("grid");
+let stage=0, active=0, zoomStage=0;
+function source(id,age){
+ return id<0?"unity-reference.png":styles[id].file+(age?"-first":"")+".png";
+}
+function titleOf(id,age){
+ return id<0?"Unity · Comic Particle Lab":"ABC"[id]+" · "+styles[id].name+(age?" · Mới nở":" · Giờ ăn");
+}
+function selectAge(age){
+ stage=age;
+ get("feed").setAttribute("aria-pressed",String(!stage));
+ get("young").setAttribute("aria-pressed",String(!!stage));
+ grid.style.setProperty("--ratio",stage?"941 / 1672":"70 / 100");
+ styles.forEach((item,id)=>{
+   const frame=get("art"+id),photo=get("photo"+id);
+   frame.setAttribute("aria-label","Phóng to "+titleOf(id,stage));
+   photo.src=source(id,stage);
+   photo.alt=item.body[stage];
+   get("story"+id).textContent=item.body[stage];
+ });
+}
+function focusImage(id,age){
+ active=id;zoomStage=age;
+ get("large").src=source(id,age);
+ get("large").alt=id<0?"Ảnh thử Unity của COghe bên quả táo":styles[id].body[age];
+ get("title").textContent=titleOf(id,age);
+ get("link").href=source(id,age);
+ get("flip").textContent=age?"Giờ ăn":"Mới nở";
+ ["next","prev","flip"].forEach(key=>get(key).hidden=id<0);
+ if(!viewer.open)viewer.showModal();
+}
+function turn(delta){if(active>=0)focusImage((active+delta+3)%3,zoomStage)}
+styles.forEach((item,id)=>{
+ const card=document.createElement("article");
+ card.style.setProperty("--accent",item.accent);
+ card.innerHTML='<div class="name"><span class="letter">'+"ABC"[id]+'</span><h2>'+item.name+'</h2></div>'+
+ '<button class="art" id="art'+id+'"><img id="photo'+id+'" alt=""></button>'+
+ '<p class="mono caption">'+item.label+'</p><p><strong id="story'+id+'"></strong> '+item.note+'</p>';
+ grid.appendChild(card);
+ get("art"+id).onclick=()=>focusImage(id,stage);
+});
+get("feed").onclick=()=>selectAge(0);
+get("young").onclick=()=>selectAge(1);
+get("grey").onclick=()=>get("grey").setAttribute("aria-pressed",String(document.body.classList.toggle("mono-view")));
+get("original").onclick=()=>focusImage(-1,0);
+get("prev").onclick=()=>turn(-1);
+get("next").onclick=()=>turn(1);
+get("flip").onclick=()=>focusImage(active,1-zoomStage);
+get("close").onclick=()=>viewer.close();
+viewer.addEventListener("keydown",event=>{
+ if(event.key==="ArrowLeft")turn(-1);
+ if(event.key==="ArrowRight")turn(1);
+});
+viewer.addEventListener("click",event=>{
+ if(event.target!==viewer)return;
+ const r=viewer.getBoundingClientRect();
+ if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)viewer.close();
+});
+selectAge(0);
+</script>
+</body>
+</html>

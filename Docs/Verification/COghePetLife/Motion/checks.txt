@@ -1,0 +1,22 @@
+PASS 9109 Pet Life assertions
+24 non-Slime lessons, 96 solves at 15/30/60/120 Hz including wander, cancel and re-entry
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+PET_MOTION_PASS hatch, interrupt, 9 reveals, replay/skip/reduced, 6 foods, full, E9 idle
+PET_LESSONS_PASS played=24 claimed=120
+PET_ACT_PASS frames=1570
+PET_SLIME_PASS rooms=7 agility=88 drops=35 crystals=0
+PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+before
+ACT_TIME n=2632 p50=3.60 p95=13.51 p99=14.21
+PET_ACT_PASS frames=2709
+after
+ACT_TIME n=2632 p50=3.60 p95=13.66 p99=14.59
+PET_ACT_PASS frames=2709

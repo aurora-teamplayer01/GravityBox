@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe Lab · 31 bài luyện tập</title>
+<style>
+:root{color-scheme:dark;--ink:#08131f;--text:#edf6fb;--dim:#aabfce;--line:#2a4051;--mint:#81f1d4;--accent:var(--mint)}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 60% 0%,#17435077,transparent 41%),var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}main{margin:auto;max-width:1210px;padding:0 clamp(16px,4vw,60px)}a{color:var(--mint);text-underline-offset:4px}header,footer,.row,.modes{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{font-size:14px;padding:20px 0;border-bottom:1px solid var(--line);color:var(--dim)}header a{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:750;font-size:18px}header i{display:block;height:14px;width:14px;border-radius:50%;background:radial-gradient(at 40% 25%,white,#7eead3 32%,#176965 75%);box-shadow:0 0 22px #76dece80}footer{border-top:1px solid var(--line);padding-bottom:45px}
+h1,h2,h3,p,figure{margin:0}h1,h2{letter-spacing:-.045em;line-height:1.09}h1{font-size:clamp(39px,5vw,66px);margin:.34em 0}h2{font-size:clamp(31px,3vw,46px);margin:.3em 0}p,figcaption{color:var(--dim)}figcaption{font-size:14px;line-height:1.4;margin-top:10px}small{color:var(--accent);font-size:12px;letter-spacing:.16em;font-weight:750;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:5vw;padding:46px 0 60px}.hero p{max-width:53ch;font-size:17px}.hero nav{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}nav a{font-weight:600;text-decoration:none;font-size:15px;background:var(--mint);color:var(--ink);padding:11px 22px;border-radius:28px}nav a+a{color:var(--mint);background:#15353e}video{display:block;width:auto;max-width:100%;height:auto;max-height:65svh;aspect-ratio:1/2;margin:auto;border-radius:24px;background:#081320;box-shadow:0 0 0 1px #b5f6eb40,0 24px 65px #0006}
+section{border-top:1px solid var(--line);padding:42px 0 54px}button,select{appearance:none;cursor:pointer;background:#142838;color:var(--text);border:1px solid #345163;font:inherit;font-size:15px;padding:8px 16px;border-radius:40px}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:650}button:hover,select:hover{border-color:var(--accent)}select{border-radius:11px;font-weight:650;padding:10px 36px 10px 14px;background:linear-gradient(45deg,transparent 50%,var(--accent) 50%) calc(100% - 18px) 54%/6px 6px no-repeat,linear-gradient(135deg,var(--accent) 50%,transparent 50%) calc(100% - 12px) 54%/6px 6px no-repeat,#122a3b}.modes{justify-content:flex-start;margin:18px 0;gap:8px}.picker{display:flex;gap:6px}.picker button{padding:6px 15px;font-size:22px}#desc{max-width:64ch}#skill-info{margin-bottom:20px;color:var(--accent);font-weight:600}#compare,#flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}img{display:block;width:100%;object-fit:contain;aspect-ratio:1/2;border-radius:14px;background:#0a1b29;box-shadow:0 0 0 1px #285060}figure a{display:block}figure a:hover img{box-shadow:0 0 0 2px var(--accent)}figcaption b{display:block;margin-bottom:4px;color:var(--text)}.note{margin-top:22px;font-size:14px}#flow{margin-top:28px}.table{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 32px;gap:15px}.table div{border-left:2px solid var(--mint);padding:4px 18px}.table p{margin-top:6px;font-size:15px}#id{color:var(--accent);letter-spacing:.05em;font-weight:600;font-size:14px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:30px 0}video{max-height:56svh}.table{grid-template-columns:1fr}#compare,#flow{grid-template-columns:repeat(2,1fr);gap:16px}.picker{margin:4px 0 12px}section{padding:26px 0 38px}.picker select{max-width:60vw}.modes button{font-size:14px;padding:7px 12px}header{font-size:12px}nav a{padding:10px 15px}}
+</style>
+</head>
+<body><main>
+<header><a href="../review.html"><i></i>COghe Lab</a><span>UNITY &nbsp; / &nbsp; macOS &nbsp; · &nbsp; 16.12.2026</span></header>
+<div class="hero">
+<div><small>04 môn &nbsp; / &nbsp; 31 bài &nbsp; / &nbsp; 05 hạng</small>
+<h1>Mỗi lần về đích,<br>một thử thách mới.</h1>
+<p>Nhảy qua khe kính, lấy đà đẩy lõi, vẽ đường cho giọt mực. Khi COghe đã quen tay, bài tập đổi vị trí, hình mẫu hoặc nhịp. Chơi lại sau khi hụt vẫn giữ nguyên đề.</p>
+<nav><a href="#lessons">Xem từng bài ↓</a><a href="#ranks">Cách tăng hạng</a></nav>
+</div>
+<figure><video width="540" height="1080" controls playsinline preload="metadata" poster="shots/rank-1-0.jpg" src="Workout.mp4"></video>
+<figcaption style="text-align:center">Trích 8 bài ở hạng 5 · <a href="Workout.mp4">Mở video</a></figcaption></figure>
+</div>
+<section id="lessons">
+<small>Ảnh chụp trực tiếp trong game</small>
+<h2>Đối chiếu từng bài</h2>
+<div id="sports" class="modes"></div>
+<p id="skill-info"></p>
+<div class="row"><div class="picker"><button id="prev" aria-label="Bài trước">‹</button><select id="pick" aria-label="Chọn bài"></select><button id="next" aria-label="Bài tiếp">›</button></div><span id="id"></span></div>
+<p id="desc" aria-live="polite" style="margin:14px 0 25px"></p>
+<div id="compare"></div>
+<p class="note">Chạm ảnh để mở kích thước gốc. E0 và E9 là hai hình thái của COghe. Ở 7 phòng Slime, cột E9 dùng một lượt Mix khác. Ở 24 bài còn lại, hai cột cuối cùng dùng hạng 5. Màn hình rộng theo tỉ lệ cửa sổ ghi hình.</p>
+</section>
+<section id="ranks"><small>Hành trình luyện tập</small>
+<h2>Thắng trong bài nào, lên hạng bài đó.</h2>
+<div class="table">
+<div><b>01 &nbsp; Học cách chơi</b><p>Giữ đường qua bài gốc. Lần đầu ở phòng kính chỉ cần đưa đủ 32 hạt vào cổng.</p></div>
+<div><b>02–04 &nbsp; Tập biến thể</b><p>Canh đà, chuyển bên, nối khuôn hoặc giữ nhịp theo đề mới. Trong buồng kính lần lượt nhặt một, hai rồi hai sao ở vị trí khác.</p></div>
+<div><b>05 &nbsp; Giữ nhịp</b><p>Từ hạng 5, bắt ba sao. Thắng tiếp mở Mix luân phiên bố trí cùng độ khó. Mỗi phòng kính có tám cách đặt bộ ba sao.</p></div>
+</div>
+<p>Chỉ tăng hạng sau khi nhận thưởng. Muốn tập nhẹ, chọn <b>Pause → Play original</b>. Bài gốc vẫn cộng điểm luyện tập và tài nguyên. Chuyển bài gốc trong cùng lượt không tốn thêm năng lượng.</p>
+<div id="flow"></div>
+</section>
+<footer><span>Kiểm thử thao tác bằng hồ sơ mô phỏng trên macOS</span><a href="checks.txt">Kết quả chạy</a><a href="../review.html">Về phòng quan sát</a></footer>
+</main>
+<script src="lessons.js"></script>
+<script>
+const byId=s=>document.getElementById(s),sports=['Sức mạnh','Linh hoạt','Sáng tạo','Sức bền'];
+const palette=['#ffae89','#81f1d4','#dcb4ff','#ffce86'];
+const theme=['Đổi vai, tải và vùng thả lực. Đèn sáng trên trục ứng với nút cần giữ.','Kính trống để bám, tím để trượt, xanh lá để nảy, xanh lam chỉ gió.','Thêm nhánh, xoay và phản chiếu khuôn. Cầu càng dài càng cần tính thứ tự nối.','Đảo nhịp ngắn và dài, đổi độ vồng và phía đón khi đu.'];
+const items=byId('pick'),keys=['before','start','rank','adult'],labels=['Bản trước','Bài gốc · E0','Hạng 5 · E0','Biến thể · E9'];
+const figure=(code,title,detail='')=>'<figure><a href="shots/'+code+'.jpg"><img src="shots/'+code+'.jpg" alt="'+title+'"></a><figcaption><b>'+title+'</b>'+detail+'</figcaption></figure>';
+let current=1;
+function display(i){
+ const a=lessons.filter(r=>Number(r[0][0])===current);
+ const j=(i+a.length)%a.length;
+ const [key,name,lv,how]=a[j];
+ items.selectedIndex=j;
+ byId('id').textContent='Lv '+lv+'   ·   Bài '+(j+1)+' / '+a.length;
+ byId('desc').textContent=how;
+ byId('compare').innerHTML=keys.map((k,n)=>figure(k+'-'+key,labels[n])).join('');
+}
+function change(k,lesson=0){
+ current=k;
+ document.documentElement.style.setProperty('--accent',palette[k]);
+ [...byId('sports').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ byId('skill-info').textContent=theme[k];
+ items.replaceChildren(...lessons.filter(r=>Number(r[0][0])===k).map(r=>new Option(r[1],r[0])));
+ display(lesson);
+}
+sports.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>change(i);byId('sports').append(b)});
+byId('prev').onclick=()=>display(items.selectedIndex-1);
+byId('next').onclick=()=>display(items.selectedIndex+1);
+items.onchange=()=>display(items.selectedIndex);
+byId('flow').innerHTML=figure('agility','Đề xuất bài tiếp','Ô sáng ưu tiên bài đã mở ít thắng nhất.')+figure('pause','Tập nhẹ','Quay về bài gốc bất kỳ lúc nào trong lượt.')+figure('missed','Thiếu sao','Thử lại, giữ sao hoặc kết thúc ở bài gốc.')+figure('practice-win','Nhận thưởng','Hạng đang tập được giữ lại.');
+change(1,2);
+</script></body></html>

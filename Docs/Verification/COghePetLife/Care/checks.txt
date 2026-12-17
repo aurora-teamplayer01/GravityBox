@@ -1,0 +1,115 @@
+COghe Lab / Care  •  17 Dec 2026
+Unity 6000.3.19f1  •  codex/coghe-pet-life  •  local build on 32cbe42c-dirty
+ABYSS_PLAY_OK Pet Life StandaloneOSX
+7ec20506c840f7147e84f367d3af25256442241fe174cb8784aca85d4d8128c0  COghe-macOS.zip
+PET_PREVIEW Care lab, temporary session
+
+macOS / automated play in a disposable profile. Frame rates here describe simulated input.
+[roam-checks]
+PET_ROAM E0 left=116.0 right=274.0 peak=1.73
+PET_ROAM E9 left=164.0 right=226.0 peak=1.70
+PET_ROAM_PASS E0/E9 left and right, foot, hunt, touch, cuddle, camera, rest and mood
+[wash-checks]
+WASH 0 t=1.78s next=1 mask=0
+WASH 1 t=1.17s next=2 mask=0
+WASH 2 t=1.92s next=0 mask=0
+WASH 0 t=1.72s next=1 mask=0
+WASH 1 t=1.05s next=2 mask=0
+WASH 2 t=1.63s next=0 mask=0
+WASH 0 t=1.73s next=1 mask=0
+WASH 1 t=1.08s next=2 mask=0
+WASH 2 t=1.68s next=0 mask=0
+PET_WASH_PASS wash-checks
+[slow-wash-checks]
+WASH 0 t=1.80s next=1 mask=0
+WASH 1 t=1.13s next=2 mask=0
+WASH 2 t=1.87s next=0 mask=0
+WASH 0 t=1.73s next=1 mask=0
+WASH 1 t=1.07s next=2 mask=0
+WASH 2 t=1.67s next=0 mask=0
+WASH 0 t=1.73s next=1 mask=0
+WASH 1 t=1.07s next=2 mask=0
+WASH 2 t=1.67s next=0 mask=0
+PET_WASH_PASS slow-wash-checks
+[toy-checks]
+PET_TOY_PASS completed=27 E0 E9 reduced cancelled
+[motionchecks]
+PET_MOTION_PASS hatch, interrupt, 9 reveals, replayreduced, 6 foods, full, E9 idle
+[after-acting]
+WASH 0 t=1.77s next=1 mask=0
+WASH 1 t=1.17s next=2 mask=0
+WASH 2 t=1.88s next=0 mask=0
+PET_ACT_PASS frames=2914
+[story]
+WASH 0 t=1.80s next=1 mask=0
+WASH 1 t=1.17s next=2 mask=0
+WASH 2 t=1.95s next=0 mask=0
+PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+[glass-story-cuts]
+PET_CUT_PASS glass-story-cuts arrived once, no accidental throw
+[glass-story-tablet-cuts]
+PET_CUT_PASS glass-story-tablet-cuts arrived once, no accidental throw
+[glass-story-lab]
+PET_CUT_PASS glass-story-lab arrived once, no accidental throw
+[glass-story-release]
+PET_CUT_PASS glass-story-release arrived once, no accidental throw
+[glass-story-reduced]
+PET_CUT_PASS glass-story-reduced arrived once, no accidental throw
+[glass-story-reel]
+WASH 0 t=1.83s next=1 mask=0
+WASH 1 t=1.17s next=2 mask=0
+WASH 2 t=1.87s next=0 mask=0
+PET_ACT_PASS frames=2348
+PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple wash play E1 drums S13 Core Push sun E2 drops=6 needs=71,94,74,100
+[glass-story-skip]
+WASH 0 t=1.83s next=1 mask=0
+WASH 1 t=1.17s next=2 mask=0
+WASH 2 t=1.87s next=0 mask=0
+PET_CONTACT_PASS skip=True S1+S5+S6 hunger refused apple wash play E1 drums S13 Core Push sun E2 drops=6 needs=71,94,74,100
+[care-reel]
+WASH 0 t=1.80s next=1 mask=0
+WASH 1 t=1.17s next=2 mask=0
+WASH 2 t=1.80s next=0 mask=0
+PET_ACT_PASS frames=1396
+PET_WASH_PASS care-reel
+
+Offline simulation and save tests
+PASS 134123 Pet Life assertions
+PET_GLASS_INTRO_PASS 2550 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 16 post-E1 skill pairs
+24 non-Slime lessons, 1728 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+
+iPhone 13 Pro Max • test slot • 0.1.0 (2026121626)
+ABYSS_PLAY_OK Pet Life iOS
+** BUILD SUCCEEDED **
+App installed:
+Read-back of six saves before opening the update. SHA-256 comparisons
+FirstContact-20261216/coghe-life-0.sav: OK
+FirstContact-20261216/coghe-life-1.sav: OK
+FirstSignal-20261216/coghe-life-0.sav: OK
+FirstSignal-20261216/coghe-life-1.sav: OK
+coghe-life-0.sav: OK
+coghe-life-1.sav: OK
+Stage E2 · intro pending = False · age screen pending = False · opening step = 8 · XP = 50
+Installed while locked. No on-device interaction or frame-rate claim.
+
+Films • in-game capture, game audio cues mixed at export, optional Vietnamese subtitles
+FirstSignal.mp4
+stream|codec_name=h264|width=540|height=1080|duration=18.966667
+stream|codec_name=aac|duration=18.966667
+stream|codec_name=mov_text|width=N/A|height=N/A|duration=18.853334
+FirstContact.mp4
+stream|codec_name=h264|width=540|height=1080|duration=78.266667
+stream|codec_name=aac|duration=78.266667
+stream|codec_name=mov_text|width=N/A|height=N/A|duration=77.830000
+Care.mp4
+stream|codec_name=h264|width=540|height=1080|duration=46.533333
+stream|codec_name=aac|duration=46.532993
+stream|codec_name=mov_text|width=N/A|height=N/A|duration=46.130000

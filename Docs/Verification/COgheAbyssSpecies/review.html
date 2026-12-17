@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Những dòng tiến hóa</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#24414a;--mint:#91f0cb;--quiet:#adc3cb}
+body{margin:0;background:radial-gradient(ellipse 76% 520px at 12% 0,#113239,transparent),#07121a;color:#f3f8f6;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{margin:auto;width:min(1190px,92%)}
+header,footer,nav,.bar,.actions,.pick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--line);min-height:76px}
+.logo{font-weight:810;font-size:24px;letter-spacing:-1px}.cap{color:var(--mint);font-size:11px;letter-spacing:2px;font-weight:650}.logo .cap{margin-left:12px}
+nav{gap:23px;font-size:14px}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+section{padding:34px 0 38px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-.04em;line-height:1.13}h1{font-size:clamp(31px,4vw,54px)}h2{font-size:clamp(26px,3vw,36px)}
+p{margin-top:12px;max-width:765px;color:var(--quiet)}.actions{margin-top:22px}
+button,select{cursor:pointer;color:#e8f4f3;background:#102632;border:1px solid #2b4854;border-radius:22px;padding:10px 14px;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;min-height:41px}
+button:hover,select:hover{border-color:#83daca}
+button[aria-pressed=true],.primary{color:#06242b;background:var(--mint);border-color:var(--mint)}
+.pick{gap:6px;justify-content:flex-start}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:18px}
+.card{display:block;overflow:hidden;border-radius:18px;border:1px solid #23414b;background:#0b202c;color:#eaf2f1}
+.card:hover{border-color:#85d5c0;text-decoration:none}
+img{display:block;width:100%;height:auto}
+.card img{aspect-ratio:1;object-fit:cover}
+.card b,.card small{display:block;padding:0 15px}
+.card b{font-size:17px;letter-spacing:-.3px;margin:12px 0 2px}.card small{color:#abc4c9;margin:0 0 14px;font-size:14px}
+.accent{color:#ffcc88}.deck{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+#shadow{border-radius:22px;margin:auto;max-width:346px}#answer{min-height:62px;color:#ffcc88}
+#quiz button{font-size:15px}#answers{margin:20px 0 6px}.phone img{aspect-ratio:9/16}
+footer{padding:28px 0 60px;color:#abc4c9;font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:12px}header{padding:17px 0}.card b,.card small{padding:0 11px}.logo .cap{display:none}}
+@media(max-width:575px){.grid{gap:8px}.deck{grid-template-columns:1fr;gap:18px}button,select{padding:8px 10px;font-size:13px}.card b{font-size:15px}.card small{font-size:13px}header{gap:5px}section{padding:24px 0}#shadow{max-width:230px}}
+</style>
+<header><div class="logo">COghe<span class="cap">ĐÈN VỰC SÂU</span></div>
+<nav><a href="#mix">Mức chuyên môn</a><a href="#quiz">Đoán qua bóng</a><a href="#hybrid">Dạng lai</a><a href="#play">Chơi thử</a></nav></header>
+<main>
+<section>
+<div class="bar"><h1>Một COghe, bốn lối lớn lên</h1><span class="cap">UNITY · macOS</span></div>
+<p>Giữ mã nở P01 và cách chăm. Đổi môn tập để xem cơ thể thích nghi ra sao. Thử tắt màu, rồi so với phiên bản trước.</p>
+<div class="actions">
+<div class="pick" id="version"><button data-v="now">Bản mới</button><button data-v="old">Bản trước</button></div>
+<div class="pick" id="age"><button data-v="3">E3</button><button data-v="9">E9</button></div>
+<div class="pick" id="tone"><button data-v="real">Màu thật</button><button data-v="front">Bóng trước</button><button data-v="angle">Bóng 43°</button></div>
+</div>
+<div class="grid" id="main"></div></section>
+<section id="mix"><div class="bar"><h2>Từ cân bằng đến chuyên sâu</h2><span class="cap">E9 · 240 LƯỢT THẮNG</span></div>
+<p>Giữ nguyên tổng 1.200 điểm và mã nở P01. Phần trăm thể hiện ảnh hưởng của môn đang chọn, tính 65% theo kỳ gần nhất và 35% theo cả đời. Ở mức 25%, cả bốn môn cùng đạt 300 điểm.</p>
+<div class="actions"><div id="skill" class="pick"></div><div id="mode" class="pick"><button data-v="real">Màu thật</button><button data-v="front">Bóng trước</button></div></div>
+<div id="steps" class="grid"></div></section>
+<section id="quiz" class="deck"><img id="shadow" alt="Hình đoán môn luyện tập">
+<div><div class="cap" id="count"></div><h2>Nhìn dáng đoán môn</h2><p>Thử với các mã nở khác, xen kẽ E3 và E9. Chọn môn mà mày nghĩ COghe đã tập nhiều nhất.</p>
+<div id="answers" class="pick"></div><p aria-live="polite" id="answer"></p><button id="next" class="primary" hidden>Con tiếp theo</button></div></section>
+<section id="hybrid"><div class="bar"><h2>Sáu cặp lai và một hướng cân bằng</h2><select id="seed" aria-label="Chọn mã nở"></select></div>
+<p>Đổi mã nở để so các cá thể cùng hướng tập. Chọn một ảnh để xem lớn.</p>
+<div class="grid" id="cross"></div></section>
+<section id="play"><div class="bar"><h2>Thử trong màn chơi</h2><a class="accent" href="../../../Builds/COghePetLife/COghe-Abyss-Species-macOS.zip">Tải bản Mac ↓</a></div>
+<p>Chọn Training, bấm MIX để đổi tỷ trọng môn chính. Bấm Play with COghe để thử bật, xuyên khe và tụ lại bằng chính hình thái vừa chọn.</p>
+<div id="game" class="grid"></div></section></main>
+<footer><a href="README.md">Cách thử và giới hạn</a><a href="families.json">Đối chiếu hình dáng</a><a href="population.json">10.000 mẫu</a><a href="results.txt">Nhật ký Unity</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const skills=['Sức mạnh','Linh hoạt','Sáng tạo','Sức bền'];
+const names=['Ironjaw','Skyray','Inkbloom','Bastion','Stormhorn','Inkclaw','Cragback','Silkwing','Tideguard','Spiralight','Eclipse'];
+const hint=['Vai rộng, hai tay chịu lực','Cánh lướt và cổ uốn cong','Mắt đơn, tua và cánh hoa','Mai vòm và bốn chân thấp'];
+const styles=[...skills,'Mạnh + linh hoạt','Mạnh + sáng tạo','Mạnh + bền','Linh hoạt + sáng tạo','Linh hoạt + bền','Sáng tạo + bền','Cân bằng'];
+const state={version:'now',age:'9',tone:'real',skill:'0',mode:'real'};
+const tag=(n)=>String(n).padStart(2,'0');
+const portrait=(f,i,e=9)=>'F'+tag(f)+'-N'+tag(i)+'-E'+e;
+const src=(key,style='real',prefix='profiles')=>prefix+'/'+key+(style==='real'?'.png':'-'+style+'.png');
+function card(file,title,caption,screen=false){
+ const a=document.createElement('a');a.href=file;a.target='_blank';a.className='card'+(screen?' phone':'');
+ const img=new Image();img.src=file;img.alt=title+' · '+caption;a.append(img);
+ for(const [tag,text] of [['b',title],['small',caption]]){const l=document.createElement(tag);l.textContent=text;a.append(l)}
+ return a;
+}
+function draw(){
+ for(const [key,val] of Object.entries(state))el(key).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val));
+ const current=state.version==='now';
+ el('main').replaceChildren(...skills.map((s,i)=>card(src(portrait(i,0,state.age),state.tone,current?'profiles':'before'),s+' · '+names[i],current?hint[i]:'Bản trước · E'+state.age)));
+ el('steps').replaceChildren(...[25,36,53,80].map((pct,i)=>card(src('S'+state.skill+'-P'+i+'-E9',state.mode),pct+'% · '+[300,432,640,960][i]+' điểm',i?skills[state.skill]:'Cân bằng')));
+}
+skills.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.dataset.v=i;el('skill').append(b)});
+for(const key of Object.keys(state))el(key).onclick=ev=>{if(ev.target.dataset.v){state[key]=ev.target.dataset.v;draw()}};
+function hybrids(){
+ const seed=Number(el('seed').value);
+ el('cross').replaceChildren(...[4,5,6,7,8,9,10].map(n=>card(src(portrait(n,seed)),names[n],styles[n])),card('profiles/route-1-E0.png','E0','Hình dạng ban đầu · P01'));
+}
+for(let i=0;i<10;i++)el('seed').add(new Option('P'+tag(i+1)+' · E9',i));
+el('seed').onchange=hybrids;
+let deck=[],score=0,idx=-1,answered=false;
+function trial(){
+ if(idx<0||idx===7){
+   deck=Array.from({length:8},(_,n)=>({f:n%4,stage:n<4?3:9,seed:1+Math.floor(Math.random()*9)}));
+   for(let i=7;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+   idx=0;score=0;
+ }else idx++;
+ let {f,stage,seed}=deck[idx];
+ answered=false;el('answer').textContent='';el('next').hidden=true;
+ el('shadow').src=src(portrait(f,seed,stage),'front');
+ el('count').textContent='LƯỢT '+(idx+1)+' / 8  ·  E'+stage;
+ el('answers').querySelectorAll('button').forEach((b,i)=>{b.removeAttribute('aria-pressed'); b.onclick=()=>{
+  if(answered)return;
+  answered=true;score+=Number(f===i);
+  el('answers').children[f].setAttribute('aria-pressed','true');
+  el('answer').textContent=(f===i?'Đúng rồi! ':'Con này là ')+names[f]+' · '+skills[f]+'. Đúng '+score+'/'+(idx+1)+' lượt.';
+  el('next').hidden=false;el('next').textContent=idx===7?'Thử lại':'Con tiếp theo';
+ }});
+}
+skills.forEach(s=>{let b=document.createElement('button');b.textContent=s;el('answers').append(b)});
+el('next').onclick=trial;
+[['lab','Phòng thử','Thử tỷ trọng từng môn'],['rest','Giữ dáng','S1 · Trước cú bật'],['tunnel','Hóa lỏng','S5 · Qua khe'],['return','Tụ lại','S1 · Bám vách']].forEach(([f,a,b])=>el('game').append(card('play/'+f+'.png',a,b,true)));
+draw();hybrids();trial();
+</script></html>
