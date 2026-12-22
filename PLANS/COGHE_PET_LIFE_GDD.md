@@ -5,6 +5,8 @@
 
 **Game Design Document 1.8 · 21/12/2026 · Nhánh `codex/coghe-pet-life` · Nền phát hành `5bdd3701`**
 
+**Phụ lục ngày 22/12/2026** · [Kế hoạch kiếm tiền 02 và trợ lực theo phòng](pet-life/campaign-ads/PLAN.md) · [Mô phỏng dùng offline](pet-life/campaign-ads/COghe-Campaign-Ads.html) · [Cửa hàng, giá thử và Studio Club](pet-life/MONETIZATION.md). Các đề xuất này chưa thay đổi luật của bản chơi 1.8.
+
 > Hai đứa mình đều cho COghe tập đẩy lõi. Con của bạn vừa phá vỏ đã giương đôi càng lên cao. Con của mình chống hai nắm tay to tướng xuống đất rồi ngẩng lên. Nhớ hồi hai tay nó còn bé xíu, phải tì cả cằm xuống mới đứng vững.
 
 Đích thiết kế là để người chơi kể được một chuyện tương tự về **con của mình**. Bằng chứng tốt nhất là hai người nuôi cùng một giống, đến cùng cấp, cùng thích một môn, nhưng nhận ra đúng bé của mình khi bỏ màu, tên và mũ.

@@ -2,6 +2,10 @@
 
 **Bản chơi thử macOS · 21/12/2026 · `codex/coghe-pet-life`**
 
+**[Kế hoạch kiếm tiền 02 · Pet Life](PLANS/pet-life/campaign-ads/PLAN.md)** · [Bản tương tác để tải về và mở offline](PLANS/pet-life/campaign-ads/COghe-Campaign-Ads.html) · [Kinh tế, cửa hàng và thuê bao](PLANS/pet-life/MONETIZATION.md)
+
+Kế hoạch ngày 22/12 áp dụng cho bản 20 phòng Campaign, 57 bài luyện và 10 lần tiến hoá. Banner, xen kẽ, Remove Ads, video nâng booster và thời gian ủ là đề xuất đang chờ duyệt. Bản game này chưa bật quảng cáo hay thanh toán thật.
+
 **[Sao, sinh vật và tương tác mới · ảnh và video Unity](Docs/Verification/COghePetLife/Reef/review.html)** · [Thử nghiệm và cách tái hiện](Docs/Verification/COghePetLife/Reef/README.md)
 
 Trong Campaign, nhặt đủ ba sao rồi thoát sẽ được **+3 Drops**. Có thể về đích khi thiếu sao. Ở C05–08 và C11–15, né các sinh vật xanh bò trên kính. Nếu bị bám, lấy viên thuốc hoặc chọn **Pause → Leave for a bath** rồi tắm cho bé. Tại C16–20, rời vùng cá trước khi vòng đỏ khép kín. Nếu hết hơi hoặc bị cắn, chạm **Retry** để chơi lại miễn phí.

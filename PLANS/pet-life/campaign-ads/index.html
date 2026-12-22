@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe Pet Life · Thử luồng quảng cáo</title>
+<link rel="stylesheet" href="lab.css">
+<header><div class="wrap"><b>COghe <span>Pet Life</span></b><nav><a href="#flow">Mô phỏng</a><a href="#rooms">20 phòng</a><a href="#cash">Doanh thu</a><a href="PLAN.md">Kế hoạch</a></nav></div></header>
+<main class="wrap">
+<section id="flow" class="hero">
+<div class="intro">
+<div class="over">BẢN DUYỆT 02 &nbsp; / &nbsp; CAMPAIGN</div>
+<h1>Nhặt là có lợi.<br><span>Xem để mạnh hơn.</span></h1>
+<p>Thử luồng nhặt booster, thời điểm xen kẽ và chờ tiến hoá. Đây là mô phỏng trên ảnh Unity có sẵn. Chưa kết nối quảng cáo hay thanh toán.</p>
+<div id="tabs" class="row">
+<button data-tab="booster">Booster</button><button data-tab="inter">Xen kẽ & Remove Ads</button><button data-tab="evolve">Tiến hoá</button>
+</div>
+<div id="controls"></div>
+<div class="row flags"><label><input id="adult" type="checkbox" checked> 18+ đủ điều kiện</label><label><input id="supply" type="checkbox" checked> Có video</label><label><input id="noads" type="checkbox"> Đã mua Remove Ads</label></div>
+<div id="feedback" aria-live="polite"></div>
+</div>
+<div class="device"><div id="screen"><img id="shot" src="../../../Docs/Verification/COghePetLife/Reef/warning.png" alt="Phòng Deep Dive trong bản chơi thử Unity"><div id="overlay"></div></div><div id="adslot" hidden>AD &nbsp;&nbsp;·&nbsp;&nbsp; VÙNG BANNER MẪU</div></div>
+</section>
+<section id="rooms"><div class="over">01 &nbsp; / &nbsp; VỊ TRÍ VÀ ĐỘ KHÓ</div><h2>Mỗi vật phẩm giải quyết một vấn đề</h2>
+<p>Những thay đổi dưới đây đang ở mức thiết kế. Các chốt P được đếm từ 1. Vị trí gợi ý nằm cạnh đường vào chốt, tránh chồng lên cảm biến và sao.</p>
+<div id="roomGroups" class="row"></div><div id="roomCards"></div></section>
+<section id="cash"><div class="over">02 &nbsp; / &nbsp; 30 NGÀY GIẢ ĐỊNH</div><h2>Booster có thể mang về bao nhiêu?</h2>
+<p>Thay số để kiểm tra. Mô hình đã trừ xen kẽ bị thay thế trong chính vé có video. Chưa tính thay đổi giữ chân, chi phí, thuế hay doanh thu cửa hàng. Công tắc ở phần thử giao diện không đổi số liệu dưới đây.</p>
+<div class="calculator">
+<div class="card"><div class="line"><h3>Giả định</h3><button id="reset">Đặt lại</button></div><div id="fields"></div></div>
+<div class="card"><div class="line"><h3>Thu quảng cáo ước tính</h3><small>USD</small></div><div id="totals"></div></div>
+</div></section>
+<section class="mini"><div class="over">03 &nbsp; / &nbsp; TÓM TẮT</div><h2>Ba điều giữ nguyên khi thử</h2>
+<div class="principles">
+<article><b>Không tước phần miễn phí</b><p>Không xem vẫn chơi qua, lấy đủ ba sao, nhận XP và Drops. Tiến hoá tự sẵn sàng khi hết thời gian chờ.</p></article>
+<article><b>Không đè lên động tác kéo</b><p>Banner có vùng riêng. Ẩn nếu thiếu chỗ. Không cho quảng cáo tự bật khi nhặt, lặn, bay hoặc bám vách.</p></article>
+<article><b>Không chồng hai lần gián đoạn</b><p>Vé đã hiện video booster thì bỏ xen kẽ ở cuối vé. Mời mua chỉ một lần sau khi xen kẽ đầu tiên thật sự hiển thị và đóng.</p></article>
+</div>
+<a class="plan" href="PLAN.md">Xem quy tắc, lịch chờ, cách thử và nguồn tham khảo ↓</a></section>
+</main>
+<template id="pictures">
+<img data-key="grip" src="../../../Docs/Verification/COghePetLife/Clearance/c12-after.png" alt="Switch Sides">
+<img data-key="inter" src="../../../Docs/Verification/COghePetLife/Reef/three.png" alt="Kết quả Campaign">
+<img data-key="evolve" src="../../../Docs/Verification/COghePetLife/SkinLine/images/line-1-1.png" alt="Chân dung pet mẫu">
+</template>
+<script src="lab.js"></script>
+<script src="interface.js"></script>
+</html>

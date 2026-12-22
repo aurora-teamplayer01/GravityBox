@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe Pet Life · Duyệt mô hình kinh doanh</title>
+<link rel="stylesheet" href="review.css">
+<header><div class="wrap nav"><a class="brand" href="#top"><i></i>COghe <em>Pet Life</em></a><nav><a href="#loop">Tính năng</a><a href="#money">Doanh thu</a><a href="#ads">Vị trí</a><a href="../MONETIZATION.md">Kế hoạch ↗</a></nav></div></header>
+<main id="top" class="wrap">
+<section class="hero">
+<div>
+<div class="eyebrow">ĐỀ XUẤT SẢN PHẨM &nbsp; / &nbsp; 01</div>
+<h1>Cho người chơi<br>khoe <span>COghe của mình.</span></h1>
+<p>Từ một bé mực đen đến hình thái E10 riêng biệt. Mỗi lần tiến hoá cho người chơi thêm một kỷ niệm để giữ và một lý do để trở lại.</p>
+<a class="action" href="#money">Thử mô hình doanh thu ↓</a>
+</div>
+<div class="pets" aria-label="Ba cá thể E10 thực tế trong game">
+<figure><img src="../../../Docs/Verification/COghePetLife/SkinLine/images/family-03-E10.png" alt="COghe với nhiều xúc tu tím"><figcaption>04 • E10</figcaption></figure>
+<figure><img src="../../../Docs/Verification/COghePetLife/SkinLine/images/family-07-E10.png" alt="COghe với sừng xanh"><figcaption>08 • E10</figcaption></figure>
+<figure><img src="../../../Docs/Verification/COghePetLife/SkinLine/images/family-11-E10.png" alt="COghe với mắt trên các nhánh vàng"><figcaption>12 • E10</figcaption></figure>
+</div></section>
+<section class="strip"><b>Đề xuất thử trước</b><span>Album miễn phí</span><span>Gói ảnh mua một lần</span><span>Video tự chọn cho 18+</span><span class="muted">Chưa bật quảng cáo bắt buộc</span></section>
+<section id="loop">
+<div class="eyebrow">01 &nbsp; / &nbsp; VÒNG CHƠI</div>
+<h2>Một tuần ở phòng thí nghiệm</h2>
+<p class="sub">Chọn một hành trình để xem lúc nào người chơi nhận quà, khi nào họ có thể mua thêm.</p>
+<div id="players" class="tabs"></div>
+<div id="story" class="grid3" aria-live="polite"></div>
+<details><summary>Tiến hoá có bị chậm khi mua trang trí bằng Drops?</summary>
+<p>Đã chạy lại lịch mẫu trong mô hình C# với hai cách luyện. Người chơi qua 2 màn chính và 2 bài tập mỗi ngày sau E2, không lấy thưởng sao. Số dưới đây là ví sau mỗi lần tiến hoá. Mua theo thứ tự xuất hiện, chỉ dùng Drops nằm ngoài quỹ tiến hoá.</p>
+<div class="scroll"><table><thead><tr><th>Mốc</th><th>Ngày</th><th>Giữ toàn bộ</th><th>Mua đồ chơi + trang trí</th><th>Thêm chi tiêu hằng ngày</th></tr></thead>
+<tbody id="wallet"></tbody></table></div>
+<p>Trong lịch này cả ba đường đều đạt E10 vào ngày 90. Cột cuối thử trừ tối đa 4 Drops mỗi ngày, không thay đổi dinh dưỡng. Món đắt nhất được hoãn. <a href="wallet.csv">Xem 54 điểm đo ↗</a></p>
+</details>
+</section>
+<section id="money">
+<div class="eyebrow">02 &nbsp; / &nbsp; BẢNG TÍNH TƯƠNG TÁC</div>
+<h2>Nguồn thu nào đáng làm?</h2>
+<p class="sub">USD trong 30 ngày. Các con số tài chính đều là giả định để duyệt. Không có dữ liệu trực tiếp từ cửa hàng hoặc AdMob.</p>
+<div class="sim">
+<aside>
+<div class="between"><h3>Giả định</h3><button id="reset">Đặt lại</button></div>
+<div id="presets" class="tabs small"></div>
+<div id="groups"></div>
+</aside>
+<div class="results">
+<div class="between"><h3>Chọn kênh để mô phỏng</h3><span class="label">Chạy offline</span></div>
+<div class="options" id="toggles"></div>
+<div id="summary" aria-live="polite"></div>
+<div id="bars"></div>
+<div id="note"></div>
+</div>
+</div>
+<div class="panel">
+<h3>So sánh cùng một tệp người chơi</h3>
+<p class="muted">Chạm tên phương án để áp dụng tổ hợp bên dưới với các tham số hiện tại.</p>
+<div class="scroll"><table><thead><tr><th>Phương án</th><th>Quảng cáo</th><th>Store ròng</th><th>Thu về</th><th>Còn sau chi phí</th></tr></thead><tbody id="compare"></tbody></table></div>
+<small>Giữ DAU và tỷ lệ mua đầu vào cố định giữa các phương án. Khi thử Club, mô hình trừ một phần doanh số trang trí do khách chuyển sang thuê bao. Chưa tính tổn thất do người chơi bỏ game vì quảng cáo.</small></div>
+<details><summary>Cách tính, giới hạn và cách đọc kết quả</summary>
+<p>DAU là số người hoạt động trung bình một ngày. MAU là số người hoạt động trong 30 ngày, ước tính bằng DAU chia tỷ lệ DAU/MAU. Tệp quảng cáo và tệp cửa hàng có thể giao nhau. Tỷ lệ đủ điều kiện đã trừ tuổi, quyền riêng tư và mốc mở khoá. Thay số theo từng quốc gia và hệ điều hành.</p>
+<p>Lượt hiển thị = tệp mỗi ngày × 30 × cơ hội/ngày × tỷ lệ hiển thị thành công. Với video thưởng, chỉ tính cơ hội sau khi người chơi chọn xem. eCPM là USD thực nhận trên 1.000 lượt hiển thị. Quảng cáo bắt buộc loại người có quyền miễn. Người chọn bỏ quảng cáo vẫn được tự nguyện xem video thưởng.</p>
+<p>Doanh số trang trí = MAU đủ điều kiện × tỷ lệ mua × chi trung bình tháng của người mua. Mua bỏ quảng cáo tính trên ước lượng người còn thấy quảng cáo bắt buộc, giới hạn bởi số lượt hiển thị và tệp cửa hàng. Club tính theo số kỳ thu phí thành công, có cả gia hạn. Tỷ lệ đã miễn quảng cáo là bình quân trong tháng, cần tự điều chỉnh theo người sở hữu và thuê bao.</p>
+<p>Thu về = doanh số trong cửa hàng sau hoàn tiền và phí cửa hàng + quảng cáo. Phần còn lại trừ vận hành, thu hút người chơi và sản xuất nội dung Club nếu bật. Chưa trừ thuế, lương ngoài chi phí nhập hoặc vốn phát triển. Hoà vốn DAU giả định cơ cấu người chơi, hiệu suất và tổng chi phí ổn định. Không dùng doanh thu bình quân này làm CPI mục tiêu.</p>
+</details>
+</section>
+<section id="ads"><div class="eyebrow">03 &nbsp; / &nbsp; BẢN ĐỒ QUẢNG CÁO</div>
+<h2>Khi nào để yên cho người chơi?</h2>
+<div class="grid3">
+<article><b class="tag">GIỮ SẠCH</b><h3>Chơi và chăm sóc</h3><p>Intro, Home, phòng chăm sóc, khi kéo COghe, thắng, thua, Retry, ngủ phục hồi, tiến hoá và chụp ảnh đều không có quảng cáo chen ngang.</p></article>
+<article><b class="tag">THỬ TRƯỚC · 18+</b><h3>Album → Phông cảnh</h3><p>Chủ động chọn video để mượn một cảnh trong 10 phút. Quà gốc, chụp, lưu ảnh và tiến hoá luôn miễn phí. Tối đa 2 video mỗi 24 giờ.</p></article>
+<article><b class="tag later">CHỈ THỬ SAU · 18+</b><h3>Báo cáo tuần / Tổng kết buổi tập</h3><p>Banner trong trang tĩnh riêng. Xen kẽ chỉ sau khi kết thúc trọn buổi và nhận thưởng. Thử từng loại ở các nhóm khác nhau. Tối đa 1 xen kẽ mỗi 24 giờ.</p></article>
+</div>
+</section>
+<footer><span>COghe Pet Life · Đề xuất để duyệt · Chưa triển khai vào game</span><a href="../MONETIZATION.md">Đọc thiết kế, giá bán và quy tắc thử nghiệm ↗</a></footer>
+</main>
+<script src="model.js"></script>
+<script src="review.js"></script>
+</html>
