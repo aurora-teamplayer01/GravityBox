@@ -1,0 +1,66 @@
+PET_CONTROLS_PASS C8 fps=60 launches=11 pads=9 retry=free
+PET_CONTROLS_PASS C8 fps=30 launches=11 pads=9 retry=free
+PET_CONTROLS_PASS C9 fps=60 launches=12 pads=4 retry=free
+PET_CONTROLS_PASS C9 fps=30 launches=12 pads=4 retry=free
+PET_CONTROLS_PASS C10 fps=60 launches=15 pads=6 retry=free
+PET_CONTROLS_PASS C10 fps=30 launches=15 pads=6 retry=free
+PET_CAMERA lesson=1 frames=135 aim=16 x=0.020 y=0.062
+PET_GLASS_PATH lesson=1 launches=2 pads=1
+PET_SLIME_WON C1 wins=1 energy=94.00 xp=+8
+PET_CAMERA lesson=2 frames=554 aim=32 x=1.443 y=0.048
+PET_GLASS_PATH lesson=2 launches=4 pads=0
+PET_SLIME_WON C2 wins=2 energy=94.00 xp=+8
+PET_CAMERA lesson=3 frames=643 aim=48 x=0.658 y=0.352
+PET_GLASS_PATH lesson=3 launches=6 pads=5
+PET_SLIME_WON C3 wins=3 energy=94.00 xp=+8
+PET_CAMERA lesson=4 frames=690 aim=56 x=0.786 y=0.066
+PET_GLASS_PATH lesson=4 launches=7 pads=5
+PET_SLIME_WON C4 wins=4 energy=94.00 xp=+20
+PET_CAMERA lesson=5 frames=781 aim=64 x=0.022 y=1.046
+PET_GLASS_PATH lesson=5 launches=8 pads=7
+PET_SLIME_WON C5 wins=5 energy=94.00 xp=+20
+PET_CAMERA lesson=6 frames=1899 aim=72 x=1.606 y=0.082
+PET_GLASS_PATH lesson=6 launches=9 pads=8
+PET_SLIME_WON C6 wins=6 energy=94.00 xp=+20
+PET_CAMERA lesson=7 frames=1173 aim=80 x=0.834 y=0.452
+PET_GLASS_PATH lesson=7 launches=10 pads=7
+PET_SLIME_WON C7 wins=7 energy=94.00 xp=+20
+PET_CAMERA lesson=8 frames=1074 aim=88 x=0.141 y=1.165
+PET_GLASS_PATH lesson=8 launches=11 pads=9
+PET_SLIME_WON C8 wins=8 energy=94.00 xp=+20
+PET_CAMERA lesson=9 frames=1160 aim=96 x=0.890 y=1.025
+PET_GLASS_PATH lesson=9 launches=12 pads=4
+PET_SLIME_WON C9 wins=9 energy=94.00 xp=+20
+PET_CAMERA lesson=10 frames=1210 aim=110 x=2.491 y=1.423
+PET_GLASS_PATH lesson=10 launches=14 pads=6
+PET_SLIME_WON C10 wins=10 energy=94.00 xp=+20
+PET_CAMPAIGN_PASS 10 first clears via map, all rooms using the Slime pull controller
+PET_SLIME_PASS rooms=10 agility=0 drops=0 crystals=0
+master-route-slime PET_SLIME_PASS rooms=10 agility=0 drops=0 crystals=0
+mix-route-slime PET_SLIME_PASS rooms=10 agility=65 drops=0 crystals=0
+adult-slime PET_SLIME_PASS rooms=10 agility=65 drops=0 crystals=0
+PET_LESSONS_PASS played=21 claimed=115 E2
+PET_AGILITY_PASS 20 live stages, 3840 solves, gates, input, retries, audio and rewards
+PetCampaign: 8779 checks passed
+21 non-Slime lessons, 1512 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+PET_GLASS_INTRO_PASS 9176 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs
+PASS 191955 Pet Life assertions
+PET_ROUTES_PASS 220 pickup layouts from 2 flight logs. Saved progress, resets and duplicate catches passed.
+campaign-slime 10 rooms {'creature_whoosh': 83, 'glass_tok': 87, 'creature_slide': 71, 'xylo_4': 7, 'tube_in': 10} peaks [0.3763, 0.3522, 0.5387, 0.51, 0.473, 0.491, 0.4921, 0.4972, 0.4751, 0.5356]
+adult-slime 10 rooms {'creature_whoosh': 84, 'glass_tok': 87, 'creature_slide': 70, 'xylo_4': 7, 'tube_in': 10} peaks [0.3754, 0.3522, 0.5387, 0.464, 0.4681, 0.4955, 0.4886, 0.4967, 0.5385, 0.5437]
+
+# Earlier Pet Life verification for unchanged modes
+PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab sun E2 drops=6 needs=71,94,100,100
+PET_CONTACT_PASS skip=True S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab sun E2 drops=6 needs=71,94,100,100
+PET_UI_PASS home, train, evolve, both rest choices, snack drag, wash, play, profile, settings, book
+PET_UI_PASS home, train, evolve, both rest choices, snack drag, wash, play, profile, settings, book
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+2C+2T rotating: E3 day 2, E6 day 20, E9 day 66, 1920 campaign XP
+2C+2T Strength: E3 day 2, E6 day 20, E9 day 66, 1920 campaign XP
+PET_DAYS_MODEL_PASS 576 checks, Lv1-75, E0-9, offline, save rollback and stale rewards
+Pet care history: 390 checks passed (guided intro, decay, naps, rollback, v7 upgrade, mixed album).
+PET_RHYTHM_PASS E2 ranks 1-5, E9, XP, lamp, sleep and next day
+PET_RHYTHM_PASS E2 ranks 1-5, E9, XP, lamp, sleep and next day
+PET_MEMORIES_PASS growth XP, recovery, training records, E9, album, PNG, 960 views
+PET_MEMORIES_PASS growth XP, recovery, training records, E9, album, PNG, 960 views

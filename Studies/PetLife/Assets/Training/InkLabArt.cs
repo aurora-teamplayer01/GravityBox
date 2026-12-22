@@ -4,14 +4,14 @@ namespace AlienPet.Abyss
 {
     internal sealed partial class PetExercise
     {
-        static readonly string[] Shapes={"heart","star","drop","moon","bolt","care"};
-        static Color Tint(int i)=>i==0?Coral:i==1?Gold:i==2?Ice:i==3?Plum:i==4?Mint:White;
+        static readonly string[] Shapes={"heart","star","drop","moon","bolt","care","sun"};
+        static Color Tint(int i)=>i==0?Coral:i==1?Gold:i==2?Ice:i==3?Plum:i==4?Mint:i==6?Gold:White;
 
         void PaintShape(PetUI g,out string text,out string tip){
             g.Glow(195,342,183,Fade(Plum,.16f));
             if(PipeLab){
                 text=lab==LabRule.Twin?"Light both stars together":"Connect the drop to the star";
-                tip="Tap a tile to turn its pipe clockwise";
+                tip=rank>=2?"Some bends need two taps to line up":"Tap a tile to turn its pipe clockwise";
                 PaintPipes(g);
                 return;
             }
@@ -24,7 +24,7 @@ namespace AlienPet.Abyss
             text=lab==LabRule.Shadow?"Tap the matching shape":lab==LabRule.Pattern?"Which shape is missing?":
                 Peek?"Remember, then tap in order":"Keep going from left to right";
             tip=lab==LabRule.Shadow?"Tap a shape or drag it into the shadow":
-                lab==LabRule.Pattern?"Both sides repeat the same pattern":"Tap the code to see it again";
+                lab==LabRule.Pattern?(Mirror?"Mirror the shapes across the line":"Both sides repeat the same pattern"):"Tap the code to see it again";
             PaintCode(g);
         }
 
@@ -32,7 +32,7 @@ namespace AlienPet.Abyss
         // seal. The stamped face and the acceptance tick use separate shapes.
         static void Specimen(PetUI g,float x,float y,float w,float h,int symbol,bool down,bool correct,bool wrong){
             float a=x-w*.5f,b=y-h*.5f;
-            if(down)b+=3;
+            if(down){b+=3;y+=3;}
             Color edge=wrong?Coral:correct?Mint:down?Plum:Silver;
             g.Box(a,b+4,w,h,16,Ink);
             g.Gradient(a,b,w,h,16,Color.Lerp(edge,White,.39f),edge);
@@ -40,12 +40,13 @@ namespace AlienPet.Abyss
             if(symbol<0){
                 g.Box(a+7,b+7,w-14,h-14,11,Fade(Ice,.09f));
                 g.Icon("crystal",x,y,30,Soft);
-                g.Dot(x,y-32,2,Silver);g.Dot(x,y+32,2,Silver);
+                g.Dot(x,y-h*.32f,2,Silver);g.Dot(x,y+h*.32f,2,Silver);
             }else{
                 Color tone=Tint(symbol);
                 g.Glow(x,y,34,Fade(tone,.25f));
-                g.Icon(Shapes[symbol],x,y+2,41,Ink);
-                g.Icon(Shapes[symbol],x,y,40,tone);
+                float size=h<=72?32:40;
+                g.Icon(Shapes[symbol],x,y+2,size+1,Ink);
+                g.Icon(Shapes[symbol],x,y,size,tone);
             }
             if(correct||wrong){
                 g.Dot(x,b+h-13,9,edge);
@@ -56,8 +57,11 @@ namespace AlienPet.Abyss
         void PaintCode(PetUI g){
             Dial(g,23,212,344,132);
             if(lab==LabRule.Pattern){
-                g.Line(195,233,195,323,2,Silver);
-                for(int s=-1;s<=1;s+=2)g.Box(195+s*83-55,320,110,3,1.5f,Fade(Plum,.6f));
+                g.Line(195,233,195,323,2,Mirror?Gold:Silver);
+                for(int s=-1;s<=1;s+=2){
+                    g.Box(195+s*83-55,320,110,3,1.5f,Fade(Plum,.6f));
+                    Chevron(g,195+s*83,233,Mirror?-s:1,6,Mirror?Gold:Plum);
+                }
             }
             for(int i=0;i<codeSize;i++){
                 bool target=i==slot&&!Celebrate;
@@ -97,6 +101,11 @@ namespace AlienPet.Abyss
             if(pick>=0&&stampY<370){
                 g.Dot(stampX,stampY,25,Ink);
                 g.Icon(Shapes[pads[pick]],stampX,stampY,34,Tint(pads[pick]));
+            }else if(Celebrate && !Reduced && Transition<.45f){
+                float u=Transition/.45f;
+                float x=Lerp(stampX,CodeX(slot),u),y=Lerp(stampY,278,u)-112*u*(1-u);
+                g.Glow(x,y,33,Fade(Mint,.58f*(1-u)));
+                g.Icon(Shapes[StampGoal],x,y,33,Fade(White,1-u*u));
             }
         }
 
@@ -134,8 +143,14 @@ namespace AlienPet.Abyss
                     g.Arc(x,y,23,1.8f,0,2*PI,Fade(Plum,.26f+.62f*Pulse));
                     hint=false;
                 }
+                // Ease into the tooth of the next detent. An early second
+                // tap always rotates the real joint, never a visual copy.
+                float u=rotating==i&&!Reduced?Clamp01((t-twisted)/.14f):1;
+                float angle=-.5f*PI*(1-u)*(1-u)*(1-1.85f*u);
+                float cs=Cos(angle),sn=Sin(angle);
                 for(int k=0;k<4;k++)if((pads[i]&(1<<k))!=0){
-                    float dx=k==1?1:k==3?-1:0,dy=k==0?-1:k==2?1:0;
+                    float a=k==1?1:k==3?-1:0,b=k==0?-1:k==2?1:0;
+                    float dx=cs*a-sn*b,dy=sn*a+cs*b;
                     g.Line(x,y,x+dx*29,y+dy*29,13,Rim);
                     g.Line(x,y,x+dx*29,y+dy*29,8,c);
                     // Illuminate filled glass rather than implying motion

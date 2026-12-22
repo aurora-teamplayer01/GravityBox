@@ -2,7 +2,13 @@
 
 [Trở về GDD](../COGHE_PET_LIFE_GDD.md) · [Phép thử sinh dáng](genome.cjs) · [Kế hoạch kiểm chứng](CHECKS.md)
 
-## Quy tắc hiện hành · Pet Life v5 · 17/12/2026
+## Quy tắc hiện hành · Pet Life 1.7 · 18/12/2026
+
+[Cùng một cá thể từ E0 đến E10, mực gốc và mực pha](../../Docs/Verification/COghePetLife/InkEvolution/review.html) · [Điều kiện của 10 lần lột xác](../COGHE_PET_LIFE_GDD.md#4-tiến-hoá-và-kinh-tế)
+
+Bản này tách mốc chơi khỏi bậc hình thể. E0 dùng hình dáng Google Play. E1–E10 lấy lần lượt hình thể 0–9 của bộ dựng cũ. Các ngưỡng chốt dòng và đột biến tính theo số lần lột xác. Khi đối chiếu các hình, bảng hình thể và phim cũ bên dưới, cộng một vào bậc tạo hình. Các mốc chốt gen giữ nguyên.
+
+Cả mười một hình thái giữ chất mực đen bóng của Glass C. Thói quen và luyện tập để lại dấu trên hình khối, hoa văn và cử động. Người chơi đổi màu thân bằng 12 ống trong Ink Lab. Mỗi trang album lưu một bản màu riêng, lần tiến hoá sau thừa hưởng hỗn hợp người chơi vừa lưu.
 
 **Mục tiêu trải nghiệm.** Nhìn bé của người khác, người chơi đoán được điều gì đó về thời gian hai chủ đã ở bên pet. Khi kể lại, mỗi chủ có thể chỉ ra một khoảnh khắc của chính mình. Màn tiến hoá chỉ báo điều kiện. Lúc bé chui ra khỏi vỏ mới hiện tên và một câu gợi lại việc đã làm. Trang Album lưu hình thái đã đạt. Ở nhà mỗi dòng có lời chào riêng và bé đáp lại món đồ chơi từng thích.
 
@@ -10,14 +16,15 @@
 
 | Kỳ | Dấu mốc |
 | --- | --- |
-| E0 | Một giọt mực mang mã 128 bit tạo trên máy. Chưa có hình hài trưởng thành. |
-| E1 | Mọc hai mầm phát sáng, có màu cá nhân. Chưa xác định tên dòng. Ba bài hướng dẫn đã cho mọi người cùng số điểm 1/2/1/1. |
+| E0 | COghe đen bóng, thân thấp, hai mắt trắng và hai râu. Mã 128 bit tạo trên máy. |
+| E1 | Bé đứng cao hơn, lộ răng sữa và biểu cảm của Hatchling. Chưa xác định tên dòng. Ba bài hướng dẫn đã cho mọi người cùng số điểm 1/2/1/1. |
 | E2 | So mức tăng của từng môn kể từ E1. Môn cao nhất chọn nhóm. Khi bằng điểm, dùng mã lúc sinh để chọn trong số các môn ngang điểm. Thói quen tung bóng, đưa đồ ăn, xoa bọt ở kỳ đầu và mã lúc sinh chọn một trong ba dòng. |
 | E3–E4 | Chi chính dài ra. Dáng gối, độ uốn, thế dang tay, góc gạc hoặc độ mở cánh dần bộc lộ. Cách bắt bóng và xoa bọt của kỳ E3 để lại dấu lâu dài. |
 | E5 | Rẽ nhánh đột biến lần đầu, xác suất thiết kế 7%. Cơ thể vẫn giữ dòng đã chọn ở E2. |
 | E6 | Trong ba môn còn lại, chọn môn có mức tăng cao nhất từ sau E2 đến E6. Đây là dấu phụ cố định. Kết hợp 12 dòng × 3 hướng tạo 36 tổ hợp trước khi tính kích thước, màu và đột biến. |
 | E7–E8 | Phát triển hình khối và tư thế. Nếu chưa đột biến thì có thêm một cơ hội 5% ở E8. |
-| E9 | Bộc lộ hết độ xoè, tầm vươn và tỷ lệ trưởng thành. Tiếp tục chăm hay nhuộm màu vẫn giữ nguyên hình khối. |
+| E9 | Thân gần trưởng thành, các bộ phận riêng mở rộng. |
+| E10 | Bộc lộ hết độ xoè, tầm vươn và tỷ lệ trưởng thành. Tiếp tục chăm hay nhuộm màu vẫn giữ nguyên hình khối. |
 
 | Môn đầu đời | Ba hướng cơ thể |
 | --- | --- |
@@ -157,16 +164,19 @@ Giữ nút một giây. [Mô hình tiến trình](../../Studies/PetLife/Assets/M
 |---|---|
 | 0–1,12 | Bé nghiêng đầu dõi theo một đốm sáng, chớp mắt rồi hít vào |
 | 1,12–1,65 | Bé thu chi, cuộn mình. Vỏ trứng lớn dần ôm lấy khối mực |
-| 1,65–2,91 | Trứng rung ba nhịp mạnh dần. Vệt nứt sáng lan từ đỉnh xuống. Đổi sang gen mới ở giây 2,60 khi cơ thể còn nằm trong vỏ |
-| 2,91–4,80 | Vỏ vỡ, giọt mực và tia sáng toả ra. Một dòng mực vọt lên, kéo dài rồi bung thành cơ thể mới |
-| 4,80–6,50 | Bé tiếp đất, nảy nhẹ rồi chào người chơi. Sau đó có thể vào album hoặc về nhà |
+| 1,65–2,91 | Trứng rung ba nhịp mạnh dần. Vệt nứt sáng lan từ đỉnh xuống |
+| 2,91–3,99 | Vỏ vỡ. Bé hiện lại trong dáng cũ, ngước nhìn rồi rụt người lấy đà. Camera tiến gần theo góc nghiêng |
+| 3,99–4,87 | Mực dồn vào lõi 32 hạt, nhấc lên khỏi sàn. Hai thế hệ dùng chung hình giọt mực tại thời điểm đổi cơ thể, giây 4,70 |
+| 4,87–6,55 | Từ giọt mực, gương mặt, thân và các chi mới dần thành hình. Camera hạ thấp và đổi góc để thấy tầm vươn của cơ thể mới |
+| 6,55–7,60 | Bé bung rộng, lướt một nhịp theo thế mạnh của mình. Camera trở về chính diện |
+| 7,60–9,30 | Bé tiếp đất, nảy nhẹ rồi chào người chơi. Mở phần thưởng hoặc tiếp tục hành trình |
 
-Hướng Sức mạnh hạ trọng tâm, Linh hoạt lướt và đổi hướng, Sáng tạo xoay theo đường số tám, Sức bền lơ lửng lâu hơn. Họ lai phảng phất nhịp của môn thứ hai khi hạ xuống. Họ cân bằng lấy môn vừa tập nếu có. E9 dùng ánh vàng.
+Hướng Sức mạnh hạ trọng tâm, Linh hoạt lướt và đổi hướng, Sáng tạo xoay theo đường số tám, Sức bền lơ lửng lâu hơn. Họ lai phảng phất nhịp của môn thứ hai khi hạ xuống. Họ cân bằng lấy môn vừa tập nếu có. E10 dùng ánh vàng.
 
 Có thể bỏ qua sau 0,3 giây. Chế độ giảm chuyển động đưa thẳng đến kết quả. Bỏ qua và xem lại không thu thêm tài nguyên, tính lại gen hay cộng thưởng.
 
 ## 5. Album và lý do để khoe
 
-[Album trên máy](../../Studies/PetLife/Assets/LifeEvolution.cs) chỉ hiển thị những kỳ đã đạt. Trang E0 ghi ngày gặp gỡ. Các trang E1–E9 cho xem lại hình thể, điểm bốn môn, đồ chơi ưa thích nếu có và một câu nhắc hành động thật của kỳ đó. Khi không có chi tiết nổi bật, dùng lời nhắc chung. Nút “Replay” phát lại lần biến đổi từ trang liền trước.
+[Album trên máy](../../Studies/PetLife/Assets/LifeEvolution.cs) chỉ hiển thị những kỳ đã đạt. Trang E0 ghi ngày gặp gỡ. Các trang E1–E10 cho xem lại hình thể, điểm bốn môn, đồ chơi ưa thích nếu có và một câu nhắc hành động thật của kỳ đó. Khi không có chi tiết nổi bật, dùng lời nhắc chung. Nút “Replay” phát lại lần biến đổi từ trang liền trước.
 
 Với hồ sơ Pet Life cũ hợp lệ, giữ các kỳ và gen đã lưu. Bộ phận mới được dựng từ dữ liệu ấy nên ảnh có thể khác bản cũ dù lịch sử nuôi không đổi. Không cần tài khoản hoặc kết nối mạng để mở album, chăm bé hay tiến hoá. Trong Album, có thể xoay và [lưu chân dung một hoặc hai kỳ](../../Docs/Verification/COghePetLife/GrowingTogether/review.html) dưới dạng PNG. Chỉ xuất ảnh khi người chơi bấm Save photo. Game không tự đăng ảnh.

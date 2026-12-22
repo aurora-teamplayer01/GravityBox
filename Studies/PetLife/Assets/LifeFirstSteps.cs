@@ -18,7 +18,7 @@ namespace AlienPet.Abyss
             if(d.Need[2]<60)return NeedsNap?Page.Sleep:Page.Sun;
             // A stroke can raise Joy to 65 before the first 30 points
             // of contact have earned XP. Finish that exchange with a toy.
-            if(d.XP<m.Goal.XP){
+            if(d.Stage==0 && d.XP<m.Goal.XP){
                 if(d.Need[3]<100 && d.Credit[3]+100-d.Need[3]>=30)return Page.Toys;
                 if(d.Need[0]<90 && d.Credit[0]+100-d.Need[0]>=30)return Page.Kitchen;
                 if(d.Need[1]<100 && d.Credit[1]+100-d.Need[1]>=30)return Page.Bath;
@@ -30,7 +30,8 @@ namespace AlienPet.Abyss
         // player. Older free-care saves keep their familiar suggestions.
         int Starter(){
             if(!FirstSteps || !m.CanTrain)return -1;
-            if(d.Opening==8)return !m.Cleared(1,3) && (d.Stage==0 || d.Wins==0)?1:-1;
+            if(d.Stage==1)return m.NeedsCampaign?1:-1;
+            if(d.Opening==8)return -1;
             int first=d.Care[2]>d.Care[3]?0:2;
             if(!m.Cleared(first,0))return first;
             if(!m.Cleared(2-first,0))return 2-first;
@@ -42,9 +43,9 @@ namespace AlienPet.Abyss
             return pick>=0?"Try "+PetExercise.Title(pick,0):"Choose a drill";
         }
         string NextLabel(Page action)=>action switch{
-            Page.Kitchen=>"Feed me",Page.Bath=>"Give me a bath",Page.Toys=>"Play together",
+            Page.Map=>"Next room",Page.Kitchen=>"Feed me",Page.Bath=>"Give me a bath",Page.Toys=>"Play together",
             Page.Sun=>"Catch sunlight",Page.Sleep=>"Time for a nap",Page.Train=>StarterLabel(),
-            Page.Evolve=>d.Stage==0?"Evolve to E1":"Evolve to E2",_=>"Care"
+            Page.Evolve=>"Evolve to E"+(d.Stage+1),_=>"Care"
         };
         void FollowStep(Page action){
             if(action==Page.Toys)toy=d.Stage==0?0:1;
@@ -63,36 +64,18 @@ namespace AlienPet.Abyss
             if(showGraduation && m.Ready){
                 FirstUnlock();return;
             }
-            bool shortcut=FirstSteps && NextStep()!=Page.Toys && d.Need[3]>=60;
+            bool shortcut=!d.Guided && NextCare()!=Page.Toys && d.Need[3]>=60;
             bool bonding=d.Opening==7;
             Toys(shortcut);
             if(bonding && d.Opening==8){showGraduation=true;clock=0;React(Act.Win);Sound("creature_tada");return;}
             if(page==Page.Toys && d.Opening==7 && !Busy && drag<0)CareSwipe(195,604,195,490);
             if(page==Page.Toys&&shortcut){
-                var target=NextStep();
-                if(Button(NextLabel(target),169,739,199,58,Mint))FollowStep(target);
+                var target=NextCare();
+                if(Button(NextLabel(target),169,739,199,58,Mint))FollowCare(target);
             }
         }
 
-        void HomeMilestones(){
-            // Keep the status outside the pet's silhouette. The speech
-            // bubble above it remains the tappable next action.
-            Card(97,224,196,35,17);
-            ui.Text(d.Stage==0?"E1":"E2",123,241,13,Lilac,true);
-            for(int i=0;i<4;i++){
-                float cx=151+i*23;
-                bool ok=d.Need[i]>=60;
-                ui.Icon(symbols[i],cx,241,15,ok?Mint:Dim);
-            }
-            ui.Line(235,232,235,250,1,Rim);
-            for(int i=0;i<m.Goal.Fresh;i++){
-                float cx=263+(i-(m.Goal.Fresh-1)*.5f)*20;
-                ui.Icon("star",cx,241,17,i<d.Wins?Gold:Dim);
-            }
-            if(Hit(97,217,196,49))Go(Page.Evolve);
-        }
-
-        // Both first gates have a zero stat floor. Show exactly the tasks
+        // The starter kit already covers the E2 stat floor. Show exactly the tasks
         // that can block a first session, with a direct link to each need.
         bool EarlyGate(PetGate g){
             int good=0;
@@ -109,8 +92,10 @@ namespace AlienPet.Abyss
                 ui.Text(FloorToInt((float)d.Need[i]).ToString(),x,453,15,ok?Mint:Gold,true);
                 if(Hit(x-38,406,76,65)){CareFor(i);return true;}
             }
-            if(GoalRow("pet","Care level",d.Level,g.Level,495,Mint)){FollowStep(NextStep());return true;}
-            if(GoalRow("star","Training wins",d.Wins,g.Fresh,541,Gold)){Go(Page.Train);return true;}
+            if(d.Stage==1){
+                if(GoalRow("star","Campaign XP",d.XP,g.XP,495,Gold)){CampaignMap();return true;}
+            }else if(GoalRow("pet","Level",d.Level,g.Level,495,Mint)){FollowStep(NextStep());return true;}
+            if(GoalRow("star","Training units",d.Wins,g.Fresh,541,Gold)){Go(Page.Train);return true;}
             ui.Line(42,571,348,571,1,Rim);
             if(GoalRow("drop","Drops cost",d.Drops,g.Drops,598,Mint)||
                GoalRow("crystal","Crystals cost",d.Crystals,g.Crystals,644,Lilac)){Go(Page.Train);return true;}
@@ -130,7 +115,7 @@ namespace AlienPet.Abyss
             ui.Glow(76,617,49,Alpha(tint,.21f+.2f*pop));
             ui.Dot(76,617,30,Navy);
             ui.Arc(76,617,30,1.6f,0,2*PI,tint);
-            ui.Icon(ToyIcons[id],76,617,30+7*pop,tint);
+            ui.Badge(ToyArt[id],76,617,63+7*pop);
             ui.Text(stage==1?"Play the drums":"Blow bubbles",123,607,19,White,true,TextAnchor.MiddleLeft);
             ui.Text(stage==1?"I can echo your beat!":"Let’s pop them together!",123,632,14,tint,true,TextAnchor.MiddleLeft);
             ui.Icon("play",331,617,18,tint);

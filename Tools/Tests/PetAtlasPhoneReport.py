@@ -61,7 +61,7 @@ def read(path):
                 _, phase, stage, branch, _, t, cost, verts, target, eco, gc = last.split(",")
                 f = Tick(phase, int(stage), int(branch), ns(t), float(cost)/1000,
                          int(verts), int(target), int(eco), int(gc))
-                if (f.phase not in {*SCENES, "settle", "end"} or f.stage not in range(10)
+                if (f.phase not in {*SCENES, "settle", "end"} or f.stage not in range(11)
                         or f.branch not in range(len(SPECIES)) or frames and f.timestamp <= frames[-1].timestamp):
                     raise ValueError(f"Mốc Unity không hợp lệ hoặc sai thứ tự {last}")
                 frames.append(f)
@@ -100,10 +100,13 @@ def summarize(parts):
 
 def measure(path):
     meta, frames, shown, sensors = read(path)
+    # Keep E9 reports reproducible from the archived pre-hatchling traces.
+    last = max(9, max(f.stage for f in frames))
+    stages = range(last + 1)
     bins = defaultdict(list)
     slow, notices, segments = [], [], []
-    missing = {(name, stage, "home") for name in SPECIES for stage in range(10)}
-    missing.update((name, 9, "touch") for name in SPECIES)
+    missing = {(name, stage, "home") for name in SPECIES for stage in stages}
+    missing.update((name, last, "touch") for name in SPECIES)
     offset = 0
     for (phase, stage, branch), group in groupby(frames, lambda f: f[:3]):
         ticks = list(group)
@@ -128,9 +131,9 @@ def measure(path):
             missing.discard((name, stage, phase))
             bins["overall"].append(sample)
             bins[f"E{stage}"].append(sample)
-            if stage == 9:
+            if stage == last:
                 bins[name].append(sample)
-                bins["E9_"+phase].append(sample)
+                bins["apex_"+phase].append(sample)
                 if phase == "touch":
                     # PetPhone.AtlasStep drags for 3.6 seconds before release.
                     # Estimate this boundary from F, never from a nominal frame count.
@@ -158,21 +161,23 @@ def measure(path):
     memory = [s["MiB"] for s in sensors if s.get("MiB", 0) > 0]
     if not memory:
         notices.append("Không có mẫu bộ nhớ hợp lệ.")
-    if len(bins["drag"]) != len(bins["E9_touch"]):
+    if len(bins["drag"]) != len(bins["apex_touch"]):
         notices.append("Thiếu dữ liệu để tách riêng giai đoạn xoay và giai đoạn chào.")
-    if len({(m.get("branch"), m["stage"]) for m in sensors}) < 120:
-        notices.append("Không đủ các mốc trạng thái máy cho 120 cảnh.")
+    marker_count = len(SPECIES)*len(stages)
+    if len({(m.get("branch"), m["stage"]) for m in sensors}) < marker_count:
+        notices.append(f"Không đủ các mốc trạng thái máy cho {marker_count} cảnh.")
     overall = summarize(bins["overall"])
     if overall["target_fps"] != [60] or overall["eco"] != [0]:
         notices.append("Mục tiêu FPS khác 60 hoặc chế độ giảm tải đã bật trong lượt đo.")
     return dict(source=path.name, meta=meta, notices=notices, markers=sensors,
                 peak_sampled_MiB=max(memory, default=None), overall=overall,
                 excluded={k: summarize(bins[k]) for k in ("startup", "switch", "end") if k in bins},
-                by_stage={f"E{i}": summarize(bins[f"E{i}"]) for i in range(10)},
-                e9_phase={k: summarize(bins["E9_"+k]) for k in SCENES if "E9_"+k in bins},
-                e9_touch={k: summarize(bins[k]) for k in ("drag", "greet")
-                          if len(bins["drag"]) == len(bins["E9_touch"])},
-                e9_species={k: summarize(bins[k]) for k in SPECIES}, segments=segments,
+                by_stage={f"E{i}": summarize(bins[f"E{i}"]) for i in stages},
+                **{f"e{last}_phase": {k: summarize(bins["apex_"+k]) for k in SCENES if "apex_"+k in bins},
+                   f"e{last}_touch": {k: summarize(bins[k]) for k in ("drag", "greet")
+                                      if len(bins["drag"]) == len(bins["apex_touch"])},
+                   f"e{last}_species": {k: summarize(bins[k]) for k in SPECIES}},
+                segments=segments,
                 slow_intervals=sorted(slow, key=lambda x: -x["gap_ms"]))
 
 
@@ -220,10 +225,12 @@ strong{color:#ffca74}a{color:#83e0ff}
         web.append("</table></div>")
         md.append("\n".join(lines))
 
-    e9 = data["by_stage"]["E9"]
-    paragraph(f"E9 đạt {e9['fps']:.2f} FPS trong {e9['seconds']:.2f} giây trên 12 dòng. "
-              f"Có {e9['over25']} trong {e9['samples']} khoảng hiển thị dài hơn 25 ms, "
-              f"trong đó {e9['over50']} khoảng dài hơn 50 ms.")
+    stages = range(len(data["by_stage"]))
+    final = f"E{stages[-1]}"
+    apex = data["by_stage"][final]
+    paragraph(f"{final} đạt {apex['fps']:.2f} FPS trong {apex['seconds']:.2f} giây trên 12 dòng. "
+              f"Có {apex['over25']} trong {apex['samples']} khoảng hiển thị dài hơn 25 ms, "
+              f"trong đó {apex['over50']} khoảng dài hơn 50 ms.")
     overall = data["overall"]
     meta = data["meta"]
     paragraph(f"Màn hình {meta['screen']} · texture {meta['texture']} px · mục tiêu "
@@ -246,32 +253,32 @@ strong{color:#ffca74}a{color:#83e0ff}
         paragraph(f"Giây {s['at_sec']:.2f} · {s['species']} E{s['stage']} · {action} · {s['gap_ms']:.2f} ms.")
     paragraph("Các cột p95, p99, Đỉnh và Paint p95 tính bằng mili giây. >25, >33,3 và >50 đếm khoảng vượt ngưỡng. "
               "ΔGC đếm lần thu gom bộ nhớ. Paint chỉ đo thời gian gọi hàm vẽ của game.")
-    table("E9 theo thao tác", {SCENES[k]: v for k, v in data["e9_phase"].items()})
-    if data["e9_touch"]:
-        table("Chi tiết thao tác ở E9", {"Xoay": data["e9_touch"]["drag"],
-                                         "Thả, chạm và chào": data["e9_touch"]["greet"]})
+    table(f"{final} theo thao tác", {SCENES[k]: v for k, v in data[final.lower()+"_phase"].items()})
+    touch = data[final.lower()+"_touch"]
+    if touch:
+        table(f"Chi tiết thao tác ở {final}", {"Xoay": touch["drag"], "Thả, chạm và chào": touch["greet"]})
         paragraph("Hai hàng trên chia nhỏ nhóm xoay và chạm. Mốc thả tay ước tính ở giây 3,6 của mỗi lượt.")
-    table("E9 theo dòng", data["e9_species"])
+    table(f"{final} theo dòng", data[final.lower()+"_species"])
     idle = {(s["species"], s["stage"]): s for s in data["segments"] if s["phase"] == "home"}
-    portraits = [f"../images/family-{i:02d}-E9.jpg" for i in range(len(SPECIES))]
+    portraits = [f"../images/family-{i:02d}-{final}.jpg" for i in range(len(SPECIES))]
     illustrated = all((dest/p).is_file() for p in portraits)
-    web.append("<h2>120 mẫu đứng yên · p95 (ms)</h2>")
-    web.append("<p>Màu vàng đánh dấu p95 vượt 20 ms. Cột E9 trong bảng này chỉ tính lúc đứng yên."
-               + (" Ảnh nhận diện E9 lấy từ bản macOS." if illustrated else "") + "</p>")
+    web.append(f"<h2>{len(idle)} mẫu đứng yên · p95 (ms)</h2>")
+    web.append(f"<p>Màu vàng đánh dấu p95 vượt 20 ms. Cột {final} trong bảng này chỉ tính lúc đứng yên."
+               + (f" Ảnh nhận diện {final} lấy từ bản macOS." if illustrated else "") + "</p>")
     web.append('<div><table class="grid"><tr><th>Dòng</th>'+
-               ''.join(f"<th>E{stage}</th>" for stage in range(10))+"</tr>")
+               ''.join(f"<th>E{stage}</th>" for stage in stages)+"</tr>")
     for i, name in enumerate(SPECIES):
         image = f'<img width="52" height="52" src="{portraits[i]}" alt="">' if illustrated else ""
         web.append(f"<tr><th>{image}{name}</th>")
-        for stage in range(10):
+        for stage in stages:
             s = idle[name, stage]
             style = "slow" if s["p95_ms"] > 20 else ""
             hint = f"{s['fps']:.2f} FPS · đỉnh {s['max_ms']:.2f} ms · {s['samples']} mẫu"
             web.append(f'<td class="{style}" title="{hint}">{s["p95_ms"]:.2f}</td>')
         web.append("</tr>")
     web.append("</table></div>")
-    table("Mười mốc tiến hoá", {**data["by_stage"], "Gộp": overall})
-    paragraph("E0–E8 đo khi quan sát từng hình thái. E9 tính thêm các thao tác mô phỏng. "
+    table(f"{len(stages)} hình thái", {**data["by_stage"], "Gộp": overall})
+    paragraph(f"E0–E{stages[-2]} đo khi quan sát từng hình thái. {final} tính thêm các thao tác mô phỏng. "
               "Các mốc E0 và E1 dùng dáng sơ sinh và dáng mầm của từng cá thể.")
     if data["excluded"]:
         labels = {"startup":"Khởi động", "switch":"Chuyển mẫu và ổn định", "end":"Kết thúc"}

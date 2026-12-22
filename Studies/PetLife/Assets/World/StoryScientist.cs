@@ -266,13 +266,12 @@ namespace AlienPet.Abyss
             Ring(-75,110,65,242,0xd78868);
             Ring(12,83,72,262,0x215668,true); Ring(-27,160,92,255,0x256576);
             Ring(-92,172,110,248,0x21878b); Ring(-170,180,110,245,0x247a86);
-            Ring(-380,165,103,240,0x225261); Ring(-555,196,109,239,0x152d48);
+            Ring(-380,165,103,240,0x225261); Ring(-795,196,109,239,0x152d48);
             for(int s=-1;s<=1;s+=2){
                 // Sleeve, lapel and collar, each folded toward the key light.
-                if(s>0)m.Ball(V(193*s,-302,293),V(83,299,120),0xc0dae6,.06f,18,14,Quaternion.Euler(0,0,7*s));
                 Vector3 P(float x,float y,float z)=>V(s*x,y,z);
                 var a=P(38,26,202);var b=P(165,-9,235);var c=P(210,-64,187);
-                var d=P(232,-260,137);var e=P(226,-570,152);var f=P(37,-570,105);
+                var d=P(232,-260,137);var e=P(226,-810,152);var f=P(37,-810,105);
                 var g=P(40,-255,111);var h=P(65,-80,125);
                 var i=P(75,-10,157);
                 m.Quad(a,b,c,i,Ivory);
@@ -292,7 +291,7 @@ namespace AlienPet.Abyss
                 m.Quad(inner,fold,tip,join,0xfaf8f2);
                 m.Quad(join,tip,corner,lower,Ivory);
                 m.Quad(corner,P(123,-77,151),P(45,-266,109),lower,0x9fb6c6);
-                m.Quad(lower,P(45,-266,109),P(44,-570,114),P(37,-570,101),0xf2fbfc);
+                m.Quad(lower,P(45,-266,109),P(44,-810,114),P(37,-810,101),0xf2fbfc);
                 m.Quad(join,lower,P(40,-256,123),P(79,-77,144),0xd8e6ed);
                 // Teal piping runs from the back of the neck to the lapel.
                 m.Tube(new[]{P(40,37,204),P(69,48,190),P(118,-32,130),P(88,-59,123)},

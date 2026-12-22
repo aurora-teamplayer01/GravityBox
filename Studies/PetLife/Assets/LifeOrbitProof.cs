@@ -46,7 +46,7 @@ namespace AlienPet.Abyss
         IEnumerator OrbitProof(){
             d.Age=4;d.Intro=true;m.Save();
             int views=0;
-            foreach(int stage in new[]{0,3,9}){
+            foreach(int stage in new[]{0,3,PetLifeModel.MaxStage}){
                 while(d.Stage<stage){PrepareMolt();Check(m.Evolve(),"test evolution");}
                 for(int i=0;i<4;i++)d.Need[i]=95;
                 int xp=d.XP;
@@ -75,7 +75,7 @@ namespace AlienPet.Abyss
                         }
                         yield return Release(245,565);
                         Check(!orbitDrag&&drag<0&&page==roomPage&&d.XP==xp&&d.Run==null,"no care or task triggered");
-                        if(roomPage==Page.Home&&quarter<3 || stage==9&&quarter==0 || stage==0&&quarter==1)
+                        if(roomPage==Page.Home&&quarter<3 || stage==PetLifeModel.MaxStage&&quarter==0 || stage==0&&quarter==1)
                             Shot($"E{stage}-{roomPage}-{(quarter+1)*90}");
                     }
                     float size=Screen.height/(2*world.View.orthographicSize);
@@ -132,11 +132,11 @@ namespace AlienPet.Abyss
             yield return Press(250,133);yield return Release(250,133);
             yield return Press(195,421);yield return Press(288,133,false);yield return Release(288,405);
             Check(tilt==45&&sunX>235,"sun slider owns the drag");
-            Shot("E9-Sun-edge");yield return null;
+            Shot("E10-Sun-edge");yield return null;
             Go(Page.Sleep);yield return null;
             yield return Press(140,133);yield return Release(140,133);
             yield return Press(180,630);yield return Press(252,133,false);yield return Release(252,400);
-            Check(tilt==315&&blanket,"blanket owns the drag");
+            Check(tilt==315&&blanket&&!d.Sleeping,"blanket owns the drag");
             d.Reduced=false;d.Need[1]=70;Go(Page.Bath);yield return null;
             for(int step=0;step<3;step++){
                 for(int frame=0;frame<150&&!DialVisible;frame++)yield return null;
@@ -145,10 +145,10 @@ namespace AlienPet.Abyss
                 var strokeTest=WashGesture(step);
                 while(strokeTest.MoveNext())yield return strokeTest.Current;
                 Check(tilt==(step+1)*90,"tool retains gesture ownership");
-                Shot($"E9-Wash-{step}");yield return null;
+                Shot($"E10-Wash-{step}");yield return null;
             }
             Check(bathDone&&d.Need[1]==100,"bathed in profile and rear views");
-            Debug.Log($"PET_ORBIT_PASS {views} views E0/E3/E9, seven rooms, interrupted input, reduced motion and care");
+            Debug.Log($"PET_ORBIT_PASS {views} views E0/E3/E10, seven rooms, interrupted input, reduced motion and care");
             yield return null;
         }
     }

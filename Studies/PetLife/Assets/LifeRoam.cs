@@ -12,25 +12,45 @@ namespace AlienPet.Abyss
         enum PauseAct { Welcome, Chase, Listen, Yawn, Dance, Ask, Groom, Bow }
         struct Stroll
         {
-            public float X,From,To,Time,Duration,Pitch;
+            public float X,From,To,Time,Duration,Pitch,Stride,Spread;
             public int Stop,Steps;
             public PauseAct Act=>(PauseAct)Stop;
             public bool Walking,Hunting;
             public float Side=>Sign(To-From);
-            public float Stride=>Clamp((Time-.39f)/Pitch,0,Steps);
             public float Phase=>Repeat(Stride,1);
             public float Turn=>HoldPose(Time,.08f,.46f,Duration-.45f,Duration);
+
+            // A travelling contraction along the sole. The rear stays
+            // planted while the front reaches. The two overlap, then the
+            // front grips the deck while the back catches up. Their mean
+            // carries the root and the half-difference deforms the sole.
+            public void Pull(){
+                float u=Clamp01((Time-.39f)/(Steps*Pitch));
+                Stride=Steps*Lerp(u,SmoothStep(0,1,u),.18f);
+                float phase=Phase;
+                float lead=Ramp(phase,0,.74f),tail=Ramp(phase,.26f,1);
+                X=Lerp(From,To,(Floor(Stride)+.5f*(lead+tail))/Steps);
+                Spread=Abs(To-From)*.5f*Max(0,lead-tail)/Steps;
+            }
         }
         Stroll roam;
         float HomeDepth=>page==Page.Home?roam.X*Sin(tilt*Deg2Rad):0;
+        // Deck pixels to rig units at the Home camera scale. A little
+        // compliance remains in the gel for larger bodies.
+        float CrawlSpread=>page==Page.Home&&!d.Reduced&&clock>0?
+            Min(.13f,roam.Spread/(1600*Cloud.Unit)):0;
         bool Attention=>p.Held||p.Up||p.Down||acting!=Act.None&&time-actedAt<2.32f;
         const int Stroking=1,Hugged=2;
 
+        // Only the lab presentation grows. Keep the moving footprint and the
+        // physical training creature independent of the pet's inventory.
+        float PortraitBonus=>Ramp(d.Stage,0,2)*(1-Ramp(d.Stage,2,5));
+        float HomeSize=>Lerp(1.58f,1.12f,Ramp(d.Stage,0,5))-.31f*Ramp(d.Stage,5,9)+.154f*PortraitBonus;
         void RoamDeck(){
             int stage=d.Stage;
             // Leave room for the wide mantle and crown at a stop, including
             // during the squash when a player pats an adult at the edge.
-            factor=1-.205f*Ramp(stage,3,9);
+            factor=HomeSize;
             if(clock<=dt||roam.Duration<=0)
                 roam=new Stroll{Duration=1.24f};
             if(d.Reduced){
@@ -41,6 +61,7 @@ namespace AlienPet.Abyss
                 // Stop on the last painted foot. A tap during the hunt must
                 // not resume half a tongue flick on releasing the finger.
                 roam.Walking=false;roam.Time=0;roam.Duration=1.24f;roam.Stop=0;
+                roam.Stride=0;
             }else{
                 float pep=Ramp((float)d.Need[2],5,45);
                 roam.Time+=dt*Lerp(.71f,1,pep);
@@ -57,25 +78,26 @@ namespace AlienPet.Abyss
                     }else{
                         var dna=m.Dna;
                         float direction=Abs(roam.X)<1?(dna.Side<0?-1:1):-Sign(roam.X);
-                        float edge=Lerp(79,31,Ramp(stage,0,8));
+                        float edge=Lerp(83,38,Ramp(stage,0,8))-14*PortraitBonus;
                         float reach=roam.Act switch{
                             PauseAct.Listen=>.29f,PauseAct.Yawn=>.68f,
                             PauseAct.Ask=>.16f,PauseAct.Groom=>.81f,_=>1
                         };
                         roam.From=roam.X;
                         roam.To=direction*edge*reach*Lerp(.6f,1,pep);
-                        roam.Steps=Max(1,RoundToInt(Abs(roam.To-roam.From)/27));
+                        roam.Steps=Max(1,CeilToInt(Abs(roam.To-roam.From)/28));
                         roam.Pitch=.535f+.012f*stage-.026f*dna.Curve;
                         roam.Duration=.39f+roam.Steps*roam.Pitch+.34f;
                         roam.Walking=true;
                     }
                 }
-                if(roam.Walking){
-                    // The foot stays put until the neck has reached forward.
-                    // Its weight then catches up as the head rises again.
-                    float stride=Floor(roam.Stride)+Ramp(roam.Phase,.22f,.93f);
-                    roam.X=Lerp(roam.From,roam.To,stride/roam.Steps);
-                }
+            }
+            if(roam.Walking)roam.Pull();
+            else if(roam.Spread>0){
+                // A finger pins the centre immediately. Let the extended
+                // outside edge recoil instead of popping back in one frame.
+                roam.Spread*=Exp(-26*dt);
+                if(roam.Spread<.01f)roam.Spread=0;
             }
             // The pet walks along a fixed path on the deck. Seen from the
             // side this becomes a walk in depth, not a sideways moonwalk.
@@ -90,8 +112,8 @@ namespace AlienPet.Abyss
                 // to pivot the room. No mesh/collider query on the idle path.
                 Vector2 face=ui.Local(world.View.WorldToScreenPoint(pet.Root.TransformPoint(pet.MouthLocal)));
                 var foot=ui.Local(world.View.WorldToScreenPoint(pet.Root.position));
-                float radius=76+3*d.Stage;
-                bool bodyHit=p.In(foot.x-radius,foot.y-151,radius*2,172);
+                float radius=Min(109,(72+3*d.Stage)*Max(1,HomeSize));
+                bool bodyHit=p.In(foot.x-radius,foot.y-151*HomeSize,radius*2,151*HomeSize+21);
                 if(bodyHit||p.Distance(face.x,face.y-31)<radius){
                     p.Down=false;drag=Stroking;
                     Sound(d.Need[3]<25?"creature_hmph":"creature_ack_1");
@@ -104,6 +126,8 @@ namespace AlienPet.Abyss
             }
             if(drag==Stroking&&(travel>=80||p.Up&&p.Distance(firstX,firstY)>=80)){
                 Soothe();
+                nuzzle=default;nuzzleHold=0;
+                contact=Clamp((p.X-px)/68,-1,1)*Cos(tilt*Deg2Rad);
                 drag=Hugged; // Finish this stroke without starting a camera drag.
             }
         }
@@ -111,19 +135,22 @@ namespace AlienPet.Abyss
         void Crawl(ref Pose q){
             float side=roam.Side,turning=roam.Turn;
             float look=HoldPose(roam.Time,0,.19f,roam.Duration-.48f,roam.Duration-.16f);
-            float extend=Wave(roam.Phase,0,.31f,.83f);
-            float gather=Wave(roam.Phase,.36f,.75f,1);
-            float settle=Wave(roam.Time,roam.Duration-.38f,roam.Duration-.22f,roam.Duration);
+            // Eyes lead, the body loads against the rear grip and the
+            // throat swells just after the new front contact takes weight.
+            float load=Wave(roam.Time,.09f,.29f,.45f);
+            float extend=Wave(roam.Phase,0,.27f,.68f);
+            float gather=Wave(roam.Phase,.43f,.74f,1);
+            float settle=Wave(roam.Time,roam.Duration-.46f,roam.Duration-.27f,roam.Duration);
             q.gaze=side*.86f*look;
             q.focus=.74f*look;
-            q.up=-.29f*look+.19f*gather;
+            q.up=-.23f*look-.16f*extend+.19f*gather;
             q.twist=-side*(32*turning+5*extend);
-            q.tip=side*(.134f*extend-.072f*gather);
-            q.roll=side*(3*gather-4*extend);
-            q.rise+=.061f*gather-.091f*extend;
-            q.squash+=.044f*gather-.099f*extend-.053f*settle;
-            q.nod+=4*gather-5*extend;
-            q.swell+=.65f*gather;
+            q.tip=side*(.109f*extend-.051f*gather-.078f*load+.049f*settle);
+            q.roll=side*(3*gather-4*extend+2*load);
+            q.rise+=.054f*gather-.066f*extend-.036f*load-.028f*settle;
+            q.squash+=.046f*gather-.071f*extend-.063f*load-.051f*settle;
+            q.nod+=4*gather-4*extend-4*settle;
+            q.swell+=.57f*gather+.28f*load;
             q.flare=.32f*turning+.34f*extend;
             q.purse=.36f*gather;
             q.Beam(.32f*settle);
@@ -244,8 +271,8 @@ namespace AlienPet.Abyss
         void HomeSpecimen(ref Pose q,ref float fan,ref float reach,ref float tongueReach){
             if(clock<=0||Attention)return;
             if(roam.Walking){
-                fan=.25f*roam.Turn+.34f*Wave(roam.Phase,.26f,.63f,.96f);
-                reach=.127f*Wave(roam.Phase,0,.31f,.83f);
+                fan=.12f*roam.Turn+.24f*Wave(roam.Phase,.31f,.62f,.96f);
+                reach=.122f*Wave(roam.Phase,0,.28f,.73f)-.046f*Wave(roam.Time,.08f,.32f,.47f);
             }else if(roam.Hunting){
                 float t=roam.Time;
                 float prowl=HoldPose(t,.25f,.97f,1.64f,2.09f);

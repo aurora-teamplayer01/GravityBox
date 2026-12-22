@@ -1,0 +1,547 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · 57 bài luyện tập</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 15%,#143a42,transparent 52%),#091820;color:#effbf8;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:100vh}
+main{max-width:1050px;padding:26px;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#90f6d7;text-decoration:none}a:hover{text-decoration:underline}small,footer,aside,.muted{color:#a3bfca;font-size:13px}header strong,.tag{font-size:12px;letter-spacing:2px;color:#79efd3;text-transform:uppercase}
+section{display:grid;grid-template-columns:minmax(260px,32%) 1fr;gap:clamp(24px,5vw,62px);align-items:start;margin:26px 0}figure{margin:0;display:grid;justify-items:center;gap:12px}
+video{display:block;max-height:76vh;max-width:100%;width:auto;height:auto;aspect-ratio:430/932;border-radius:25px;box-shadow:0 0 0 5px #254651,0 14px 60px #0004;background:#0b2029}
+h1{font-weight:750;font-size:clamp(30px,4vw,44px);letter-spacing:-1.6px;margin:.12em 0;line-height:1.15}p{margin:11px 0 19px;color:#cce0e4}
+table{font-variant-numeric:tabular-nums;font-size:14px;width:100%;border-collapse:collapse;text-align:right}td,th{padding:9px 5px;border-bottom:1px solid #28414b}th{font-size:12px;color:#a6c1c9}th:first-child,td:first-child{text-align:left}tbody tr:last-child,td:nth-child(2){color:#93f4d6}td:last-child{font-weight:600}aside{margin-top:13px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}button{background:#16303c;color:#dcecef;border:1px solid #284652;cursor:pointer;border-radius:12px;padding:10px;font:600 14px/1.35 system-ui}button:hover{border-color:#8fcaba}button[aria-pressed=true]{background:#86f1ce;color:#123333}
+button:focus-visible{outline:3px solid #ffd282}figure button{padding:5px 17px;font-size:18px}hr{border:0;border-top:1px solid #29434c;margin:19px 0}
+footer{border-top:1px solid #29434c;padding:15px 0}figcaption{display:flex;align-items:center;gap:20px;font-size:14px}
+@media(max-width:715px){section{grid-template-columns:1fr;gap:16px;margin:20px 0}main{padding:15px}video{max-height:52vh}header{gap:3px}p{font-size:15px}nav{grid-template-columns:repeat(2,1fr)}td,th{font-size:12px;padding:7px 3px}}
+</style>
+<main>
+<header><strong>COghe &nbsp; / &nbsp; Mini games</strong><small>57 bài tập &nbsp; · &nbsp; Unity trên Mac &nbsp; · &nbsp; 21/12/2026</small></header>
+<section>
+<figure><video id="clip" autoplay loop muted controls playsinline></video>
+<figcaption><button id="prev" aria-label="Trò trước">←</button><span id="counter"></span><button id="next" aria-label="Trò sau">→</button></figcaption>
+<small>4,2 giây · 30 hình/giây · Clip không tiếng</small></figure>
+<article><div class="tag" id="label"></div><h1 id="name" aria-live="polite"></h1><p id="desc"></p>
+<table><thead id="columns"></thead><tbody id="rows"></tbody></table>
+<aside id="note"></aside><hr>
+<div class="row"><b>Chọn trò để xem</b><a id="file" href="0.mp4">Mở video ↗</a></div>
+<nav id="tabs" aria-label="Danh sách trò"></nav>
+</article></section>
+<footer><span>6.912 lượt mô phỏng ở 9 trò · 1.512 lượt ở 3 nhóm bài</span>
+<a href="checks.txt">Nhật ký thử nghiệm</a><a href="lessons.csv">Số thao tác của 21 bài ↓</a></footer>
+</main>
+<script>
+const data=[
+ [
+  "Smash Lab",
+  "Sức mạnh",
+  "cột băng",
+  "Kéo sâu để xuyên băng. Gặp lò xo, thử thả ngay vạch đầu.",
+  "Phá một cột|Kích nổ lan|Bật lò xo nhẹ|Xen cú phá giáp",
+  [
+   [
+    "3",
+    "5.03",
+    "6.77",
+    "3",
+    "4"
+   ],
+   [
+    "5",
+    "8.83",
+    "10.77",
+    "5",
+    "6"
+   ],
+   [
+    "6",
+    "11.91",
+    "15.40",
+    "7",
+    "9"
+   ],
+   [
+    "9",
+    "21.99",
+    "28.40",
+    "13",
+    "17"
+   ]
+  ]
+ ],
+ [
+  "Candy Vault",
+  "Linh hoạt",
+  "viên kẹo",
+  "Ngắm sao cho thân nảy vào trống có tia chớp. Nếu hụt kẹo, lần bật sau vẫn giữ trống đã sáng.",
+  "Ngắm rồi thả|Bật trống mở khoá|Đón đích động|Kích cả hai trống",
+  [
+   [
+    "2",
+    "1.84",
+    "2.23",
+    "2",
+    "2"
+   ],
+   [
+    "4",
+    "6.02",
+    "7.92",
+    "4",
+    "4"
+   ],
+   [
+    "6",
+    "8.87",
+    "15.40",
+    "6",
+    "9"
+   ],
+   [
+    "8",
+    "17.53",
+    "26.85",
+    "11",
+    "16"
+   ]
+  ]
+ ],
+ [
+  "Living Bridge",
+  "Sáng tạo",
+  "cây cầu",
+  "Kéo tua qua chốt sáng rồi ngắm kẹo lăn chậm lại khi qua khúc ngoặt. Tháo chốt sẽ đóng lại khoá tương ứng.",
+  "Nối các sao|Uốn quanh gai|Chọn chốt điện|Mở hai khoá",
+  [
+   [
+    "2",
+    "8.51",
+    "8.92",
+    "2",
+    "2"
+   ],
+   [
+    "3",
+    "14.51",
+    "15.23",
+    "3",
+    "3"
+   ],
+   [
+    "4",
+    "21.41",
+    "24.08",
+    "4",
+    "4"
+   ],
+   [
+    "5",
+    "37.79",
+    "40.33",
+    "5",
+    "5"
+   ]
+  ]
+ ],
+ [
+  "Bubble Dive",
+  "Sức bền",
+  "bóng khí",
+  "Căn sớm để bù dòng chảy ngang. Giữ tay để lách khe vàng rồi thả cho thân phồng lấp vòng tím.",
+  "Đón bóng|Ép thân|Bù dòng chảy|Ép rồi phồng",
+  [
+   [
+    "4",
+    "8.10",
+    "8.62",
+    "1",
+    "1"
+   ],
+   [
+    "7",
+    "12.72",
+    "13.40",
+    "1",
+    "1"
+   ],
+   [
+    "11",
+    "18.13",
+    "19.00",
+    "1",
+    "1"
+   ],
+   [
+    "16",
+    "24.03",
+    "25.03",
+    "5",
+    "5"
+   ]
+  ]
+ ],
+ [
+  "Achoo!",
+  "Linh hoạt",
+  "lần bật",
+  "Nén COghe trong khi gió thổi. Thả vào khoảng lặng giữa luồng thứ hai và thứ ba để bật lấy bánh.",
+  "Né một luồng|Giữ qua hai luồng|Nhả giữa hai luồng|Né hai, bật trước ba",
+  [
+   [
+    "3",
+    "9.64",
+    "10.23"
+   ],
+   [
+    "5",
+    "18.85",
+    "19.93"
+   ],
+   [
+    "7",
+    "21.45",
+    "22.87"
+   ],
+   [
+    "9",
+    "30.32",
+    "32.20"
+   ]
+  ]
+ ],
+ [
+  "Snack Snap",
+  "Linh hoạt",
+  "món ăn",
+  "Nhớ hình món ăn phía trên. Đợi món thật nảy khỏi khay rồi chạm để COghe phóng lưỡi.",
+  "Bắt món ăn|Đổi bên|Đón sau khi nảy|Phân biệt món mồi",
+  [
+   [
+    "3",
+    "5.55",
+    "6.00"
+   ],
+   [
+    "5",
+    "8.13",
+    "8.85"
+   ],
+   [
+    "7",
+    "11.99",
+    "13.00"
+   ],
+   [
+    "9",
+    "14.55",
+    "16.00"
+   ]
+  ]
+ ],
+ [
+  "Power gym",
+  "Sức mạnh",
+  "Power Circuit",
+  "Quan sát tạ còn trôi sau khi kéo. Đổi hướng và hãm lực để dừng đúng vùng sáng.",
+  "",
+  [
+   [
+    "Core Push",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   [
+    "Switchback",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   [
+    "Barbell Lift",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   [
+    "Pulley Press",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   [
+    "Hill Freight",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   [
+    "Dock Control",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   [
+    "Power Circuit",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  ]
+ ],
+ [
+  "Puzzle lab",
+  "Sáng tạo",
+  "Lab Remix",
+  "Ghép cặp theo trí nhớ, nhớ thứ tự rồi xoay ống dẫn mực. Kiểm tra cả hai đầu ra khi gặp đường ống đôi.",
+  "",
+  [
+   [
+    "Shadow Match",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   [
+    "Missing Beat",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   [
+    "Memory Lab",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14"
+   ],
+   [
+    "Echo Code",
+    "7",
+    "9",
+    "11",
+    "13",
+    "15"
+   ],
+   [
+    "Ink Pipes",
+    "9",
+    "11",
+    "13",
+    "15",
+    "17"
+   ],
+   [
+    "Twin Pipes",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20"
+   ],
+   [
+    "Lab Remix",
+    "17",
+    "21",
+    "25",
+    "29",
+    "33"
+   ]
+  ]
+ ],
+ [
+  "Race track",
+  "Sức bền",
+  "Lab Marathon",
+  "Chạm giữa nhịp vàng để giữ chuỗi. Khi đến rào, theo đà bật lên rồi tiếp đất trước bước kế tiếp.",
+  "",
+  [
+   [
+    "Track Steps",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   [
+    "Twin Tracks",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   [
+    "Pace Change",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   [
+    "Hurdle Run",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   [
+    "Low Clearance",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   [
+    "Hill Climb",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   [
+    "Lab Marathon",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ]
+  ]
+ ],
+ [
+  "Tentacle Beat",
+  "Linh hoạt",
+  "nhịp trống",
+  "Vuốt theo hướng trống khi vòng thu lại. Chú ý nhịp nghỉ và mặt trống lún xuống sau cú đánh.",
+  "Vuốt theo nhịp|Đổi trái phải|Chờ nhịp nghỉ|Thêm trống thấp",
+  [
+   [
+    "3",
+    "5.17",
+    "5.33"
+   ],
+   [
+    "5",
+    "7.61",
+    "8.00"
+   ],
+   [
+    "7",
+    "11.46",
+    "12.07"
+   ],
+   [
+    "9",
+    "13.19",
+    "13.73"
+   ]
+  ]
+ ],
+ [
+  "Jelly Juggle",
+  "Linh hoạt",
+  "pha đỡ",
+  "Trượt về dấu vàng rồi chỉnh một chút để bóng bật lệch khỏi đầu theo đường chấm. Đánh trúng chuông để ghi điểm.",
+  "Đỡ thẳng|Bật vách|Đổi tầm rơi|Lái bóng vào chuông",
+  [
+   [
+    "3",
+    "5.35",
+    "5.40"
+   ],
+   [
+    "5",
+    "8.91",
+    "8.93"
+   ],
+   [
+    "7",
+    "12.08",
+    "12.31"
+   ],
+   [
+    "9",
+    "15.61",
+    "15.80"
+   ]
+  ]
+ ],
+ [
+  "Freeze Flash",
+  "Linh hoạt",
+  "bức ảnh",
+  "Chạm đúng máy ảnh khi đèn chuyển xanh. COghe giữ biểu cảm và vẫn rơi theo đà sau cú nhảy.",
+  "Giữ dáng|Chụp liên tiếp|Chọn máy ảnh|Theo ống kính lia",
+  [
+   [
+    "3",
+    "9.03",
+    "9.20"
+   ],
+   [
+    "5",
+    "11.49",
+    "11.73"
+   ],
+   [
+    "7",
+    "15.56",
+    "16.00"
+   ],
+   [
+    "9",
+    "18.24",
+    "19.08"
+   ]
+  ]
+ ]
+];
+const el=id=>document.getElementById(id),player=el('clip'),order=[0,1,2,3,4,5,9,10,11,6,7,8];
+let pos=0;
+order.forEach((id,p)=>{const b=document.createElement('button');b.textContent=data[id][0];b.onclick=()=>show(p);el('tabs').append(b)});
+function show(i){
+ pos=(i+order.length)%order.length;
+ const id=order[pos], [title,skill,unit,guide,hints,metrics]=data[id],deep=metrics.length===7;
+ el('name').textContent=title;
+ el('label').textContent=skill+' · '+(deep?unit+' · hạng 1':'Hạng 4');
+ el('desc').textContent=guide;
+ el('counter').textContent=(pos+1)+' / '+order.length;
+ player.src=el('file').href=id+'.mp4';player.setAttribute('aria-label',title);
+ for(let k=0;k<order.length;k++)el('tabs').children[k].setAttribute('aria-pressed',k===pos);
+ const col=deep?['Bài','H1','H2','H3','H4','H5']:['Hạng · Thử thách','Mục tiêu','Thời gian mẫu'];
+ el('columns').innerHTML='<tr><th>'+col.join('</th><th>')+'</th></tr>';
+ el('rows').innerHTML=metrics.map((m,k)=>{
+ const row=deep?m:[(k+1)+' · '+hints.split('|')[k],m[0]+' '+unit,m[1].replace('.',',')+' – '+m[2].replace('.',',')+' s'];
+ return '<tr><td>'+row.join('</td><td>')+'</td></tr>'}).join('');
+ el('note').textContent=deep?'Số thao tác của đường giải mẫu ở từng hạng. Đọc ngang để so cùng một bài, đọc dọc để so bảy bài trong nhóm.':'Mỗi hạng thử 32 biến thể ở 6 tốc độ mô phỏng. Khoảng thời gian tính theo đường chơi tự động. Người chơi thực tế có thể nhanh hoặc chậm hơn.';
+ if(id<2)el('note').textContent+=' Số cú từ hạng 1 đến 4 lần lượt là '+metrics.map(m=>m[3]===m[4]?m[3]:m[3]+'–'+m[4]).join(', ')+'.';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)player.play().catch(()=>{});
+ else{player.autoplay=false;player.pause()}
+}
+el('prev').onclick=()=>show(pos-1);el('next').onclick=()=>show(pos+1);
+addEventListener('keydown',e=>{if(e.target===player)return;if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)});
+show(0);
+</script></html>

@@ -1,0 +1,22 @@
+Group,Lesson,Rank1,Rank2,Rank3,Rank4,Rank5,Rank5Seconds60Hz
+Power Gym,Core Push,3,4,5,6,7,6.667
+Power Gym,Switchback,4,5,6,7,8,7.683
+Power Gym,Barbell Lift,5,6,7,8,9,8.700
+Power Gym,Pulley Press,6,7,8,9,10,9.717
+Power Gym,Hill Freight,7,8,9,10,11,10.733
+Power Gym,Dock Control,8,9,10,11,12,11.750
+Power Gym,Power Circuit,9,10,11,12,13,12.767
+Puzzle Lab,Shadow Match,3,4,5,6,7,4.233
+Puzzle Lab,Missing Beat,4,5,6,7,8,4.917
+Puzzle Lab,Memory Lab,6,8,10,12,14,5.167
+Puzzle Lab,Echo Code,7,9,11,13,15,3.100
+Puzzle Lab,Ink Pipes,9,11,13,15,17,3.367
+Puzzle Lab,Twin Pipes,12,14,16,18,20,3.767
+Puzzle Lab,Lab Remix,17,21,25,29,33,9.900
+Race Track,Track Steps,4,5,6,7,8,10.867
+Race Track,Twin Tracks,5,6,7,8,9,11.633
+Race Track,Pace Change,6,7,8,9,10,13.217
+Race Track,Hurdle Run,7,8,9,10,11,14.417
+Race Track,Low Clearance,8,9,10,11,12,15.600
+Race Track,Hill Climb,9,10,11,12,13,15.117
+Race Track,Lab Marathon,10,11,12,13,14,15.900

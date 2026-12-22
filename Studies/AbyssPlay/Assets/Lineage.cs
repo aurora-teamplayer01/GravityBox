@@ -14,16 +14,56 @@ namespace AlienPet.Abyss
 
         public readonly string Seed;
         // Album order supplies this link on restore. No additional save fields.
-        public readonly Lineage Previous;
-        public readonly int Stage, Family, Echo, Main, Second;
+        public Lineage Previous { get; private set; }
+        public int Stage { get; private set; }
+        public bool Classic { get; private set; }
+        internal bool PlayCoat { get; private set; }
+        Lineage appearance;
+        public readonly int Family, Echo, Main, Second;
+        public const int LastPetStage=10;
+
+        // Progression and frozen recipes count molts. The shared body generator
+        // still has ten growth grades (0..9). Give it a separate, immutable
+        // view, so the extra newborn never shifts a species roll or save key.
+        internal Lineage PetBody(){
+            if(PlayCoat)return this;
+            if(appearance!=null)return appearance;
+            var body=Stage==1 ? new Lineage(Seed,true,this) : (Lineage)MemberwiseClone();
+            body.PlayCoat=true;
+            body.Classic=Stage==0;
+            body.Stage=Math.Max(0,Stage-1);
+            body.Previous=Stage>1 ? Previous?.PetBody() : null;
+            return appearance=body;
+        }
         public readonly int Stance, Crest, Mantle, Hue, Iris;
         public readonly int Frame, Antenna, Tail, Edge, Mark, Spread, Side, Bend;
         public readonly int CatchStyle, Curve, Cheek, Warm;
         // Pet Life alone opts in. The lab study and existing album pages keep
         // their original body plans, including on the first load after an update.
         public readonly int Species=-1, Hybrid=-1, Mutation, MemoryToy=-1;
+        // Recipe v3. Store observations once per molt, independent of the live bars.
+        // Each of the four intensities is also used by presentation and behaviour.
+        readonly int[] history, resonance;
+        public int CareKind { get; private set; } = -1;
+        public int CareBond { get; private set; }
+        public int CareLevel(int i)=>history==null?50:history[i];
+        public int Resonance(int i)=>resonance==null?50:resonance[i];
         readonly bool pet;
         public readonly int[] Weights;
+        // Hue and Mark are rolled at birth. Use the frozen training recipe for
+        // the palette, including a personal preference when scores tie exactly.
+        internal float AccentDegrees {
+            get {
+                int lead=Main;
+                if(Weights[Main]==Weights[Second]){
+                    lead=Mark%4;
+                    while(Weights[lead]<Weights[Main])lead=(lead+1)%4;
+                }
+                float centre=lead switch {0=>9f,1=>170f,2=>282f,_=>47f};
+                float mix=(Weights[(lead+1)%4]-Weights[(lead+3)%4])*.0018f;
+                return (360f+centre+Hue*.78f+mix+(Warm-50)*.08f)%360f;
+            }
+        }
         readonly long[] totals;
         public long[] Total => (long[])totals.Clone();
 
@@ -48,7 +88,7 @@ namespace AlienPet.Abyss
 
         // Save the resolved form alongside its training totals. Restoring a
         // previous stage must never roll new traits, even after Grow changes.
-        public const int RecipeSize = 25, PetRecipeSize = RecipeSize+4;
+        public const int RecipeSize = 25, PetRecipeSize = RecipeSize+4, CareRecipeSize=PetRecipeSize+4;
         public int[] Freeze()
         {
             int[] recipe = {
@@ -57,9 +97,10 @@ namespace AlienPet.Abyss
                 Cheek, Warm, Weights[0], Weights[1], Weights[2], Weights[3]
             };
             if (!pet) return recipe;
-            Array.Resize(ref recipe, PetRecipeSize);
-            recipe[0]=2;
+            Array.Resize(ref recipe, history==null ? PetRecipeSize : CareRecipeSize);
+            recipe[0]=history==null?2:3;
             recipe[25]=Species; recipe[26]=Hybrid; recipe[27]=Mutation; recipe[28]=MemoryToy;
+            history?.CopyTo(recipe,PetRecipeSize);
             return recipe;
         }
 
@@ -67,11 +108,13 @@ namespace AlienPet.Abyss
         {
             CheckSeed(seed);
             if (recipe == null || recipe.Length == 0 || total == null || total.Length != 4 ||
-                Array.Exists(total, n => n < 0) || (uint)stage > 9 || (uint)family >= Keys.Length)
+                Array.Exists(total, n => n < 0) || (uint)stage > LastPetStage || (uint)family >= Keys.Length)
                 throw new ArgumentException("Invalid saved form.");
-            pet = recipe[0]==2;
+            bool imprinted=recipe[0]==3;
+            pet = recipe[0]==2 || imprinted;
+            if(!pet && stage>9)throw new ArgumentException("Invalid study grade.");
             if (!pet && recipe[0]!=1) throw new NotSupportedException("Unknown form version.");
-            if (recipe.Length != (pet ? PetRecipeSize : RecipeSize))
+            if (imprinted && stage==0 || recipe.Length != (imprinted ? CareRecipeSize : pet ? PetRecipeSize : RecipeSize))
                 throw new ArgumentException("Invalid saved recipe length.");
             if(previous!=null && (previous.Stage+1!=stage || previous.Seed!=seed))
                 throw new ArgumentException("Invalid album order.");
@@ -107,12 +150,23 @@ namespace AlienPet.Abyss
                     (stage>2 && Species!=previous.Species || stage>6 && Hybrid!=previous.Hybrid ||
                      Mutation!=previous.Mutation && (previous.Mutation!=0 || stage!=5 && stage!=8)))
                     throw new ArgumentException("Inconsistent inherited traits.");
+                if(imprinted){
+                    history=new[]{Field(29,100),Field(30,100),Field(31,100),Field(32,100)};
+                    resonance=ImprintV3();
+                }
             }
         }
 
-        Lineage(string seed, bool pet=false)
+        Lineage(string seed, bool pet=false, Lineage firstMolt=null)
         {
             this.pet = pet;
+            if(firstMolt!=null){
+                history=firstMolt.history;
+                resonance=firstMolt.resonance;
+                CareKind=firstMolt.CareKind;
+                CareBond=firstMolt.CareBond;
+                MemoryToy=firstMolt.MemoryToy;
+            }
             Seed = seed;
             Stage = 0; Family = 10; Echo = -1; Main = 0; Second = 1;
             totals = new long[4];
@@ -153,19 +207,53 @@ namespace AlienPet.Abyss
             => Next(total,care,null);
 
         public Lineage GrowPet(long[] totals, long[] care, int[] toys)
+            => GrowPetCore(totals,care,toys,null);
+
+        public Lineage GrowPet(long[] totals, long[] care, int[] toys, int[] averages)
+        {
+            if(averages==null || averages.Length!=4 || Array.Exists(averages,n=>(uint)n>100))
+                throw new ArgumentException("Expected four average needs in [0,100].",nameof(averages));
+            return GrowPetCore(totals,care,toys,(int[])averages.Clone());
+        }
+
+        Lineage GrowPetCore(long[] totals,long[] care,int[] toys,int[] averages)
         {
             if (toys==null || toys.Length!=9 || Array.Exists(toys, n=>n<0))
                 throw new ArgumentException("Expected nine non-negative play counts.", nameof(toys));
-            return Next(totals,care,toys);
+            return Next(totals,care,toys,averages);
         }
 
-        Lineage Next(long[] total, long[] care, int[] toys)
+        Lineage Next(long[] total, long[] care, int[] toys,int[] averages=null)
         {
-            if (Stage >= 9) throw new InvalidOperationException("Already at E9.");
+            if (Stage >= (toys==null ? 9 : LastPetStage)) throw new InvalidOperationException("Already fully evolved.");
             if (total == null || total.Length != 4) throw new ArgumentException("Expected four scores.", nameof(total));
             if (care == null || care.Length != 8 || Array.Exists(care, n => n < 0))
                 throw new ArgumentException("Expected eight non-negative care counts.", nameof(care));
-            return new Lineage(this, total, care, toys);
+            return new Lineage(this, total, care, toys,averages);
+        }
+
+        // Frozen v3 mapping. The leading care habit selects the anatomy; near
+        // ties get the opal crest instead of winning by array order. Training
+        // (strength, creativity, endurance, agility) shapes its expression.
+        int[] ImprintV3()
+        {
+            int best=-1,runner=-1,lead=-1,sum=0;
+            int[] result=new int[4];
+            using(var hash=SHA256.Create()){
+                for(int i=0;i<4;i++){
+                    int value=history[i];sum+=value;
+                    if(value>best){runner=best;best=value;lead=i;}
+                    else runner=Math.Max(runner,value);
+                    int sport=i==0?0:i==1?2:i==2?3:1;
+                    int training=(Weights[sport]+50)/100;
+                    int gene=Pick(hash,"care/innate/"+i,101);
+                    int accent=Pick(hash,"care/accent/"+Stage+"/"+i,101);
+                    result[i]=(45*training+30*value+20*gene+5*accent+50)/100;
+                }
+            }
+            CareKind=best-runner>=6 ? lead : 4;
+            CareBond=(sum+2)/4;
+            return result;
         }
 
         // Titan, Leviathan, Eclipse, Kraken, Mantis, Behemoth, Spectre,
@@ -231,7 +319,7 @@ namespace AlienPet.Abyss
         // Round once, half up. Products can exceed Int64 even when all counters fit.
         static int Rounded(BigInteger n, BigInteger d) => (int)((2 * n + d) / (2 * d));
 
-        Lineage(Lineage old, long[] total, long[] care, int[] toys)
+        Lineage(Lineage old, long[] total, long[] care, int[] toys,int[] averages)
         {
             Previous=old; Seed = old.Seed; Stage = old.Stage + 1; Echo = old.Family;
             Hue=old.Hue; Iris=old.Iris;
@@ -282,6 +370,8 @@ namespace AlienPet.Abyss
                     Mutation=ResolveMutation(hash);
                 }
             }
+            history=averages;
+            if(history!=null)resonance=ImprintV3();
         }
     }
 }

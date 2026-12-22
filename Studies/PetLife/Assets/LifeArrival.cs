@@ -21,34 +21,89 @@ namespace AlienPet.Abyss
             }
         }
 
-        // The same living portrait as Home. The first scene's elapsed time
-        // drives both sound and pose. No queued callback can outlive Skip.
-        bool FirstContact(){
+        // The clock keeps running while the player gets acquainted. Only a
+        // fresh tap starts the launch clock. Skip ends only the movie.
+        float portalAt=-1;
+        Vector4 portalPose;
+        float PlayBeat=>Repeat(clock-2.64f,6.4f);
+        bool FirstContact(bool skipFilm=false){
+            if(!skipFilm && !d.Reduced && clock<1.82f)
+                skipFilm=Button("Skip",286,25,82,50)||back;
+            if(skipFilm){
+                if(overture){overture.Stop();music.UnPause();}
+                enteringTube=false;
+                visible=true;
+                clock=2.64f;
+            }
             if(enteringTube&&clock<.83f)IrisWash(1-Cue(.49f,.83f));
             if(!d.Reduced)ArrivalMotion();
-            else ArrivalPort(1,0);
-            bool skip=Button("Skip",286,25,82,50)||back;
-            bool touch=Hit(px-88,py-176,176,198);
-
-            float first=1-Cue(1.8f,2.14f);
-            float hello=Cue(1.98f,2.32f)*(1-Cue(3.83f,4.16f));
-            float ask=Cue(4.02f,4.4f);
-            ui.Text("Welcome to the lab",195,640,26,Alpha(White,first),true);
-            ui.Text("Hi! I'm COghe.",195,640,28,Alpha(White,hello),true);
-            ui.Text("Help me escape!",195,640,27,Alpha(White,ask),true);
-            ui.Text("Life sign detected",195,694,16,Alpha(Mint,first),true);
-            ui.Text("Tap to say hello",195,694,16,Alpha(Mint,hello),true);
-            ui.Text("Pull back and let go",195,694,16,Alpha(Mint,ask),true);
-            // This doubles as the old Meet target, including quick taps.
-            bool advance=Hit(50,604,290,115);
-            for(int i=0;i<3;i++){
-                float x=145+i*37;
-                ui.Box(x,753,26,4,2,Alpha(White,.21f));
-                float fill=InverseLerp(i*2.18f,(i+1)*2.18f,clock);
-                if(fill>0)ui.Box(x,753,26*(d.Reduced?1:fill),4,2,Mint);
+            if(portalAt<0 && !skipFilm && (d.Reduced||clock>=1.82f) && p.Down){
+                if(d.Intro||d.Reduced)return true;
+                portalAt=clock;
+                portalPose=new Vector4(px,py,stretch,turn);
             }
-            if(!d.Reduced && clock>6.35f)ui.Shade(.82f*Cue(6.35f,6.60f));
-            return skip||touch||advance||clock>=6.6f;
+            float exit=clock-portalAt;
+            bool leaving=portalAt>=0;
+            float text=leaving?1-Ramp(exit,0,.22f):1;
+            float hello=d.Reduced?1:Cue(1.82f,2.25f);
+            ui.Text("Welcome to the lab",195,640,26,Alpha(White,text*(1-hello)),true);
+            ui.Text("Hi! I'm COghe.",195,640,28,Alpha(White,text*hello),true);
+            ui.Text("Life sign detected",195,694,16,Alpha(Mint,text*(1-hello)),true);
+            float pulse=.5f+.5f*Motion*Cos(clock*4.5f);
+            ui.Glow(195,702,76+12*pulse,Alpha(Mint,.16f*text*hello));
+            ui.Text("Tap anywhere to jump",195,701-3*pulse,18,Alpha(Mint,text*hello),true);
+            float slip=0;
+            if(leaving){
+                // Land a playful hop first. Push off, follow an arc, then
+                // pour into the mint port. Nothing advances while waiting.
+                float gather=Ramp(exit,0,.21f);
+                float jump=InverseLerp(.24f,.94f,exit);
+                float spring=Wave(exit,.19f,.24f,.4f);
+                float crouch=Wave(exit,0,.19f,.34f);
+                slip=Ramp(exit,.70f,.96f);
+                px=Lerp(portalPose.x,195,gather)+151*jump-14*crouch;
+                py=Lerp(portalPose.y,516,gather)-190*jump-276*jump*(1-jump);
+                stretch=Lerp(portalPose.z,1,gather)-.25f*crouch+.21f*spring;
+                turn=Lerp(portalPose.w,0,gather)+5*crouch-25*Wave(exit,.22f,.57f,.91f);
+                factor=1-.94f*slip;
+                petTurn=20*Ramp(exit,.04f,.37f);
+                if(exit-dt<.24f&&exit>=.24f)Sound("creature_whoosh",.36f);
+                if(exit-dt<.81f&&exit>=.81f)Sound("creature_exit",.3f);
+                ui.Shade(.9f*Ramp(exit,.88f,1.1f));
+            }
+            ArrivalPort(d.Reduced?1:hello,slip);
+            return leaving && exit>=1.1f;
+        }
+
+        // Head tilt, cheeky tongue curl, double hop, then a sideways squint.
+        // Relative times loop only the idle, never the first landing sound.
+        void ArrivalExpression(ref Pose q,ref float fan,ref float reach,ref float tongueReach,ref float side){
+            if(portalAt>=0){
+                float spring=Ramp(clock-portalAt,0,.21f);
+                q.gaze=spring;q.up=.9f*spring;q.focus=spring;q.smile=spring;
+                q.Squeeze(Wave(clock-portalAt,0,.16f,.34f));
+                return;
+            }
+            if(clock<2.64f)return;
+            float t=PlayBeat;
+            side=Repeat(clock-2.64f,12.8f)<6.4f?1:-1;
+            float tease=HoldPose(t,.32f,.66f,1.12f,1.48f);
+            float bounce=Wave(t,1.83f,2.26f,2.59f)+Wave(t,2.57f,2.83f,3.14f);
+            float squint=HoldPose(t,3.37f,3.79f,4.19f,4.45f);
+            float look=HoldPose(t,4.7f,5.06f,5.36f,5.92f);
+            q.gaze=side*(.94f*Wave(t,0,.36f,.78f)-squint)+look;
+            q.up=.8f*(look+bounce)-.68f*tease;
+            q.rise+=.12f*tease-.083f*squint;
+            q.roll+=side*(13*tease-14*squint);
+            q.nod+=7*tease;
+            q.Squeeze(.56f*squint+.96f*Wave(t,1.09f,1.38f,1.67f)+.96f*Wave(t,2.96f,3.14f,3.42f));
+            q.Beam(.7f*bounce+.6f*squint+.48f*look);
+            q.cheeks+=.85f*squint;
+            q.gape+=.35f*look+.48f*bounce;
+            q.purse=look;
+            fan=Max(fan,tease+squint+bounce);
+            reach+=.19f*tease+.11f*squint;
+            tongueReach=Max(tongueReach,tease);
         }
 
         void ArrivalMotion(){
@@ -68,30 +123,20 @@ namespace AlienPet.Abyss
                 }
                 if(clock>1.82f)ArrivalSplash(Cue(1.82f,2.62f));
             }
-            if(clock>=4){
-                float notice=Beat(4,4.47f,5.21f), crouch=Beat(5.04f,5.47f,5.73f);
-                float jump=InverseLerp(5.58f,6.43f,clock);
-                float slip=Cue(6.10f,6.49f);
-                // Lean away, compress, spring in an arc and slip through
-                // the same mint port shape that opens in the first room.
-                px=195+151*jump-24*crouch;
-                py=516-184*jump-282*jump*(1-jump);
-                factor=1-.94f*slip;
-                stretch+=.08f*notice-.21f*crouch+.24f*Beat(5.53f,5.83f,6.34f);
-                petTurn=18*notice+21*jump;
-                turn=6*crouch-29*Beat(5.53f,5.94f,6.38f);
-                ArrivalPort(Cue(4,4.42f),slip);
+            if(clock>=2.64f && portalAt<0){
+                float t=PlayBeat;
+                float hop1=InverseLerp(2.02f,2.51f,t);
+                float hop2=InverseLerp(2.65f,3.03f,t);
+                float arc1=4*hop1*(1-hop1), arc2=4*hop2*(1-hop2);
+                float tuck=Wave(t,1.74f,1.99f,2.13f)+Wave(t,2.48f,2.57f,2.76f)+Wave(t,3,3.1f,3.33f);
+                py-=61*arc1+33*arc2;
+                px+=28*(hop1-hop2);
+                stretch+=.14f*arc1+.10f*arc2-.18f*tuck;
+                turn+=-10*arc1+8*arc2;
             }
-            if(clock-dt<1.82f&&clock>=1.82f)Sound("creature_land",.52f);
-            if(clock-dt<2.16f&&clock>=2.16f)Sound("creature_hi",.62f);
-            if(clock-dt<2.79f&&clock>=2.79f)React(Act.Cuddle);
-            if(clock-dt<4.17f&&clock>=4.17f){
-                React(Act.Peek);contact=1;
-                Sound("glass_tok",.46f);
-            }
-            if(clock-dt<4.48f&&clock>=4.48f)Sound("creature_curious_1",.48f);
-            if(clock-dt<5.57f&&clock>=5.57f)Sound("creature_whoosh",.43f);
-            if(clock-dt<6.27f&&clock>=6.27f)Sound("creature_exit",.39f);
+            if(clock-dt<1.82f&&clock>=1.82f)Sound("creature_land",.44f);
+            if(clock-dt<2.16f&&clock>=2.16f)Sound("creature_hi",.46f);
+            if(portalAt<0 && clock-dt<4.65f&&clock>=4.65f)Sound("creature_pop",.26f);
         }
 
         void ArrivalSplash(float u){
@@ -111,7 +156,7 @@ namespace AlienPet.Abyss
             ui.Box(x-12,y-39,24,78,12,Alpha(Mint,a));
             ui.Gradient(x-9,y-36,18,72,9,Alpha(Slate,a),Alpha(Navy,a));
             if(slip>0)ui.Glow(x,y,43,Alpha(Mint,slip));
-            float hint=a*(1-Motion*Cue(5.27f,5.57f));
+            float hint=portalAt<0?a:a*(1-Ramp(clock-portalAt,0,.32f));
             for(int i=0;i<2;i++)ui.Icon("arrow",295+17*i+3*pulse,y,22,Alpha(White,hint));
         }
     }

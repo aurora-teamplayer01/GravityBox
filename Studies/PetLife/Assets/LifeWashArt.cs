@@ -6,41 +6,17 @@ namespace AlienPet.Abyss
 {
     public sealed partial class LifeGame
     {
-        // All tools and bubbles use the existing single dynamic UI batch.
-        void WashTool(int kind,float x,float y){
-            ui.Box(x-32,y-15,64,39,15,C(0x061829,.26f));
-            switch(kind){
-                case 0:
-                    ui.Gradient(x-33,y-17,66,37,15,C(0xffce93),C(0xca4f3d));
-                    ui.Gradient(x-32,y-19,64,31,14,C(0xffefbf),C(0xff9778));
-                    ui.Box(x-21,y-16,31,3,1.5f,C(0xfffcf1,.77f));
-                    ui.Icon("bubble",x,y-2,22,C(0xd67954));
-                    ui.Icon("bubble",x,y-1,22,C(0xffedd4));
-                    SudBubble(x+26,y-11,7,.84f);
-                    SudBubble(x+18,y-17,4,.88f);
-                    SudBubble(x+30,y-23,3,.9f);
-                    break;
-                case 1:
-                    ui.Line(x+10,y-6,x+32,y-22,11,C(0x24596e));
-                    ui.Line(x+10,y-8,x+32,y-24,7,Mint);
-                    ui.Dot(x,y-4,18,C(0x44657e));
-                    ui.Dot(x,y-6,16,C(0xbbe8ee));
-                    ui.Gradient(x-30,y-10,60,19,8,White,C(0x5c9eae));
-                    ui.Box(x-28,y+2,56,9,4,C(0x123b54));
-                    ui.Box(x-24,y-5,47,3,1.5f,Mint);
-                    for(int i=-3;i<=3;i++)ui.Dot(x+7*i,y+7,1.6f,White);
-                    for(int i=-2;i<=2;i++)ui.Line(x+i*8,y+13,x+i*9,y+18+3*(i&1),2,Mint);
-                    break;
-                case 2:
-                    ui.Gradient(x-34,y-19,68,39,9,C(0xe1dfff),C(0x7566b2));
-                    ui.Box(x-30,y+4,61,12,6,C(0x5c5295));
-                    ui.Box(x-26,y+8,56,6,3,C(0xc2b9f1));
-                    ui.Gradient(x-35,y-21,68,29,9,C(0xfaf5ff),C(0xb8a6ef));
-                    for(int i=0;i<3;i++)ui.Box(x+10+i*4,y-20,2,27,1,C(0x8974c0));
-                    for(int i=0;i<10;i++)ui.Dot(x-30+i*4,y+6,2,C(0xd8cdf5));
-                    ui.Icon("spark",x-11,y-6,17,C(0x8573b6));
-                    break;
-            }
+        // The active shower is procedural so each jet starts on its nozzle.
+        void ShowerHead(float x,float y){
+            ui.Line(x+10,y-6,x+32,y-22,11,C(0x24596e));
+            ui.Line(x+10,y-8,x+32,y-24,7,Mint);
+            ui.Dot(x,y-4,18,C(0x44657e));
+            ui.Dot(x,y-6,16,C(0xbbe8ee));
+            ui.Gradient(x-30,y-10,60,19,8,White,C(0x5c9eae));
+            ui.Box(x-28,y+2,56,9,4,C(0x123b54));
+            ui.Box(x-24,y-5,47,3,1.5f,Mint);
+            for(int i=-3;i<=3;i++)ui.Dot(x+7*i,y+7,1.6f,White);
+            for(int i=-2;i<=2;i++)ui.Line(x+i*8,y+13,x+i*9,y+18+3*(i&1),2,Mint);
         }
 
         void SudBubble(float x,float y,float r,float a){
@@ -116,7 +92,7 @@ namespace AlienPet.Abyss
                     }
                 }
             }else ui.Glow(x,y,54,Alpha(Mint,.45f));
-            WashTool(1,x,y);
+            ShowerHead(x,y);
         }
         void AfterWash(){
             for(int j=0;j<10;j++){

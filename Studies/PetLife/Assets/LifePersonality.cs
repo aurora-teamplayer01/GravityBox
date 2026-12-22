@@ -19,7 +19,9 @@ namespace AlienPet.Abyss
                 HomePose(ref q,side,tired,sad);
                 return;
             }
-            if(p.Held||acting!=Act.None&&time-actedAt<2.13f)return;
+            // In the care rooms the available food, tools and owner now
+            // decide where to look. Keep the album pose repeatable.
+            if(page!=Page.Album||p.Held||acting!=Act.None&&time-actedAt<2.13f)return;
             float t=Repeat(clock*(.96f+.018f*dna.Curve),18.6f);
             float peek=HoldPose(t,.25f,.48f,.93f,1.55f);
             q.gaze=side*(peek*.49f-.7f*HoldPose(t,2.61f,2.76f,3.13f,3.72f));
@@ -63,9 +65,8 @@ namespace AlienPet.Abyss
             }
         }
 
-        void Dream(ref Pose q){
+        void Dream(ref Pose q,float breath){
             float yawn=Wave(clock,.07f,.57f,1.31f), nap=Ramp(clock,.61f,1.62f);
-            float breath=Sin(2*clock);
             q.lids=Ramp(clock,0,.49f);
             q.emotion=-.5f*nap;q.purse=yawn;
             q.nod=12*yawn-9*nap;q.roll=11*nap;
@@ -90,11 +91,14 @@ namespace AlienPet.Abyss
             q.Beam(a*.68f);
             switch(toy){
                 case 0:
-                    float catchAt=Wave(f,.38f,.5f,.68f);
-                    q.gaze=way*a;q.up+=lofty?a*1.37f:0;q.focus=a;
+                    float sec=span-response;
+                    float catchAt=Wave(sec,volley.Hit-.056f,volley.Hit+.021f,volley.Hit+.16f);
+                    q.gaze=Clamp((volley.Position.x-px)/100,-1,1);
+                    q.up=Clamp((py-94-volley.Position.y)/85,-1,1);
+                    q.focus=1-catchAt;
                     q.lids=Max(q.lids,catchAt);q.joy=catchAt;
-                    q.nod=(lofty?9:-8)*a-14*catchAt;q.gape=.49f*a;
-                    q.tip=.10f*way*a;q.flare=catchAt;
+                    q.nod=8*q.up-12*catchAt;q.gape=.36f*a+.27f*catchAt;
+                    q.tip=.045f*way*a;q.flare=catchAt;
                     break;
                 case 1:case 5:case 8:
                     float beat=Sin(f*PI*(toy==5?16:6));

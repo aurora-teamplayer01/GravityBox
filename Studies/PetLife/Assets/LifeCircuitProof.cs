@@ -13,7 +13,7 @@ namespace AlienPet.Abyss
             d.Age=4;d.Intro=true;Go(Page.Home);
             for(int i=0;i<10;i++)yield return null;
             while(d.Stage<3){PrepareMolt();Check(m.Evolve(),"reel stage");}
-            d.Need[1]=45;d.XP=2500;d.Lessons=int.MaxValue;
+            d.Need[1]=45;d.XP=2500;
             for(int i=0;i<18;i++)yield return null;
             ShotStart("home");
             for(int i=0;i<30;i++)yield return null;
@@ -35,16 +35,16 @@ namespace AlienPet.Abyss
             }
             Check(bathDone,"wash after orbit");
             for(int j=0;j<50;j++)yield return null;
-            foreach(var shot in new[]{(0,2,112),(0,3,103),(3,3,161),(2,0,97),(2,1,95),(2,4,118),(1,9,1200)}){
-                skill=shot.Item1;lesson=shot.Item2;
+            foreach(var shot in new[]{(0,2,112),(0,3,103),(3,3,161),(2,0,97),(2,1,95),(2,4,118),(3,6,1200)}){
                 for(int j=0;j<4;j++)d.Need[j]=98;
-                OpenLesson();ShotStart($"lesson-{skill}-{lesson+1}");
+                OpenTrainingTake(shot.Item1,shot.Item2,false);
+                ShotStart($"lesson-{skill}-{lesson+1}");
                 for(int i=0;i<shot.Item3 && page==Page.Exercise;i++){
                     if(i<19 || skill==2&&i%9<4)yield return null;
                     else yield return exercise.Demo(dt);
                 }
-                if(skill==1)Check(d.Run!=null && d.Run.Won,"summit and candy");
                 Check(exercise.Progress>0 && d.Run!=null,"demo action");
+                if(skill==3 && lesson==6)Check(d.Run.Won,"finish Lab Marathon");
                 if(d.Run.Won)Check(m.Reward(),"win on camera");else m.Abandon();
             }
             ShotStart(null);

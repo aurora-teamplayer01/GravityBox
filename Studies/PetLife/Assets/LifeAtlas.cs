@@ -15,9 +15,9 @@ namespace AlienPet.Abyss
         sealed class AtlasView
         {
             internal readonly string[] Tabs={"12 forms","100 pets","Compare"};
-            internal readonly string[] Stages={"0","1","2","3","4","5","6","7","8","9"};
+            internal readonly string[] Stages={"0","1","2","3","4","5","6","7","8","9","10"};
             internal readonly string[] Scores=new string[4];
-            internal readonly int[] Jumps={0,2,5,9};
+            internal readonly int[] Jumps={0,2,5,10};
             internal int Group=-1,Index;
             internal bool Clean,Empty,Filming;
             internal float Yaw,StartYaw,CameraArc;
@@ -26,7 +26,7 @@ namespace AlienPet.Abyss
         AtlasView atlas;
         void StartAtlas(){
             atlas=new AtlasView();
-            AtlasSelect(Families,0,9);
+            AtlasSelect(Families,0,PetLifeModel.MaxStage);
             next=Page.Portrait;
             Debug.Log("PET_EVOLUTION_LAB temporary, no rewards or writes");
         }
@@ -39,9 +39,9 @@ namespace AlienPet.Abyss
                 m=LifeAtlasSamples.Make(group,index);
                 a.Group=group;a.Index=index;
             }
-            album=Clamp(stage,0,9);
+            album=Clamp(stage,0,PetLifeModel.MaxStage);
             var entry=d.Album[album];
-            a.Title=FormTitle(entry.Form);
+            a.Title=FormTitle(entry.Body);
             a.Counter=group==Pair?(index==0?"A   /   Strength first":"B   /   Agility first"):$"{index+1:00}   /   {count}";
             a.Story=group==Pair?"One hatch · same final scores · different order":
                 group==Population?"Drag the nameplate to browse 100 pets":"Drag to rotate   ·   Tap COghe to say hello";
@@ -100,28 +100,28 @@ namespace AlienPet.Abyss
                 Card(14,682,362,60);
                 if(p.Down&&p.In(14,682,362,60))drag=1;
                 if(drag==1&&p.Held){
-                    int stage=Clamp(RoundToInt((p.X-37)/35),0,9);
+                    int stage=Clamp(RoundToInt((p.X-35)/32),0,PetLifeModel.MaxStage);
                     if(stage!=album)AtlasSelect(a.Group,a.Index,stage);
                 }
-                for(int i=0;i<10;i++){
-                    float x=37+i*35;
+                for(int i=0;i<a.Stages.Length;i++){
+                    float x=35+i*32;
                     if(album==i)ui.Dot(x,712,16,Mint);
                     ui.Text(a.Stages[i],x,712,15,album==i?Navy:White,true);
                 }
                 for(int i=0;i<4;i++){
                     int j=a.Jumps[i];
-                    if(Button(j==0?"E0":j==2?"E2":j==5?"E5":"E9",14+i*92,754,86,54,album==j?Mint:default))
+                    if(Button(j==0?"E0":j==2?"E2":j==5?"E5":"E10",14+i*92,754,86,54,album==j?Mint:default))
                         AtlasSelect(a.Group,a.Index,j);
                 }
             }
             petTurn=a.Yaw+a.CameraArc;py=544;
             poseAngle=Sin(petTurn*Deg2Rad)*65;
-            factor=album==0?1.72f:Lerp(1.62f,.98f,album/9f);
+            factor=album==0?1.72f:Lerp(1.62f,.98f,album/(float)PetLifeModel.MaxStage);
         }
 
 #if UNITY_STANDALONE
         IEnumerator AtlasProof(){
-            Check(page==Page.Portrait&&d.Stage==9,"open evolution lab");
+            Check(page==Page.Portrait&&d.Stage==PetLifeModel.MaxStage,"open evolution lab");
             for(int i=0;i<16;i++)yield return null;
             Shot("controls");
             yield return Press(195,440);yield return Release(195,440);yield return null;
@@ -139,9 +139,9 @@ namespace AlienPet.Abyss
             yield return Press(270,350);yield return new PetTouch{Held=true,X=120,Y=350,DX=-150};
             yield return Release(120,350);
             Check(atlas.Yaw>100,"rotate specimen");
-            // Let the room see the same foot shadow and light as the E9
+            // Let the room see the same foot shadow and light as the E10
             // cohort before hiding the mesh for the reference plate.
-            AtlasSelect(Families,0,9);
+            AtlasSelect(Families,0,PetLifeModel.MaxStage);
             atlas.Yaw=0;atlas.Clean=true;
             for(int i=0;i<8;i++)yield return null;
             atlas.Empty=true;
@@ -153,7 +153,7 @@ namespace AlienPet.Abyss
             int captured=0;
             for(int g=0;g<3;g++)for(int index=0;index<Counts[g];index++){
                 foreach(int stage in atlas.Jumps){
-                    if(g!=Families&&stage!=9)continue;
+                    if(g!=Families&&stage!=PetLifeModel.MaxStage)continue;
                     AtlasSelect(g,index,stage);
                     var form=m.At(stage);
                     Check(g!=Families||m.Dna.Species==index,"catalog species");

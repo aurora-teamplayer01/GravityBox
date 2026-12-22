@@ -1,0 +1,31 @@
+COghe · Play Lab · 17/12/2026
+macOS standalone · Unity 6000.3.19f1
+430 x 932
+PET_ARCADE_GAME 0 points=815 frames=597 cues=127 maxUI=4351
+PET_ARCADE_GAME 1 points=1265 frames=350 cues=69 maxUI=2604
+PET_ARCADE_GAME 2 points=750 frames=754 cues=95 maxUI=4810
+PET_ARCADE_GAME 3 points=2920 frames=803 cues=55 maxUI=3547
+PET_ARCADE_PASS 384 solves + four player paths, audio, mute, cancel, pause, restart and remix
+768 x 1024
+PET_ARCADE_GAME 0 points=815 frames=597 cues=127 maxUI=4351
+PET_ARCADE_GAME 1 points=1265 frames=350 cues=69 maxUI=2604
+PET_ARCADE_GAME 2 points=750 frames=754 cues=95 maxUI=4810
+PET_ARCADE_GAME 3 points=2920 frames=803 cues=55 maxUI=3547
+PET_ARCADE_PASS 384 solves + four player paths, audio, mute, cancel, pause, restart and remix
+
+Additional checks
+PASS 191748 Pet Life assertions
+24 non-Slime lessons, 1728 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+PET_GLASS_INTRO_PASS 2550 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 16 post-E1 skill pairs
+PET_RHYTHM_PASS E2 ranks 1-5, E9, XP, lamp, sleep and next day
+PET_RHYTHM_PASS E2 ranks 1-5, E9, XP, lamp, sleep and next day
+PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Core Push sun E2 drops=6 needs=71,94,74,100
+PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+
+iOS Release · iPhone 13 Pro Max · 2026121706
+Source parity · 108 files, macOS and iOS
+27 Arcade samples loaded in Unity and decoded from resources
+Signature verified before deployment
+Previous app uninstalled, installed 2026121706, no saved slots before launch
+Arcade sources (sorted, concatenated) · SHA-256 d2fa82650dbf50c2d3ea9160c53120723b51affab48d681e3bf801ab60d141d2

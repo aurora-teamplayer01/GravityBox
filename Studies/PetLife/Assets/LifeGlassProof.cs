@@ -16,7 +16,7 @@ namespace AlienPet.Abyss
             back=false;
             try{
                 Check(++glassTick<=900,"S1 timeout");
-                Check(lesson==0 && campaign.Definition.Id=="coghe.slime.s1" && d.Stage==(mature?9:0),"S1 profile");
+                Check(lesson==0 && campaign.Definition.Id=="coghe.slime.s1" && d.Stage==(mature?PetLifeModel.MaxStage:0),"S1 profile");
                 Check(!campaign.Owner.Lost,"S1 loss");
                 script??=GlassSequence(film);
                 Check(script.MoveNext(),"S1 did not leave the room");
@@ -62,6 +62,26 @@ namespace AlienPet.Abyss
             while(clock<.94f)yield return null;
             string paid=null;
             if(!film){
+                // Simulate the OS canceling a touch, and both possible
+                // callback orders. The stale release must not cost energy.
+                yield return Press(195,402);yield return Press(123,469,false);
+                Check(s.Pulling,"S1 pull before OS suspend");
+                OnApplicationFocus(false);
+                OnApplicationPause(true);
+                owner.SendMessage("OnApplicationPause",true);
+                Check(!s.Pulling && owner.Paused,"S1 OS suspend");
+                OnApplicationPause(false);
+                yield return Release(123,469);
+                Check(!owner.Paused && s.Launches==0 && d.Run==null,"S1 OS resume");
+                OnApplicationFocus(true);
+                yield return Press(195,402);
+                owner.SendMessage("OnApplicationPause",true);
+                OnApplicationPause(true);
+                OnApplicationFocus(true);
+                Check(!s.Pulling && !owner.Paused,"S1 OS focus before unpause");
+                OnApplicationPause(false);
+                yield return null;
+                Debug.Log("PET_GLASS_FOREGROUND automatic resume, canceled pull, no debit");
                 // A deliberately short, legal jump. Pause in flight, resume
                 // and retry. The subsequent winning shot must be free.
                 var trial=GlassAim(38,.35f,4,false);
@@ -72,9 +92,15 @@ namespace AlienPet.Abyss
                 yield return Press(37,47);
                 yield return Release(37,47);
                 float frozen=matter.SimulationTime;
+                owner.SendMessage("OnApplicationPause",true);
+                OnApplicationPause(true);
+                OnApplicationPause(false);
+                OnApplicationFocus(true);
                 // Time.deltaTime is zero inside Pause, use rendered frames.
                 for(int i=0;i<8;i++)yield return null;
                 Check(page==Page.Pause && owner.Paused && matter.SimulationTime==frozen,"S1 pause");
+                Check(!glide.isPlaying && glide.volume==0,"S1 silent glide in pause");
+                foreach(var a in trainingFx)Check(!a.isPlaying,"S1 silent jump in pause");
                 yield return Press(195,420);
                 yield return Release(195,420);
                 for(int i=0;i<5;i++)yield return null;
@@ -82,8 +108,9 @@ namespace AlienPet.Abyss
                 yield return Press(352,47);
                 yield return Release(352,47);
                 Check(s.Launches==0 && !s.Pulling && !s.Flying && matter.SimulationTime<frozen,"S1 retry");
+                Check(heardJumps==0 && !glide.isPlaying,"S1 retry reset sound");
                 while(matter.SimulationTime<.94f)yield return null;
-                Check(d.Run?.Id==paid && d.Need[2]==88 && matter.EscapedCount==0,"S1 paid retry");
+                Check(d.Run?.Id==paid && d.Need[2]==94 && matter.EscapedCount==0,"S1 paid retry");
                 Debug.Log("PET_GLASS_RETRY pause, resume and reset passed");
             }
             // Exercise a missed pickup deterministically without changing the
@@ -100,22 +127,12 @@ namespace AlienPet.Abyss
             while(matter.EscapedCount==0 && (SeekingPad || s.Launches<2 || s.Centre().x<owner.Outlet.position.x-.059f))yield return PilotGesture();
             if(!film)Shot("exit");
             while(!owner.Completed)yield return PilotGesture();
-            Check(matter.EscapedCount==32 && d.Need[2]==88 && d.Need[0]==96,"S1 escape");
+            Check(matter.EscapedCount==32 && d.Need[2]==94 && d.Need[0]==96,"S1 escape");
             Debug.Log($"PET_GLASS_EXIT escaped={matter.EscapedCount} shots={s.Launches} t={matter.SimulationTime:F3}");
             if(MissedStar){
                 for(int k=0;k<6;k++)yield return null;
-                Check(finishAt==0 && trail.Mask==3 && !d.Run.Won,"missed star gate");
-                Shot("missed");yield return null;
-                yield return Press(195,421);yield return Release(195,421);
-                Check(!owner.Completed && trail.Mask==3 && d.Run.Id==paid && d.Need[2]==88,"retain stars");
-                while(matter.SimulationTime<.94f)yield return null;
-                var again=GlassAim(45,.33f,15,false);
-                while(again.MoveNext())yield return again.Current;
-                while(!owner.Completed)yield return PilotGesture();
-                for(int k=0;k<6;k++)yield return null;
-                yield return Press(195,496);yield return Release(195,496);
-                Check(d.Run.Original && d.Run.Won && d.Run.Id==paid && d.Need[2]==88,"finish original");
-                Debug.Log("PET_MISSED_PASS two stars retained, exit retry and original payout");
+                Check(finishAt>0 && trail.Mask==3 && d.Run.Won && d.Run.Lights==3 && d.Run.Id==paid,"optional two-star clear");
+                Debug.Log("PET_MISSED_PASS two stars, no exit gate or fallback");
             }
             // EndRun loads the normal Home scene with the pending bonus.
             // SlimeProof verifies that a reward can be claimed exactly once.

@@ -15,7 +15,20 @@ namespace AlienPet.Abyss
         int tracked,heldFrames;
         bool wasPulling;
         Vector3 firstLens,aimLens;
-        float panX,panY;
+        float panX,panY,contactPeak;
+        int expectStars,beforeXP,beforeDrops,beforeCrystals,beforeUnits;
+        long beforeStats;
+        string claimId;
+        int capturedPage=-1;
+        // Screenshot requests render at frame end. A navigation tap in
+        // that frame would draw only the controls before the tapped one.
+        bool RouteShot(int key,string name){
+            if(clock<.18f)return false;
+            if(capturedPage!=key){
+                capturedPage=key;Shot(name);return false;
+            }
+            return clock>=.25f;
+        }
 
         bool Framed(){
             var view=campaign.Owner.View;
@@ -26,22 +39,32 @@ namespace AlienPet.Abyss
             panY=Mathf.Max(panY,Mathf.Abs(pan.y));
             if(campaign.Slime.Pulling){
                 if(!wasPulling)aimLens=lens.position;
-                else if((aimLens-lens.position).sqrMagnitude>1e-8f)return false;
+                else if((aimLens-lens.position).sqrMagnitude>1e-8f){
+                    Debug.LogError($"Aim moved by {lens.position-aimLens}");
+                    return false;
+                }
                 heldFrames++;
             }
             wasPulling=campaign.Slime.Pulling;
             var v=view.WorldToViewportPoint(campaign.Slime.Centre());
-            return v.z>0 && v.x>.01f && v.x<.99f && v.y>.05f && v.y<.95f;
+            bool visible=v.z>0 && v.x>.01f && v.x<.99f && v.y>.05f && v.y<.95f;
+            if(!visible)Debug.LogError($"Outside safe frame at {v}, holding={wasPulling}");
+            return visible;
         }
         bool MissedStar=>qa.EndsWith("miss-gallery-slime");
         int ProofRank=>MissedStar || qa.EndsWith("master-route-slime") || qa.EndsWith("rank-film-gallery-slime")?4:qa.EndsWith("mix-route-slime")?9:0;
 
-        PetTouch PilotGesture()=>SlimePilot.Next(campaign,ui,lesson,dt,circuit && circuit.ExitUnlocked);
+        PetTouch PilotGesture()=>SlimePilot.Next(campaign,ui,lesson,dt,circuit);
         void SlimeProof()
         {
             p=default;
             if(proofStopped) return;
-            if(clock>55 || time>65) { StopSlimeProof("timeout"); return; }
+            bool fullRoute=qa.EndsWith("campaign-slime");
+            if(qa.EndsWith("recovery-slime")){RecoveryProof();return;}
+            if(qa.EndsWith("reef-slime")){ReefProof();return;}
+            if(qa.EndsWith("wander-slime")){WanderProof();return;}
+            if(qa.EndsWith("controls-slime")){GlassControls();return;}
+            if(clock>95 || time>900) { StopSlimeProof("timeout"); return; }
             bool gallery=qa.EndsWith("gallery-slime");
             bool mature=qa.EndsWith("mature-gallery-slime")||qa.EndsWith("mature-film-gallery-slime");
             if(gallery && campaign){
@@ -49,50 +72,76 @@ namespace AlienPet.Abyss
                 return;
             }
             if(page==Page.Age || page==Page.Hatch) Go(Page.Home);
-            if(page==Page.Home)
+            if(page==Page.Home || (fullRoute && page==Page.Map))
             {
                 bool adult=qa.EndsWith("adult-slime")||qa.EndsWith("mix-route-slime");
                 adult|=mature;
                 if(d.Stage==0&&adult){
                     d.Age=4;d.Intro=true;m.Save();
-                    while(d.Stage<9){
-                        var g=m.Goal;
+                    while(d.Stage<PetLifeModel.MaxStage){
+                        SeedMoltRoute(d);
+                        var g=m.Goal;d.PetDay=m.NextMoltDay;
                         d.XP=g.XP;d.Drops=g.Drops;d.Crystals=g.Crystals;d.Wins=g.Fresh;
                         for(int j=0;j<4;j++){
                             d.Need[j]=100;d.Stats[j]=g.Min;
                         }
                         d.Stats[2]+=g.Total-4*g.Min;
-                        if(!m.Evolve()){StopSlimeProof("cannot prepare E9");return;}
+                        if(!m.Evolve()){StopSlimeProof("cannot prepare E10");return;}
                     }
+                    // The E10 fixture starts the replay with an empty map.
+                    for(int i=0;i<Rooms.Length;i++)d.SetCampaignClears(i,0);
+                    d.CampaignWins=0;d.Lessons=0;System.Array.Clear(d.Clears,0,d.Clears.Length);
                     Debug.Log("PET_SLIME_ADULT family="+m.Dna.Family);
                 }
-                if(d.Wins==Rooms.Length)
+                int total=Rooms.Length;
+                if(total!=PetLifeModel.CampaignLength){StopSlimeProof("missing glass room");return;}
+                if(d.CampaignWins==total)
                 {
-                    if(d.Run!=null || d.Stats[1]-d.Album[d.Stage].Stats[1]!=4*Rooms.Length)
-                    {
-                        StopSlimeProof("wrong total rewards");
-                        return;
-                    }
+                    for(int i=0;i<total;i++)if(!m.Cleared(1,i)){StopSlimeProof("missing room "+i);return;}
+                    if(d.Run!=null || d.TrainingWins!=0){StopSlimeProof("wrong total rewards");return;}
+                    if(fullRoute && !RouteShot(99,"campaign-complete"))return;
                     proofStopped=true;
-                    Debug.Log($"PET_SLIME_PASS rooms={d.Wins} agility={d.Stats[1]} drops={d.Drops} crystals={d.Crystals}");
+                    if(fullRoute){
+                        Debug.Log($"PET_CAMPAIGN_PASS {total} first clears via map, all rooms using the Slime pull controller");
+                    }
+                    Debug.Log($"PET_SLIME_PASS rooms={total} agility={d.Stats[1]} drops={d.Drops} crystals={d.Crystals}");
                     Application.Quit(0);
                     return;
                 }
-                // Grant only the required care level and a healthy state.
-                // Every prerequisite must be earned in the preceding rooms.
+                // Simulate care and training between rooms. No stage of the
+                // first-clear route is marked cleared to reach its successor.
                 d.Age=4; d.Intro=true;
-                if(d.Stage==0)d.XP=30+40*(PetLifeModel.LessonLevel(1,Rooms.Length-1)-3);
+                if(d.Stage==0 && d.CampaignWins==0)d.XP=10;
+                int index=d.CampaignWins;
+                if(d.Stage<PetLifeModel.CampaignStage(index)){
+                    if(index==4 && !m.Cleared(1,3)){StopSlimeProof("missing C4 before E2");return;}
+                    int earned=d.XP;
+                    PrepareMolt();
+                    d.XP=System.Math.Max(earned,d.XP);
+                    if(!m.Evolve()){StopSlimeProof("campaign fixture evolution");return;}
+                }
+                if(m.Total<m.CampaignMin(index))d.Stats[0]+=m.CampaignMin(index)-m.Total;
                 for(int i=0;i<d.Need.Length;i++) d.Need[i]=100;
+                if(fullRoute && page==Page.Home){
+                    if(!RouteShot(0,"campaign-home"))return;
+                    p=Press(195,755);return;
+                }
+                if(fullRoute && (skill!=1 || m.NextCampaign!=index)){StopSlimeProof("wrong map or next room");return;}
                 skill=1;
-                lesson=d.Wins;
+                lesson=index;
                 if(d.Run!=null || !m.CanTrain || !m.Unlocked(skill,lesson) || m.Cleared(skill,lesson))
                 {
                     StopSlimeProof("lesson unavailable");
                     return;
                 }
                 if(ProofRank>0){
-                    d.Clears[PetLifeModel.LessonIndex(skill,lesson)]=ProofRank;
-                    d.Lessons|=1<<PetLifeModel.LessonIndex(skill,lesson);
+                    d.SetCampaignClears(lesson,ProofRank);
+                }
+                if(fullRoute){
+                    if(clock<=dt*1.5f)PrepareCampaign();
+                    if(!RouteShot(10+index,"campaign-map-"+index))return;
+                    p=Press(194,210);
+                    return;
                 }
                 Debug.Log($"PET_SLIME_OPEN S{Rooms[lesson]} lesson={lesson} energy={d.Need[2]}");
                 OpenLesson();
@@ -101,6 +150,7 @@ namespace AlienPet.Abyss
             if(page==Page.Slime)
             {
                 if(!campaign || !campaign.Slime || campaign.Owner==null) return;
+                if(pet.Liquid<.1f)contactPeak=Mathf.Max(contactPeak,pet.Tissue.Compress);
                 if(campaign.Definition.Order!=lesson+1) { StopSlimeProof("wrong scene"); return; }
                 if(campaign.Owner.Lost) { StopSlimeProof("loss"); return; }
                 if(!campaign.Owner.Completed && campaign.Matter.EscapedCount==0 && !Framed()){
@@ -112,6 +162,7 @@ namespace AlienPet.Abyss
                         if(heldFrames<2 || (lesson==4 && panY<.3f) || (lesson==1 && panX<.45f)){
                             StopSlimeProof("no follow");return;
                         }
+                        Debug.Log($"PET_GLASS_WEIGHT lesson={lesson+1} peak={contactPeak:F3}");
                         Debug.Log($"PET_CAMERA lesson={lesson+1} frames={tracked} aim={heldFrames} x={panX:F3} y={panY:F3}");
                         if(qa.EndsWith("relay-reel-slime")&&lesson==2)Debug.Log($"PET_ACT_PASS frames={sampleIndex}");
                         Debug.Log($"PET_GLASS_PATH lesson={lesson+1} launches={campaign.Slime.Launches} pads={circuit?.Pressed??0}");
@@ -138,7 +189,7 @@ namespace AlienPet.Abyss
                     ScreenCapture.CaptureScreenshot(Path.Combine(qa,$"slime{lesson+1}.png"));
                 }
                 if(ProofRank>0 && (trail==null || trail.Count!=3)){StopSlimeProof("wrong replay");return;}
-                if(trail!=null && campaign.Owner.Completed && !trail.Complete){
+                if(!MissedStar && trail!=null && campaign.Owner.Completed && !trail.Complete && qa.EndsWith("-route-slime")){
                     StopSlimeProof("missed star mask="+trail.Mask);return;
                 }
                 if(campaign.Slime.Launches>0 && clock>=nextRouteSample){
@@ -163,33 +214,46 @@ namespace AlienPet.Abyss
             if(page==Page.Bonus)
             {
                 var run=d.Run;
-                if(run==null || !run.Won || run.Skill!=1 || run.Lesson!=lesson || d.Wins!=lesson ||
-                   d.Need[2]<87 || d.Need[2]>88.01 || d.Need[0]<95 || d.Need[0]>96.01)
+                if(run==null || !run.Won || !run.Campaign || run.Lesson!=lesson || d.CampaignWins!=lesson ||
+                   d.Need[2]<93 || d.Need[2]>94.01 || d.Need[0]<95 || d.Need[0]>96.01)
                 {
                     StopSlimeProof("invalid win or training charge");
                     return;
                 }
-                if(MissedStar && (!run.Original || run.Lights!=0)){StopSlimeProof("fallback lost");return;}
+                expectStars=(run.Lights&1)+((run.Lights>>1)&1)+((run.Lights>>2)&1);
+                if(MissedStar && (run.Original || run.Lights!=3)){StopSlimeProof("lost optional stars");return;}
+                Debug.Log($"PET_STARS C{lesson+1} collected={expectStars}/3");
                 if(ProofRank>0 && !MissedStar){
                     if(run.Lights!=7){StopSlimeProof("missed trail");return;}
                     Debug.Log($"PET_TRAIL S{Rooms[lesson]} clears={ProofRank} collected=3/3");
                 }
-                int drops=d.Drops,crystals=d.Crystals;
-                if(!m.Reward() || d.Run!=null || d.Wins!=lesson+1 || m.Clears(1,lesson)!=ProofRank+(MissedStar?0:1) || !m.Cleared(1,lesson) ||
-                   d.Stats[1]-d.Album[d.Stage].Stats[1]!=4*d.Wins || m.Reward(id:run.Id))
+                beforeXP=d.XP;beforeDrops=d.Drops;beforeCrystals=d.Crystals;
+                beforeStats=m.Total;beforeUnits=d.Wins;claimId=run.Id;
+                // Let the regular pending-win page grant the XP automatically.
+                return;
+            }
+            if(page==Page.Win){
+                if(fullRoute && !RouteShot(30+lesson,"campaign-win-"+(lesson+1)))return;
+                int xp=ProofRank>0?0:lesson<3?8:20;
+                if(claimId==null || d.Run!=null || d.CampaignWins!=lesson+1 || m.Clears(1,lesson)!=ProofRank+1 ||
+                   !m.Cleared(1,lesson) || d.Wins!=beforeUnits || m.Total!=beforeStats || m.LastStars!=expectStars || d.Drops!=beforeDrops+(expectStars==3?3:0) ||
+                   d.Crystals!=beforeCrystals || d.XP!=beforeXP+xp || m.LastCampaignXP!=xp || m.Reward(id:claimId))
                 {
                     StopSlimeProof("missing or duplicate reward");
                     return;
                 }
-                Debug.Log($"PET_SLIME_WON S{Rooms[lesson]} wins={d.Wins} energy={d.Need[2]:F2} agility={d.Stats[1]}");
+                Debug.Log($"PET_SLIME_WON C{lesson+1} wins={d.CampaignWins} energy={d.Need[2]:F2} xp=+{xp}");
                 if(gallery){
-                    if(lesson!=0 || d.Stage!=(mature?9:0) || d.Drops!=drops+5 || d.Crystals!=crystals+(mature?0:1)){
+                    if(lesson!=0 || d.Stage!=(mature?PetLifeModel.MaxStage:0)){
                         StopSlimeProof("S1 stage or prize");return;
                     }
                     proofStopped=true;
-                    Debug.Log($"PET_GLASS_PASS S1 E{d.Stage} {Screen.width}x{Screen.height} energy={d.Need[2]} agility=+4 drops=+5");
+                    Debug.Log($"PET_GLASS_PASS S1 E{d.Stage} {Screen.width}x{Screen.height} energy={d.Need[2]} xp=+{xp}");
                     Application.Quit(0);
                     return;
+                }
+                if(fullRoute){
+                    p=Press(195,784);return;
                 }
                 Go(Page.Home);
                 return;

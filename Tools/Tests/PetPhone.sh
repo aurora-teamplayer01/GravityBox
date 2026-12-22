@@ -2,14 +2,16 @@
 # The isolated iOS test player only. Device argument and an explicit bundle ID
 # prevent issuing a launch to the store app. Normal launch never starts a test.
 set -euo pipefail
-device=${1:?Usage: PetPhone.sh DEVICE full|apex|atlas [folder]}
-mode=${2:?Choose full, apex or atlas}
+device=${1:?Usage: PetPhone.sh DEVICE full|apex|atlas|mobile|mini [folder]}
+mode=${2:?Choose full, apex, atlas, mobile or mini}
 out=${3:-Artifacts/PetLifePhoneRun}
 app=${PET_PHONE_APP:-house.suri.coghe.petlife}
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 case "$app" in house.suri.coghe.petlife|com.gravityboxlab.venom.slimetrial) ;; *) exit 2;;esac
 trace=PetLifeTiming.csv
 case "$mode" in
+  mini) waitsec=196; trace=PetMiniTiming.csv;;
+  mobile) waitsec=54;;
   full) waitsec=145;;
   apex) waitsec=82;;
   atlas) waitsec=272; trace=PetAtlasTiming.csv;;
@@ -41,6 +43,8 @@ for n in {1..20}; do
         grep -qx '# complete' "$dest" || exit 4
         if [[ $mode == atlas ]]; then
             python3 -B "$(dirname "$0")/PetAtlasPhoneReport.py" "$dest" "${dest%.csv}"
+        elif [[ $mode == mini ]]; then
+            python3 -B "$(dirname "$0")/PetMiniPhoneReport.py" "$dest" "${dest%.csv}-stages.csv"
         fi
         exit 0
     fi

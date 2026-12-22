@@ -1,0 +1,247 @@
+Chỉ trích dòng kiểm tra trong QA. Không chứa thông tin thiết bị hoặc hồ sơ cá nhân.
+
+C11 rank-fresh
+TANK_PAN x=2.428 y=1.084 aimFrames=136
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C11 fps=60 launches=16 pads=15 retry=free
+
+C11 slow
+TANK_PAN x=2.428 y=1.085 aimFrames=68
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C11 fps=30 launches=16 pads=15 retry=free
+
+C11 strong
+TANK_PAN x=2.428 y=1.084 aimFrames=136
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C11 fps=60 launches=16 pads=15 retry=free
+
+C11 mix-rank-strong-slow
+TANK_PAN x=2.429 y=1.085 aimFrames=68
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C11 fps=30 launches=16 pads=15 retry=free
+TANK_IDLE C11 slip=1 rescue=0 elapsed=2.63
+PET_WANDER_PASS C11 launches=10 energy=94.00 escaped=0
+
+C12 rank-fresh
+TANK_PAN x=2.429 y=1.208 aimFrames=144
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C12 fps=60 launches=17 pads=16 retry=free
+
+C12 slow
+TANK_PAN x=2.429 y=1.208 aimFrames=72
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C12 fps=30 launches=17 pads=16 retry=free
+
+C12 strong
+TANK_PAN x=2.429 y=1.207 aimFrames=144
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C12 fps=60 launches=17 pads=16 retry=free
+
+C12 mix-rank-strong-slow
+TANK_PAN x=2.429 y=1.208 aimFrames=72
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C12 fps=30 launches=17 pads=16 retry=free
+PET_WANDER_PASS C12 launches=10 energy=94.00 escaped=0
+
+C13 rank-fresh
+TANK_PAN x=2.778 y=1.404 aimFrames=152
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C13 fps=60 launches=18 pads=17 retry=free
+
+C13 slow
+TANK_PAN x=2.778 y=1.403 aimFrames=76
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C13 fps=30 launches=18 pads=17 retry=free
+
+C13 strong
+TANK_PAN x=2.778 y=1.403 aimFrames=152
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C13 fps=60 launches=18 pads=17 retry=free
+
+C13 mix-rank-strong-slow
+TANK_PAN x=2.778 y=1.403 aimFrames=76
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C13 fps=30 launches=18 pads=17 retry=free
+PET_WANDER_PASS C13 launches=10 energy=94.00 escaped=0
+
+C14 rank-fresh
+TANK_PAN x=2.938 y=1.614 aimFrames=160
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C14 fps=60 launches=19 pads=18 retry=free
+
+C14 slow
+TANK_PAN x=2.938 y=1.614 aimFrames=80
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C14 fps=30 launches=19 pads=18 retry=free
+
+C14 strong
+TANK_PAN x=2.938 y=1.615 aimFrames=160
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C14 fps=60 launches=19 pads=18 retry=free
+
+C14 mix-rank-strong-slow
+TANK_PAN x=2.938 y=1.614 aimFrames=80
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C14 fps=30 launches=19 pads=18 retry=free
+PET_WANDER_PASS C14 launches=10 energy=94.00 escaped=0
+
+C15 rank-fresh
+TANK_PAN x=2.838 y=1.748 aimFrames=168
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C15 fps=60 launches=20 pads=19 retry=free
+
+C15 slow
+TANK_PAN x=2.838 y=1.748 aimFrames=84
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C15 fps=30 launches=20 pads=19 retry=free
+
+C15 strong
+TANK_PAN x=2.838 y=1.749 aimFrames=168
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C15 fps=60 launches=20 pads=19 retry=free
+
+C15 mix-rank-strong-slow
+TANK_PAN x=2.838 y=1.748 aimFrames=84
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C15 fps=30 launches=20 pads=19 retry=free
+PET_WANDER_PASS C15 launches=10 energy=94.00 escaped=0
+
+C16 rank-fresh
+TANK_PAN x=3.188 y=1.358 aimFrames=176
+TANK_TIME deepest=1.24 rescues=0
+PET_CONTROLS_PASS C16 fps=60 launches=21 pads=20 retry=free
+
+C16 slow
+TANK_PAN x=3.188 y=1.358 aimFrames=88
+TANK_TIME deepest=1.24 rescues=0
+PET_CONTROLS_PASS C16 fps=30 launches=21 pads=20 retry=free
+
+C16 strong
+TANK_PAN x=3.188 y=1.358 aimFrames=176
+TANK_TIME deepest=1.24 rescues=0
+PET_CONTROLS_PASS C16 fps=60 launches=21 pads=20 retry=free
+
+C16 mix-rank-strong-slow
+TANK_PAN x=3.188 y=1.358 aimFrames=88
+TANK_TIME deepest=1.24 rescues=0
+PET_CONTROLS_PASS C16 fps=30 launches=21 pads=20 retry=free
+PET_WANDER_PASS C16 launches=10 energy=94.00 escaped=0
+
+C17 rank-fresh
+TANK_PAN x=3.328 y=1.453 aimFrames=184
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C17 fps=60 launches=22 pads=21 retry=free
+
+C17 slow
+TANK_PAN x=3.328 y=1.454 aimFrames=92
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C17 fps=30 launches=22 pads=21 retry=free
+
+C17 strong
+TANK_PAN x=3.328 y=1.453 aimFrames=184
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C17 fps=60 launches=22 pads=21 retry=free
+
+C17 mix-rank-strong-slow
+TANK_PAN x=3.328 y=1.453 aimFrames=92
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C17 fps=30 launches=22 pads=21 retry=free
+PET_WANDER_PASS C17 launches=10 energy=94.00 escaped=0
+
+C18 rank-fresh
+TANK_PAN x=3.548 y=1.762 aimFrames=192
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C18 fps=60 launches=23 pads=22 retry=free
+
+C18 slow
+TANK_PAN x=3.549 y=1.762 aimFrames=96
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C18 fps=30 launches=23 pads=22 retry=free
+
+C18 strong
+TANK_PAN x=3.548 y=1.762 aimFrames=192
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C18 fps=60 launches=23 pads=22 retry=free
+
+C18 mix-rank-strong-slow
+TANK_PAN x=3.548 y=1.762 aimFrames=96
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C18 fps=30 launches=23 pads=22 retry=free
+TANK_IDLE C18 slip=0 rescue=1 elapsed=4.85
+PET_WANDER_PASS C18 launches=10 energy=94.00 escaped=0
+
+C19 rank-fresh
+TANK_PAN x=3.838 y=1.690 aimFrames=200
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C19 fps=60 launches=24 pads=23 retry=free
+
+C19 slow
+TANK_PAN x=3.838 y=1.691 aimFrames=100
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C19 fps=30 launches=24 pads=23 retry=free
+
+C19 strong
+TANK_PAN x=3.838 y=1.690 aimFrames=200
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C19 fps=60 launches=24 pads=23 retry=free
+
+C19 mix-rank-strong-slow
+TANK_PAN x=3.838 y=1.691 aimFrames=100
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C19 fps=30 launches=24 pads=23 retry=free
+PET_WANDER_PASS C19 launches=10 energy=94.00 escaped=0
+
+C20 rank-fresh
+TANK_PAN x=4.128 y=1.832 aimFrames=216
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+
+C20 slow
+TANK_PAN x=4.128 y=1.835 aimFrames=108
+TANK_TIME deepest=2.44 rescues=0
+PET_CONTROLS_PASS C20 fps=30 launches=26 pads=24 retry=free
+
+C20 strong
+TANK_PAN x=4.128 y=1.832 aimFrames=216
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+
+C20 mix-rank-strong-slow
+TANK_PAN x=4.128 y=1.835 aimFrames=108
+TANK_TIME deepest=2.56 rescues=0
+PET_CONTROLS_PASS C20 fps=30 launches=26 pads=24 retry=free
+PET_WANDER_PASS C20 launches=10 energy=94.00 escaped=0
+
+j/C11-fall-controls-slime.log
+TANK_TIME deepest=0.00 rescues=1
+PET_CONTROLS_PASS C11 fps=60 launches=17 pads=15 retry=free
+
+j/C20-resume-controls-slime.log
+PET_RESUME_PASS C20 cab settled after reload, 4/24 locks and original ticket retained
+TANK_TIME deepest=2.68 rescues=0
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+
+j/C16-water-controls-slime.log
+TANK_DRAG wet=0 dx=0.431 dy=0.134 vx=2.137 vy=-0.274
+TANK_DRAG wet=1 dx=0.326 dy=0.193 vx=1.236 vy=0.421
+PET_WATER_PASS same pull, shorter range, higher float, stable grips
+
+campaign-model.log
+PetCampaign: 11854 checks passed
+
+C10 · Phòng độc lập
+PET_CONTROLS_PASS C10 fps=60 launches=15 pads=6 retry=free
+PET_CONTROLS_PASS C10 fps=30 launches=15 pads=6 retry=free
+
+C10 · Toàn tuyến từ màn đầu. Cặp 12–13 lặp lại ở 14–15.
+SLIME LAUNCH coghe.slime.s20 #12 t=18.43s held=0.13s screen (215, 466)->(235, 352) power=90 % speed=3.16 m/s v=(-0.55, 3.11, 0.00) from=(0.553, -0.783, 0.000)
+SLIME LAUNCH coghe.slime.s20 #13 t=20.13s held=0.13s screen (215, 466)->(140, 377) power=90 % speed=3.16 m/s v=(2.03, 2.42, 0.00) from=(0.418, -0.306, 0.000)
+SLIME LAUNCH coghe.slime.s20 #14 t=21.83s held=0.13s screen (215, 466)->(235, 352) power=90 % speed=3.16 m/s v=(-0.55, 3.11, 0.00) from=(0.537, -0.783, 0.000)
+SLIME LAUNCH coghe.slime.s20 #15 t=23.53s held=0.13s screen (215, 466)->(140, 377) power=90 % speed=3.16 m/s v=(2.03, 2.42, 0.00) from=(0.419, -0.313, 0.000)
+SLIME LAUNCH coghe.slime.s20 #16 t=25.23s held=0.13s screen (215, 466)->(185, 354) power=90 % speed=3.16 m/s v=(0.82, 3.05, 0.00) from=(0.421, -0.092, 0.000)
+SLIME LAUNCH coghe.slime.s20 #17 t=26.93s held=0.13s screen (215, 466)->(188, 392) power=56 % speed=2.35 m/s v=(0.80, 2.21, 0.00) from=(0.635, 0.359, 0.000)
+
+Lượt chụp 430 × 932 trên macOS
+PET_CONTROLS_PASS C14 fps=60 launches=19 pads=18 retry=free
+PET_CONTROLS_PASS C17 fps=60 launches=22 pads=21 retry=free
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free

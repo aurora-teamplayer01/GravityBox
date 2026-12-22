@@ -6,7 +6,7 @@ namespace AlienPet.Abyss
     // A visual state machine. The Slime solver still sees one 32-body creature.
     // Anatomy and moving ink contribute densities to ONE extraction, so there
     // is no cut, transparent duplicate face, or change to the collision mass.
-    internal sealed class HybridSkin
+    internal sealed partial class HybridSkin
     {
         readonly Cloud c;
         readonly LiquidField field;
@@ -129,6 +129,9 @@ namespace AlienPet.Abyss
             float air=slime.Flying && c.Grips<2 && game.Matter.EscapedCount==0 ? 1:0;
             freeFlight=MoveTowards(freeFlight,air,dt*(air>0?10:19));
             launches=slime.Launches;
+            // The opening fall is a short performance over clear glass.
+            // Keep the pet's face visible as the particle cloud rebounds.
+            if(LandingPose)grace=.08f;
             if(launch)grace=0;
             bool leave=launch || slime.Flying || Confined || game.Matter.EscapedCount>0 ||
                        (grace==0 && (speed>.16f || (c.Grips<2 && speed>.075f)));
@@ -147,13 +150,17 @@ namespace AlienPet.Abyss
         }
 
         public float ClosedEyes,Smile;
+        public float? SkullLook;
+        public TissuePose Tissue;
+        public bool LandingPose;
         // Optional, visual-only pose from Pet Life. Neutral values leave the
         // original laboratory and all 32 physical contacts alone.
         public Vector4 PetSkull, PetTorso, PetGesture, PetFace, PetMouth;
-        static readonly int RinseId=Shader.PropertyToID("_Rinse");
+        static readonly int RinseId=Shader.PropertyToID("_Rinse"),CareMarkId=Shader.PropertyToID("_CareMark");
         public Vector3 FaceOrigin { get; private set; }
         public void Polish(float wet,float sweep,float strength) => ink.SetVector(RinseId,new Vector4(wet,sweep,strength,0));
         public Vector3 MouthLocal { get; private set; }
+        float maturity;
         public Quaternion FaceRotation { get; private set; }
         public Vector3 FaceScale { get; private set; }
         public float Coil, Reach;
@@ -161,18 +168,40 @@ namespace AlienPet.Abyss
         static readonly int FaceId=Shader.PropertyToID("_PetFace"), MouthId=Shader.PropertyToID("_PetMouth");
         public Color Dye;
         Color lastTint;
+        bool classic,yearling;
+        static readonly int ClassicId=Shader.PropertyToID("_Classic"), CoatId=Shader.PropertyToID("_PlayCoat");
+        partial void InkSite(int index,Vector3 point);
         public void Paint(int stage,float t,float dt,Lineage lineage=null,bool portrait=false){
             bool lab=PetFace.x>.5f;
             if(lab)ink.SetFloat(FoldId,PetGesture.w);
             fins.LabPet=lab;
             if(apex!=null)apex.LabPet=lab;
             if(level!=stage || plan?.dna!=lineage){
+                classic=lineage?.Classic==true;
+                // PetBody maps both first stages to growth grade zero. Only
+                // the second has sprouts. The species roll stays sealed until E2.
+                yearling=lineage?.PlayCoat==true && lineage.Stage==0 && !classic;
+                ink.SetFloat(ClassicId,yearling?2:classic?1:0);
+                ink.SetFloat(CoatId,lineage?.PlayCoat==true?1:0);
+                // Cache one pigment and one growth curve per viewed portrait.
+                // The fourth component also drives the attachment of the tongue.
+                maturity=1;
+                var accent=Color.black;
+                if(lineage?.PlayCoat==true && lineage.Stage>0){
+                    maturity=SmoothStep(0,1,InverseLerp(0,8,lineage.Stage));
+                    accent=Color.HSVToRGB(lineage.AccentDegrees/360f,.79f,.99f);
+                }
+                ink.SetVector("_PetAccent",new Vector4(accent.r,accent.g,accent.b,maturity));
+                ink.SetVector(CareMarkId,lineage!=null && lineage.CareKind>=0
+                    ?new Vector4(lineage.CareKind+1,lineage.CareBond*.01f,lineage.CareLevel(1)*.01f,.45f+.55f*stage/9f)
+                    :Vector4.zero);
                 level=stage;
                 age=level==0?0:level<=5?1:2;
                 Anatomy.Seed(rest,age);
                 if(lineage!=null){
                     plan=new BodyPlan(lineage,lab);
-                    plan.Shape(rest,age);
+                    if(classic||yearling)SeedHatchling();
+                    else plan.Shape(rest,age);
                     fins.SetForm(lineage,plan.tint,plan.vein);
                     lastTint=Color.clear;
                     ink.SetVector("_Morph",plan.visage);
@@ -203,7 +232,9 @@ namespace AlienPet.Abyss
                 ink.SetVector("_Species",Vector4.zero);
             }
             if(plan!=null){
-                var shade=Color.Lerp(plan.tint,Dye,Dye.a);
+                // Keep the player's ink independent of the inherited tip pigment.
+                var baseTint=lineage.PlayCoat?new Color(.29f,.35f,.39f):plan.tint;
+                var shade=Color.Lerp(baseTint,Dye,Dye.a);
                 if(lastTint!=shade){
                     lastTint=shade;
                     ink.SetVector("_Hue",new Vector4(shade.r,shade.g,shade.b,1));
@@ -316,22 +347,37 @@ namespace AlienPet.Abyss
 
         void BuildMonster(float t,float dt,float flow,float film){
             float pull=c.Power;
-            float breath=Sin(2.28f*t);
-            float look=c.Look;
+            var soft=Tissue;
+            // The real glass solver controls the skin entirely in flight or
+            // underneath a low shelf. Never expand the shell through a wall.
+            if(soft.Active&&c.Game){
+                float freedom=(1-SmoothStep(0,1,InverseLerp(.03f,.55f,flow)))*
+                    InverseLerp(.93f,1,fanSpace)*InverseLerp(.96f,1,fit);
+                soft.Head*=freedom;soft.Fringe*=freedom;soft.Compress*=freedom;
+            }
+            float breath=soft.Active?soft.Breath:Sin(2.28f*t);
+            float look=SkullLook??c.Look;
+            if(classic||yearling){
+                BuildHatchling(t,flow,film,soft,breath,look);
+                return;
+            }
             // The eyes stay at a fixed separation throughout the gaze and
             // crouch. They sink into the liquid before it becomes a thin sheet.
             float lift=plan?.lift??Anatomy.Lift(age);
             float fold=PetGesture.w;
             var form=plan?.monster;
-            float height=lift+.022f*breath-.108f*pull+PetSkull.y+(form?.Hover(t)??0);
+            float height=lift+.022f*breath-.108f*pull+PetSkull.y+(form?.Hover(t)??0)+soft.Head.y;
             float sway=Sin(1.28f*t);
-            float headX=(plan?.offset??0)+(age==2?.068f:.102f)+.043f*sway+.052f*look+lean+PetSkull.x;
+            float headX=(plan?.offset??0)+(age==2?.068f:.102f)+.043f*sway+.052f*look+lean+PetSkull.x+soft.Head.x;
+            float bend=Sin(soft.GroundRoll*Deg2Rad)*Min(lift,1.42f);
+            headX-=bend;
             float mirror=plan!=null && plan.dna.Stance==0?-1:1;
-            var rot=Quaternion.Euler(-4+1.8f*Sin(t*1.45f)+PetSkull.z,
-                (-12+6*PetFace.x)*mirror-10*look+3*sway,-3*mirror-3*look+1.8f*Cos(t)+PetSkull.w);
+            var rot=Quaternion.Euler(-4+1.8f*Sin(t*1.45f)+PetSkull.z+soft.Head.y*22,
+                (-12+6*PetFace.x)*mirror-10*look+3*sway,-3*mirror-3*look+1.8f*Cos(t)+PetSkull.w-soft.Head.x*31+soft.GroundRoll);
             float gather=SmoothStep(0,1,InverseLerp(.08f,.93f,flow));
             float size=fit*1.12f;
-            var head=Vector3.Lerp(new Vector3(headX,height,(plan?.depth??-.069f)-Reach)*size,c.Center,gather);
+            var head=Vector3.Lerp(new Vector3(headX,height,(plan?.depth??-.069f)-Reach+soft.Head.z)*size,c.Center,gather);
+            var press=Quaternion.Inverse(rot)*soft.Pressure;
             var proportions=plan?.face??Vector3.one;
             var scale=proportions*size;
             float mouth=age==1?.58f+.053f*Sin(3*t):.02f;
@@ -344,11 +390,17 @@ namespace AlienPet.Abyss
             // egg and in flight, regardless of what the adult looks like.
             float egg=SmoothStep(0,1,InverseLerp(.40f,.86f,fold));
             if(form!=null){
-                form.Draw(field,ink,head/size,rot,size,mass*(1-egg),flow,fold,fanSpace,t,PetGesture,PetTorso,Coil);
-                if(egg>0)for(int j=0;j<16;j++){
-                    float h=(j+.5f)/16f-1, a=.4f*Sqrt(1-h*h);
-                    var site=BodyPlan.FoldCenter+new Vector3(a*Cos(j*2.399963f),h*.53f,a*Sin(j*2.399963f));
-                    field.Add(site*size,Vector3.one*(.32f*size),mass*egg,Vector2.zero);
+                form.Draw(field,ink,head/size,rot,size,mass*(1-egg),flow,fold,fanSpace,t,PetGesture,PetTorso,Coil,soft);
+                // Species replace the lower sixteen sites with custom organs.
+                // Carry those colour samples on the soft core beneath the skull.
+                for(int j=0;j<16;j++){
+                    var anchor=Vector3.Lerp(head*.51f,soft.Pad(rest[j])*size,.64f);
+                    if(egg>0){
+                        var site=FoldSite(j)*size;
+                        field.Add(site,Vector3.one*(.32f*size),mass*egg,Vector2.zero);
+                        anchor=Vector3.Lerp(anchor,site,egg);
+                    }
+                    InkSite(j,anchor);
                 }
             }
             for(int i=form!=null?16:0;i<32;i++){
@@ -363,14 +415,22 @@ namespace AlienPet.Abyss
                         p.y+=Coil*.092f*(1+wave);
                     }
                     p.z*=1+.022f*Cos(t*2.11f+i);
+                    if(soft.Active)p=soft.Pad(p);
                     p*=size;
                 }else if(i<16){
                     p.x+=.029f*Sin(t*1.75f+p.y*3)+lean*p.y/height;
                     p.x+=PetSkull.x*Clamp01(p.y/lift)*.78f+PetTorso.w*.45f;
                     p.z-=Reach*p.y/lift;
+                    if(soft.Active){
+                        float w=Clamp01(p.y/lift);
+                        p.x+=(soft.Head.x-bend)*w;
+                        p.z+=soft.Head.z*w;
+                        p=soft.Pad(p);
+                    }
                     p.y*=neck;
                     p*=size;
                 }else{
+                    if(i<28&&press.sqrMagnitude>.0001f)p=TissuePose.Dent(p,press);
                     p.x*=1+.015f*breath;
                     if(i>=26 && i<28)p.x*=1+.102f*PetTorso.y;
                     if(i>=28){
@@ -387,11 +447,10 @@ namespace AlienPet.Abyss
                 // down the throat, while an evolution draws every site into one drop.
                 if(i>=10&&i<16)r*=1+.14f*PetTorso.x;
                 if(fold>0){
-                    float ring=i*2.399963f;
-                    float h=(i+.5f)/16f-1, a=.40f*Sqrt(1-h*h);
-                    p=Vector3.Lerp(p,(BodyPlan.FoldCenter+new Vector3(a*Cos(ring),h*.53f,a*Sin(ring)))*size,fold);
+                    p=Vector3.Lerp(p,FoldSite(i)*size,fold);
                     r=Vector3.Lerp(r,Vector3.one*(.32f*size),fold);
                 }
+                InkSite(i,p);
                 field.Add(p,r,mass,Anatomy.Pigment(i));
                 // Wet the underside of a wide foot all the way into the centre.
                 // A broad toe can otherwise lose contact after grid sampling.
@@ -417,7 +476,7 @@ namespace AlienPet.Abyss
                 FaceRotation=rot;
                 FaceScale=scale;
                 float gape=PetMouth.x,smile=PetMouth.y;
-                float drop=(plan!=null&&plan.visage.z>.01f&&plan.visage.y==2?.342f:.275f)
+                float drop=Lerp(.329f,plan!=null&&plan.visage.z>.01f&&plan.visage.y==2?.342f:.275f,maturity)
                     +.052f*gape+.041f*Max(0,smile)*gape+.044f*smile*(1-PetMouth.w);
                 MouthLocal=head+rot*Vector3.Scale(scale,new Vector3(0,-drop,-.65f));
             }
@@ -425,11 +484,13 @@ namespace AlienPet.Abyss
             // toward the old skull leaves it suspended above the folded body.
             var gesture=PetGesture;
             gesture.w=0;
+            gesture.y=Clamp(gesture.y+.58f*soft.Fringe.x,-1,1);
+            gesture.z=Clamp01(gesture.z+.26f*soft.Fringe.y);
             fins.PetGesture=gesture;
             if(apex!=null)apex.PetGesture=gesture;
             ink.SetMatrix("_ToFace",Matrix4x4.TRS(head,rot,scale).inverse);
             ink.SetVector("_JawCentre",new Vector4(0,-.346f,-.77f,0));
-            ink.SetVector("_Gaze",new Vector4(look,Max(ClosedEyes,blink),pull,t));
+            ink.SetVector("_Gaze",new Vector4(c.Look,Max(ClosedEyes,blink),pull,t));
             ink.SetFloat("_Opening",mouth+Smile);
             float visible=1-SmoothStep(0,1,InverseLerp(0,.92f,flow));
             if(form!=null||visible<.015f){
@@ -453,9 +514,17 @@ namespace AlienPet.Abyss
             fins.Draw(localHead,proportions,rot,Vector3.zero,fan,0,default);
             apex?.Draw(plan,localHead,rot,fan,t,dt);
             if(plan!=null && fold<.99f){
+                if(arms!=null)arms.PetInertia=soft.LegacyDrag;
+                if(crest!=null)crest.PetInertia=soft.LegacyDrag;
                 if(plan.organs.Arms>0)arms.Draw(plan,localHead,rot,fan,t,dt,PetGesture,lastTint);
                 if(plan.organs.Antlers>0||plan.organs.Gills>0)crest.Draw(plan,localHead,rot,fan,t,dt,PetGesture,lastTint);
             }
+        }
+
+        static Vector3 FoldSite(int i){
+            float ring=i*2.399963f;
+            float h=(i+.5f)/16f-1, a=.40f*Sqrt(1-h*h);
+            return BodyPlan.FoldCenter+new Vector3(a*Cos(ring),h*.53f,a*Sin(ring));
         }
 
         public Vector3 LipSurface(){

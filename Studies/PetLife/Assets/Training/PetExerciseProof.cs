@@ -17,6 +17,9 @@ namespace AlienPet.Abyss
             }
         }
         internal float ProofWidth=>StrokeMargin;
+        internal float ProofTravel=>Travel;
+        internal float ProofGate=>GateX;
+        internal int ProofStreak=>streak;
         internal int ProofRound=>round;
         internal float ProofGrip=>GripZone;
         internal bool ProofStarCaught=>starCaught;
@@ -45,8 +48,8 @@ namespace AlienPet.Abyss
         public static string TestAll(){
             int lessons=0,replays=0;
             var random=new System.Random(682107);
-            for(int skill=0;skill<4;skill++){
-                for(int l=skill==1?7:0;l<=(skill==1?9:6);l++){
+            foreach(int skill in new[]{0,2,3}){
+                for(int l=0;l<7;l++){
                     lessons++;
                     CheckRotation(skill,l);
                     foreach(int cleared in new[]{0,1,2,3,4,5,11,2520,int.MaxValue})
@@ -101,6 +104,8 @@ namespace AlienPet.Abyss
             }
             CheckGestures();
             CheckRelief();
+            foreach(int fps in new[]{15,30,60,120})CheckPhysics(fps);
+            Require(lessons==21,"unexpected training lesson count");
             return lessons+" non-Slime lessons, "+replays+" solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry";
         }
 
@@ -111,7 +116,7 @@ namespace AlienPet.Abyss
                 var next=new PetExercise(skill,lesson,n);
                 var cue=next.ProofCue();
                 string label=PetExercise.Title(skill,lesson)+" after "+n;
-                int extra=skill==2 && (lesson==2||lesson==6)?Math.Min(4,n)/2:0;
+                int extra=skill==2 && lesson>=3 && lesson<6?0:Math.Min(4,n);
                 Require(next.Target==first.Target+extra,label+" extra checkpoints");
                 Require(n==0 ? cue==last : cue!=last,label+" first task did not rotate");
                 Require(new PetExercise(skill,lesson,n).ProofCue()==cue,label+" retry changed the task");
@@ -149,6 +154,11 @@ namespace AlienPet.Abyss
             Require(push.Progress==1 && push.Misses==1,"miss must retain ratchet");
             CheckPuzzles();
             CheckAthletics();
+        }
+
+        // Historical controls only. The ten active campaign rooms all use
+        // Slime physics and are exercised separately by LifeSlimeProof.
+        internal static void TestArchivedPads(){
             CheckStarLeaps();
             CheckClimb();
         }
@@ -251,6 +261,50 @@ namespace AlienPet.Abyss
                 step.Draw(null,dt,default,false,Accept);
             }
             Require(step.Progress==0 && step.Misses==1,"wrong foot advanced");
+        }
+
+        // Read motion produced by the same touches as the UI, including the
+        // first two free-fall samples and the gate position at take-off.
+        static void CheckPhysics(int fps){
+            float dt=1f/fps;
+            var lift=new PetExercise(0,2);
+            float y=610-lift.ProofCue().Item3*.5f;
+            lift.Draw(null,dt,Down(195,610),false,Accept);
+            var hold=new PetTouch {X=195,Y=y,Held=true};
+            lift.Draw(null,dt,hold,false,Accept);
+            Require(lift.ProofTravel>0 && lift.ProofTravel<.5f,"weight snapped to finger");
+            for(int i=0;i<fps;i++)lift.Draw(null,dt,hold,false,Accept);
+            float start=lift.ProofTravel;
+            lift.Draw(null,dt,Up(195,y),false,Accept);
+            float first=lift.ProofTravel;
+            lift.Draw(null,dt,default,false,Accept);
+            float g=(2*first-start-lift.ProofTravel)*79/(240*dt*dt);
+            Require(Math.Abs(start-.5f)<.001f && Math.Abs(g-9.81f)<.04f,"barbell gravity "+g);
+            for(int i=0;i<fps;i++)lift.Draw(null,dt,default,false,Accept);
+            Require(lift.Misses==1 && lift.Progress==0 && lift.ProofTravel==0,"missed lift did not reset");
+
+            var run=new PetExercise(3,3);
+            for(int i=0;i<12*fps && run.Progress<3;i++){
+                float gate=run.ProofGate;
+                run.Draw(null,dt,run.Demo(dt),false,Accept);
+                if(run.Progress==3)Require(Math.Abs(run.ProofGate-gate)<.01f,"hurdle snapped on jump");
+            }
+            Require(run.Progress==3 && run.ProofStreak==3,"missed perfect streak");
+            float floor=run.Y;
+            run.Draw(null,dt,default,false,Accept);
+            first=run.Y;
+            run.Draw(null,dt,default,false,Accept);
+            g=(floor-2*first+run.Y)/(240*dt*dt);
+            Require(Math.Abs(g-9.81f)<.04f,"runner gravity "+g);
+            int crossing=0;
+            for(int i=2;i<Math.Ceiling(.61*fps);i++){
+                if(Math.Abs(run.ProofGate-run.X)<39){
+                    Require(floor-run.Y>54,"hurdle clipped the runner");
+                    crossing++;
+                }
+                run.Draw(null,dt,default,false,Accept);
+            }
+            Require(crossing>0 && Math.Abs(run.Y-floor)<.01f,"missed hurdle or landing");
         }
     }
 }

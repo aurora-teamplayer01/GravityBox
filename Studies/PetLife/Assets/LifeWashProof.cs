@@ -15,9 +15,9 @@ namespace AlienPet.Abyss
                 double before=d.Need[1];int xp=d.XP;
                 for(int i=0;i<fps*4&&Warming;i++){
                     if(i==fps*3/2 && gallery)Shot("soak");
-                    yield return Press(195,632,i==0);
+                    yield return Press(195,748,i==0);
                 }
-                yield return Release(195,632);
+                yield return Release(195,748);
                 Check(!Warming && d.XP==xp && d.Need[1]==before && d.BathMask==0,"soak before soap");
                 if(qa.EndsWith("wash-checks")){
                     yield return Press(195,415);
@@ -28,13 +28,13 @@ namespace AlienPet.Abyss
                 }
                 yield return null;
             }
-            float x=80+115*step,y=623;
+            float x=153+84*step,y=642;
             yield return Press(x,y);
             float t=0;
             for(int i=1;i<=fps*5 && !bathDone && d.Bath==step;i++){
                 t=i/(float)fps;
                 if(t<.29f){
-                    x=Lerp(80+115*step,127,t/.29f);y=Lerp(623,step==1?270:431,t/.29f);
+                    x=Lerp(153+84*step,127,t/.29f);y=Lerp(642,step==1?270:431,t/.29f);
                 }else{
                     float phase=(t-.29f)*PI;
                     x=195-72*Cos(phase*(step==1?1.15f:1.86f));
@@ -58,7 +58,7 @@ namespace AlienPet.Abyss
                 for(int f=0;f<fps*12;f++)yield return null;
             }
             for(int pass=0;pass<(reel?1:3);pass++){
-                if(pass==1)while(d.Stage<9){PrepareMolt();Check(m.Evolve(),"grow for bath");}
+                if(pass==1)while(d.Stage<PetLifeModel.MaxStage){PrepareMolt();Check(m.Evolve(),"grow for bath");}
                 d.Reduced=pass==2;
                 int xp=d.XP;
                 d.Need[1]=70;Go(Page.Bath);
@@ -76,7 +76,7 @@ namespace AlienPet.Abyss
                             for(int k=0;k<fps;k++)yield return Press(190,421,false);
                             CancelInput();yield return null;
                             Check(Foam()==0&&d.BathMask==0&&fill==0,"sponge before soak");
-                            for(int k=0;k<fps/2;k++)yield return Press(195,645,k==0);
+                            for(int k=0;k<fps/2;k++)yield return Press(195,748,k==0);
                             CancelInput();float partial=fill;
                             for(int k=0;k<8;k++)yield return null;
                             Check(fill>0&&fill<1&&fill==partial&&d.Bath==0,"pause filling");
@@ -92,9 +92,10 @@ namespace AlienPet.Abyss
                     if(f==fps*2/3||f==fps*5/3)Shot($"clean-{pass}-{f}");
                     yield return null;
                 }
-                Check(d.Need[1]==100&&d.XP==xp+(pass<2?10:0)&&Foam()==0&&wetAmount==0,"clean reward");
+                int cleanXP=xp+(pass<2?PetLifeModel.CareXP:0);
+                Check(d.Need[1]==100&&d.XP==cleanXP&&Foam()==0&&wetAmount==0,"clean reward");
                 yield return Press(161,420);yield return Release(246,464);
-                Check(d.Bath==0&&d.BathMask==0&&d.XP==xp+(pass<2?10:0),"single clean reward");
+                Check(d.Bath==0&&d.BathMask==0&&d.XP==cleanXP,"single clean reward");
             }
             if(reel){
                 d.XP=2500;d.Drops=500;

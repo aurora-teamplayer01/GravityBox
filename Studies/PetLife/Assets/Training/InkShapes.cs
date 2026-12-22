@@ -9,8 +9,10 @@ namespace AlienPet.Abyss
         enum LabRule { Shadow, Pattern, Memory, Echo, Pipes, Twin }
         LabRule lab;
         bool PipeLab=>lab==LabRule.Pipes || lab==LabRule.Twin;
-        int Pairs=>3+rank/2;
-        int PuzzleRounds=>level==1?4:level==2?Pairs:level==6?Pairs+4:3;
+        int Pairs=>3+rank;
+        int PuzzleRounds=>level<=1?3+level+rank:level==2?Pairs:level==6?Pairs+4:3;
+        bool Mirror=>rank>=2 && (level==6 || (round&1)!=0);
+        int Counterpart(int i)=>Mirror?codeSize-1-i:(i+codeSize/2)%codeSize;
         LabRule PuzzleRule(){
             if(level<6)return (LabRule)level;
             // One reused deck, then a code and both kinds of circuit.
@@ -31,6 +33,7 @@ namespace AlienPet.Abyss
             lab=PuzzleRule();
             if(pads==null){pads=new int[15];code=new int[6];}
             pick=turned=wrong=-1;
+            rotating=-1;
             slot=0;
             stampX=195;stampY=300;
             stamped=t-1;revealUntil=0;
@@ -55,10 +58,10 @@ namespace AlienPet.Abyss
                 int a=pads[offset],b=pads[(offset+1)%padCount],c=pads[(offset+2)%padCount];
                 codeSize=type==0?4:6;
                 code[0]=a;code[1]=type==2?a:b;code[2]=type==1?c:b;
-                for(int i=codeSize/2;i<codeSize;i++)code[i]=code[i-codeSize/2];
+                for(int i=codeSize/2;i<codeSize;i++)code[i]=code[Counterpart(i)];
                 slot=rank==0&&level==1?codeSize-1-round%3:cue%codeSize;
             }else{
-                codeSize=level==6 ? 3+rank/2 : 2+(round==2?1:0)+(rank+round)/3;
+                codeSize=level==6 ? 3+rank/2 : 2+(round==2?1:0)+(2*rank+round)/3;
                 int at=cue%padCount;
                 for(int i=0;i<codeSize;i++){
                     code[i]=pads[at];
@@ -72,7 +75,7 @@ namespace AlienPet.Abyss
             // The player chooses how long to study. Hide the other cards
             // after the first pick, even if the player later pauses.
             studyDeck=true;
-            for(int i=0;i<padCount;i++)pads[i]=(i%Pairs+cue)%6;
+            for(int i=0;i<padCount;i++)pads[i]=(i%Pairs+cue)%Shapes.Length;
             // Preserve the first face as a rank cue and shuffle the rest.
             int seed=cue;
             for(int i=padCount-1;i>1;i--){
@@ -82,14 +85,19 @@ namespace AlienPet.Abyss
             }
         }
 
-        int Columns=>lab==LabRule.Memory?Pairs:padCount;
+        bool TallDeck=>lab==LabRule.Memory && Pairs>5;
+        int Columns=>lab==LabRule.Memory?TallDeck?(padCount+2)/3:Pairs:padCount;
         float Pitch=>Min(98,320f/Columns);
-        float PadXAt(int i)=>PipeLab?79+58*(i%5):195+(i%Columns-(Columns-1)*.5f)*Pitch;
-        float PadYAt(int i)=>PipeLab?289+58*(i/5):lab==LabRule.Memory?279+118*(i/Pairs):422;
+        float PadXAt(int i){
+            if(PipeLab)return 79+58*(i%5);
+            int rowSize=Min(Columns,padCount-i/Columns*Columns);
+            return 195+(i%Columns-(rowSize-1)*.5f)*Pitch;
+        }
+        float PadYAt(int i)=>PipeLab?289+58*(i/5):TallDeck?257+81*(i/Columns):lab==LabRule.Memory?279+118*(i/Pairs):422;
         float CodeStep=>Min(77,320f/codeSize);
         float CodeX(int i)=>195+(i-(codeSize-1)*.5f)*CodeStep;
         float StampWidth=>PipeLab?58:Pitch-4;
-        float StampHeight=>PipeLab?58:lab==LabRule.Memory?101:82;
+        float StampHeight=>PipeLab?58:TallDeck?72:lab==LabRule.Memory?101:82;
         int PadUnder(PetTouch p){
             for(int i=0;i<padCount;i++){
                 if(PipeLab&&pads[i]==0)continue;
@@ -106,7 +114,7 @@ namespace AlienPet.Abyss
             if(!pressed)return;
             if(p.Down){
                 stamped=t;
-                if(ReviewCode(p)){revealUntil=t+2;pressed=false;return;}
+                if(ReviewCode(p)){revealUntil=t+2;pressed=false;Cue("mbox_0",.25f);return;}
                 pick=PadUnder(p);
             }
             if(pick<0)return;
@@ -120,13 +128,16 @@ namespace AlienPet.Abyss
             stamped=t;wrong=-1;
             if(PipeLab){
                 pipeTurns++;
+                rotating=i;twisted=t;
                 pads[i]=RotatePipe(pads[i]);
+                int before=wet;
                 FlowInk();
                 if(starsLit==stars)Resolve(true,lab==LabRule.Twin?"Both stars shining!":"The ink flows!");
+                else Cue((wet&~before)!=0?"tube_in":"mech_latch",.30f,1.12f);
                 return;
             }
             if(lab==LabRule.Memory){
-                if(turned<0){studyDeck=false;turned=i;return;}
+                if(turned<0){studyDeck=false;turned=i;Cue("glass_tok",.30f,1.18f);return;}
                 if(pads[i]==pads[turned]){
                     matched|=(1<<i)|(1<<turned);
                     turned=-1;
@@ -142,13 +153,13 @@ namespace AlienPet.Abyss
                 Resolve(false,lab==LabRule.Pattern?"Look at the other half":"Give it another try");
                 return;
             }
-            if(lab==LabRule.Echo && slot+1<codeSize){slot++;return;}
+            if(lab==LabRule.Echo && slot+1<codeSize){Cue(Notes[slot%Notes.Length],.33f);slot++;return;}
             Resolve(true,lab==LabRule.Shadow?"A perfect fit!":lab==LabRule.Pattern?"Pattern complete!":"You got the code!");
         }
 
         void ShapePose(){
             // Park the crown below the panel, with room to nod at the pick.
-            X=195;Y=644;
+            X=195;Y=618;
             Scale=.48f;
             Tilt=Reduced?0:(stampX-X)*.045f*(pressed?1:.52f);
             Stretch=1+(Reduced?0:(pressed?-.056f:0)+.088f*StampPulse+.059f*Kick);
@@ -158,6 +169,8 @@ namespace AlienPet.Abyss
         // touch again, so there is exactly one route from ink to each star.
         const int North=1,East=2,South=4,West=8;
         int sites,source,stars,wet,starsLit,pipeTurns;
+        int rotating;
+        float twisted;
         static int RotatePipe(int v)=>((v<<1)&15)|(v>>3);
         int Joints(int i){
             int mask=i==source?West:0;
@@ -196,11 +209,21 @@ namespace AlienPet.Abyss
                 stars=1<<(5*y+4);
             }
             for(int i=0;i<15;i++)pads[i]=(sites&(1<<i))==0?0:Joints(i);
-            int remaining=(twin?3:2)+step+(level==6?rank/2:(rank+step)/3);
-            // Scramble different tiles. Each needs exactly one clockwise tap.
+            int remaining=(twin?3:2)+step+(level==6?(twin?rank:(rank+1)/2):(2*rank+step)/3);
+            // Advanced trays contain one elbow or fork facing backwards.
+            // A half-turn on a straight tile would be indistinguishable.
+            int reverse=-1;
+            if(rank>=2){
+                for(int k=0;k<15;k++){
+                    int i=(cue+k*7)%15;
+                    int flipped=RotatePipe(RotatePipe(pads[i]));
+                    if(flipped==pads[i])continue;
+                    reverse=i;pads[i]=flipped;remaining-=2;break;
+                }
+            }
             for(int k=0;remaining>0&&k<15;k++){
                 int i=(cue+k*7)%15;
-                if(pads[i]==0)continue;
+                if(i==reverse||pads[i]==0)continue;
                 pads[i]=RotatePipe(RotatePipe(RotatePipe(pads[i])));
                 remaining--;
             }

@@ -32,6 +32,7 @@ namespace AlienPet.Abyss
                     q.lids=Max(q.lids,flinch);q.flare=surprise;q.Beam(study*.72f);
                     break;
                 case Act.Cuddle:
+                    if(page==Page.Home&&!d.Reduced){Nuzzle(ref q,t);break;}
                     float love=HoldPose(t,0,.18f,.83f,1.32f);
                     float rub=Sin(t*6.63f+.27f)*love;
                     q.tip+=.132f*rub;q.lean=-4*rub;q.roll=12*rub;
@@ -70,6 +71,39 @@ namespace AlienPet.Abyss
                     }
                     break;
             }
+        }
+        // A slow scratch keeps the cheek against the finger. On release
+        // the chin comes up first, then the eyes look back at the keeper.
+        Follow nuzzle;
+        float nuzzleHold;
+        void Nuzzle(ref Pose q,float t){
+            float actualTime=t;
+            bool rubbing=drag==Hugged&&p.Held;
+            if(rubbing)nuzzleHold=Max(0,t-.24f);
+            t-=nuzzleHold;
+            float x=Clamp((p.X-px)/69,-1,1);
+            float sweep=Clamp(p.DX/Max(dt*285,1),-1,1);
+            float height=Clamp((420-p.Y)/72,-1,1);
+            float local=1-Ramp(Abs(p.X-px),76,145);
+            float turnToHand=Cos(tilt*Deg2Rad);
+            var goal=new Vector4((.74f*x+.31f*sweep)*turnToHand,height,1,sweep*turnToHand)*local;
+            var lean=nuzzle.To(rubbing?goal:default,rubbing?24:10,dt);
+            if(rubbing&&lean.z>.5f)contact=lean.x;
+            float settle=HoldPose(t,.02f,.19f,.62f,1.32f);
+            float direction=Clamp(lean.x+(1-lean.z)*contact*Wave(t,0,.27f,.78f),-1,1);
+            float lift=Wave(t,.34f,.7f,1.18f)*(1-lean.z);
+            q.tip+=.152f*direction;
+            q.lean-=7.6f*direction;q.roll+=13*direction+3*lean.w;
+            q.twist-=12*direction;
+            q.rise+=.061f*lean.y+.085f*lift;
+            q.nod+=13*lift+7*lean.z;
+            q.squash+=-.123f*Max(settle,lean.z)+.11f*lift;
+            q.gape+=.21f*settle+.16f*lift;
+            q.Squeeze(Max(lean.z,.94f*settle));
+            q.focus+=.46f*lift;
+            q.flare+=.45f*lift;
+            float side=firstX<px?-1:1;
+            FloatHeart(actualTime,side);FloatHeart(actualTime-.31f,-side);
         }
         void FloatHeart(float t,float side){
             if(t<=0||t>=1.14f||d.Reduced)return;
@@ -126,6 +160,23 @@ namespace AlienPet.Abyss
             q.swell=Wave(t,.66f,.83f,1.02f);
             q.lids=Max(q.lids,Max(chomp,gulp));
             q.joy=chomp;q.Beam(gulp*.54f);
+            if(d.ExtraMeals>0){
+                // Three increasingly round tummies, then one tiny hiccup.
+                // The final grain of food lands before the belly expands.
+                float round=HoldPose(t,.62f,.94f,1.53f,2.21f);
+                float huff=Wave(t,1.18f,1.36f,1.59f);
+                float hiccup=Wave(t,1.49f,1.61f,1.82f);
+                float weight=.72f+.12f*d.ExtraMeals;
+                q.swell+=weight*round;
+                q.cheeks+=round*.65f;
+                q.squash+=-.16f*weight*round+.15f*hiccup;
+                q.nod+=-11*round+13*hiccup;
+                q.roll+=side*(8*round-12*hiccup);
+                q.jump+=weight*12*hiccup;
+                q.gape+=.52f*huff+.28f*hiccup;
+                q.Squeeze(.87f*round);
+                return;
+            }
             // Keep the release and contact timings fixed to the disappearing
             // snack. Flavour changes the chewing rhythm and the second beat.
             switch(taste){

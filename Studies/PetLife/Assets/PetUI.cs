@@ -20,6 +20,8 @@ namespace AlienPet.Abyss
     // shapes share a single, reusable canvas mesh. Fonts share the atlas.
     internal sealed class PetSurface : MaskableGraphic
     {
+        public Texture art;
+        public override Texture mainTexture=>art?art:base.mainTexture;
         internal readonly List<UIVertex> points=new(10000);
         internal readonly List<int> indices=new(22000);
         protected override void OnPopulateMesh(VertexHelper helper){
@@ -54,6 +56,8 @@ namespace AlienPet.Abyss
             rt.SetParent(canvas.transform,false);rt.anchorMin=rt.pivot=Vector2.zero;rt.anchorMax=Vector2.one;
             rt.offsetMin=rt.offsetMax=Vector2.zero;
             sheet=go.AddComponent<PetSurface>();sheet.raycastTarget=false;
+            sheet.art=Resources.Load<Texture2D>("LabTools");
+            if(!sheet.art)throw new System.InvalidOperationException("Pet Life atlas was not built");
             bold=Resources.Load<Font>("COgheUI/ManropeBold");
             normal=Resources.Load<Font>("COgheUI/Manrope");
             if(!normal)normal=bold;
@@ -76,6 +80,7 @@ namespace AlienPet.Abyss
         }
         public Vector2 Pixel(float x,float y)=>new(ox+x*unit,oy-y*unit);
         public Vector2 Local(Vector2 p)=>new((p.x-ox)/unit,(oy-p.y)/unit);
+        public void ResetPointer(){tracked=-1;dragging=false;last=default;}
         public PetTouch Input(){
             Interrupted=false;
             // A quick swipe can arrive entirely between two rendered frames.
@@ -131,13 +136,17 @@ namespace AlienPet.Abyss
             var rect=label.rectTransform;
             int a=(int)anchor;
             rect.pivot=new Vector2((a%3)*.5f,1-(a/3)*.5f);
-            rect.anchoredPosition=Pixel(x,y);
+            var px=Pixel(x,y);
+            rect.anchoredPosition=new Vector2(Round(px.x),Round(px.y));
             label.font=bold?this.bold:normal;label.fontSize=Max(7,RoundToInt(size*unit));
+            // ManropeBold already carries the heavy face. A second synthetic
+            // pass fills in the counters of small labels on phone displays.
+            label.fontStyle=FontStyle.Normal;
             label.alignment=anchor;label.text=s;label.color=c;
         }
         int V(float x,float y,Color c){
             var v=UIVertex.simpleVert;
-            v.position=Pixel(x,y);v.color=c;
+            v.position=Pixel(x,y);v.color=c;v.uv0=PaperUV;
             int i=sheet.points.Count;sheet.points.Add(v);return i;
         }
         void Face(int a,int b,int c){sheet.indices.Add(a);sheet.indices.Add(b);sheet.indices.Add(c);}
@@ -157,27 +166,48 @@ namespace AlienPet.Abyss
                 Face(i,i+1,i+2);Face(i,i+2,i+3);return;
             }
             int n=Clamp(CeilToInt(r*.43f),3,10);
+            // Overlay canvases have no MSAA. Feather the outside of large
+            // rounded panels by one physical pixel in the shared mesh.
+            float aa=r>=7?Min(r*.25f,1f/unit):0;
             int center=V(x+w*.5f,y+h*.5f,Color.Lerp(top,bottom,.5f)),last=center;
             for(int side=0;side<4;side++){
                 float cx=x+(side==0||side==3?w-r:r),cy=y+(side<2?h-r:r);
                 for(int j=0;j<=n;j++){
                     float a=(side+j/(float)n)*PI*.5f,py=cy+r*Sin(a);
-                    int pt=V(cx+r*Cos(a),py,Color.Lerp(top,bottom,(py-y)/h));
-                    if(last!=center)Face(center,last,pt);
+                    float dx=Cos(a),dy=Sin(a);
+                    var color=Color.Lerp(top,bottom,(py-y)/h);
+                    int pt=V(cx+(r-aa*.5f)*dx,cy+(r-aa*.5f)*dy,color);
+                    if(aa>0)V(cx+(r+aa*.5f)*dx,cy+(r+aa*.5f)*dy,Alpha(color,0));
+                    if(last!=center){
+                        Face(center,last,pt);
+                        if(aa>0)Feather(last,pt);
+                    }
                     last=pt;
                 }
             }
             Face(center,last,center+1);
+            if(aa>0)Feather(last,center+1);
+        }
+        void Feather(int start,int end){
+            Face(start,start+1,end);Face(start+1,end+1,end);
         }
         public void Dot(float x,float y,float radius,Color c)=>Orb(x,y,radius,c,c);
         public void Orb(float x,float y,float r,Color c,Color rim){
             if(r<=0)return;
-            int n=Clamp(CeilToInt(r*1.3f),10,40),first=V(x,y,c);
+            int n=Clamp(CeilToInt(r*1.3f),10,48),first=V(x,y,c),last=first;
+            float aa=r>=10&&rim.a>.5f?.5f/unit:0;
             for(int i=0;i<n;i++){
-                float a=2*PI*i/n;int k=V(x+r*Cos(a),y+r*Sin(a),rim);
-                if(i>0)Face(first,k-1,k);
+                float a=2*PI*i/n,dx=Cos(a),dy=Sin(a);
+                int k=V(x+(r-aa)*dx,y+(r-aa)*dy,rim);
+                if(aa>0)V(x+(r+aa)*dx,y+(r+aa)*dy,Alpha(rim,0));
+                if(i>0){
+                    Face(first,last,k);
+                    if(aa>0)Feather(last,k);
+                }
+                last=k;
             }
-            Face(first,first+n,first+1);
+            Face(first,last,first+1);
+            if(aa>0)Feather(last,first+1);
         }
         public void Glow(float x,float y,float r,Color c)=>Orb(x,y,r,c,Alpha(c,0));
         public void Arc(float x,float y,float radius,float width,float start,float end,Color c){

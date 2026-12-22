@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Chuyển động cơ thể</title>
+<style>
+*{box-sizing:border-box}
+body{color:#e6f6fd;background:#091620;margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{width:min(1120px,93%);margin:auto;padding:32px 0}
+header,fieldset,.labels{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #294354;padding-bottom:20px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.045em}
+h2{font-size:1.1rem}
+p{color:#aec9da}
+a,.tag,.now{color:#7ef3d7}
+.tag{font-size:.78rem;font-weight:700;letter-spacing:.16em}
+fieldset{border:0;padding:0;margin:0;justify-content:start;gap:6px}
+button{font:inherit;font-size:14px;font-weight:600;padding:9px 15px;border-radius:30px;color:inherit;background:#182f41;cursor:pointer;border:1px solid #345060}
+button[aria-pressed=true],button:hover{background:#81efd7;color:#0d242d}
+button:focus-visible{outline:3px solid #ffb074}
+.labels{padding:14px 0 10px;text-align:center;gap:4px}
+.labels span{flex:1;font-size:14px;font-weight:700}
+video{display:block;border-radius:14px;max-width:100%;margin:auto;background:#07131b}
+#pair{width:100%;aspect-ratio:1084/386}
+#full{width:min(400px,37vh,94vw);aspect-ratio:1/2}
+.part{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+aside{padding:18px 0}
+aside p{margin:6px 0 18px;max-width:32em}
+#compare aside{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#compare aside p{margin:0}
+[hidden]{display:none}
+footer{border-top:1px solid #294354;color:#94b3c5;padding:12px 0;font-size:14px}
+@media(max-width:680px){main{padding-top:14px}.part{grid-template-columns:1fr;gap:0}.part aside{order:-1}aside p{margin:6px 0 10px}button{padding:7px 11px}#full{margin-bottom:14px}}
+</style>
+<main>
+<header><div><p class="tag">COghe &nbsp; / &nbsp; PET LIFE</p><h1>Chuyển động cơ thể</h1></div>
+<fieldset aria-label="Chọn video"><button data-tab="compare" aria-pressed="true">So sánh</button><button data-tab="player" aria-pressed="false">Trong game</button></fieldset></header>
+<section id="compare">
+<div class="labels"><span>Bản trước</span><span class="now">Bản mới</span></div>
+<video id="pair" controls playsinline loop muted preload="auto" src="Compare.mp4"></video>
+<aside>
+<p>Cùng bài thử ở hai bản. Nhìn mép thân khi bò, rồi xem mắt và cằm khi được vuốt ve.</p>
+<fieldset aria-label="Tới cảnh so sánh"><button data-at="1.4">Bò</button><button data-at="12">Vuốt ve</button><button data-at="15">Ăn táo</button><button data-at="18">Đón bóng</button><button data-at="21">Tắm</button><button data-at="23">E9</button></fieldset>
+</aside>
+</section>
+<section hidden class="part" id="player">
+<video id="full" controls playsinline loop preload="metadata" src="COghe.mp4"></video>
+<aside>
+<h2>Từ giọt mực đến sinh vật trưởng thành</h2>
+<p>Chọn một cảnh để xem COghe bắt đốm sáng, tựa má vào tay, dõi theo quả táo và vận động trong cả bốn trò chơi.</p>
+<fieldset aria-label="Tới cảnh trong game"><button data-at="0">Home</button><button data-at="7.93">Xoa má</button><button data-at="11.53">Cho ăn</button>
+<button data-at="14.9">Smash Lab</button><button data-at="18.5">Candy Vault</button><button data-at="22.1">Living Bridge</button><button data-at="25.7">Bubble Dive</button><button data-at="29.3">E9</button></fieldset>
+</aside>
+</section>
+<footer><fieldset aria-label="Tốc độ">Tốc độ &nbsp;<button data-speed=".5" aria-pressed="false">0,5×</button><button data-speed="1" aria-pressed="true">1×</button> &nbsp; <a href="Compare.mp4">So sánh MP4</a> · <a href="COghe.mp4">Bản có âm thanh</a></fieldset>
+<br>Unity trên macOS · Hồ sơ thử nghiệm · Video 30 khung hình/giây</footer>
+</main>
+<script>
+const tabs=document.querySelectorAll('[data-tab]');
+const rates=document.querySelectorAll('[data-speed]');
+let video=document.querySelector('#pair');
+function mark(buttons,choice){for(const b of buttons)b.setAttribute('aria-pressed',String(b===choice))}
+for(const tab of tabs)tab.onclick=()=>{
+  video.pause();
+  for(const t of tabs)document.getElementById(t.dataset.tab).hidden=t!==tab;
+  mark(tabs,tab);video=document.querySelector('section:not([hidden]) video');video.play();
+};
+for(const jump of document.querySelectorAll('[data-at]'))jump.onclick=()=>{
+  video.currentTime=Number(jump.dataset.at);video.play();
+};
+for(const speed of rates)speed.onclick=()=>{
+  for(const v of document.querySelectorAll('video'))v.playbackRate=Number(speed.dataset.speed);
+  mark(rates,speed);
+};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});
+</script>
+</html>

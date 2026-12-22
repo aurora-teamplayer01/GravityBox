@@ -147,7 +147,9 @@ namespace AlienPet.Abyss
                 var offset=new Vector3(spread*Cos(a),(1.19f-.12f*Tilt)*Sin(a)+.32f*Tilt*Cos(a),.45f*Cos(2*a))*k;
                 var p=head+offset;
                 if(j<2)Companion(p,r,j==0?-1:1,true);
-                else Pearl(p,r,j%2==0?.71f:2);
+                // The orbiters are miniature bodies, not luminous beads.
+                // Keep their cores in the birth coat. Only their tails light up.
+                else Pearl(p,r,d.PlayCoat || j%2==0?.71f:2);
                 if(d.Stage>=4){
                     var trail=new Vector3(-Sin(a),Cos(a),.18f)*k;
                     Arc(p,p-trail*.26f,p-trail*.39f-offset*.11f,p-trail*.67f-offset*.19f,.58f*r,.052f,5);

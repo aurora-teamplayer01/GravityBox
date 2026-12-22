@@ -11,6 +11,55 @@ namespace AlienPet.Abyss
         // overlay is a demonstration only. It never sends or adjusts a drag.
         static readonly string[] ChamberCount={"1 / 3","2 / 3","3 / 3"};
         float glassIdle;
+        bool dropHeard;
+        bool GlassLanding=>glass?.Drop!=null && !glass.Drop.Settled;
+
+        void ResumeGlassInput(){
+            // VenomLevelController automatically pauses on OS suspension.
+            // A player-initiated pause has a separate page. Never close it.
+            if(DiveLost || loading || !campaign || page!=Page.Slime || !campaign.Owner.Paused)return;
+            ui?.ResetPointer();
+            campaign.CancelPointer();
+            campaign.Owner.TogglePause();
+        }
+
+        void PoseGlassDrop(float now){
+            var hit=glass.Drop.ImpactAt;
+            float t=now-hit;
+            float speed=Clamp01(Abs(Vector3.Dot(cloud.Velocity,campaign.Root.up))/2.5f);
+            float squash=hit<0?-.84f*speed:Wave(t,-.01f,.026f,.097f)-.48f*Wave(t,.064f,.12f,.186f);
+            var pose=pet.Tissue;
+            pose.Compress=squash*1.83f;
+            pose.Head.y=-.22f*squash;
+            pose.Fringe.y=-.81f*squash;
+            pet.Tissue=pose;
+        }
+
+        void ShowGlassDrop(){
+            Footer("Pull down-left a little, then release");
+            var drop=glass.Drop;
+            if(drop.ImpactAt<0){dropHeard=false;return;}
+            if(!dropHeard){
+                landing=slimeBeat;
+                dropHeard=true;
+                TrainingSound("creature_splat",.47f,.88f);
+            }
+            if(d.Reduced)return;
+            float age=Clamp01((campaign.Matter.SimulationTime-drop.ImpactAt)/.23f);
+            if(age>=1)return;
+            var s=campaign.Slime;
+            var floor=campaign.Root.InverseTransformPoint(s.Centre());
+            floor.y=s.RoomMin.y;
+            var at=ui.Local(campaign.Owner.View.WorldToScreenPoint(campaign.Root.TransformPoint(floor)));
+            for(int side=-1;side<=1;side+=2)
+                for(int i=0;i<3;i++){
+                    float a=.14f+i*.39f;
+                    var dir=new Vector2(side*Cos(a),-Sin(a));
+                    var point=at+dir*(29+age*39);
+                    var tail=point+dir*(11*(1-age));
+                    ui.Line(point.x,point.y,tail.x,tail.y,2.8f,Alpha(Mint,1-age));
+                }
+        }
 
         readonly struct GlassCue
         {
@@ -28,7 +77,7 @@ namespace AlienPet.Abyss
             // player has launched. A short hop can land on the same side.
             if(SeekingPad){
                 if(lesson==0 && here.y<-.18f && here.x<-.07f)
-                    return new GlassCue(45,.33f,"Short pull to land on gold");
+                    return new GlassCue(45,.33f,"Pull down-left a little, then release");
                 if(lesson==2){
                     switch(circuit.Pressed){
                         case 0 when here.x<-.28f && here.y>.44f:
@@ -51,9 +100,9 @@ namespace AlienPet.Abyss
                 return new GlassCue(Atan2(toPad.y,toPad.x)*Rad2Deg,Clamp((toPad.magnitude/t-1)/2.4f,.12f,1),"Land on the gold pad");
             }
             if(lesson==0 && here.y<-.18f && here.x>.1f)
-                return new GlassCue(78,.93f,"Long pull to reach the exit");
+                return new GlassCue(78,.93f,"Pull down farther to reach the exit");
             if(lesson==1){
-                if(here.x<-.5f)return new GlassCue(10,.40f,"Slide under the purple glass");
+                if(here.x<-.5f)return new GlassCue(-27,.5f,"Pull up-left to slide under the glass");
                 if(here.x<.15f)return new GlassCue(0,.70f,"Pull left to skim the floor");
                 if(here.y<-.21f)return new GlassCue(60,.80f,"Pull down and left to hop up");
                 if(here.x<.69f)return new GlassCue(-10,.50f,"Slip through the last gap");
@@ -72,7 +121,7 @@ namespace AlienPet.Abyss
             for(int i=0;i<3;i++)
                 ui.Box(187+21*i,57,17,5,2.5f,i<lesson?Mint:i==lesson?Gold:Alpha(Alloy,.27f));
             var body=campaign.Slime;
-            if(p.Held || p.Up || body.Pulling || body.Flying || !campaign.Owner.CanControl ||
+            if(GlassLanding || p.Held || p.Up || body.Pulling || body.Flying || !campaign.Owner.CanControl ||
                campaign.Owner.Completed || campaign.Owner.Lost || campaign.Matter.EscapedCount!=0){
                 glassIdle=0;return;
             }
@@ -100,22 +149,35 @@ namespace AlienPet.Abyss
             if(a<.01f)return;
             float f=d.Reduced?0:SmoothStep(0,1,(beat-.54f)/1.03f);
             var at=Vector2.Lerp(from,to,f);
-            var ink=Alpha(Navy,.92f*a);
-            var gold=Alpha(Gold,a);
-            ui.Dot(from.x,from.y,12,ink);
-            ui.Arc(from.x,from.y,10,2,0,2*PI,gold);
+            // The old glove occupied almost all of the first short
+            // drag and completely hid its arrowhead as it reached the
+            // release point. Reserve a parallel lane above the finger.
+            // Same origin-to-release vector, no artificial minimum pull.
+            var ink=Alpha(Navy,.95f*a);
+            var motion=Alpha(Mint,a);
+            if(Abs(side.y)<.52f?side.x>0:side.y>0)side=-side;
+            var lane=side*31;
+            var tail=from+lane;
+            var tip=to+lane;
+            var end=tip-axis*10;
+            ui.Line(tail.x,tail.y,end.x,end.y,9,ink);
+            ui.Line(tail.x,tail.y,end.x,end.y,4,motion);
+            ui.Dot(tail.x,tail.y,6,ink);
+            ui.Dot(tail.x,tail.y,3,Alpha(White,a));
+            ui.Tri(tip+axis*3,end+side*11-axis*5,end-side*11-axis*5,ink);
+            ui.Tri(tip,end+side*7-axis*2,end-side*7-axis*2,motion);
+            var trace=Vector2.Lerp(tail,end,f);
+            ui.Dot(trace.x,trace.y,2.5f,Alpha(White,a));
+            ui.Dot(from.x,from.y,10,ink);
+            ui.Arc(from.x,from.y,9,2,0,2*PI,motion);
             ui.Dot(from.x,from.y,3,Alpha(White,a));
-            float len=drag.magnitude;
-            for(int j=19;j<len-13;j+=10){
+            for(int j=15;j<drag.magnitude;j+=10){
                 var spot=from+j*axis;
-                ui.Dot(spot.x,spot.y,3,ink);
-                ui.Dot(spot.x,spot.y,1.8f,gold);
+                ui.Dot(spot.x,spot.y,2.8f,ink);
+                ui.Dot(spot.x,spot.y,1.5f,motion);
             }
-            var arrow=to-12*axis;
-            ui.Tri(to+3*axis,arrow+9*side-axis,arrow-9*side-axis,ink);
-            ui.Tri(to,arrow+6*side,arrow-6*side,gold);
-            ui.Glow(at.x,at.y,34,Alpha(Gold,.58f*a));
-            if(!d.Reduced)ui.Arc(at.x,at.y,12+18*Clamp01((beat-1.59f)/.5f),2,0,2*PI,gold);
+            ui.Glow(at.x,at.y,26,Alpha(Mint,.4f*a));
+            if(!d.Reduced)ui.Arc(at.x,at.y,10+9*Clamp01((beat-1.59f)/.5f),2,0,2*PI,motion);
             LessonHand(at.x,at.y,a);
         }
 
@@ -131,7 +193,7 @@ namespace AlienPet.Abyss
                 for(int j=0;j<3;j++)ui.Box(x+3+5*j-b,y+7+2*j-b,6+2*b,12+2*b,3+b,tint);
             }
             ui.Box(x-1,y+26,17,5,2,Alpha(Navy,opacity));
-            ui.Box(x,y+27,15,3,1.5f,Alpha(Gold,opacity));
+            ui.Box(x,y+27,15,3,1.5f,Alpha(Mint,opacity));
         }
 
         void GlassLessonFooter(){

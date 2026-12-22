@@ -16,7 +16,7 @@ namespace AlienPet.Abyss
         readonly LineRenderer band,finger,arrow;
         readonly Camera lens;
         readonly COgheSlimeControl control;
-        readonly string[] labels=new string[101];
+        readonly string[] labels=new string[106];
 
         public GlassGuide(VenomCampaign game){
             control=game.Slime;
@@ -138,7 +138,9 @@ namespace AlienPet.Abyss
             float x=Clamp(pivot.x,ui.Local(bounds.min).x+33,ui.Local(bounds.max).x-33);
             float y=Clamp(pivot.y-10,103,728);
             bool aiming=control.PreviewVelocity.sqrMagnitude>0;
-            string label=!aiming?"Pull":!control.Anchored?"Wait":labels[RoundToInt(100*Clamp01(control.Power))];
+            float powerRatio=control.Power<1?Clamp01(control.Power):
+                Clamp(control.PreviewVelocity.magnitude/COgheSlimeControl.MaxSpeed,1,1.05f);
+            string label=!aiming?"Pull":!control.Anchored?"Wait":labels[RoundToInt(100*powerRatio)];
             ui.Plate(x-27,y-13,54,26,13,accent,Navy);
             ui.Text(label,x,y,14,accent,true);
         }

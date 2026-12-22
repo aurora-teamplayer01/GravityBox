@@ -4,6 +4,31 @@ using static UnityEngine.Mathf;
 
 namespace AlienPet.Abyss
 {
+    // The body already supplies a damped acceleration response. Carry it
+    // through three successive sections of soft tissue without adding energy.
+    // These are the exact low-pass cascade steps for a constant input over dt.
+    internal struct AppendageWave
+    {
+        Vector2 baseBend,midBend,tipBend;
+
+        public void Step(Vector3 inertia,float dt,float rate){
+            if(dt<=0)return;
+            if(inertia.z<=0||dt>.12f){this=default;return;}
+            Vector2 target=new(inertia.x,inertia.y);
+            float h=rate*dt, decay=Exp(-h);
+            var a=baseBend-target;
+            var b=midBend-target;
+            tipBend=target+decay*(tipBend-target+h*(b+.5f*h*a));
+            midBend=target+decay*(b+h*a);
+            baseBend=target+decay*a;
+        }
+
+        public Vector2 Along(float t){
+            float s=1-t;
+            return s*s*baseBend+2*s*t*midBend+t*t*tipBend;
+        }
+    }
+
     // Pairs emerge from the ink skirt. Crown supplies the common fold and
     // Slime clearance transform. No physical sites or contacts live here.
     internal sealed class InkArms
@@ -37,6 +62,8 @@ namespace AlienPet.Abyss
         int rank, count;
         Color pigment;
         Vector3 follow;
+        public Vector3 PetInertia;
+        AppendageWave trailing;
 
         public InkArms(Transform parent,Shader ornaments){
             root=new GameObject("Ink skirt",typeof(MeshFilter),typeof(MeshRenderer));
@@ -85,6 +112,7 @@ namespace AlienPet.Abyss
             rank=plan==null?0:plan.organs.Arms;
             count=rank==0?0:Min(MaxArms,2*(rank+1));
             follow=default;
+            trailing=default;
             root.SetActive(count>0);
             if(count==0)return;
             mesh.SetIndices(triangles,0,count*Indices,MeshTopology.Triangles,0,false);
@@ -111,6 +139,7 @@ namespace AlienPet.Abyss
             // The young skirt keeps its roots on the floor while the curl
             // lengthens. One pair leads the display in the adult silhouette.
             float age=plan.organs.ReachPercent*.01f;
+            trailing.Step(PetInertia,dt,Lerp(39,26,age));
             int leading=(d.Mark+2*d.Crest+d.Tail)%3;
             float growth=(.83f+.052f*rank+d.Spread*.0019f)*(.49f+.51f*age);
             float reach=.68f+.18f*rank+.011f*d.Bend+.18f*tall;
@@ -119,6 +148,8 @@ namespace AlienPet.Abyss
             for(int arm=0;arm<count;arm++){
                 int pair=arm/2, sign=1-2*(arm%2);
                 bool outer=pair==0||pair==3;
+                // Grounded pairs have a shorter free end than the high hooks.
+                float flex=(outer?.23f:.13f)*age*fan;
                 float width=growth*fan*(1+sign*d.Side*.003f);
                 float phase=time*(1.89f+.13f*pair+.072f*d.Tail)+d.Mark+arm*2.16f;
                 float curl=Sin(phase+.65f);
@@ -137,6 +168,9 @@ namespace AlienPet.Abyss
                     float sway=Sin(phase*.67f-2*t);
                     p.x+=tip*(.090f*wave+.056f*flare+.032f*sign*follow.y);
                     p.x=p.x*sign*width+lean*(1-t)*(.66f+.34f*tall);
+                    var lag=trailing.Along(outer?t:.77f*t)*(tip*flex);
+                    p.x+=lag.x;
+                    p.y+=lag.y*(outer?1:.55f);
                     float excess=Max(0,Abs(p.x)-1.57f);
                     p.x-=Sign(p.x)*(excess-excess/(1+3.6f*excess));
                     if(outer){

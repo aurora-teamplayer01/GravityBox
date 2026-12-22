@@ -8,7 +8,33 @@ namespace AlienPet.Abyss
     // Only the Pet Life build copies are authored here.
     static class GlassLayout
     {
+        // Slime trial ram blocks were a hollow shell of six overlapping
+        // 8 mm skins. A particle hit at an edge could be held by an inner
+        // face. Keep all six logical grip rectangles, but give the entire
+        // block one solid convex volume and one moving contact frame.
+        static void SolidRamBlocks(VenomCampaign game){
+            foreach(var pad in game.GetComponentsInChildren<COgheSlimePad>(true)){
+                var rail=pad.Crate;
+                var faces=rail.GetComponentsInChildren<VenomSurfacePatch>(true);
+                if(faces.Length!=6)throw new System.InvalidOperationException("Ram block requires a closed prism");
+                var hull=rail.Body.gameObject.AddComponent<BoxCollider>();
+                var corners=new Bounds(Vector3.zero,Vector3.zero);
+                foreach(var face in faces){
+                    corners.Encapsulate(rail.Body.transform.InverseTransformPoint(face.transform.position));
+                    var plate=face.Shape;
+                    hull.sharedMaterial=plate.sharedMaterial;
+                    hull.contactOffset=plate.contactOffset;
+                    face.Shape=hull;
+                    face.MotionFrame=rail.Body;
+                    Object.DestroyImmediate(plate);
+                }
+                hull.size=corners.size;hull.center=corners.center;
+                rail.Body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;
+            }
+        }
+
         public static void Install(VenomCampaign game,int room){
+            SolidRamBlocks(game);
             if(room==5)return; // Keep the original three slits.
             var owner=game.GetComponent<VenomLevelController>();
             var root=owner.Rotation.transform;
@@ -26,6 +52,14 @@ namespace AlienPet.Abyss
             var widths=new List<float>();
             void Pad(int x,int y,Vector2 normal,int width){
                 points.Add(.001f*new Vector2(x,y));normals.Add(normal);widths.Add(width*.001f);
+            }
+            // A closed sill fills the 35 mm opening until the approach
+            // is complete. A miss cannot leave the next switch behind.
+            void SealSlit(float x,float floor){
+                control.Duct=unit.gameObject.AddComponent<BoxCollider>();
+                control.Duct.center=new Vector3(x,floor+.0175f,0);
+                control.Duct.size=new Vector3(.04f,.035f,.2f);
+                control.StartFanAt=points.Count;
             }
             // A small, solid glass step. A dry landing above a slick undercut.
             void Shelf(int x,int top,int length,bool button=true){
@@ -48,8 +82,12 @@ namespace AlienPet.Abyss
                 if(button)Pad(x,top,Vector2.up,length-12);
             }
             var up=Vector2.up;var left=Vector2.left;var right=Vector2.right;var down=Vector2.down;
-            switch(room){
+            if(room>=111){
+                TankLayout.Install(game,room-100,control,surface,Pad);
+            }else switch(room){
                 case 1:
+                    owner.Spawn.position=root.TransformPoint(-.14f,.21f,0);
+                    unit.gameObject.AddComponent<GlassDrop>();
                     Pad(134,-300,up,248);
                     break;
                 case 6:
@@ -88,7 +126,7 @@ namespace AlienPet.Abyss
                     control.Duct.center=new Vector3(0,.15f,0);
                     control.Duct.size=new Vector3(.032f,.302f,.2f);
                     control.StartFanAt=points.Count;
-                    Pad(1000,-4,left,156);
+                    Pad(1000,-34,left,156);
                     Pad(733,-100,up,224);
                     break;
                 case 18:
@@ -101,12 +139,76 @@ namespace AlienPet.Abyss
                     control.StartFanAt=points.Count;
                     Pad(-620,660,up,302);
                     break;
+                case 16:
+                    Pad(305,50,up,175);
+                    Pad(115,350,up,175);
+                    Pad(-264,-300,up,208);
+                    Pad(44,-300,up,210);
+                    Pad(-305,0,up,175);
+                    Pad(-115,300,up,175);
+                    Pad(-305,600,up,175);
+                    Pad(-115,900,up,175);
+                    Pad(-305,1200,up,175);
+                    break;
+                case 17:
+                    Pad(-1000,-45,right,342);
+                    Pad(-225,-300,up,360);
+                    SealSlit(.40f,-.30f);
+                    Pad(1000,126,left,240);
+                    Pad(-1000,744,right,260);
+                    break;
+                case 20:
+                    Pad(-1500,-325,right,340);
+                    Shelf(-1035,-102,230);
+                    Pad(-1500,186,right,365);
+                    Shelf(-1035,490,230);
+                    Pad(-1330,-800,up,284);
+                    SealSlit(-.90f,-.80f);
+                    Pad(42,-800,up,330);
+                    break;
                 default:throw new System.ArgumentOutOfRangeException(nameof(room));
             }
             game.Surfaces=surface.ToArray();
             if(control.StartFanAt>0)control.Fan=game.GetComponentInChildren<COgheSlimeFan>(true);
             control.Points=points.ToArray();control.Normals=normals.ToArray();control.Widths=widths.ToArray();
+            CheckExit(control,game.Definition.Order);
             if(!unit.IsChildOf(owner.Apparatus))unit.SetParent(owner.Apparatus,true);
+        }
+
+        // Front view, in metres. Keep one visible band of bare glass between
+        // the exit assembly (including both stops) and the closest button.
+        // Run only at authoring time, never in the player or the solver.
+        static void CheckExit(GlassCircuit c,int room){
+            const float clearance=.060f;
+            var tank=c.Tank;
+            var rim=new Vector2(.020f,c.Height*.5f+.0125f);
+            if(tank && tank.Roof)rim=new Vector2(rim.y,rim.x);
+            float nearest=float.MaxValue;
+            void Measure(Vector2 at,Vector2 half){
+                var d=at-c.Door;
+                float gap=Mathf.Max(Mathf.Abs(d.x)-rim.x-half.x,Mathf.Abs(d.y)-rim.y-half.y);
+                nearest=Mathf.Min(nearest,gap);
+            }
+            for(int i=0;i<c.Points.Length;i++){
+                var n=c.Normals[i];
+                var half=new Vector2(c.Widths[i]*.5f+.0035f,.0115f);
+                if(n.x!=0)half=new Vector2(half.y,half.x);
+                var at=c.Points[i]-.006f*n;
+                Measure(at,half);
+                if(!tank || tank.Marks[i].Car<0)continue;
+                // The same carriage can return several times. Test the entire
+                // swept rectangle, including a bound on the half-turn arc.
+                foreach(var move in tank.Cues){
+                    if(move.Index!=tank.Marks[i].Car)continue;
+                    var span=move.Swing!=0?Vector2.one*move.Delta.magnitude:
+                        new Vector2(Mathf.Abs(move.Delta.x),Mathf.Abs(move.Delta.y));
+                    Measure(at+.5f*move.Delta,half+.5f*span);
+                    at+=move.Delta;
+                }
+            }
+            Debug.Log($"PET_EXIT C{room:D2} pads={c.Points.Length} minGapMM={nearest*1000:F1}");
+            if(nearest<clearance-.00001f)
+                throw new System.InvalidOperationException($"C{room} exit too close to a switch or its path");
         }
     }
 }

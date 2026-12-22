@@ -54,7 +54,7 @@ namespace AlienPet.Abyss
             branch=(youth.Crest+2*youth.Mantle+youth.Curve+youth.CatchStyle)%3;
             season=SmoothStep(0,1,InverseLerp(2,7,d.Stage));
             apex=d.Stage<7?0:d.Stage==7?.32f:d.Stage==8?.60f:1;
-            // E1 is the common hatchling with a pair of embryonic organs.
+            // Growth grade 1 (Pet Life E2) is the common hatchling.
             stage=d.Stage/9f;
             // Genetic spread and training since the last molt tune the mature
             // contour continuously, even between two animals of the same cross.
@@ -70,8 +70,18 @@ namespace AlienPet.Abyss
             handed=d.Stance<2?-1:1;
             floats=d.Stage>1 && (species is 1 or 2 or 6 or 9 or 11) && !(species==1 && d.Hybrid==0);
             float shape=d.Stage<2?0:Min(1,.56f+stage*.55f);
+            if(d.PlayCoat)shape*=SmoothStep(0,1,InverseLerp(1,5,d.Stage));
             Face=new Vector3(Lerp(.92f,b.x,shape)+.032f*(d.Frame-1.5f),
                 Lerp(.97f,b.y,shape)+.05f*bend,1f+.035f*side);
+            if(d.CareKind>=0){
+                // Size varies even on a tie. All proportions stay in the visual
+                // field and leave the 32 physics particles and reach unchanged.
+                bulk*=.90f+.002f*d.Resonance(0)+(d.CareKind==0?.12f:0);
+                span*=.94f+.0011f*d.Resonance(3);
+                Face=Vector3.Scale(Face,d.CareKind switch{
+                    0=>new(1.13f,.94f,1.06f),1=>new(.95f,1.04f,1),
+                    2=>new(.92f,1.09f,.97f),3=>new(1.06f,1.03f,1),_=>Vector3.one});
+            }
             Lift=d.Stage==1?1.03f:Lerp(.86f,b.height,stage)+.12f*(1-stage);
             if(species==1 && d.Stage>=2)Lift=d.Hybrid==0?1.96f+.31f*stage:1.03f+.46f*stage;
             if(species==6)Lift+=.19f*Tilt;
@@ -90,11 +100,13 @@ namespace AlienPet.Abyss
             var color=new Color32((byte)(b.color>>16),(byte)(b.color>>8),(byte)b.color,255);
             Color.RGBToHSV(color,out float h,out float s,out _);
             Glow=Color.HSVToRGB(Repeat(h+(d.Hue*1.6f+.31f*(d.Warm-50)+Tilt*8f)/360f,1),s,1);
+            if(d.CareKind>=0)Glow=CarePigment(h);
         }
         public float Hover(float time)=>floats?.081f*Sin(2.45f*time+side):0;
 
         // State for the current extraction, reused without per-frame allocations.
         LiquidField field;
+        TissuePose tissue;
         Vector3 head;
         Quaternion rotation;
         Vector4 left,right;
@@ -104,7 +116,8 @@ namespace AlienPet.Abyss
         static readonly int RightId=Shader.PropertyToID("_SatelliteB");
 
         public void Draw(LiquidField f,Material ink,Vector3 skull,Quaternion rot,float scale,float weight,
-                         float flow,float folding,float room,float t,Vector4 gesture,Vector4 torso,float coil){
+                         float flow,float folding,float room,float t,Vector4 gesture,Vector4 torso,float coil,TissuePose pose){
+            tissue=pose;
             field=f;head=skull;rotation=rot;size=scale;time=t;
             mass=weight*(1-SmoothStep(0,1,InverseLerp(.18f,.90f,flow)));
             close=SmoothStep(0,1,flow);
@@ -113,7 +126,7 @@ namespace AlienPet.Abyss
             flare=Clamp(gesture.z+coil*.62f,-.3f,1.3f);
             sway=Sin(t*2.1f+side)*.067f+gesture.y*.10f+torso.w;
             stretch=1+.14f*flare+.06f*Sin(t*1.67f);
-            breath=1+torso.z+.027f*Sin(t*2.28f)+.12f*torso.x;
+            breath=1+torso.z+.027f*(pose.Active?pose.Breath:Sin(t*2.28f))+.12f*torso.x;
             left=right=Vector4.zero;
             if(mass>.001f){
                 if(d.Stage==1)Hatchling();
@@ -134,6 +147,8 @@ namespace AlienPet.Abyss
                     }
                     Signature();
                 }
+                if(d.PlayCoat && d.Stage<=(d.CareKind==4?2:4))Sprouts();
+                if(d.CareKind>=0)CareAnatomy();
             }
             ink.SetVector(BreedId,new Vector4(species+1,d.Mutation,(1-close)*(1-fold)*stage,d.Hybrid));
             ink.SetVector(LeftId,left);
@@ -141,6 +156,7 @@ namespace AlienPet.Abyss
         }
 
         Vector3 Site(Vector3 p){
+            p=tissue.Flex(p,head);
             p.x*=space;
             p=Vector3.Lerp(p,head,close);
             return Vector3.Lerp(p,BodyPlan.FoldCenter,fold)*size;
@@ -166,7 +182,12 @@ namespace AlienPet.Abyss
                 // individual axis projections. Cover their midpoint even in a turn.
                 axis*=1.48f;
                 var h=new Vector3(Sqrt(r*r+axis.x*axis.x),Sqrt(r*r+axis.y*axis.y),Sqrt(r*r+axis.z*axis.z));
-                field.Add(Site(p),h*(size*(1-fold*.7f)),1.62f*mass,new Vector2(0,dye*(.15f+.85f*u)));
+                // Reserve high pigment tags for the ends of fine anatomy.
+                // Never tint an entire load-bearing arm, neck or trunk.
+                float pigment=dye*(.15f+.85f*u);
+                if(d.PlayCoat && tip<.096f && dye>=.7f && u>.75f)
+                    pigment=Max(pigment,1+4.8f*(u-.75f));
+                field.Add(Site(p),h*(size*(1-fold*.7f)),1.62f*mass,new Vector2(0,pigment));
             }
         }
         void Companion(Vector3 p,float radius,int sign,bool eye=false){
@@ -179,11 +200,31 @@ namespace AlienPet.Abyss
             Blob(new(0,.24f,.09f),new(.76f,.30f,.66f));
             Blob((head+new Vector3(0,.22f,.05f))*.5f,new(.48f,.52f,.48f));
             for(int s=-1;s<=1;s+=2){
+                Blob(new(s*.56f,.15f,-.36f),new(.29f,.16f,.31f),.52f);
+                if(d.PlayCoat)continue;
                 var a=OnHead(s*.35f,.42f,0);
                 var b=OnHead(s*(.52f+.17f*bend+.12f*side*s)+sway,.79f+.13f*stretch+.09f*(d.CatchStyle*2-1),.08f);
                 Arc(a,a+Vector3.up*.21f,b-Vector3.up*.08f,b,.13f,.062f,4);
                 Pearl(b,.098f);
-                Blob(new(s*.56f,.15f,-.36f),new(.29f,.16f,.31f),.52f);
+            }
+        }
+        // E1's arch and ear buds grow from the same skull sites. As the
+        // family crown takes over, the feelers tuck in alongside it.
+        void Sprouts(){
+            float youth=(5-d.Stage)*.25f;
+            for(int s=-1;s<=1;s+=2){
+                float flick=.063f*Sin(time*2.7f+s)+.029f*Sin(time*4.3f+s*2.7f);
+                float h=.60f+.36f*youth+.09f*flare+.045f*s+flick;
+                var tip=OnHead(s*(.33f+(.33f+.07f*bend)*youth+flick)+sway,h,-.08f);
+                Arc(OnHead(s*.25f,.28f,0),OnHead(s*.24f,h+.09f,0),
+                    OnHead(s*.37f+sway,h+.17f,-.04f),tip,.103f,.058f,8,1.72f);
+                Pearl(tip,.068f+.019f*youth);
+                if(d.Stage!=1 || d.CareKind is >=0 and <4)continue;
+                float flap=.074f*Sin(time*3.3f+s*.4f)+.14f*flare;
+                float sweep=.45f+flap+.15f*(d.Weights[1]-d.Weights[3])*.0001f;
+                Arc(OnHead(s*.47f,.09f,.11f),OnHead(s*.73f,.12f,.12f),
+                    OnHead(s*.86f,sweep-.17f,.14f),OnHead(s*(1.02f+.08f*side*s),sweep,.17f),
+                    .18f+.06f*d.Weights[0]*.0001f,.055f,5);
             }
         }
     }

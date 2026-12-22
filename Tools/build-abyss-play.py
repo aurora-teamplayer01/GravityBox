@@ -117,19 +117,23 @@ def pin():
     offline,n=re.subn(r'(?m)^#if UNITY_IOS && !UNITY_EDITOR$', '#if false // offline Abyss study',shop.read_text())
     assert n==4 and 'DllImport("__Internal")' in offline
     shop.write_text(offline)
-    (cache/'pinned.txt').write_text(slime)
+    (cache/'pinned.txt').write_text(pin_key())
+
+def pin_key():
+    # Room order is part of the cached definitions and the meshes we extract.
+    return slime+':'+','.join(map(str,rooms))
 
 def stage(warm,mobile=False):
     cache.mkdir(parents=True,exist_ok=True)
     output.parent.mkdir(parents=True,exist_ok=True)
     marker=cache/'pinned.txt'
-    if not marker.exists() or marker.read_text()!=slime or marker.stat().st_mtime<Path(__file__).stat().st_mtime:
+    if not marker.exists() or marker.read_text()!=pin_key() or marker.stat().st_mtime<Path(__file__).stat().st_mtime:
         pin()
     if not warm:
         dest=cache/'Assets/AbyssPlay'
         dest.mkdir(parents=True,exist_ok=True)
         subprocess.run(['rsync','-a','--delete','--exclude=*.meta',str(source)+'/',str(dest)+'/'],check=True)
-        for name in ['Skin.shader','Fronds.shader','Fronds.cs','LiquidField.cs','Anatomy.cs']:
+        for name in ['Skin.shader','Hatchling.hlsl','Fronds.shader','Fronds.cs','LiquidField.cs','Anatomy.cs']:
             copy(lab/name,dest/name)
         # The home shader expects the ink field to be stationary, at unit scale.
         # Keep its highlights in the moving field's frame on the Slime board.

@@ -1,0 +1,109 @@
+Pet Life / macOS / Mini games / 2026-12-21
+Initialize engine version: 6000.3.19f1 (7689f4515d75)
+Initializing Metal device caps: Apple M5
+e2333b5a1a35dce5994ddc4ce117807965e511ec6e7d9108a492c6f44c89af40  Builds/COghePetLife/COghe.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll
+
+[story-mini-reel]
+PET_LAB_CARD 0 passed
+PET_LAB_CARD 1 passed
+PET_LAB_CARD 2 passed
+PET_LAB_CARD 3 passed
+PET_LAB_CARD 4 passed
+PET_LAB_CARD 5 passed
+PET_LAB_CARD 6 passed
+PET_LAB_CARD 7 passed
+PET_LAB_CARD 8 passed
+PET_LAB_CARD 9 passed
+PET_LAB_CARD 10 passed
+PET_LAB_CARD 11 passed
+PET_LAB_PASS 57 open, 12 playable finals, isolated rewards and return
+
+[mini-games]
+PET_IMPACT_WATER_PASS spring overload, inertia, ring recovery and one charge at 30/60/120 Hz
+PET_LINKS_PASS cancel, drum locks, wrong fork, undo and recovery at 30/60/120 Hz
+PET_STEPS Smash Lab rank=1 goals=3 presses=3-4 seconds=5.03-6.77
+PET_STEPS Smash Lab rank=2 goals=5 presses=5-6 seconds=8.83-10.77
+PET_STEPS Smash Lab rank=3 goals=6 presses=7-9 seconds=11.91-15.40
+PET_STEPS Smash Lab rank=4 goals=9 presses=13-17 seconds=21.99-28.40
+PET_STEPS Candy Vault rank=1 goals=2 presses=2-2 seconds=1.84-2.23
+PET_STEPS Candy Vault rank=2 goals=4 presses=4-4 seconds=6.02-7.92
+PET_STEPS Candy Vault rank=3 goals=6 presses=6-9 seconds=8.87-15.40
+PET_STEPS Candy Vault rank=4 goals=8 presses=11-16 seconds=17.53-26.85
+PET_STEPS Living Bridge rank=1 goals=2 presses=2-2 seconds=8.51-8.92
+PET_STEPS Living Bridge rank=2 goals=3 presses=3-3 seconds=14.51-15.23
+PET_STEPS Living Bridge rank=3 goals=4 presses=4-4 seconds=21.41-24.08
+PET_STEPS Living Bridge rank=4 goals=5 presses=5-5 seconds=37.79-40.33
+PET_STEPS Bubble Dive rank=1 goals=4 presses=1-1 seconds=8.10-8.62
+PET_STEPS Bubble Dive rank=2 goals=7 presses=1-1 seconds=12.72-13.40
+PET_STEPS Bubble Dive rank=3 goals=11 presses=1-1 seconds=18.13-19.00
+PET_STEPS Bubble Dive rank=4 goals=16 presses=5-5 seconds=24.03-25.03
+PET_MINI_SOLVED 3072 solves across all 32 replay seeds at six frame rates
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+
+[agility-games]
+PET_REFLEX_LIMITS game=0 tier=0 duration=9.64..10.23
+PET_REFLEX_LIMITS game=0 tier=1 duration=18.85..19.93
+PET_REFLEX_LIMITS game=0 tier=2 duration=21.45..22.87
+PET_REFLEX_LIMITS game=0 tier=3 duration=30.32..32.20
+PET_REFLEX_LIMITS game=1 tier=0 duration=5.55..6.00
+PET_REFLEX_LIMITS game=1 tier=1 duration=8.13..8.85
+PET_REFLEX_LIMITS game=1 tier=2 duration=11.99..13.00
+PET_REFLEX_LIMITS game=1 tier=3 duration=14.55..16.00
+PET_REFLEX_LIMITS game=2 tier=0 duration=5.17..5.33
+PET_REFLEX_LIMITS game=2 tier=1 duration=7.61..8.00
+PET_REFLEX_LIMITS game=2 tier=2 duration=11.46..12.07
+PET_REFLEX_LIMITS game=2 tier=3 duration=13.19..13.73
+PET_REFLEX_LIMITS game=3 tier=0 duration=5.35..5.40
+PET_REFLEX_LIMITS game=3 tier=1 duration=8.91..8.93
+PET_REFLEX_LIMITS game=3 tier=2 duration=12.08..12.31
+PET_REFLEX_LIMITS game=3 tier=3 duration=15.61..15.80
+PET_REFLEX_LIMITS game=4 tier=0 duration=9.03..9.20
+PET_REFLEX_LIMITS game=4 tier=1 duration=11.49..11.73
+PET_REFLEX_LIMITS game=4 tier=2 duration=15.56..16.00
+PET_REFLEX_LIMITS game=4 tier=3 duration=18.24..19.08
+PET_AGILITY_SOLVED 3840 simulations at 13,15,30,60,90,120 Hz
+PET_AGILITY_PASS 20 live stages, 3840 solves, gates, input, retries, audio and rewards
+
+[tablet-mini-games]
+PET_IMPACT_WATER_PASS spring overload, inertia, ring recovery and one charge at 30/60/120 Hz
+PET_LINKS_PASS cancel, drum locks, wrong fork, undo and recovery at 30/60/120 Hz
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+
+[tablet-agility-games]
+PET_AGILITY_PASS 20 live stages, 3840 solves, gates, input, retries, audio and rewards
+
+[training-tour]
+PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+
+[master-lessons]
+PET_LESSONS_PASS played=21 claimed=115 E2
+
+[adult-lessons]
+PET_LESSONS_PASS played=21 claimed=115 E10
+
+[arcade]
+PET_ARCADE_PASS 384 solves + four player paths, audio, mute, cancel, pause, restart and remix
+
+[mini-sampler]
+PET_LAB_CARD 0 passed
+PET_LAB_CARD 1 passed
+PET_LAB_CARD 2 passed
+PET_LAB_CARD 3 passed
+PET_LAB_CARD 4 passed
+PET_LAB_CARD 5 passed
+PET_LAB_CARD 6 passed
+PET_LAB_CARD 7 passed
+PET_LAB_CARD 8 passed
+PET_LAB_CARD 9 passed
+PET_LAB_CARD 10 passed
+PET_LAB_CARD 11 passed
+PET_LAB_PASS 57 open, 12 playable finals, isolated rewards and return
+
+[Mono]
+21 non-Slime lessons, 1512 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+PASS 202399 Pet Life assertions
+PetCampaign: 11985 checks passed
+PET_GLASS_INTRO_PASS 9258 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs
+PET_DEXTERITY_STRESS_PASS 1280 random swipes, cancel, resume, terminal score
+PET_DEXTERITY_PHYSICS_PASS 3115 samples across 30,60,120 Hz, peak error=1,367 of 650, wall hits=18, spring speed ratio=0,4993
+PET_PUZZLE_ROTATION_PASS 17640 clears of 7 puzzles across all 2520 mix rotation seeds at 30Hz. 287280 taps, with alternating solve order. No misses or auto-win.

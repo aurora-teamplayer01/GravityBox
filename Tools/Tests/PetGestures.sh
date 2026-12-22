@@ -17,5 +17,5 @@ src=Studies/PetLife/Assets
 } > "$out/Touch.cs"
 csc -nologo -r:"$net/netstandard.dll" -r:"$lib/UnityEngine.CoreModule.dll" -r:System.Numerics.dll \
     -out:"$out/PetGestures.exe" Studies/AbyssPlay/Assets/Lineage.cs "$src"/Model/*.cs \
-    "$src"/Training/*.cs "$src/LifeToys.cs" "$out/Touch.cs" Tools/Tests/PetGestures.cs
+    "$src"/Training/*.cs "$src/LifeToys.cs" "$src/OrbitVolley.cs" "$out/Touch.cs" Tools/Tests/PetGestures.cs
 MONO_PATH="$lib" mono "$out/PetGestures.exe"

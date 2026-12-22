@@ -6,15 +6,19 @@ namespace AlienPet.Abyss
 {
     public sealed partial class LifeGame
     {
+        static readonly string[] CareSatisfied={"Well fed","All clean","Rested","Happy"};
+        static readonly string[] CareArt={"feed","wash","bolt","heart"};
+        static readonly string[] SnackArt={"feed","pie","candy","icecream","lemon","cake"};
         static readonly string[] FoodNames={"Apple","Apple pie","Hot candy","Ice cream","Lemon","Berry cake"};
         static readonly string[] WashNames={"Soap","Rinse","Dry"};
         static readonly string[] FoodSound={"creature_gulp","creature_hm","creature_pop","creature_splat","creature_hmph","creature_happy"};
-        bool buyingToy,far,blanket,bathDone,asleepOnEntry;
+        bool buyingToy,far,blanket,bathDone,asleepOnEntry,choosingRest;
         int purchase,taste;
-        float bed,sunX=195;
+        float bed,sunX=195,tuckFrom=1;
         void ResetCare(){
+            choosingRest=false;orbitPanelUntil=0;
             asleepOnEntry=page==Page.Sleep && d.Sleeping;
-            showGraduation=false;bathDone=false;ResetWash();blanket=false;bed=0;sunX=195;ClearToys();
+            showGraduation=false;bathDone=false;ResetWash();blanket=false;bed=0;tuckFrom=1;sunX=195;ClearToys();
         }
         int Lowest(){
             int k=0;for(int i=1;i<4;i++)if(d.Need[i]<d.Need[k])k=i;
@@ -28,8 +32,7 @@ namespace AlienPet.Abyss
         }
         // Never suggest an empty solar lamp, or send a blocked trainee
         // through a whole exercise that cannot even fund one attempt.
-        bool NeedsNap=>d.Need[2]<(d.Recovery==3?60:PetLifeModel.SunLimit) &&
-            (m.SunLeft<=0 || d.Need[2]+m.SunLeft<12);
+        bool NeedsNap=>m.CanStartSleep && (m.SunLeft<=0 || d.Need[2]+m.SunLeft<PetLifeModel.TrainingCost);
         // Round up, so a bonus never appears ready before its slot opens.
         static int WaitKey(int seconds)=>seconds<60?-seconds:-60-(seconds+59)/60;
         static string WaitLabel(int seconds){
@@ -38,17 +41,59 @@ namespace AlienPet.Abyss
             if(minutes<60)return minutes+"m";
             return minutes/60+"h"+(minutes%60==0?"":" "+minutes%60+"m");
         }
-        int sunKey=int.MinValue;
-        string sunText;
-        string SolarAllowance(){
-            int seconds=m.SunWait;
-            int key=seconds==0?(int)System.Math.Ceiling(m.SunLeft):WaitKey(seconds);
-            if(sunKey!=key){
-                sunKey=key;
-                sunText=seconds==0?"Sun energy   "+key+" / "+PetLifeModel.SunBudget+" left":
-                    "Sun recharges in " + WaitLabel(seconds);
+        // A pet day ends with a completed sleep. Keep this separate from
+        // the 24-hour XP windows above, and show the exact nap duration.
+        int shownDay=-1,shownDuration=-1,shownTimer=-1;
+        string napLength,sleepEntry,lightsOut,nextMorning,solarDay,sleepClock;
+        static readonly string RestDoseLabel="Up to +"+PetLifeModel.SunDose+" energy";
+        static readonly string SunDoseLabel="Sunlight   ·   Up to +"+PetLifeModel.SunDose+" energy";
+        void DayLabels(){
+            int seconds=m.SleepSeconds;
+            if(shownDay==d.PetDay && shownDuration==seconds)return;
+            shownDay=d.PetDay;
+            shownDuration=seconds;
+            string duration=seconds==3600?"1 hour":seconds<60?seconds+"s":
+                seconds/60+"m"+(seconds%60==0?"":" "+seconds%60+"s");
+            napLength=duration;
+            sleepEntry="Sleep   ·   "+duration+"   ·   Full energy";
+            lightsOut="Sleep    ·    "+duration;
+            nextMorning="Wake on Day "+System.Math.Min(shownDay+1L,int.MaxValue)+" with 100 energy";
+            solarDay="Day "+shownDay+"   ·   Solar lab";
+        }
+        // Only the moon on Home asks for a choice. A direct request for the
+        // lamp, a lesson or a recovery visit keeps its original destination.
+        void OpenRestChoice(){
+            if(d.Recovery!=0){Go(Page.Rest);return;}
+            Go(Page.Sun);beam=0;choosingRest=true;
+        }
+        void RestChoice(){
+            if(Top("Recharge"))return;
+            factor=Max(1,HomeSize);NeedBar(2);
+            CareCue("How should we recharge?");
+            bool lamp=m.CanSun,nap=m.CanStartSleep;
+            RestOption(20,"bed","Sleep",nap?napLength:"Well rested","Full energy",nap);
+            RestOption(202,"sun","Sunlight",lamp?"12 seconds":m.SunLeft<=0?"Used today":"Full energy",
+                lamp?RestDoseLabel:m.SunLeft<=0?"After sleep":"Save for later",lamp);
+            if(Hit(20,567,168,174)){
+                if(nap)Go(Page.Sleep);
+                else Say("Already rested!","creature_hm",false);
+            }else if(Hit(202,567,168,174)){
+                if(lamp)Go(Page.Sun);
+                else Say(m.SunLeft<=0?"The lamp needs a new day":"Already rested!","creature_hm",false);
             }
-            return sunText;
+        }
+        void RestOption(float x,string image,string name,string detail,string note,bool available){
+            ui.Station(x,567,168,174);
+            ui.Badge(image,x+84,609,76);
+            ui.Text(name,x+84,655,21,available?LabelUI:SubUI,true);
+            ui.Box(x+21,675,126,26,13,available?SignalUI:BaseUI);
+            ui.Text(detail,x+84,688,15,available?InkUI:SubUI,true);
+            ui.Text(note,x+84,719,13,SubUI,true);
+        }
+        void CareCue(string copy){
+            float width=Clamp(copy.Length*9.25f+38,154,358);
+            ui.Plate(195-width/2,167,width,42,21,EdgeUI,DeckUI);
+            ui.Text(copy,195,188,16,LabelUI,true);
         }
         void Soothe(){
             if(m.Soothe())Say("I feel better!","creature_curious_1");
@@ -60,103 +105,108 @@ namespace AlienPet.Abyss
         // player stays in Care for a while to watch COghe.
         readonly int[] progressKeys=new int[4];
         readonly string[] careHints=new string[4];
-        int careXP=-1;
+        int careXP=-1,careDay=-1;
         string careLevel;
         void CareHint(int need,float x,float y){
             var progress=m.CareProgress(need);
             int seconds=progress.WaitSeconds;
             int key=seconds==0?progress.ToNext:WaitKey(seconds);
-            if(progressKeys[need]!=key){
+            if(careHints[need]==null || progressKeys[need]!=key){
                 progressKeys[need]=key;
                 careHints[need]=seconds==0?progress.ToNext+" more":
                     "XP in " + WaitLabel(seconds);
             }
             if(need==2 && NeedsNap && seconds==0){
-                ui.Text("Tap to rest",x+86,y+62,13,Lilac,true);
-                return;
-            }
-            if(seconds>0){
-                ui.Text(careHints[need],x+86,y+62,13,Dim,true);
-                return;
-            }
-            ui.Text(careHints[need],x+16,y+62,13,progress.EarnNow?White:Dim,true,TextAnchor.MiddleLeft);
-            if(progress.EarnNow){
-                ui.Box(x+88,y+51,68,22,11,Alpha(Mint,.14f));
-                ui.Text("+10 XP",x+122,y+62,13,Mint,true);
-            }else ui.Text("Later",x+156,y+62,13,Dim,true,TextAnchor.MiddleRight);
+                ui.Text("Sleep pod",x+86,y+62,13,LabelUI,true);
+            }else if(progress.EarnNow){
+                ui.Text(careHints[need],x+16,y+62,13,LabelUI,true,TextAnchor.MiddleLeft);
+                ui.Box(x+88,y+51,68,22,11,AquaUI);
+                ui.Text("+2 XP",x+122,y+62,13,InkUI,true);
+            }else ui.Text(seconds>0?careHints[need]:CareSatisfied[need],x+86,y+62,13,LabelUI,true);
         }
 
         void Rest(){
+            factor=Max(1,HomeSize);
             bool aid=d.Recovery>0;
             if(Top(aid?"Recovery":"Care"))return;
-            if(careXP!=d.XP){
-                careXP=d.XP;
-                careLevel="Level "+d.Level+"    ·    "+d.XP+" / "+m.NextLevelXP+" XP";
+            DayLabels();
+            if(careXP!=d.XP || careDay!=d.PetDay){
+                careXP=d.XP;careDay=d.PetDay;
+                careLevel="Day "+d.PetDay+"   ·   Lv "+d.Level+"   ·   "+d.XP+" / "+m.NextLevelXP+" XP";
             }
-            ui.Text(aid?(d.Recovery==1?"First visit":"Welcome back"):careLevel,195,91,17,Gold,true);
+            ui.Box(48,75,294,32,16,Alpha(Navy,.88f));
+            ui.Text(aid?(d.Recovery==1?"First visit":"Welcome back"):careLevel,195,91,16,White,true);
             if(d.Recovery==1){
-                Caption("Feed me, stroke me and tuck me in.",191);
+                CareCue("Feed me, pet me and tuck me in.");
                 if(p.Down&&p.In(74,235,242,289))drag=1;
                 if(drag==1&&travel>=65){Soothe();drag=-1;}
                 if(Button(d.Need[0]>=60?"Fed!":"Free apple",38,562,314,52,d.Need[0]<60?Mint:default)){CareFor(0);return;}
                 if(Button(d.Soothed?"Feeling safe":"Soothe me",38,626,314,52))Soothe();
                 if(Button("Rest together   ·   1 hour",38,690,314,56,Gold)){
-                    if(d.Soothed&&d.Need[0]>=60)Go(Page.Sleep);
+                    if(m.CanStartSleep)Go(Page.Sleep);
                     else Say("I need food and a little comfort","creature_sigh",false);
                 }
                 return;
             }
-            if(aid)Caption(!d.Washed?"Give me a bath":!d.Played?"Let's play ball!":"Bring every need up to 60",190,Mint);
+            if(aid)CareCue(!d.Washed?"Give me a bath":!d.Played?"Let's play ball!":"Bring every need up to 60");
             else{
-                ui.Box(23,162,344,50,19,Alpha(Navy,.87f));
-                ui.Text("Restore 30 points for +10 XP",195,177,15,Mint,true);
-                ui.Text("Twice per need in 24 hours",195,197,13,White);
+                ui.Station(23,162,344,50);
+                ui.Text("Restore 30 points for +2 XP",195,177,15,LabelUI,true);
+                ui.Text("Twice per need every 24 real hours",195,197,13,SubUI);
             }
             for(int i=0;i<4;i++){
                 float x=18+181*(i%2),y=559+91*(i/2);
                 float cy=y+(aid?26:21);
-                Card(x,y,172,80);ui.Icon(symbols[i],x+24,cy,22,tones[i]);
-                ui.Text(needs[i],x+78,cy,15,White,true);
-                ui.Text(((int)d.Need[i]).ToString(),x+142,cy,16,tones[i],true);
+                ui.Station(x,y,172,80);ui.Badge(CareArt[i],x+26,cy,34);
+                ui.Text(needs[i],x+83,cy,16,LabelUI,true);
+                ui.Text(((int)d.Need[i]).ToString(),x+142,cy,16,LabelUI,true);
                 Meter(x+16,y+(aid?54:38),140,(float)d.Need[i]/100,tones[i]);
                 if(!aid)CareHint(i,x,y);
                 if(Hit(x,y,172,80)){CareFor(i);return;}
             }
             if(!aid || d.Recovery==3 && d.Need[2]<60){
-                if(Button("Sleep 1 hour    ·    100 energy",45,743,300,51,NeedsNap?Lilac:default)){
-                    if(d.Need[2]>=100)Say("Already rested!","creature_hm",false);
-                    else Go(Page.Sleep);
+                if(Button(m.CanStartSleep?sleepEntry:"Fully rested",45,743,300,51,NeedsNap?Mint:default)){
+                    if(m.CanStartSleep)Go(Page.Sleep);
+                    else Say("Already rested!","creature_hm",false);
                     return;
                 }
-                ui.Text(SolarAllowance(),195,814,13,m.SunWait>0?Lilac:Gold,true);
+                ui.Box(44,801,302,26,13,Alpha(Navy,.83f));
+                ui.Text(m.SunLeft>0?SunDoseLabel:"Sunlight returns after a full sleep",195,814,13,m.SunLeft>0?Gold:Lilac,true);
             }
         }
         void NeedBar(int i){
-            ui.Icon(symbols[i],90,92,21,tones[i]);
-            Meter(114,88,151,(float)d.Need[i]/100,tones[i],9);
-            ui.Text(FloorToInt((float)d.Need[i]).ToString(),297,92,17,White,true);
-        }
-        void Food(int i,float x,float y){
-            if(i==0){ui.Icon("apple",x,y,37,Peach);ui.Line(x,y-12,x+10,y-18,5,Mint);}
-            else if(i==1||i==5){
-                ui.Box(x-17,y-6,34,19,5,i==1?Gold:Peach);
-                ui.Box(x-18,y-1,36,4,2,White);
-                for(int j=-1;j<=1;j++)ui.Dot(x+j*11,y-8,7,i==1?C(0xe08c53):White);
-                if(i==5)ui.Icon("heart",x,y-14,15,Peach);
-            }else if(i==3){
-                ui.Tri(new(x-12,y),new(x+12,y),new(x,y+21),Gold);
-                ui.Dot(x,y-6,14,Mint);ui.Dot(x+3,y-10,9,White);
-            }else{
-                Color c=i==2?Peach:Gold;
-                for(int j=-1;j<=1;j+=2)ui.Tri(new(x+8*j,y),new(x+21*j,y+9),new(x+21*j,y-9),c);
-                ui.Dot(x,y,13,c);ui.Arc(x,y,8,3,3,5,White);
+            bool wallet=i==0&&!d.Guided;
+            ui.Station(55,76,280,34,17);
+            ui.Badge(CareArt[i],77,93,31);
+            if(!wallet)ui.Text(needs[i],123,93,15,LabelUI,true);
+            Meter(wallet?100:161,89,wallet?94:112,(float)d.Need[i]/100,tones[i],8);
+            ui.Text(FloorToInt((float)d.Need[i]).ToString(),wallet?218:302,93,17,LabelUI,true);
+            if(wallet){
+                ui.Line(242,84,242,102,1.5f,EdgeUI);
+                ui.Badge("drop",261,93,26);
+                ui.Text(d.Drops.ToString(),300,93,d.Drops>=10000?13:16,LabelUI,true);
             }
         }
+        void Food(int i,float x,float y)=>ui.Badge(SnackArt[i],x,y,64);
+        void HeldSnack(int i,bool inRange){
+            // Keep the same target as release. Leaving the tray is intentional.
+            float x=p.X,y=p.Y;
+            Color glow=inRange?AquaUI:HoneyUI;
+            ui.Glow(x,y,55,Alpha(glow,.46f));
+            if(inRange)ui.Arc(x,y,38,3,0,2*PI,Alpha(White,.84f));
+            else if(y>500){
+                for(int k=1;k<=5;k++){
+                    float a=k/6f;
+                    ui.Dot(Lerp(x,195,a),Lerp(y,409,a),3,Alpha(White,.9f));
+                }
+            }
+            Food(i,x,y);
+        }
         void Eat(int i,bool reserve){
-            if(!m.Feed(i,far,reserve)){Say(d.Need[0]>=90?"I'm full!":"Try the free apple","creature_hmph",false);return;}
+            if(!m.Feed(i,far,reserve)){Say(m.FullRefusal?"I'm full!":"Try the free apple","creature_hmph",false);return;}
             taste=i;
             snackStart=p.Up?new Vector2(p.X,p.Y):new Vector2(195,471);
-            Say(i==2?"Hot!":i==3?"Brrr!":i==4?"So sour!":"Yum!",FoodSound[i]);
+            Say(d.ExtraMeals>0?"So full!":i==2?"Hot!":i==3?"Brrr!":i==4?"So sour!":"Yum!",FoodSound[i]);
             React(Act.Bite);
         }
         void Offer(bool isToy,int i){
@@ -168,10 +218,17 @@ namespace AlienPet.Abyss
             else Eat(i,false);
         }
         void Purchase(){
-            ui.Shade();Title("Use saved Drops?",229);
-            Caption((buyingToy?ToyNames[purchase]:FoodNames[purchase])+"   ·   "+(buyingToy?PetLifeModel.ToyCost[purchase]:PetLifeModel.FoodCost[purchase])+" Drops",301,Gold);
-            Caption("These Drops are set aside for evolution.",378);
-            Caption("You can earn them back in training.",405);
+            ui.Shade(.64f);
+            ui.Station(20,166,350,487,24);
+            ui.Badge(buyingToy?ToyArt[purchase]:SnackArt[purchase],195,210,104);
+            ui.Text("Use saved Drops?",195,287,23,LabelUI,true);
+            int cost=buyingToy?PetLifeModel.ToyCost[purchase]:PetLifeModel.FoodCost[purchase];
+            ui.Box(74,322,242,42,21,AquaUI);
+            ui.Text(buyingToy?ToyNames[purchase]:FoodNames[purchase],167,343,17,InkUI,true);
+            ui.Badge("drop",254,343,29);
+            ui.Text(cost.ToString(),283,343,17,InkUI,true);
+            ui.Text("These Drops are for evolution.",195,410,16,LabelUI,true);
+            ui.Text("Win more in training.",195,435,15,LabelUI);
             if(Button("Keep saving",45,493,300,60,Mint)||back){Go(buyingToy?Page.Shop:Page.Kitchen);return;}
             if(Button("Use Drops",45,568,300,56)){
                 if(buyingToy&&m.BuyToy(purchase,true)){toy=purchase;Go(Page.Toys);Say("New toy!","creature_tada");}
@@ -179,30 +236,46 @@ namespace AlienPet.Abyss
             }
         }
         void Kitchen(){
-            room=1;if(Top("Nutrition lab"))return;NeedBar(0);
+            room=1;if(Top("Snack lab"))return;NeedBar(0);
+            factor=Max(1,HomeSize);
             if(d.Guided){FirstMeal();return;}
-            if(FirstSteps && NextStep()!=Page.Kitchen && drag<0){
-                var target=NextStep();
-                if(Button(NextLabel(target),73,164,244,52,Mint)){FollowStep(target);return;}
-            }else Caption(d.Need[0]>=90?"All full!":"Drag a snack to my mouth",190,Gold);
+            if(NextCare()!=Page.Kitchen && drag<0){
+                var target=NextCare();
+                if(Button(NextLabel(target),73,164,244,52,Mint)){FollowCare(target);return;}
+            }else CareCue(m.FullRefusal?"All full!":m.BellyFull?"Treat only   ·   No food points":
+                drag<0?"Drag a snack to my mouth":p.In(95,300,200,217)?"Let go to feed me!":"A little closer...");
+            ui.Station(12,536,366,273);
             for(int i=0;i<6;i++){
                 int lv=PetLifeModel.FoodLevel[i],cost=PetLifeModel.FoodCost[i];
                 bool unlocked=d.Level>=lv&&(d.Recovery==0||i==0);
-                float x=20+(i%3)*118,y=548+122*(i/3);
-                Card(x,y,112,114);
-                if(drag!=i)Food(i,x+56,y+30);
-                ui.Text(FoodNames[i],x+56,y+66,14,unlocked?White:Dim,true);
-                ui.Text(!unlocked?"Lv "+lv:(cost==0?"Free":cost+" drops")+"  +"+PetLifeModel.FoodGain[i],x+56,y+91,13,unlocked?Mint:Dim,true);
+                float x=22+(i%3)*117,y=549+125*(i/3);
+                bool held=drag==i;
+                var face=!unlocked?C(0x16374a):i==0?C(0x285b55):C(0x27495b);
+                if(held)ui.Plate(x,y,112,114,15,SignalUI,face);
+                else ui.Box(x,y,112,114,15,face);
+                if(held)ui.Icon("arrow",x+56,y+33,27,SignalUI);
+                else ui.Badge(SnackArt[i],x+56,y+31,unlocked?60:42);
+                ui.Text(FoodNames[i],x+56,y+70,15,unlocked?LabelUI:SubUI,true);
+                if(unlocked){
+                    ui.Box(x+8,y+83,96,24,12,cost==0?SignalUI:IvoryUI);
+                    if(cost>0)ui.Badge("drop",x+22,y+95,21);
+                    ui.Text(cost==0?"Free":cost.ToString(),x+(cost==0?32:42),y+95,14,InkUI,true);
+                    ui.Line(x+57,y+89,x+57,y+101,1,Alpha(InkUI,.3f));
+                    ui.Text(m.FullRefusal?"Full":m.BellyFull?"Treat":"+"+PetLifeModel.FoodGain[i],x+80,y+95,13,InkUI,true);
+                }else{
+                    ui.Icon("lock",x+31,y+95,14,SubUI);
+                    ui.Text(d.Recovery==0?"Lv "+lv:"Later",x+65,y+95,14,SubUI,true);
+                }
                 if(!Hit(x,y,112,114))continue;
                 if(!unlocked)Say(d.Recovery!=0?"Apples while recovering":"Opens at level "+lv,"creature_hm",false);
                 else drag=i;
             }
             if(drag>=0){
-                if(!p.Up){ui.Glow(p.X,p.Y,42,Alpha(Gold,.3f));Food(drag,p.X,p.Y);}
+                if(!p.Up)HeldSnack(drag,p.In(95,300,200,217));
                 if(p.Up){
                     if(p.In(95,300,200,217)){
                         far=travel>314;
-                        if(d.Need[0]>=90)Say("I'm full!","creature_hmph",false);
+                        if(m.FullRefusal)Say("I'm full!","creature_hmph",false);
                         else Offer(false,drag);
                     }
                     drag=-1;
@@ -210,74 +283,116 @@ namespace AlienPet.Abyss
             }
         }
         void Sun(){
-            room=4;if(Top("Solar lab"))return;NeedBar(2);
+            room=4;DayLabels();
+            if(choosingRest){RestChoice();return;}
+            if(Top(solarDay))return;NeedBar(2);
             // Narrow the rail and its target together for a mature wingspan.
             // At every bearing the lamp, floor light and touch range agree.
             float adult=Ramp(d.Stage,2,9),rail=1-.43f*adult;
             beam=rail*Sin(clock*(d.Reduced?.4f:.7f));
             if(p.Down&&p.In(0,190,390,499))drag=1;
             if(drag==1)sunX=Clamp(p.X,195-112*rail,195+112*rail);
-            px=sunX;factor=.79f-.16f*adult;
+            px=sunX;factor=.79f-.16f*adult+.22f*(1-Ramp(d.Stage,1,5));
             bool inside=Abs(sunX-195-109*beam)<54*rail;
             bool soaking=inside && drag==1 && p.Held;
             if(soaking && m.CanSun && m.Sunbathe(dt))Say("So warm!","creature_curious_1");
-            bool empty=m.SunWait>0,full=d.Need[2]>=PetLifeModel.SunLimit;
-            Color light=empty?Dim:Gold;
-            Caption(empty?(d.Need[2]<12?"Time for a nap!":"All done soaking up rays!"):full?"A nap can take me to 100":"Keep me in the moving sunlight",186,empty?Lilac:Gold);
-            ui.Glow(195+109*beam,261,61,Alpha(light,empty?.14f:.48f));ui.Icon("sun",195+109*beam,261,44,light);
-            Card(32,569,326,119);
-            Caption(empty?"Sleep 1 hour for full energy":full?"Sunlight tops up to 80":soaking?"Soaking up rays":"Slide me under the lamp",595,soaking&&!empty?Gold:White);
-            Meter(61,618,268,empty?0:full?1:d.Sun/12f,light,10);
-            ui.Text(SolarAllowance(),195,651,15,empty?Lilac:Gold,true);
-            if(!empty)ui.Text("Up to +20 in 12s    ·    40 per 24h",195,672,12,Dim,true);
-            if(FirstSteps && NextStep()!=Page.Sun){
-                var target=NextStep();
-                if(Button(NextLabel(target),40,723,310,59,Mint))FollowStep(target);
-            }else if((d.Recovery==0 || d.Recovery==3 && d.Need[2]<60) && Button("Sleep pod",40,723,310,59,Lilac))Go(Page.Sleep);
+            bool empty=m.SunLeft<=0,full=d.Need[2]>=PetLifeModel.SunLimit;
+            Color light=m.CanSun?Gold:Dim;
+            CareCue(empty?"I've caught today's rays!":full?"My energy is full!":"Keep me in the sunlight");
+            float lampX=195+109*beam;
+            ui.Glow(lampX,261,soaking?74:53,Alpha(light,empty?.14f:.55f));
+            ui.Badge("sun",lampX,261,soaking?64:55);
+            ui.Station(32,569,326,119);
+            ui.Text(empty?"Sunlight collected":full?"Save sunlight for later":soaking?"Soaking up rays":"Slide me under the lamp",195,594,18,LabelUI,true);
+            Meter(61,615,268,empty?1:d.Sun/12f,empty||soaking?Mint:light,12);
+            ui.Text(empty?"Sleep to recharge the lamp":SunDoseLabel,195,649,14,LabelUI,true);
+            ui.Text(empty?nextMorning:"12 seconds   ·   Once per pet day",195,669,13,SubUI);
+            if(returnToLesson && m.CanCampaign && d.Recovery==0)return;
+            var target=NextCare();
+            if(target!=Page.Sun){
+                if(Button(NextLabel(target),40,723,310,55,Mint)){FollowCare(target);return;}
+                if(target!=Page.Sleep&&m.CanStartSleep&&Button("Sleep pod",50,785,290,48))Go(Page.Sleep);
+            }else if(m.CanStartSleep){
+                if(Button(sleepEntry,40,723,310,59,Mint))Go(Page.Sleep);
+            }else if(Button("Back to care",40,723,310,59,Mint))Go(Page.Rest);
         }
         // Tick may have ended the nap while the app was backgrounded or the
         // wake confirmation was open. Don't offer a second nap on that frame.
         void AfterNap(){
             Go(d.Recovery!=0?Page.Rest:Page.Home);
-            if(d.Recovery==0)Say("I'm awake!","creature_hi");
+            if(d.Recovery==0)Say("Good morning!   ·   Day "+d.PetDay,"creature_hi");
+        }
+        // Local gameplay preview only. Tapping never loads an SDK or an ad.
+        bool TestSleepButton(){
+            ui.Station(45,655,300,62,17,true);
+            ui.Dot(81,686,17,Alpha(Navy,.13f));
+            ui.Icon("play",82,686,19,Navy);
+            ui.Text("Watch ad   ·   Skip sleep",209,675,16,Navy,true);
+            ui.Text("Test only   ·   No real ad",209,697,13,Navy);
+            return Hit(45,655,300,62);
         }
         void Sleep(){
             if(!d.Sleeping && (asleepOnEntry || d.Recovery==3 && d.Need[2]>=60)){AfterNap();return;}
-            room=3;
+            room=3;DayLabels();
             if(!d.Sleeping){if(Top("Sleep pod"))return;}else{
                 Title("Dreaming");
                 if(Round("book",349,48,Lilac)){Go(Page.Album);return;}
             }
-            NeedBar(2);factor=.90f;
+            NeedBar(2);factor=Max(.90f,HomeSize*.95f);
             if(!d.Sleeping){
-                if(p.Down&&p.In(26,398,338,295))drag=1;
-                if(drag==1)bed=Clamp01((620-p.Y)/165);
+                // Pulling the blanket remains playful, never a prerequisite.
+                if(p.Down&&p.In(26,398,338,258))drag=1;
+                if(drag==1&&p.Distance(firstX,firstY)>8)bed=Clamp01((620-p.Y)/165);
                 if(bed>.85f)blanket=true;
                 if(blanket)bed=1;else if(drag<0)bed=Max(0,bed-dt*4);
-                Caption(blanket?"Turn off the light":"Pull the blanket up",191,Lilac);
+                CareCue("Tap to sleep");
             }
-            float y=d.Sleeping?493:620-bed*127;
-            ui.Gradient(48,y,294,664-y,37,C(0x586497),C(0x192a49));
-            ui.Box(57,y+5,276,26,13,C(0x969dc1));
-            for(int i=0;i<6;i++)ui.Icon("star",85+i*44,y+37,11,Lilac);
+            float y=d.Sleeping?493+53*(1-tuckFrom)*(1-Ramp(clock,0,.4f)):620-bed*127;
+            ui.Gradient(42,y,306,664-y,22,C(0x8075de),C(0x342c72));
+            for(int i=0;i<8;i++)ui.Icon("star",79+i*33,y+38,10+i%2*4,Lilac);
+            ui.Enamel(39,y-5,312,30,15,GrapeUI);
+            ui.Box(152,y+7,86,6,3,Alpha(InkUI,.4f));
             if(d.Sleeping){
-                Caption("Resting until fully charged",189,Lilac);Title($"{m.Remaining/60:00}:{m.Remaining%60:00}",580);
-                Caption("Safe to close the game",700);
+                CareCue(nextMorning);
+                if(shownTimer!=m.Remaining){
+                    shownTimer=m.Remaining;
+                    sleepClock=$"{shownTimer/60:00}:{shownTimer%60:00}";
+                }
+                ui.Badge("rest",145,567,32);
+                ui.Text(sleepClock,211,568,25,White,true);
+                Meter(87,594,216,1f-shownTimer/(float)Max(1,shownDuration),Lilac);
+                ui.Text("Sleep continues while you're away",195,624,14,White,true);
+                if(m.CanSkipSleep && TestSleepButton()){
+                    if(m.SkipSleepForTest(d.SleepId)||!d.Sleeping)AfterNap();
+                    return;
+                }
                 if(d.Recovery==0&&Button("Wake early",50,737,290,53))Go(Page.Wake);
             }else{
-                ui.Text("Wake up with 100 energy",195,680,16,Lilac,true);
-                if(d.Recovery!=1)ui.Text(SolarAllowance(),195,703,13,Dim,true);
-                if(!Button("Lights out    ·    1 hour",44,721,302,59,blanket?Lilac:default))return;
-                if(!blanket)Say("Drag the blanket up first","creature_hm",false);
-                else if(m.Sleep()){Sound("creature_snore");Go(Page.Sleep);}
+                ui.Station(33,661,324,52);
+                ui.Text(nextMorning,195,678,16,White,true);
+                ui.Text(d.Recovery==1?"One full hour of recovery":"A new day refreshes the solar lamp",195,699,13,Lilac,true);
+                bool tapBed=drag==1 && p.Up && travel<14 && p.Distance(firstX,firstY)<14 && p.In(26,398,338,258);
+                if(!Button(lightsOut,44,721,302,59,Mint)&&!tapBed)return;
+                if(m.Sleep()){
+                    float from=d.Reduced?1:bed;
+                    Sound("creature_snore");Go(Page.Sleep);tuckFrom=from;
+                }
                 else Say(d.Recovery==3?"Time for a bath and a game":"Already rested!","creature_hm",false);
             }
         }
         void Wake(){
             if(!d.Sleeping){AfterNap();return;}
-            ui.Shade();Title("Wake COghe?",237);Caption("Waking now gives no energy.",316);
+            ui.Shade(.64f);
+            ui.Station(20,218,350,385,24);
+            ui.Badge("rest",195,240,92);
+            ui.Text("Wake COghe?",195,316,23,LabelUI,true);
+            ui.Text("Waking now gives no energy.",195,366,16,LabelUI,true);
+            ui.Text("It will still be the same day.",195,390,15,LabelUI);
             if(Button("Keep sleeping",45,436,300,59,Mint)||back){Go(Page.Sleep);return;}
-            if(Button("Wake up",45,514,300,58)){m.Wake();Go(Page.Home);}
+            if(Button("Wake up",45,514,300,58)){
+                if(m.Wake())Go(Page.Home);
+                else if(!d.Sleeping)AfterNap();
+            }
         }
     }
 }

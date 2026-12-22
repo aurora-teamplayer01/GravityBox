@@ -1,0 +1,217 @@
+COghe · Pet Life · 19/12/2026 · Unity 6000.3.19f1 · macOS
+Trích nhật ký các lượt kiểm tra theo tính năng. Nhịp 30/60 Hz là tốc độ mô phỏng cố định.
+
+Mô hình dữ liệu và hồi quy
+--------------------------
+C11-20: E2/E3 gates, v11 ticket, v12 remap, bad-slot fallback, XP and 20-room rotation passed.
+PetCampaign: 11596 checks passed
+Sun budget passed: actual gains, reload, failed write, completed sleep, 16 wins and 24 h boundary.
+Training XP passed: grant on claim, duplicate and failed writes, staggered 24 h expiry, level-up and molt.
+Arcade: separate records, common XP cap, interruption, failed writes, retry, refund and single payout passed.
+PASS 202309 Pet Life assertions
+PET_DAYS_MODEL_PASS 692 checks, Lv1-90, E0-10, offline, save rollback and stale rewards
+PET_GLASS_INTRO_PASS 9176 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs
+Pet care history: 403 checks passed (guided intro, decay, naps, rollback, v7 upgrade, mixed album).
+PET_INK_MODEL_PASS 393 checks, E0-E10, 12 inks, 10212 bytes, fallback OK
+21 non-Slime lessons, 1512 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+21 training sound traces and clip checks passed at 15 Hz
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 15 Hz, reduced motion True
+21 training sound traces and clip checks passed at 30 Hz
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 30 Hz, reduced motion True
+21 training sound traces and clip checks passed at 60 Hz
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+21 training sound traces and clip checks passed at 120 Hz
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+
+Train • 12 lượt, bao gồm khung điện thoại và tablet
+---------------------------------------------------
+agility-games.log:PET_AGILITY_PASS 20 live stages, 3840 solves, gates, input, retries, audio and rewards
+agility-games.log:PET_AGILITY_SOLVED 3840 simulations at 13,15,30,60,90,120 Hz
+first-steps-reel.log:PET_ACT_PASS frames=865
+first-steps-reel.log:PET_OPENING_PASS legacy E0 to E2 with two drills, one sun, both gifts and new drill
+lab-ui.log:PET_UI_PASS home, train, evolve, both rest choices, snack drag, wash, play, profile, settings, book
+memories.log:PET_MEMORIES_PASS growth XP, recovery, training records, E10, album, PNG, 1056 views
+mini-games.log:PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+mini-games.log:PET_MINI_SOLVED 3072 solves across all 32 replay seeds at six frame rates
+rhythm.log:PET_RHYTHM_PASS E2 ranks 1-5, E10, XP, lamp, sleep and next day
+story.log:PET_STORY_PASS E0-E1, sleep, play, E2–10 render
+tablet-agility-games.log:PET_AGILITY_PASS 20 live stages, 3840 solves, gates, input, retries, audio and rewards
+tablet-agility-games.log:PET_AGILITY_SOLVED 3840 simulations at 13,15,30,60,90,120 Hz
+tablet-lab-ui.log:PET_UI_PASS home, train, evolve, both rest choices, snack drag, wash, play, profile, settings, book
+tablet-mini-games.log:PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+tablet-mini-games.log:PET_MINI_SOLVED 3072 solves across all 32 replay seeds at six frame rates
+tablet-rhythm.log:PET_RHYTHM_PASS E2 ranks 1-5, E10, XP, lamp, sleep and next day
+training-tour.log:PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+
+Chống mắc hạt • 7 tình huống
+----------------------------
+PET_RECOVERY_PASS C8 strands=1 freed=0.800s relaunch=1
+PET_RECOVERY_PASS C8 strands=2 freed=1.700s relaunch=1
+PET_RECOVERY_PASS C8 strands=4 freed=0.817s relaunch=1
+PET_RECOVERY_PASS C8 strands=1 freed=1.000s relaunch=1
+PET_RECOVERY_PASS C8 strands=1 freed=0.750s relaunch=1
+PET_RECOVERY_PASS C8 strands=1 freed=0.833s relaunch=1
+PET_RECOVERY_PASS C10 strands=1 freed=1.033s relaunch=1
+
+Thử cùng tình huống không kết xuất hình
+---------------------------------------
+PET_RECOVERY_PASS C8 strands=1 freed=0.833s relaunch=1
+PET_RECOVERY_PASS C8 strands=4 freed=0.833s relaunch=1
+PET_RECOVERY_PASS C8 strands=1 freed=0.800s relaunch=1
+PET_RECOVERY_PASS C10 strands=1 freed=1.033s relaunch=1
+PET_RECOVERY_PASS C8 strands=2 freed=1.700s relaunch=1
+PET_RECOVERY_PASS C8 strands=1 freed=0.750s relaunch=1
+PET_RECOVERY_PASS C8 strands=1 freed=1.000s relaunch=1
+
+Trượt C04 • so sánh hai cú liên tiếp, trước và sau
+--------------------------------------------------
+C04 trước
+SLIME LAUNCH coghe.slime.s13 #2 t=1.73s held=0.03s screen (320, 240)->(348, 248) power=25 % speed=1.61 m/s v=(-1.55, -0.44, 0.00) from=(0.444, 0.149, 0.000)
+SLIME LAUNCH coghe.slime.s13 #3 t=6.28s held=0.03s screen (320, 240)->(324, 182) power=64 % speed=2.54 m/s v=(-0.16, 2.54, 0.00) from=(-0.486, -0.291, 0.000)
+C04 sau
+SLIME LAUNCH coghe.slime.s13 #2 t=1.73s held=0.03s screen (320, 240)->(348, 248) power=25 % speed=1.61 m/s v=(-1.55, -0.44, 0.00) from=(0.444, 0.149, 0.000)
+SLIME LAUNCH coghe.slime.s13 #3 t=4.10s held=0.03s screen (320, 240)->(324, 182) power=64 % speed=2.54 m/s v=(-0.16, 2.54, 0.00) from=(-0.607, -0.291, 0.000)
+
+Đường đi từ bản đồ Campaign
+---------------------------
+PET_SLIME_WON C1 wins=1 energy=94.00 xp=+8
+PET_SLIME_WON C2 wins=2 energy=94.00 xp=+8
+PET_SLIME_WON C3 wins=3 energy=94.00 xp=+8
+PET_SLIME_WON C4 wins=4 energy=94.00 xp=+20
+PET_SLIME_WON C5 wins=5 energy=94.00 xp=+20
+PET_SLIME_WON C6 wins=6 energy=94.00 xp=+20
+PET_SLIME_WON C7 wins=7 energy=94.00 xp=+20
+PET_SLIME_WON C8 wins=8 energy=94.00 xp=+20
+PET_SLIME_WON C9 wins=9 energy=94.00 xp=+20
+PET_SLIME_WON C10 wins=10 energy=94.00 xp=+20
+PET_SLIME_WON C11 wins=11 energy=94.00 xp=+20
+PET_SLIME_WON C12 wins=12 energy=94.00 xp=+20
+PET_SLIME_WON C13 wins=13 energy=94.00 xp=+20
+PET_SLIME_WON C14 wins=14 energy=94.00 xp=+20
+PET_SLIME_WON C15 wins=15 energy=94.00 xp=+20
+PET_SLIME_WON C16 wins=16 energy=94.00 xp=+20
+PET_SLIME_WON C17 wins=17 energy=94.00 xp=+20
+PET_SLIME_WON C18 wins=18 energy=94.00 xp=+20
+PET_SLIME_WON C19 wins=19 energy=94.00 xp=+20
+PET_SLIME_WON C20 wins=20 energy=94.00 xp=+20
+PET_CAMPAIGN_PASS 20 first clears via map, all rooms using the Slime pull controller
+PET_SLIME_PASS rooms=20 agility=2 drops=0 crystals=0
+
+C11–C20 • thử lại và thoát đủ 32 hạt
+------------------------------------
+PET_CONTROLS_PASS C11 fps=60 launches=4 pads=3 retry=free
+PET_CONTROLS_PASS C11 fps=30 launches=4 pads=3 retry=free
+PET_CONTROLS_PASS C12 fps=60 launches=6 pads=4 retry=free
+PET_CONTROLS_PASS C12 fps=30 launches=6 pads=4 retry=free
+PET_CONTROLS_PASS C13 fps=60 launches=4 pads=3 retry=free
+PET_CONTROLS_PASS C13 fps=30 launches=4 pads=3 retry=free
+PET_CONTROLS_PASS C14 fps=60 launches=7 pads=6 retry=free
+PET_CONTROLS_PASS C14 fps=30 launches=7 pads=6 retry=free
+PET_CONTROLS_PASS C15 fps=60 launches=5 pads=4 retry=free
+PET_CONTROLS_PASS C15 fps=30 launches=5 pads=4 retry=free
+PET_CONTROLS_PASS C16 fps=60 launches=4 pads=3 retry=free
+PET_CONTROLS_PASS C16 fps=30 launches=4 pads=3 retry=free
+PET_CONTROLS_PASS C17 fps=60 launches=9 pads=4 retry=free
+PET_CONTROLS_PASS C17 fps=30 launches=10 pads=4 retry=free
+PET_CONTROLS_PASS C18 fps=60 launches=6 pads=5 retry=free
+PET_CONTROLS_PASS C18 fps=30 launches=6 pads=5 retry=free
+PET_CONTROLS_PASS C19 fps=60 launches=5 pads=5 retry=free
+PET_CONTROLS_PASS C19 fps=30 launches=5 pads=5 retry=free
+PET_CONTROLS_PASS C20 fps=60 launches=9 pads=6 retry=free
+PET_CONTROLS_PASS C20 fps=30 launches=9 pads=6 retry=free
+
+Đi tự do, hết hơi, bám quá giờ
+------------------------------
+PET_WANDER_PASS C1 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C2 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C3 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C4 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C5 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C6 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C7 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C8 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C9 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C10 launches=10 energy=94.00 escaped=0
+TANK_IDLE C11 slip=1 rescue=0 elapsed=2.63
+PET_WANDER_PASS C11 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C12 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C13 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C14 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C15 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C16 launches=10 energy=94.00 escaped=0
+TANK_RETRY C17 interrupted by rescue, paid ticket retained
+PET_WANDER_PASS C17 launches=10 energy=94.00 escaped=0
+TANK_IDLE C18 slip=0 rescue=1 elapsed=4.85
+PET_WANDER_PASS C18 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C19 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C20 launches=10 energy=94.00 escaped=0
+
+Tải lại phòng khi toa đang chạy
+-------------------------------
+PET_RESUME_PASS C20 cab settled after reload, 4/6 locks and original ticket retained
+PET_CONTROLS_PASS C20 fps=60 launches=3 pads=6 retry=free
+
+Hiển thị nước • 768 × 1024 và 430 × 932
+---------------------------------------
+PET_CONTROLS_PASS C20 fps=30 launches=9 pads=6 retry=free
+PET_CONTROLS_PASS C16 fps=60 launches=4 pads=3 retry=free
+PET_CONTROLS_PASS C20 fps=60 launches=9 pads=6 retry=free
+
+Chơi lại và nhặt sao
+--------------------
+PET_TRAIL S1 clears=4 collected=3/3
+PET_TRAIL S5 clears=4 collected=3/3
+PET_TRAIL S6 clears=4 collected=3/3
+PET_TRAIL S13 clears=4 collected=3/3
+PET_TRAIL S4 clears=4 collected=3/3
+PET_TRAIL S11 clears=4 collected=3/3
+PET_TRAIL S18 clears=4 collected=3/3
+PET_TRAIL S16 clears=4 collected=3/3
+PET_TRAIL S17 clears=4 collected=3/3
+PET_TRAIL S20 clears=4 collected=3/3
+PET_TRAIL S111 clears=4 collected=3/3
+PET_TRAIL S112 clears=4 collected=3/3
+PET_TRAIL S113 clears=4 collected=3/3
+PET_TRAIL S114 clears=4 collected=3/3
+PET_TRAIL S115 clears=4 collected=3/3
+PET_TRAIL S116 clears=4 collected=3/3
+PET_TRAIL S117 clears=4 collected=3/3
+PET_TRAIL S118 clears=4 collected=3/3
+PET_TRAIL S119 clears=4 collected=3/3
+PET_TRAIL S120 clears=4 collected=3/3
+PET_SLIME_PASS rooms=20 agility=2 drops=0 crystals=0
+PET_TRAIL S1 clears=9 collected=3/3
+PET_TRAIL S5 clears=9 collected=3/3
+PET_TRAIL S6 clears=9 collected=3/3
+PET_TRAIL S13 clears=9 collected=3/3
+PET_TRAIL S4 clears=9 collected=3/3
+PET_TRAIL S11 clears=9 collected=3/3
+PET_TRAIL S18 clears=9 collected=3/3
+PET_TRAIL S16 clears=9 collected=3/3
+PET_TRAIL S17 clears=9 collected=3/3
+PET_TRAIL S20 clears=9 collected=3/3
+PET_TRAIL S111 clears=9 collected=3/3
+PET_TRAIL S112 clears=9 collected=3/3
+PET_TRAIL S113 clears=9 collected=3/3
+PET_TRAIL S114 clears=9 collected=3/3
+PET_TRAIL S115 clears=9 collected=3/3
+PET_TRAIL S116 clears=9 collected=3/3
+PET_TRAIL S117 clears=9 collected=3/3
+PET_TRAIL S118 clears=9 collected=3/3
+PET_TRAIL S119 clears=9 collected=3/3
+PET_TRAIL S120 clears=9 collected=3/3
+PET_SLIME_PASS rooms=20 agility=89 drops=0 crystals=0
+PET_ROUTES_PASS 440 pickup layouts from 2 flight logs. Saved progress, resets and duplicate catches passed.
+
+Kiểm tra lại sau khi giữ cú kéo sát mép tối đa 45 ms
+PET_WANDER_PASS C3 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C4 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C8 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C10 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C17 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C19 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C20 launches=10 energy=94.00 escaped=0

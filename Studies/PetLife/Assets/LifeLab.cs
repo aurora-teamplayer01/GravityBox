@@ -8,47 +8,107 @@ namespace AlienPet.Abyss
     {
         static readonly Color Ivory=C(0xf7f8f2),Alloy=C(0xc9dbe0),Slate=C(0x193347),Teal=C(0x087f80);
 
-        // Keep the physical creature and actions uncluttered. The identity
-        // plate and its striped edge belong to the station, not the skin.
-        void IdentityPlate(){
-            ui.Plate(18,21,224,70,16,White,Ivory);
-            ui.Box(27,31,49,49,12,Slate);
-            ui.Icon("pet",51,55,34,Mint);
-            ui.Text("COghe",89,44,19,Slate,true,TextAnchor.MiddleLeft);
-            ui.Box(162,33,30,21,6,Slate);
-            ui.Text("E"+d.Stage,177,43,12,Mint,true);
-            ui.Text("Lv "+d.Level,217,44,13,Slate,true);
-            float xp=d.XP<10?d.XP/10f:d.XP<30?(d.XP-10)/20f:((d.XP-30)%40)/40f;
-            ui.Box(89,65,139,6,3,Alloy);
-            if(xp>0)ui.Box(89,65,Max(6,139*xp),6,3,Teal);
+        static readonly string[] ShelfNames={"Feed","Wash","Rest","Play"};
+        static readonly string[] ShelfArt={"feed","wash","rest","play"};
+        static readonly Color[] ShelfTint={C(0xf25562),C(0x3fdac1),C(0xb077f3),C(0xffbc37)};
+        int lastLabDay=-1,labLevel=-1,labStage=-1;
+        // Keep the live laboratory visible behind the pet. Only the
+        // full-screen, illustration-led menus receive an opaque backing.
+        void LabLight(){
+            bool cover=page is Page.Map or Page.GamePath or Page.Agility
+                || page==Page.Train&&!m.PracticeOnly
+                || page==Page.Evolve && !showMoltDetails && d.Stage<PetLifeModel.MaxStage;
+            if(cover){
+                ui.Box(-600,-900,1590,2644,0,BaseUI);
+                ui.Gradient(-600,-100,1590,716,0,C(0x245367),BaseUI);
+                return;
+            }
+            bool home=page==Page.Home;
+            float fadeStart=home?64:26;
+            ui.Box(-600,-900,1590,900+fadeStart,0,C(0x061927,.88f));
+            ui.Gradient(-600,fadeStart,1590,home?176:148,0,C(0x061927,.88f),C(0x0a3446,0));
+            if(!home)return;
+            ui.Gradient(-600,507,1590,200,0,Alpha(BaseUI,0),BaseUI);
+            ui.Box(-600,707,1590,960,0,BaseUI);
         }
 
-        void Monitor(){
-            ui.Plate(18,570,354,104,19,Alpha(White,.75f),Panel);
+        string labIdentity,roomLabel;
+        int lastRoom=-1;
+        readonly int[] shownNeeds={-1,-1,-1,-1};
+        readonly string[] needText=new string[4];
+        void IdentityPlate(){
+            if(lastLabDay!=d.PetDay||labLevel!=d.Level||labStage!=d.Stage){
+                lastLabDay=d.PetDay;labLevel=d.Level;labStage=d.Stage;
+                var day="Day "+lastLabDay;
+#if PET_CAMPAIGN_LAB || UNITY_STANDALONE_OSX
+                if(PreviewPet)day="Trial";
+#endif
+                labIdentity="Lv "+labLevel+"  ·  E"+labStage+"  ·  "+day;
+            }
+            ui.Text("COghe",20,42,28,LabelUI,true,TextAnchor.MiddleLeft);
+            ui.Text(labIdentity,20,71,labIdentity.Length>24?13:15,LabelUI,true,TextAnchor.MiddleLeft);
+            // Messages and Resume own this band until dismissed.
+            if(ResumeVisible || time<until || !string.IsNullOrEmpty(m.Error))return;
+            ui.Station(16,106,358,67,18);
             for(int i=0;i<4;i++){
-                float x=19+i*90,mid=x+41;
-                float value=(float)d.Need[i]*.01f;
-                Color c=value<.25f?Peach:tones[i];
-                if(i>0)ui.Line(x-4,588,x-4,656,1,Alpha(Alloy,.22f));
-                ui.Arc(mid,611,24,4,0,2*PI,C(0x304d5d));
-                if(value>0)ui.Arc(mid,611,24,4,-.5f*PI,(-.5f+2*value)*PI,c);
-                ui.Icon(symbols[i],mid,611,22,c);
-                ui.Text(needs[i],mid,651,14,White,true);
-                if(Hit(x,570,82,104)){CareFor(i);return;}
+                int value=Clamp(FloorToInt((float)d.Need[i]),0,100);
+                if(shownNeeds[i]!=value){shownNeeds[i]=value;needText[i]=value.ToString();}
+                float x=67+85*i;
+                ui.Badge(ShelfArt[i],x-18,130,24);
+                ui.Text(needText[i],x+13,130,17,LabelUI,true);
+                ui.Box(x-33,151,66,7,3.5f,EdgeUI);
+                if(value>0)ui.Box(x-33,151,Max(4,66*.01f*value),7,3.5f,ShelfTint[i]);
             }
         }
 
-        void LabAction(float x,string id,string label,Color c,Page target){
-            bool ready=m.Ready&&target==Page.Evolve;
-            if(ready)ui.Glow(x+55,748,90,Alpha(c,.47f));
-            ui.Plate(x,699,110,98,19,White,ready?c:Ivory);
-            ui.Dot(x+55,735,22,Slate);
-            ui.Icon(id,x+55,735,27,c);
-            ui.Text(label,x+55,775,16,Slate,true);
-            if(Hit(x,699,110,98))Go(target);
+        void ToolShelf(int aim){
+            bool tired=d.Recovery!=0;
+            for(int i=0;i<4;i++){
+                float x=55.5f+i*93;
+                bool need=!tired && (aim==i&&d.Need[i]<60 ||
+                    i==2&&d.Stage<PetLifeModel.MaxStage&&d.PetDay<m.NextMoltDay&&d.Wins>=m.Goal.Fresh&&!m.Ready);
+                float bob=need&&!d.Reduced?1.8f*Sin(time*3f):0;
+                if(need)ui.Box(x-42.5f,556,85,89,20,C(0xffdb76));
+                ui.Station(x-40.5f,558,81,85,18);
+                ui.Badge(ShelfArt[i],x,585+bob,38);
+                ui.Text(ShelfNames[i],x,622,17,LabelUI,true);
+                if(!Hit(x-40.5f,558,81,85))continue;
+                if(tired)Go(Page.Rest);
+                else if(i==2)OpenRestChoice();
+                else CareFor(i);
+                return;
+            }
+        }
+        bool LabActions(){
+            bool ready=m.Ready;
+            ui.Station(14,658,175,60);
+            ui.Icon("barbell",67,688,27,SignalUI);
+            ui.Text("Train",121,688,18,LabelUI,true);
+            if(Hit(14,658,175,60)){Go(Page.Train);return true;}
+
+            if(ready)EvolutionSeal("Evolve",201,658,175,60);
+            else{
+                ui.Station(201,658,175,60);
+                ui.Icon("dna",247,688,27,SignalUI);
+                ui.Text(d.Stage==PetLifeModel.MaxStage?"My form":"Evolve",307,688,18,LabelUI,true);
+            }
+            if(Hit(201,658,175,60)){Go(Page.Evolve);return true;}
+
+            int pick=m.NextCampaign;
+            if(lastRoom!=pick){lastRoom=pick;roomLabel="ROOM "+ChapterNumbers[pick];}
+            ui.Station(14,731,362,76,18,true);
+            ui.Box(26,745,48,48,13,DeckUI);
+            ui.Icon("flag",50,769,25,SignalUI);
+            ui.Text(roomLabel,86,754,14,C(0x195554),true,TextAnchor.MiddleLeft);
+            var title=PetExercise.Title(1,pick);
+            ui.Text(title,86,781,title.Length>12?17:20,InkUI,true,TextAnchor.MiddleLeft);
+            ui.Text("Campaign",338,769,16,InkUI,true,TextAnchor.MiddleRight);
+            ui.Icon("arrow",353,769,21,InkUI);
+            if(!Hit(14,731,362,76))return false;
+            CampaignMap();return true;
         }
 
-        // Instruments sit outside the input area of the seven glass exercises.
+        // Instruments sit outside the input area of the glass campaign.
         void BenchRails(){
             ui.Plate(6,14,378,66,30,Alloy,Slate);
             ui.Plate(13,749,364,65,24,Alloy,Slate);

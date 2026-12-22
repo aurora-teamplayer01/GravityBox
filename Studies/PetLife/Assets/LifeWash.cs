@@ -12,7 +12,8 @@ namespace AlienPet.Abyss
         const int Spots=15;
         readonly Vector2[] skinSpot=new Vector2[Spots];
         readonly float[] coverage=new float[Spots], suds=new float[Spots], moisture=new float[Spots];
-        static readonly string[] WashHint={"Rub the soap all over me","Move the shower from side to side","Pat me dry with the towel"};
+        static readonly string[] WashArt={"wash","shower","towel"};
+        static readonly string[] WashHint={"Rub the soap all over me","Sweep the shower sideways","Pat me dry with the towel"};
         Vector2 lastWash,toolAt;
         float showerX,washAge,wetAmount,washContact,washStroke,dripSound;
         bool coatReady;
@@ -42,22 +43,20 @@ namespace AlienPet.Abyss
             if(Warming){WarmBath();return;}
             if(!bathDone)WashInput();
             if(bathDone){
-                Caption("All clean!",186,Mint);
+                CareCue("All clean!");
                 WashTray(3);
-                if(FirstSteps && NextStep()!=Page.Bath){
-                    var target=NextStep();
-                    if(Button(NextLabel(target),66,735,258,54,Mint))FollowStep(target);
+                if(NextCare()!=Page.Bath){
+                    var target=NextCare();
+                    if(Button(NextLabel(target),66,735,258,54,Mint))FollowCare(target);
                 }else if(Button("Back home",66,735,258,54,Mint))Go(Page.Home);
                 return;
             }
-            Caption(WashHint[d.Bath],186,Mint);
+            CareCue(WashHint[d.Bath]);
             WashTray(d.Bath);
-            if(d.Guided)Caption(d.Bath==1?"Hold to spray":"Drag the glowing tool onto me",764,White);
-            else if(Button("Back home",66,735,258,54,d.Need[1]>95?Mint:default))Go(Page.Home);
         }
         void WashInput(){
             int step=d.Bath;
-            if(p.Down && (p.In(25+115*step,575,110,128) || p.In(43,217,304,342))){
+            if(p.Down && (p.In(WashSlot(step)-41,595,82,106) || p.In(43,217,304,342))){
                 drag=step;
                 lastWash=new Vector2(p.X,p.Y);
                 Sound("creature_grab",.23f);
@@ -117,24 +116,29 @@ namespace AlienPet.Abyss
             return near;
         }
 
+        // Stage -1 is a warm soak. The three tool indices still match
+        // the saved bath progress and are shared by hit testing and hints.
+        static float WashSlot(int step)=>153+84*step;
         void WashTray(int step){
+            ui.Station(12,586,366,213);
+            for(int i=-1;i<3;i++){
+                float x=WashSlot(i);
+                bool current=i==step,done=i<step;
+                float lift=current&&drag<0&&!d.Reduced?2*Sin(clock*4):0;
+                ui.Plate(x-38,602,76,83,16,current?SignalUI:EdgeUI,current?C(0xb9f6e6):DeckUI);
+                if(current&&i>=0&&drag==step)ui.Icon("spark",x,630,29,InkUI);
+                else ui.Badge(i<0?"drop":WashArt[i],x,629+lift,current?47:39);
+                if(done){
+                    ui.Dot(x+26,614,9,SignalUI);
+                    ui.Icon("check",x+26,614,12,InkUI);
+                }
+                ui.Text(i<0?"Soak":WashNames[i],x,665,16,current?InkUI:done?SignalUI:SubUI,true);
+            }
+            if(step<0||step>=3)return;
             float total=0;
             for(int i=0;i<Spots;i++)total+=coverage[i];
-            for(int i=0;i<3;i++){
-                float x=80+115*i;
-                bool current=i==step;
-                if(current)ui.Glow(x,637,87,Alpha(Mint,.23f));
-                ui.Plate(x-52,586,104,107,21,current?Mint:Rim,current?C(0x164958):Panel);
-                if(i<step)ui.Icon("check",x,622,33,Mint);
-                else{
-                    int mark=ui.VertexMark;
-                    WashTool(i,x,622);
-                    ui.ShrinkAfter(mark,x,622,current&&drag<0?1:.77f);
-                    if(!current)ui.Box(x-39,594,78,55,14,Alpha(Panel,.44f));
-                }
-                ui.Text(WashNames[i],x,661,16,current?Mint:i<step?White:Dim,true);
-                if(current)Meter(x-33,678,66,total/Spots,Mint,5);
-            }
+            ui.Text(step==1?"Hold to spray":step==0?"Drag soap onto COghe":"Drag the towel onto COghe",195,729,17,LabelUI,true);
+            Meter(44,754,302,total/Spots,SignalUI,10);
         }
 
         // Sample AFTER the pose and the chamber camera have been committed.
@@ -184,11 +188,14 @@ namespace AlienPet.Abyss
                 if(moisture[i]>.015f)Beads(at.x,at.y,i,moisture[i]);
                 if(suds[i]>.015f)Lather(at.x,at.y,i,suds[i],step==1);
             }
-            if(drag==step&&step!=1)WashTool(step,toolAt.x,toolAt.y);
+            if(drag==step&&step!=1){
+                ui.Glow(toolAt.x,toolAt.y,47,Alpha(White,.23f));
+                ui.Badge(WashArt[step],toolAt.x,toolAt.y,79);
+            }
             else if(drag<0&&washAge>.65f&&(!p.Held)&&(d.Guided||washAge>4f)){
                 Vector2 aim=skinSpot[next];
                 if(step==1)CareSwipe(showerX,headY,aim.x,headY);
-                else CareSwipe(80+115*step,615,aim.x,aim.y);
+                else CareSwipe(WashSlot(step),629,aim.x,aim.y);
             }
         }
     }

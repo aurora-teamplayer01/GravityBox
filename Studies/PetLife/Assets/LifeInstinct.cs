@@ -10,7 +10,7 @@ namespace AlienPet.Abyss
         void Instinct(ref Pose q,Lineage dna,float age,float side,ref float fan,ref float reach){
             float u,weight;
             if(Performing){
-                u=(clock-4.99f)/1.36f;
+                u=(clock-LandAt-.19f)/1.36f;
                 weight=1;
             }else if(page==Page.Toys && span>0 && toy==dna.MemoryToy){
                 // Leave the toy's own choreography and gaze in charge.

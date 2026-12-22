@@ -14,6 +14,7 @@ namespace AlienPet.Abyss
         readonly Material enamel;
         readonly COgheSlimeBounce[] springs;
         readonly COgheSlimeFan fan;
+        readonly RailArt[] rails;
         readonly MaterialPropertyBlock readback;
         readonly Mesh set;
         readonly Transform root;
@@ -21,8 +22,10 @@ namespace AlienPet.Abyss
         readonly Vector3 exit;
         static readonly int Bore=Shader.PropertyToID("_Bore");
         bool closed;
+        public readonly GlassDrop Drop;
         public GlassHouse(VenomCampaign campaign,Shader shader){
             game=campaign;
+            Drop=game.GetComponentInChildren<GlassDrop>(true);
             var room=game.Slime;
             var frame=game.Root;
             var a=frame.InverseTransformPoint(game.Owner.Outlet.position);
@@ -37,7 +40,8 @@ namespace AlienPet.Abyss
                 // mechanism live but print its air flow in the new glass.
                 foreach(var r in fan.AirGlow)if(r)r.forceRenderingOff=true;
             }
-            shell.Fixtures(game,springs,fan,exit);
+            var doors=game.GetComponentsInChildren<COgheSlimeDoor>(true);
+            shell.Fixtures(game,springs,fan,doors,exit);
             set=shell.Upload("Observation chamber • "+game.Definition.Id);
             enamel=new Material(shader);
             var extent=500*(room.RoomMax-room.RoomMin);
@@ -46,14 +50,73 @@ namespace AlienPet.Abyss
             root=new GameObject("Glass House • lab").transform;
             root.SetParent(frame,false);
             root.localScale=.001f*Vector3.one;
-            root.gameObject.AddComponent<MeshFilter>().sharedMesh=set;
-            var paint=root.gameObject.AddComponent<MeshRenderer>();
+            Paint(root,set,enamel);
+            rails=new RailArt[doors.Length];
+            for(int i=0;i<doors.Length;i++)rails[i]=new RailArt(doors[i],shell,enamel);
+        }
+
+        static MeshRenderer Paint(Transform part,Mesh mesh,Material enamel){
+            part.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var paint=part.gameObject.AddComponent<MeshRenderer>();
             paint.sharedMaterial=enamel;
             paint.shadowCastingMode=ShadowCastingMode.Off;
             paint.receiveShadows=false;
+            return paint;
+        }
+
+        // Follow the authored body and telescoping leaf directly, including
+        // retries. These children only render and never add any colliders.
+        sealed class RailArt
+        {
+            readonly COgheSlimeDoor door;
+            readonly (Mesh mesh,MeshRenderer renderer) crate,leaf;
+            readonly MeshFilter body;
+            readonly Mesh seated;
+            bool loaded;
+            public RailArt(COgheSlimeDoor door,HabitatMesh shell,Material enamel){
+                this.door=door;
+                (Mesh,MeshRenderer) Mount(Transform parent,string label,Vector3 scale){
+                    var part=new GameObject(label).transform;
+                    part.SetParent(parent,false);
+                    part.localScale=scale;
+                    var mesh=shell.Upload(label);
+                    shell.Clear();
+                    return (mesh,Paint(part,mesh,enamel));
+                }
+                shell.Clear();
+                shell.RamBlock(door.Pad.Crate,false);
+                crate=Mount(door.Pad.Crate.Body.transform,"Ram block",.001f*Vector3.one);
+                body=crate.renderer.GetComponent<MeshFilter>();
+                shell.RamBlock(door.Pad.Crate,true);
+                seated=shell.Upload("Ram block on pad");
+                shell.Clear();
+                var size=door.HalfSize*2000;
+                shell.Shutter(size);
+                leaf=Mount(door.Leaf,"Retracting shutter",new(1/size.x,1/size.y,.001f/door.Leaf.localScale.z));
+                Draw();
+            }
+            public void Draw(){
+                bool onPad=door.Pad.Loaded;
+                if(loaded!=onPad){
+                    loaded=onPad;
+                    body.sharedMesh=loaded?seated:crate.mesh;
+                }
+                // Stowed leaves retain a small transform for the old model.
+                // The new lintel hides them once the retraction ends.
+                leaf.renderer.enabled=door.Closed || door.Leaf.localScale.y>door.HalfSize.y*2*door.OpenScale+.0001f;
+            }
+            public void Dispose(){
+                Release(crate);Release(leaf);
+                if(seated)Object.Destroy(seated);
+                static void Release((Mesh mesh,MeshRenderer renderer) part){
+                    if(part.mesh)Object.Destroy(part.mesh);
+                    if(part.renderer)Object.Destroy(part.renderer.gameObject);
+                }
+            }
         }
 
         public void Draw(Cloud pet,float t,bool reduced,bool locked){
+            foreach(var rail in rails)rail.Draw();
             if(closed!=locked){
                 closed=locked;
                 enamel.SetVector(Bore,new Vector4(exit.x,exit.y,locked?0:1,1000*game.Owner.ApertureRadius));
@@ -82,6 +145,7 @@ namespace AlienPet.Abyss
             enamel.SetVector(Light,new Vector4(light,arrival,game.Matter.EscapedCount/32f,pet.Power));
         }
         public void Dispose(){
+            foreach(var rail in rails)rail.Dispose();
             if(root)Object.Destroy(root.gameObject);
             if(set)Object.Destroy(set);
             if(enamel)Object.Destroy(enamel);
@@ -93,6 +157,19 @@ namespace AlienPet.Abyss
         // The same bevels, enamel fittings and paired amber lights as Home.
         // Far wall, chamber, footplate, hardware and open outlet share one batch.
         public void Observation(Vector3 low,Vector3 high,Vector3 port,float bore){
+            if(Abs(port.y-high.y)<.01f && Abs(port.x)<high.x-bore){
+                // Author in the side-port frame so the *whole* lip, pane
+                // and vent share the same cutout after the quarter turn.
+                float y=(high.y+low.y)*.5f,h=high.y-y;
+                int first=positions.Count;
+                Observation(new(-h,-high.x,low.z),new(h,high.x,high.z),new(h,-port.x,port.z),bore);
+                for(int i=first;i<positions.Count;i++){
+                    var v=positions[i];var n=normals[i];
+                    positions[i]=new(-v.y,v.x+y,v.z);
+                    normals[i]=new(-n.y,n.x,n.z);
+                }
+                return;
+            }
             const int ink=0x132738, steel=0x658197, pearl=0xe9f3ed, jade=0x74ffdf, amber=0xffb14c;
             float x=high.x, bot=low.y, top=high.y, mid=.5f*(bot+top), height=top-bot;
             int side=port.x<0?-1:1;

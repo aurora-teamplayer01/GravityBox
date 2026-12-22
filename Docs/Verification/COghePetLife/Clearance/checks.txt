@@ -1,0 +1,187 @@
+COghe Pet Life / 2026-12-21 / selected test results
+
+[Editor, Pet Life iOS export, 19 rooms with switches. C02 has no switch.]
+PET_EXIT C01 pads=1 minGapMM=430.0
+PET_EXIT C03 pads=5 minGapMM=600.5
+PET_EXIT C04 pads=5 minGapMM=253.0
+PET_EXIT C05 pads=7 minGapMM=161.5
+PET_EXIT C06 pads=8 minGapMM=68.0
+PET_EXIT C07 pads=7 minGapMM=175.0
+PET_EXIT C08 pads=9 minGapMM=180.0
+PET_EXIT C09 pads=4 minGapMM=258.0
+PET_EXIT C10 pads=6 minGapMM=1930.0
+PET_EXIT C11 pads=15 minGapMM=232.0
+PET_EXIT C12 pads=16 minGapMM=71.0
+PET_EXIT C13 pads=17 minGapMM=331.5
+PET_EXIT C14 pads=18 minGapMM=77.0
+PET_EXIT C15 pads=19 minGapMM=75.0
+PET_EXIT C16 pads=20 minGapMM=175.0
+PET_EXIT C17 pads=21 minGapMM=176.0
+PET_EXIT C18 pads=22 minGapMM=294.0
+PET_EXIT C19 pads=23 minGapMM=71.5
+PET_EXIT C20 pads=24 minGapMM=279.5
+
+[Moving decks, mesh test and overlay selection]
+C12 cars=1 overlays=34
+C13 cars=4 overlays=144
+C14 cars=3 overlays=114
+C15 cars=5 overlays=200
+C16 cars=4 overlays=168
+C17 cars=2 overlays=88
+C18 cars=3 overlays=138
+C19 cars=4 overlays=192
+C20 cars=8 overlays=400
+PET_DECK_AUDIT cars=34, coplanar_contact_planes_before=34 after=0, unique_overlays=1478, extents_and_index_count_unchanged
+
+[Metal on macOS, 430 x 932]
+Forcing GfxDevice: Metal
+PET_CONTROLS_PASS C15 fps=60 launches=20 pads=19 retry=free
+
+[C05, 430 x 932, speed in m/s, apex in metres]
+PET_WEIGHT riders=0 speed=3.126 apex=0.497 ratio=1.000
+PET_WEIGHT riders=1 speed=2.501 apex=0.321 ratio=0.645
+PET_WEIGHT riders=2 speed=2.125 apex=0.233 ratio=0.468
+PET_WEIGHT riders=3 speed=1.813 apex=0.170 ratio=0.343
+PET_WEIGHT riders=0 speed=3.126 apex=0.497 ratio=1.000
+PET_WEIGHT_PASS four jump heights, aiming, recovery and original ticket
+PET_REEF_PASS C5 crawler, weaker launch, paid retry and pill
+
+[430 x 932, input replay at fixed simulation rate]
+PET_CONTROLS_PASS C6 fps=30 launches=9 pads=8 retry=free
+PET_CONTROLS_PASS C6 fps=60 launches=9 pads=8 retry=free
+PET_CONTROLS_PASS C12 fps=30 launches=17 pads=16 retry=free
+PET_CONTROLS_PASS C12 fps=60 launches=17 pads=16 retry=free
+PET_CONTROLS_PASS C14 fps=30 launches=19 pads=18 retry=free
+PET_CONTROLS_PASS C14 fps=60 launches=19 pads=18 retry=free
+PET_CONTROLS_PASS C15 fps=30 launches=20 pads=19 retry=free
+PET_CONTROLS_PASS C15 fps=60 launches=20 pads=19 retry=free
+PET_CONTROLS_PASS C18 fps=30 launches=23 pads=22 retry=free
+PET_CONTROLS_PASS C18 fps=60 launches=23 pads=22 retry=free
+PET_CONTROLS_PASS C19 fps=30 launches=24 pads=23 retry=free
+PET_CONTROLS_PASS C19 fps=60 launches=24 pads=23 retry=free
+
+[768 x 1024, input replay at fixed simulation rate]
+PET_CONTROLS_PASS C6 fps=60 launches=9 pads=8 retry=free
+PET_CONTROLS_PASS C12 fps=60 launches=17 pads=16 retry=free
+PET_CONTROLS_PASS C14 fps=60 launches=19 pads=18 retry=free
+PET_CONTROLS_PASS C15 fps=60 launches=20 pads=19 retry=free
+PET_CONTROLS_PASS C18 fps=60 launches=23 pads=22 retry=free
+PET_CONTROLS_PASS C19 fps=60 launches=24 pads=23 retry=free
+PET_WEIGHT riders=0 speed=3.126 apex=0.497 ratio=1.000
+PET_WEIGHT riders=1 speed=2.501 apex=0.321 ratio=0.645
+PET_WEIGHT riders=2 speed=2.125 apex=0.233 ratio=0.468
+PET_WEIGHT riders=3 speed=1.813 apex=0.170 ratio=0.343
+PET_WEIGHT riders=0 speed=3.126 apex=0.497 ratio=1.000
+PET_WEIGHT_PASS four jump heights, aiming, recovery and original ticket
+
+[Emergency medicine, 3 riders on entry]
+PET_PILL_PASS C1 full load cleared on first jump
+PET_PILL_PASS C2 full load cleared on first jump
+PET_PILL_PASS C3 full load cleared on first jump
+PET_PILL_PASS C4 full load cleared on first jump
+PET_PILL_PASS C5 full load cleared on first jump
+PET_PILL_PASS C6 full load cleared on first jump
+PET_PILL_PASS C7 full load cleared on first jump
+PET_PILL_PASS C8 full load cleared on first jump
+PET_PILL_PASS C9 full load cleared on first jump
+PET_PILL_PASS C10 full load cleared on first jump
+PET_PILL_PASS C11 full load cleared on first jump
+PET_PILL_PASS C12 full load cleared on first jump
+PET_PILL_PASS C13 full load cleared on first jump
+PET_PILL_PASS C14 full load cleared on first jump
+PET_PILL_PASS C15 full load cleared on first jump
+PET_PILL_PASS C16 full load cleared on first jump
+PET_PILL_PASS C17 full load cleared on first jump
+PET_PILL_PASS C18 full load cleared on first jump
+PET_PILL_PASS C19 full load cleared on first jump
+PET_PILL_PASS C20 full load cleared on first jump
+
+[Off-route drags]
+PET_WANDER_PASS C1 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C2 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C3 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C4 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C5 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C6 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C7 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C8 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C9 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C10 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C11 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C12 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C13 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C14 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C15 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C16 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C17 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C18 launches=10 energy=94.00 escaped=0
+PET_WANDER_PASS C19 launches=4 energy=94.00 escaped=0
+PET_WANDER_PASS C20 launches=10 energy=94.00 escaped=0
+
+[campaign-slime]
+PET_STARS C1 collected=3/3
+PET_STARS C2 collected=3/3
+PET_STARS C3 collected=3/3
+PET_STARS C4 collected=3/3
+PET_STARS C5 collected=3/3
+PET_STARS C6 collected=3/3
+PET_STARS C7 collected=3/3
+PET_STARS C8 collected=3/3
+PET_STARS C9 collected=3/3
+PET_STARS C10 collected=3/3
+PET_STARS C11 collected=3/3
+PET_STARS C12 collected=3/3
+PET_STARS C13 collected=3/3
+PET_STARS C14 collected=3/3
+PET_STARS C15 collected=3/3
+PET_STARS C16 collected=3/3
+PET_STARS C17 collected=3/3
+PET_STARS C18 collected=3/3
+PET_STARS C19 collected=3/3
+PET_STARS C20 collected=3/3
+PET_CAMPAIGN_PASS 20 first clears via map, all rooms using the Slime pull controller
+PET_SLIME_PASS rooms=20 agility=2 drops=15 crystals=0
+
+[mix-route-slime]
+PET_STARS C1 collected=3/3
+PET_STARS C2 collected=3/3
+PET_STARS C3 collected=3/3
+PET_STARS C4 collected=3/3
+PET_STARS C5 collected=3/3
+PET_STARS C6 collected=3/3
+PET_STARS C7 collected=3/3
+PET_STARS C8 collected=3/3
+PET_STARS C9 collected=3/3
+PET_STARS C10 collected=3/3
+PET_STARS C11 collected=3/3
+PET_STARS C12 collected=3/3
+PET_STARS C13 collected=3/3
+PET_STARS C14 collected=3/3
+PET_STARS C15 collected=3/3
+PET_STARS C16 collected=3/3
+PET_STARS C17 collected=3/3
+PET_STARS C18 collected=3/3
+PET_STARS C19 collected=3/3
+PET_STARS C20 collected=3/3
+PET_SLIME_PASS rooms=20 agility=89 drops=60 crystals=0
+
+[Star layouts]
+PET_ROUTES_PASS 480 pickup layouts from 2 flight logs. Saved progress, resets and duplicate catches passed.
+
+[Model and input checks]
+PetGlassIntro status=0
+PET_GLASS_INTRO_PASS 9258 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs
+PetGestures status=0
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+162 parabolic tosses and header returns at 120 Hz
+21 training sound traces and clip checks passed at 120 Hz
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+PetCampaign status=0
+PetCampaign: 11985 checks passed
+PetLife status=0
+PASS 202399 Pet Life assertions
+
+[Xcode, Release, generic/platform=iOS, CODE_SIGNING_ALLOWED=NO]
+** BUILD SUCCEEDED **

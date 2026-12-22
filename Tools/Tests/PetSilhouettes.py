@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Screen-space QA for PetPlayer.sh forms (Python 3.10+, ffmpeg).
 
-The two contact sheets preserve the Home camera's scale. The E9 overlap
+The two contact sheets preserve the Home camera's scale. The adult overlap
 test also aligns and rescales each outline to suppress simple size changes.
 These are single-view estimates from rendered portraits, affected by poses,
 lighting and occlusion. Review flagged pairs and drops in the original PNGs.
@@ -14,6 +14,7 @@ from collections import Counter
 from itertools import combinations
 import json
 from pathlib import Path
+import re
 import runpy
 import statistics
 import struct
@@ -22,15 +23,24 @@ import subprocess
 TOOLS = Path(__file__).resolve().parents[1]
 RUNS = TOOLS.parent / "Artifacts/PetLifeRuns"
 W, TOP, H = 432, 198, 364
-LINES = [[f"line-{row}-{i}" for i in range(10)] for row in range(4)]
 KIN = [[f"kin-{row}-{i}" for i in range(6)] for row in range(5)]
 AUDIT = runpy.run_path(str(TOOLS / "abyss-shape-check.py"))
 
 
-def frames(source, names):
+def lineage_rows(source):
+    # A reused output directory can contain stale portraits from an earlier
+    # run. The completed run's marker defines its terminal stage.
     log = source.with_suffix(".log").read_text()
-    if "PET_FORMS_PASS" not in log or "PET_FAIL" in log:
+    marker = re.search(r"PET_FORMS_PASS (\d+) lineage portraits, 30 E(\d+) comparisons", log)
+    if not marker or "PET_FAIL" in log:
         raise ValueError("Run bash Tools/Tests/PetPlayer.sh forms on the current build first.")
+    count, terminal = map(int, marker.groups())
+    if terminal not in (9, 10) or count != 4 * (1 + terminal):
+        raise ValueError("Expected four complete lineages through E9 or E10")
+    return [[f"line-{row}-{i}" for i in range(terminal + 1)] for row in range(4)], log
+
+
+def frames(source, names, log):
     images = []
     for name in names:
         data = (source / (name + ".png")).read_bytes()
@@ -96,11 +106,11 @@ def foreground(image, base, milestones):
     return mask
 
 
-def masks(source):
-    names = sum(LINES + KIN, [])
-    images = frames(source, names)
+def masks(source, rows, log):
+    names = sum(rows + KIN, [])
+    images = frames(source, names, log)
     base = background(images)
-    early = {name for row in LINES for name in row[:2]}
+    early = {name for row in rows for name in row[:2]}
     raw = b"".join(foreground(image, base, name in early) for image, name in zip(images, names))
     # Close specular streaks and remove 1px dots. Use the same binary data
     # for all measurements and contact sheets, including borderline pairs.
@@ -124,7 +134,7 @@ def sheet(data, rows, dest, scale):
     ], input=b"".join(data[name] for row in rows for name in row), check=True)
 
 
-def compare(data):
+def compare(data, adult):
     shapes = {}
     for name in sum(KIN, []):
         square = data[name].replace(b"\xff", b"\1") + bytes(W*(W-H))
@@ -141,22 +151,23 @@ def compare(data):
 
     # Only the first four rows each use one fixed training history. The
     # last row includes the six distinct pairs of complementary sports.
-    return {"E9_same_training": summary([p for p in pairs if any(
+    return {f"{adult}_same_training": summary([p for p in pairs if any(
                 p[1] in row and p[2] in row for row in KIN[:4])]),
-            "E9_all": summary(pairs)}
+            f"{adult}_all": summary(pairs)}
 
 
-def growth(data):
+def growth(data, rows):
     result = []
-    for row in LINES:
+    for row in rows:
         areas = [data[k].count(255) for k in row]
         if min(areas) == 0:
             raise ValueError(f"Empty pet silhouette in {row}")
         deltas = [100*(b-a)/a for a, b in zip(areas, areas[1:])]
-        result.append(dict(row=row[0].rsplit("-", 1)[0], area_px=areas,
-                           growth_pct=[round(d, 2) for d in deltas],
-                           E9_over_E0=round(areas[-1]/areas[0], 2), peak_stage=areas.index(max(areas)),
-                           drops_over_3pct=[row[i+1] for i, d in enumerate(deltas) if d < -3]))
+        result.append({"row": row[0].rsplit("-", 1)[0], "area_px": areas,
+                       "growth_pct": [round(d, 2) for d in deltas],
+                       f"E{len(row)-1}_over_E0": round(areas[-1]/areas[0], 2),
+                       "peak_stage": areas.index(max(areas)),
+                       "drops_over_3pct": [row[i+1] for i, d in enumerate(deltas) if d < -3]})
     return result
 
 
@@ -231,7 +242,7 @@ def atlas_audit(source):
     same = [(s, i, j) for s, i, j in pairs if records[i]["species"] == records[j]["species"]]
     repeated = [(s, i, j) for s, i, j in pairs if records[i]["scores"] == records[j]["scores"]]
     left, top, right, bottom = zip(*boxes)
-    return dict(frames=len(shapes), viewport=[width, height],
+    return dict(frames=len(shapes), terminal_stage=records[a]["stage"], viewport=[width, height],
                 bounds_xyxy=[min(left), min(top), max(right), max(bottom)],
                 touching_edges=len(touches), clipped=touches,
                 mask="max RGB delta >=24, close 2px, median 3x3, fit 96px, align +/-2px",
@@ -250,7 +261,7 @@ def main():
     parser.add_argument("--source", type=Path, default=RUNS / "portraits-forms")
     parser.add_argument("--out", type=Path, default=RUNS)
     parser.add_argument("--strict", action="store_true",
-                        help="Fail on a >3%% regression, a peak before E9 or >93%% E9 overlap.")
+                        help="Fail on a >3%% regression, a peak before the last stage or >93%% adult overlap.")
     args = parser.parse_args()
     if args.atlas:
         audit = atlas_audit(args.atlas)
@@ -258,22 +269,25 @@ def main():
         if audit["clipped"] or audit["duplicates"]:
             raise SystemExit("Clipping or identical normalized masks in the evolution atlas.")
         return
-    data = masks(args.source)
-    result = dict(growth=growth(data), **compare(data))
+    rows, log = lineage_rows(args.source)
+    terminal = len(rows[0]) - 1
+    adult = f"E{terminal}"
+    data = masks(args.source, rows, log)
+    result = dict(growth=growth(data, rows), **compare(data, adult))
     args.out.mkdir(exist_ok=True, parents=True)
-    sheet(data, LINES, args.out / "lineages-outline.png", 216)
+    sheet(data, rows, args.out / "lineages-outline.png", 216)
     sheet(data, KIN, args.out / "kin-outline.png", 288)
     (args.out / "outlines.json").write_text(json.dumps(result, indent=2) + "\n")
     for row in result["growth"]:
         print(row["row"], row["area_px"], "peak E" + str(row["peak_stage"]),
-              "E9/E0", row["E9_over_E0"], "drops >3%", row["drops_over_3pct"])
-    for name in ("E9_same_training", "E9_all"):
+              f"{adult}/E0", row[f"{adult}_over_E0"], "drops >3%", row["drops_over_3pct"])
+    for name in (f"{adult}_same_training", f"{adult}_all"):
         group = result[name]
         print(name, group["count"], "pairs, median IoU", group["median_IoU"],
               "flagged", group["flagged"], "closest", group["closest"][0])
     print(args.out / "outlines.json")
-    if args.strict and (result["E9_all"]["flagged"] or any(
-            row["peak_stage"] != 9 or row["drops_over_3pct"] for row in result["growth"])):
+    if args.strict and (result[f"{adult}_all"]["flagged"] or any(
+            row["peak_stage"] != terminal or row["drops_over_3pct"] for row in result["growth"])):
         raise SystemExit("Review the flagged portraits in the original Home captures.")
 
 

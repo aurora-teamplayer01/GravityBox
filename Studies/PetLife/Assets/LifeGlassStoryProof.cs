@@ -5,12 +5,60 @@ using UnityEngine;
 
 namespace AlienPet.Abyss
 {
+    internal sealed partial class StoryStage
+    {
+        // Inspect the animated joints in camera space, including the reflection
+        // of the full left arm. Local rotations alone miss a reversed glove.
+        internal void CheckHands(int frame){
+            CheckArm(right,-1,frame);
+            CheckArm(left,1,frame);
+        }
+
+        void CheckArm(Arm arm,int side,int frame){
+            Vector3 Point(Transform node,Vector3 offset=default) =>
+                closeup.InverseTransformPoint(node.TransformPoint(offset));
+            void Require(bool ok,string joint){
+                if(!ok)throw new System.Exception($"{arm.Root.name}, frame {frame}: {joint}");
+            }
+            Vector3 wrist=Point(arm.Hand,Wrist), shoulder=Point(arm.Upper);
+            Vector3 elbow=Point(arm.Forearm,Vector3.up*ForearmLength);
+            Vector3 palm=arm.Hand.TransformVector(Vector3.up).normalized;
+            Vector3 along=(Point(arm.Fingers[1])-wrist).normalized;
+            Vector3 radial=(Point(arm.Fingers[0])-Point(arm.Fingers[3])).normalized;
+            Vector3 forearm=(wrist-elbow).normalized;
+            Vector3 flexion=Vector3.ProjectOnPlane(shoulder-elbow,forearm).normalized;
+            Require(shoulder.x*side>0 && wrist.x*side>0,"crossed arm");
+            Require((wrist-Point(arm.Forearm)).magnitude<.05f &&
+                    (elbow-Point(arm.Upper,Vector3.up*UpperLength)).magnitude<.05f,"disconnected arm");
+            Require(Vector3.Dot(Vector3.Cross(palm,along),radial)*side<-.85f,"reversed fingers");
+            Require((Point(arm.Thumb)-Point(arm.Fingers[3])).x*side>0,"inward thumb");
+            Require(Vector3.Dot(palm,flexion)>.80f && Vector3.Dot(along,forearm)>.76f,"twisted wrist");
+            var pad=Point(arm.Fingers[3],V(68.4f,9.648f));
+            float radius=9*arm.Hand.localScale.x;
+            Require(side*pad.x>=radius,"overlapping little fingers");
+            if(vessel.gameObject.activeSelf){
+                Vector3 d=pad-vessel.localPosition;
+                float scale=vessel.localScale.x;
+                float width=Mathf.Max(0,new Vector2(d.x,d.z).magnitude-100*scale);
+                float height=Mathf.Max(0,d.y-10*scale);
+                Require(new Vector2(width,height).magnitude>=radius+14,"little finger through tube");
+            }
+        }
+    }
+
     public sealed partial class LifeGame
     {
         // 60 Hz input including Slime. Save every other frame from the
         // finished view. The sample counter spans all Unity scenes.
         static int contactFrames,contactTicks;
-        static bool filmDone;
+        int OpeningDrops{
+            get{
+                int value=0;
+                for(int i=0;i<4;i++)if(d.BestStars[i]==3)value+=PetLifeModel.StarBonus;
+                return value;
+            }
+        }
+        static bool filmDone,contactTapped;
         bool ContactFilm=>!filmDone && qa!=null && qa.EndsWith("glass-story-reel");
         void RecordContact(){
             if(loading || d.Stage>=1 && page==Page.Slime)return;
@@ -20,7 +68,7 @@ namespace AlienPet.Abyss
         IEnumerator GlassStoryProof(){
             bool skip=qa.EndsWith("-skip");
             bool cuts=qa.EndsWith("-cuts");
-            bool earlyExit=qa.EndsWith("-release") || qa.EndsWith("-lab");
+            bool earlyExit=qa.EndsWith("-release") || qa.EndsWith("-lab") || qa.EndsWith("-tube");
             bool reduced=qa.EndsWith("-reduced");
             if(page==Page.Age){
                 for(int i=0;i<45;i++)yield return null;
@@ -30,11 +78,21 @@ namespace AlienPet.Abyss
                 yield return Release(195,577);
                 Check(page==Page.Hatch&&!d.Intro,"arrival");
                 Check((signal!=null)==!reduced,"first signal resources");
-                for(int f=0;f<1060;f++){
-                    if(!reduced){
+                contactTapped=false;
+                int skipAt=skip?43:qa.EndsWith("-lab")?552:qa.EndsWith("-release")?619:qa.EndsWith("-tube")?688:-1;
+                int launch=reduced?150:skipAt>=0?skipAt+130:1220;
+                for(int f=0;f<launch+100;f++){
+                    if(skipAt>=0 && f>skipAt && f<launch){
+                        Check(signal==null&&page==Page.Hatch&&!d.Intro&&portalAt<0,"skip waits for a new tap");
+                        if(f==skipAt+54)Shot("skip-wait");
+                        yield return f==skipAt+1?Release(325,50):default(PetTouch);
+                        continue;
+                    }
+                    if(!reduced && (skipAt<0 || f<=skipAt)){
                         if(f<626)Check(signal!=null,"set ended before release");
                         if(f>660)Check(signal==null,"set not released");
                         if(f>254&&f<=630)Check(visible&&pet.Vertices>0,"lost pet");
+                        if(cuts && f>=352 && signal!=null)signal.CheckHands(f);
                         if(cuts && f>=575 && f<658 && f%4==0)Shot("hand-"+f);
                         if(cuts && f==478)Shot("turn");
                     }
@@ -50,14 +108,44 @@ namespace AlienPet.Abyss
                     if(f==687)Shot("scan");
                     if(f==798)Shot("hello");
                     if(f==901)Shot("portal");
-                    if(f==969)Shot("leap");
-                    if(skip && f==43 || earlyExit && f==(qa.EndsWith("-lab")?552:619))yield return Press(325,50);
+                    if(skipAt<0 && !reduced && f==836){Check(symbiosis.z>.6f,"lick");Shot("lick");}
+                    if(!reduced && f==914){Check(py<480,"hop");Shot("hop");}
+                    if(!reduced && f==1016)Shot("squint");
+                    if(f==launch){
+                        Check(page==Page.Hatch && !d.Intro && portalAt<0,"wait for player");
+                        contactTapped=true;
+                        Debug.Log("PET_TUBE_WAIT "+f+" frames, jumping on tap");
+                        yield return Press(28,584);
+                        yield return Release(28,584);
+                        continue;
+                    }
+                    if(f==launch+36)Shot("leap");
+                    if(f==skipAt)yield return Press(325,50);
                     else yield return null;
                 }
                 Check(false,"arrival timeout");yield break;
             }
             if(page==Page.Slime){
                 Check(skill==1,"glass");
+                if(lesson==0){
+                    Check(contactTapped,"no automatic launch after film or Skip");
+                    var s=campaign.Slime;
+                    float high=campaign.Root.InverseTransformPoint(s.Centre()).y;
+                    float low=high,returnHeight=0;
+                    for(int i=0;i<48;i++){
+                        float y=campaign.Root.InverseTransformPoint(s.Centre()).y;
+                        low=Mathf.Min(low,y);
+                        returnHeight=Mathf.Max(returnHeight,y-low);
+                        if(i==8)Shot("fall");
+                        Check(pet.Liquid<.05f,"keep face through landing");
+                        if(i==19)Shot("floor-contact");
+                        if(i==26)Shot("rebound");
+                        yield return null;
+                    }
+                    Debug.Log($"PET_GLASS_DROP fall={high-low:F3} rebound={returnHeight:F3} impact={glass.Drop.ImpactAt:F3} anchored={s.Anchored}");
+                    Check(high-low>.35f && returnHeight>.035f && glass.Drop.ImpactAt>0 && !GlassLanding && s.Anchored,"arrival physics");
+                    Check(!s.Pulling && s.Launches==0 && d.Run==null,"unpaid landing");
+                }
                 if(cuts||reduced||earlyExit){
                     Check(d.Intro && signal==null && lesson==0 && d.Opening==1,"new game handoff");
                     for(int i=0;i<40;i++)yield return null;
@@ -67,7 +155,8 @@ namespace AlienPet.Abyss
                     yield break;
                 }
                 if(d.Opening==4){
-                    Check(d.Need[0]==24 && d.Need[2]==78 && d.XP==0 && d.Wins==1 && d.Drops==5 && d.Crystals==1,"arrival at fourth gate");
+                    Check(d.Need[0]==24 && d.Need[2]==84 && d.XP==24 && d.CampaignWins==3,"arrival at fourth gate");
+                    Check(d.Wins==0 && d.Drops==OpeningDrops && d.Crystals==0 && m.Total==0,"starter kit is still locked");
                     for(int f=0;f<80;f++)yield return null;
                     Shot("before-hunger");yield return null;
                     yield return Press(194,442);
@@ -84,9 +173,18 @@ namespace AlienPet.Abyss
                 }
                 bool repeat=d.Stage==1;
                 Check(repeat?lesson==3&&d.Opening==8:lesson==d.Opening-1,"order");
+                Check(d.CampaignWins==lesson && d.XP==(repeat?30:lesson*8),"campaign XP before room "+(lesson+1));
                 if(skip && lesson==0){
                     yield return Press(37,47);yield return Release(37,47);
-                    Check(page==Page.Pause,"pause");yield return Press(195,472);
+                    Check(page==Page.Pause,"pause");
+                    yield return Press(351,48);yield return Release(351,48);
+                    Check(!d.Sound,"mute with note");
+                    int oldFx=fxIndex;
+                    TrainingSound("glass_tok");
+                    Check(fxIndex==oldFx&&!glide.isPlaying,"silent when muted");
+                    yield return Press(351,48);yield return Release(351,48);
+                    Check(d.Sound,"restore with note");
+                    yield return Press(195,472);
                     yield return Release(195,472);Check(d.Need[0]==45&&d.Run==null,"free reset");
                 }
                 Debug.Log($"CONTACT_ROOM {lesson} frame={contactFrames} stage={d.Stage}");
@@ -96,9 +194,27 @@ namespace AlienPet.Abyss
                 }
                 int count=0;
                 for(int f=0;f<60*48;f++){
+                    if(!repeat && finishAt>0 && clock>finishAt+.15f){
+                        Check(openingWon && d.BestStars[lesson]==trail.Collected && m.LastStars==trail.Collected && d.CampaignWins==lesson+1 && d.XP==8*(lesson+1),"one opening award");
+                        Shot("through-"+lesson);
+                        yield return null;
+                        yield return Press(195,703);
+                        continue;
+                    }
                     if(!repeat)Check(d.Run==null,"no bonus UI in the opening");
                     if(campaign.Slime.Launches>count){
                         count=campaign.Slime.Launches;
+                        if(lesson<2 && count==1){
+                            // Replay is independent of the tutorial. Compare
+                            // the recorded release to what the glove shows.
+                            var first=campaign.Slime.History[0];
+                            var cue=GlassMove(first.From);
+                            var v=campaign.Root.InverseTransformDirection(first.Velocity);
+                            var swipe=first.ScreenEnd-first.ScreenStart;
+                            Check(swipe.x<0 && (lesson==0?swipe.y<0:swipe.y>0) &&
+                                  (lesson==0?v.y>0:v.y<0) && Vector3.Dot(v.normalized,cue.Direction)>.999f &&
+                                  Mathf.Abs(first.Power-cue.Power)<.01f,"wrong opening swipe "+lesson);
+                        }
                         Shot($"launch-{lesson}-{count}");
                     }
                     yield return PilotGesture();
@@ -110,12 +226,12 @@ namespace AlienPet.Abyss
                 for(int f=0;f<116;f++){if(f==84)Shot("meal");yield return null;}
                 if(skip){
                     yield return Press(195,604);yield return Release(71,270);
-                    Check(d.XP==0&&d.Opening==5,"dropped apple");
+                    Check(d.XP==24&&d.Opening==5,"dropped apple");
                 }
                 yield return Press(195,599);
                 for(int i=0;i<31;i++)yield return Press(195,600-6*i,false);
                 yield return Release(195,413);
-                Check(d.XP==10 && d.Opening==6 && d.Need[0]==79 && !m.CanTrain,"apple");
+                Check(d.XP==26 && d.Opening==6 && d.Need[0]==79 && !m.CanTrain,"apple");
                 for(int i=0;i<118;i++){if(i==65)Shot("fed");yield return null;}
                 yield return Press(195,719);yield return Release(195,719);
                 Check(page==Page.Bath,"wash next");
@@ -128,7 +244,7 @@ namespace AlienPet.Abyss
                     var wash=WashGesture(i);
                     while(wash.MoveNext())yield return wash.Current;
                 }
-                Check(d.Opening==7&&d.XP==20&&bathDone,"dry");
+                Check(d.Opening==7&&d.XP==28&&bathDone&&m.Total==0,"dry");
                 for(int i=0;i<80;i++)yield return null;
                 Shot("clean");yield return null;
                 yield return Press(195,757);yield return Release(195,757);
@@ -138,7 +254,8 @@ namespace AlienPet.Abyss
                     yield return Press(195,600);yield return Release(195,420);
                     for(int k=0;k<119;k++){if(k==34&&j==0)Shot("ball");yield return null;}
                 }
-                Check(d.Opening==8&&d.XP==30&&m.Ready&&showGraduation&&m.Unlocked(1,3)&&!m.Unlocked(1,4),"graduation");
+                Check(d.Opening==8&&d.XP==30&&m.Ready&&showGraduation&&!m.Unlocked(1,3),"graduation");
+                Check(d.Drops==5+OpeningDrops && d.Crystals==1 && d.Wins==1 && m.Total==5 && d.Stats[1]==2,"care starter kit");
                 for(int i=0;i<150;i++){if(i==55)Shot("unlock");yield return null;}
                 yield return Press(195,715);yield return Release(195,715);
                 Check(page==Page.Evolve,"to E1");
@@ -146,8 +263,9 @@ namespace AlienPet.Abyss
                 Shot("ready");yield return null;
                 for(int f=0;f<62;f++)yield return Press(195,750,f==0);
                 yield return Release(195,750);
-                Check(d.Stage==1&&d.Drops==2&&d.Crystals==0,"E1");
-                for(int i=0;i<465;i++){if(i==436)Shot("E1");yield return null;}
+                Check(d.Stage==1&&d.Drops==2+OpeningDrops&&d.Crystals==0&&m.Unlocked(1,3)&&!m.Unlocked(1,4),"E1");
+                while(clock<RevealDone+.45f)yield return null;
+                Shot("E1");yield return null;
                 yield return Press(226,615);yield return Release(226,615);
                 Check(page==Page.Toys&&toy==1&&Starter()==1,"try drum");
                 for(int i=0;i<45;i++)yield return null;
@@ -162,36 +280,52 @@ namespace AlienPet.Abyss
                 yield return Press(252,764);
                 Check(false,"back to room 4");yield break;
             }
-            Check(page==Page.Bonus && d.Stage==1 && d.Run.Won && d.Run.Lesson==3,"paid win");
-            for(int pass=0;pass<2;pass++){
+            Check(page==Page.Bonus && d.Stage==1 && d.Run.Won && d.Run.Campaign && d.Run.Lesson==3,"C4 saved win");
+            string campaignId=d.Run.Id;
+            yield return null;
+            Check(page==Page.Win && d.Run==null && !m.Reward(id:campaignId) && d.CampaignWins==4,"C4 paid automatically once");
+            Check(d.XP==50 && m.LastCampaignXP==20 && d.Wins==0 && d.Drops==2+OpeningDrops && d.Crystals==0 && m.Total==5,"C4 XP and earned stars");
+            for(int i=0;i<67;i++)yield return null;
+            Shot("paid-0");yield return null;
+            yield return Press(195,717);yield return Release(195,717);
+            Check(page==Page.Train && m.CanTrain,"free choice after room 4");
+            for(int k=0;k<4;k++)Check(k==1?m.AgilityUnlocked(0,0):m.ArcadeUnlocked(k,0),"starter discipline "+k);
+            Shot("choose-drill");yield return null;
+            yield return Press(100,286);yield return Release(100,286);
+            Check(page==Page.GamePath && skill==0,"Smash Lab after Room 4");
+            yield return Press(195,282);yield return Release(195,282);
+            Check(page==Page.Arcade&&skill==0&&lesson==0&&d.Run==null,"first free aim");
+            for(int f=0;f<3600 && page==Page.Arcade;f++)yield return arcade.Demo(dt);
+            Check(page==Page.Bonus&&d.Run.Arcade&&d.Run.Won,"Smash Lab win");
+            for(int j=0;j<86;j++)yield return Press(195,690,j==0);
+            yield return Release(195,690);
+            Check(page==Page.Win && d.Run==null && d.Wins==2 && d.TrainingWins==1 && d.XP==50,"one drill, two units");
+            Check(m.Total==15 && d.Drops==12+OpeningDrops && d.Crystals==2 && d.Stats[0]==9,"training stats and resources");
+            Shot("paid-1");yield return null;
+            yield return Press(195,717);yield return Release(195,717);
+            for(int extra=0;extra<2;extra++){
+                Check(page==(extra==0?Page.Exercise:Page.Arcade) && skill==0 && d.Run==null,"next strength activity is free until first touch");
+                for(int f=0;f<3600&&(page==Page.Exercise||page==Page.Arcade);f++)
+                    yield return page==Page.Exercise?exercise.Demo(dt):arcade.Demo(dt);
+                Check(page==Page.Bonus && d.Run.Won,"next drill "+extra);
                 for(int j=0;j<86;j++)yield return Press(195,690,j==0);
                 yield return Release(195,690);
-                Check(page==Page.Win && d.Run==null&&d.Wins==pass+1,"claim");
-                Shot("paid-"+pass);yield return null;
-                yield return Press(195,710);yield return Release(195,710);
-                if(pass==1)break;
-                Check(page==Page.Train && m.CanTrain,"free choice after room 4");
-                for(int k=0;k<4;k++)Check(m.Unlocked(k,0),"starter discipline "+k);
-                Shot("choose-drill");yield return null;
-                yield return Press(100,510);yield return Release(100,510);
-                Check(page==Page.Map && skill==0,"strength map");
-                yield return Press(195,170);yield return Release(195,170);
-                Check(page==Page.Exercise&&skill==0&&lesson==0,"core");
-                for(int f=0;f<3600 && page==Page.Exercise;f++)yield return exercise.Demo(dt);
-                Check(page==Page.Bonus&&d.Run.Won,"core win");
+                Check(page==Page.Win && d.Run==null && d.Wins==3+extra && d.XP==50 && m.Ready==(extra==1),"training milestone "+extra);
+                Shot("paid-"+(2+extra));yield return null;
+                yield return Press(195,717);yield return Release(195,717);
             }
-            Check(page==Page.Sun&&d.Need[2]==54,"sun");
-            for(int i=0;i<780&&!m.Ready;i++)yield return Press(195+109*Mathf.Sin(clock*.7f),490,i==0);
+            Check(page==Page.Sun&&d.Need[2]==60,"sun");
+            for(int i=0;i<780&&m.CanSun;i++)yield return Press(195+109*Mathf.Sin(clock*.7f),490,i==0);
             yield return Release(195,490);
-            Check(m.Ready&&d.Need[2]==74,"ready for E2");
+            Check(m.Ready&&d.Need[2]==90&&m.SunLeft==0,"ready for E2");
             yield return Press(195,747);yield return Release(195,747);
             for(int f=0;f<64;f++)yield return Press(195,750,f==0);
             yield return Release(195,750);
-            Check(d.Stage==2 && d.Drops==6 && m.Total==15 && d.Toys[3]==1,"E2");
-            for(int i=0;i<423;i++)yield return null;
+            Check(d.Stage==2 && d.Drops==10+OpeningDrops && m.Total==25 && d.Toys[3]==1,"E2");
+            while(clock<RevealDone+.45f)yield return null;
             Shot("E2");
             for(int i=0;i<6;i++)yield return null;
-            Debug.Log($"PET_CONTACT_PASS skip={skip} S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Core Push sun E2 drops={d.Drops} needs={string.Join(",",d.Need)}");
+            Debug.Log($"PET_CONTACT_PASS skip={skip} S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab + two drills sun E2 drops={d.Drops} needs={string.Join(",",d.Need)}");
         }
     }
 }

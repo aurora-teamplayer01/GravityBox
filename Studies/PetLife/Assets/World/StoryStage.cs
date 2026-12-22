@@ -11,8 +11,7 @@ namespace AlienPet.Abyss
     // sets changes only the backdrop. The pet never becomes a screen sprite.
     internal sealed partial class StoryStage : IDisposable
     {
-        readonly Transform root, impact, closeup, actor, hand, vessel;
-        readonly Transform[] fingers=new Transform[4];
+        readonly Transform root, impact, closeup, actor, vessel;
         readonly Material paint, glow;
         readonly List<Mesh> meshes=new();
         readonly StoryCrater crater;
@@ -57,15 +56,22 @@ namespace AlienPet.Abyss
             closeup=Pivot(root,"Encounter");
             actor=Pivot(closeup,"Biologist");
             scientist=new StoryScientist(this,actor);
-            hand=Pivot(closeup,"Open palm");
+            right.Root=Pivot(closeup,"Right arm");
+            right.Hand=Pivot(right.Root,"Open palm");
             Glove();
+            left=right.Mirror(closeup);
             vessel=Pivot(closeup,"Specimen tube");
             TubeSet();
             field=Backdrop(false);
             lab=Backdrop(true);
         }
 
-        const float TubePlane=-168, CatchPlane=-158;
+        const float TubePlane=-210, CatchPlane=-205;
+        internal static float Seat(float t){
+            if(t>=8.16f)return 88+43*Ease(t,8.16f,9.42f)-17*Ease(t,9.5f,10.03f);
+            float dip=Ease(t,5.8f,6.23f)*(1-Ease(t,6.23f,6.58f));
+            return -103-16*dip+3*Sin(3*(t-6));
+        }
         float bodyDepth;
         internal static float FollowDrop(float seconds)=>Ease(seconds,10.26f,10.84f);
 
@@ -91,33 +97,17 @@ namespace AlienPet.Abyss
             if(vessel.gameObject.activeSelf!=inside)vessel.gameObject.SetActive(inside);
 
             float lift=Ease(t,8.16f,9.42f), tip=Ease(t,9.33f,10.1f);
-            float catchPet=Ease(t,5.8f,6.23f)*(1-Ease(t,6.23f,6.58f));
-            float breathe=3*Sin(3*(t-6));
             float track=FollowDrop(t);
-            // Stage both the palm and the creature in front of the body for
-            // the close shot. This keeps the elbow behind the open hand.
-            bodyDepth=inside?TubePlane*Ease(t,10.03f,10.28f):CatchPlane;
-            float size=inside?.74f-.08f*lift:1+.09f*Ease(t,5.8f,8.1f);
-            actor.localPosition=inside?V(55+29*lift+121*track,73-37*lift+100*track,40):V(-12,7,0);
-            actor.localRotation=Quaternion.Euler(0,inside?13:-4,inside?6:-4);
+            bodyDepth=inside?TubePlane:CatchPlane;
+            float size=inside?.72f-.034f*lift:.96f+.05f*Ease(t,5.8f,8.1f);
+            actor.localPosition=inside?V(0,116+44*lift+178*track,65):V(0,7,46);
+            actor.localRotation=Quaternion.identity;
             actor.localScale=Vector3.one*size;
             float blink=Max(Ease(t,6.18f,6.26f)*(1-Ease(t,6.26f,6.41f)),Ease(t,7.94f,8.12f)*(1-Ease(t,8.15f,8.34f)));
-            scientist.Pose(t-5.8f,.16f+.84f*Ease(t,6.05f,7.27f)-.38f*tip,blink,inside?-.7f:.12f,inside?-.28f-.57f*tip:-.68f);
-            float withdraw=Ease(t,10.05f,10.61f);
-            hand.localPosition=inside
-                ?V(-95+17*lift+5*tip-77*withdraw+15*track,94+62*lift-3*tip+190*track,2+60*withdraw)
-                :V(-15,-103-16*catchPet+breathe,CatchPlane);
-            hand.localScale=Vector3.one*(inside?.64f:1);
-            float roll=inside?7-31*tip+71*withdraw:2+Sin(4*t)-6*catchPet;
-            hand.localRotation=Quaternion.AngleAxis(roll,Vector3.forward)
-                               *Quaternion.Euler(-27+9*tip,inside?21+11*tip+9*withdraw:14,0);
+            scientist.Pose(t-5.8f,.16f+.84f*Ease(t,6.05f,7.27f)-.38f*tip,blink,0,inside?-.48f-.43f*tip:-.68f);
             float cradle=Ease(t,6.12f,6.46f)*(1-Ease(t,6.46f,7.3f));
-            for(int i=0;i<4;i++){
-                float open=Ease(t,9.38f+.03f*i,9.98f+.03f*i);
-                fingers[i].localRotation=Quaternion.Euler(0,4-2.6f*i,4+3*i+6*cradle-(10+3*i)*open);
-            }
-            thumb.localRotation=Quaternion.Euler(4*cradle-9*tip,0,4+5*cradle-17*tip);
-            BendArm(inside,size,lift,tip,withdraw);
+            Cup(right,t,size,track,cradle);
+            Cup(left,t,size,track,cradle);
             vessel.localPosition=V(0,14+17*lift+389*track,TubePlane);
             vessel.localScale=Vector3.one*(.74f+1.31f*track);
         }

@@ -7,7 +7,12 @@ from typing import NamedTuple
 
 
 BRANCHES = {"0": "Sức mạnh", "1": "Linh hoạt", "2": "Sáng tạo", "3": "Sức bền"}
-SCENES = {"home": "Ở nhà", "reveal": "Tiến hoá", "touch": "Chạm và vuốt", "repeat": "Xem lại"}
+SCENES = {
+    "home": "Ở nhà", "reveal": "Tiến hoá", "touch": "Chạm và vuốt", "repeat": "Xem lại",
+    "orbit": "Xoay phòng", "feed": "Kéo táo và cho ăn", "egg": "Trứng tiến hoá",
+    "menu": "Chọn bài", "smash": "Smash Lab", "candy": "Candy Vault",
+    "bridge": "Living Bridge", "dive": "Bubble Dive",
+}
 from pathlib import Path
 
 
@@ -63,6 +68,8 @@ def percentile(ordered, percent):
 
 def report(path):
     frames, displays, states = read(path)
+    # Archived trials ended at E9. Mobile-only profiles stop below either apex.
+    final_stage = max(9, max(frame.stage for frame in frames))
     times = [frame.timestamp for frame in frames]
     print(f"## {path.name}\n")
     if len(displays) < 2:
@@ -102,9 +109,9 @@ def report(path):
         print(f"| {label} | {len(intervals)} | {seconds:.2f} | {len(intervals)/seconds:.2f} | "
               f"{percentile(intervals, 50):.2f} | {percentile(intervals, 95):.2f} | {percentile(intervals, 99):.2f} | "
               f"{intervals[-1]:.2f} | {counts} | {paint:.2f} | {gc} |")
-        if stage == 9:
+        if stage == final_stage:
             apex.extend(intervals)
-        if stage == 9 and intervals[-1] > 25:
+        if stage == final_stage and intervals[-1] > 25:
             worst = sorted((pair for pair in samples if pair[0] > 25_000_000), reverse=True)[:3]
             events = []
             for gap, end in sorted(worst, key=lambda pair: pair[1]):
@@ -118,14 +125,14 @@ def report(path):
           "Thời gian khung hình và thời gian chạy hàm Paint tính bằng ms. ΔGC là số lần thu gom bộ nhớ.\n")
     if apex:
         duration = sum(apex) / 1000
-        print(f"**E9 gộp các cảnh đo** · {duration:.2f} giây · {len(apex)/duration:.2f} FPS · "
+        print(f"**E{final_stage} gộp các cảnh đo** · {duration:.2f} giây · {len(apex)/duration:.2f} FPS · "
               f"{sum(ms > 33.3 for ms in apex)}/{len(apex)} khoảng trên 33,3 ms · "
               f"{sum(ms > 33.5 for ms in apex)} khoảng trên 33,5 ms · "
               f"{sum(ms > 50 for ms in apex)} khoảng trên 50 ms.\n")
     if gaps:
         print("**Thiếu mẫu** · " + ", ".join(gaps) + "\n")
     if slow:
-        print("### E9 · Tối đa ba khung chậm nhất trên 25 ms mỗi cảnh\n")
+        print(f"### E{final_stage} · Tối đa ba khung chậm nhất trên 25 ms mỗi cảnh\n")
         print("Mốc thời gian ước tính theo đồng hồ cảnh tại lần cập nhật gần nhất.\n")
         print("\n".join(slow) + "\n")
 

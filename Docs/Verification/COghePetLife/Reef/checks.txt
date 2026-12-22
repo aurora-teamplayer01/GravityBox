@@ -1,0 +1,143 @@
+COghe · Unity 6000.3.19f1 · 21/12/2026
+macOS · isolated QA profiles · final integrated runs and focused regressions
+
+Campaign · first clears and two repeat routes · simulated care between rooms
+campaign-slime
+PET_CAMPAIGN_PASS 20 first clears via map, all rooms using the Slime pull controller
+PET_SLIME_PASS rooms=20 agility=2 drops=15 crystals=0
+3/3 stars in 20 rooms. Per-room XP, currency delta and duplicate reward rejection verified.
+mix-route-slime
+PET_SLIME_PASS rooms=20 agility=89 drops=60 crystals=0
+3/3 stars in 20 rooms. Per-room XP, currency delta and duplicate reward rejection verified.
+master-route-slime
+PET_SLIME_PASS rooms=20 agility=2 drops=15 crystals=0
+3/3 stars in 20 rooms. Per-room XP, currency delta and duplicate reward rejection verified.
+PET_ROUTES_PASS 720 pickup layouts from 3 flight logs. Saved progress, resets and duplicate catches passed.
+miss-gallery-slime
+PET_MISSED_PASS two stars, no exit gate or fallback
+PET_GLASS_PASS S1 E0 640x480 energy=94 xp=+0
+
+Original onboarding and Skip
+glass-story
+PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab + two drills sun E2 drops=22 needs=63,88,90,100
+glass-story-skip
+PET_CONTACT_PASS skip=True S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab + two drills sun E2 drops=22 needs=63,88,90,100
+
+Close shots · Apple Metal player · contact, persistent weight, manual Retry and cure
+C5-reef-slime
+PET_REEF_PASS C5 crawler, weaker launch, paid retry and pill
+C17-reef-slime
+PET_REEF_PASS C17 bite waits for Retry, 32 points retained, one charge
+C18-reef-slime
+PET_REEF_PASS C18 oxygen waits for Retry, 32 points retained, one charge
+
+Glass recovery, clocked controls and camera
+cargo-single-recovery-slime
+PET_RECOVERY_PASS C9 strands=1 freed=0.167s relaunch=1
+cargo-two-recovery-slime
+PET_RECOVERY_PASS C9 strands=2 freed=0.167s relaunch=1
+cargo-four-recovery-slime
+PET_RECOVERY_PASS C9 strands=4 freed=0.167s relaunch=1
+reactor-single-recovery-slime
+PET_RECOVERY_PASS C10 strands=1 freed=0.167s relaunch=1
+reactor-two-recovery-slime
+PET_RECOVERY_PASS C10 strands=2 freed=0.167s relaunch=1
+reactor-four-recovery-slime
+PET_RECOVERY_PASS C10 strands=4 freed=0.167s relaunch=1
+C9-ram-controls-slime
+PET_RAM C9 all particles clear by 0.059 over crate
+PET_CONTROLS_PASS C9 fps=60 launches=12 pads=4 retry=free
+C9-ram-strong-slow-controls-slime
+PET_RAM C9 all particles clear by 0.093 over crate
+PET_CONTROLS_PASS C9 fps=30 launches=12 pads=4 retry=free
+C10-ram-controls-slime
+PET_RAM C10 all particles clear by 0.076 over crate
+PET_CONTROLS_PASS C10 fps=60 launches=15 pads=6 retry=free
+C10-ram-strong-slow-controls-slime
+PET_RAM C10 all particles clear by 0.114 over crate
+PET_CONTROLS_PASS C10 fps=30 launches=15 pads=6 retry=free
+C20-fast-controls-slime
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+C20-resume-controls-slime
+PET_RESUME_PASS C20 cab settled after reload, 4/24 locks and original ticket retained
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+C20-strong-slow-controls-slime
+PET_CONTROLS_PASS C20 fps=30 launches=26 pads=24 retry=free
+C8-fast-controls-slime
+PET_CONTROLS_PASS C8 fps=60 launches=11 pads=9 retry=free
+C8-slow-controls-slime
+PET_CONTROLS_PASS C8 fps=30 launches=11 pads=9 retry=free
+C14-gallery-controls-slime
+PET_CONTROLS_PASS C14 fps=60 launches=19 pads=18 retry=free
+C16-water-controls-slime
+PET_WATER_PASS same pull, shorter range, higher float, stable grips
+
+Wander · launches reported in the last life, reset on Retry
+C1-wander-slime
+PET_WANDER_PASS C1 launches=10 energy=94.00 escaped=0
+C2-wander-slime
+PET_WANDER_PASS C2 launches=10 energy=94.00 escaped=0
+C3-wander-slime
+PET_WANDER_PASS C3 launches=10 energy=94.00 escaped=0
+C4-wander-slime
+PET_WANDER_PASS C4 launches=10 energy=94.00 escaped=0
+C5-wander-slime
+PET_WANDER_PASS C5 launches=10 energy=94.00 escaped=0
+C6-wander-slime
+PET_WANDER_PASS C6 launches=10 energy=94.00 escaped=0
+C7-wander-slime
+PET_WANDER_PASS C7 launches=10 energy=94.00 escaped=0
+C8-wander-slime
+PET_WANDER_PASS C8 launches=10 energy=94.00 escaped=0
+C9-wander-slime
+PET_WANDER_PASS C9 launches=10 energy=94.00 escaped=0
+C10-wander-slime
+PET_WANDER_PASS C10 launches=10 energy=94.00 escaped=0
+C11-wander-slime
+PET_WANDER_PASS C11 launches=10 energy=94.00 escaped=0
+C12-wander-slime
+PET_WANDER_PASS C12 launches=10 energy=94.00 escaped=0
+C13-wander-slime
+PET_WANDER_PASS C13 launches=10 energy=94.00 escaped=0
+C14-wander-slime
+PET_WANDER_PASS C14 launches=10 energy=94.00 escaped=0
+C15-wander-slime
+PET_WANDER_PASS C15 launches=10 energy=94.00 escaped=0
+C16-wander-slime
+PET_WANDER_PASS C16 launches=10 energy=94.00 escaped=0
+C17-wander-slime
+PET_WANDER_PASS C17 launches=10 energy=94.00 escaped=0
+C18-wander-slime
+PET_WANDER_PASS C18 launches=10 energy=94.00 escaped=0
+C19-wander-slime
+PET_WANDER_PASS C19 launches=4 energy=94.00 escaped=0
+C20-wander-slime
+PET_WANDER_PASS C20 launches=10 energy=94.00 escaped=0
+
+Model tests · independent command-line runs
+PetTrainingEconomy status=0
+PetDays status=0
+PET_DAYS_MODEL_PASS 692 checks, Lv1-90, E0-10, offline, save rollback and stale rewards
+PetGlassIntro status=0
+PET_GLASS_INTRO_PASS 9258 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs
+PetInk status=0
+PET_INK_MODEL_PASS 393 checks, E0-E10, 12 inks, 10224 bytes, fallback OK
+PetCareHistory status=0
+Pet care history: 403 checks passed (guided intro, decay, naps, rollback, v7 upgrade, mixed album).
+PetGestures status=0
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 60 Hz, reduced motion True
+162 parabolic tosses and header returns at 120 Hz
+21 training sound traces and clip checks passed at 120 Hz
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion False
+Nine toy gestures and purchase gates passed at 120 Hz, reduced motion True
+PetLife status=0
+PASS 202399 Pet Life assertions
+PetCampaign status=0
+C11-20: E2/E3 gates, v11 ticket, v12 remap, bad-slot fallback, XP and 20-room rotation passed.
+PetCampaign: 11985 checks passed
+
+Final products · iOS compilation only, unsigned
+Builds/COghePetLife/COghe.app/Contents/Resources/Data · level0..level20 present
+Artifacts/PetReef/ios/BuildCache/Build/Products/Release-iphoneos/COghe.app/Data · level0..level20 present
+xcodebuild · Release · generic iOS · CODE_SIGNING_ALLOWED=NO · ** BUILD SUCCEEDED **

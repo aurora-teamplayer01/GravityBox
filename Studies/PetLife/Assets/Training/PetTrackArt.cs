@@ -25,10 +25,9 @@ namespace AlienPet.Abyss
         void PaintTrack(PetUI g,out string text,out string tip){
             text=OnBeat?"Tap now!":Foot==Stride.Jump?"Jump the next hurdle":Foot==Stride.Duck?"Duck under the bar":
                 Foot==Stride.Left?"Left foot next":Foot==Stride.Right?"Right foot next":"Tap as the star enters the gate";
-            tip="Tap the lit key when the star is in mint";
+            tip=streak>0?"Hit the gold center to keep the streak":"Tap the lit key when the star is in mint";
             // Scrolling belt, shallow uphill in the back half of late courses.
             float a=TrackY(32),b=TrackY(356);
-            float belt=Reduced?0:Repeat(t*78,32);
             g.Line(32,a+13,356,b+13,28,Silver);
             g.Line(32,a+13,356,b+13,24,Ocean);
             g.Line(32,a+3,356,b+3,3,Ice);
@@ -40,7 +39,7 @@ namespace AlienPet.Abyss
             Bearing(g,32,a+13,15,Ice);
             Bearing(g,356,b+13,15,Ice);
             var foot=Foot;
-            float gateX=Celebrate?Lerp(164,47,Transition):Lerp(328,164,Clamp01(pace/Interval));
+            float gateX=GateX;
             float floor=TrackY(gateX);
             if(foot==Stride.Jump){
                 g.Plate(gateX-12,floor-54,24,54,6,Soft,Ocean);
@@ -66,7 +65,15 @@ namespace AlienPet.Abyss
             Dial(g,14,495,362,72);
             ScaleTrack(g,40,532,352);
             Window(g,198,532,Speed*RunWindow,17,OnBeat);
+            float perfect=Speed*RunWindow*.32f;
+            g.Box(198-perfect,517,perfect*2,30,5,Fade(Gold,.74f));
             Star(g,BeatX,532,15,OnBeat?Mint:Gold);
+            for(int i=0;i<3;i++){
+                int x=170+i*25;
+                g.Dot(x,214,11,Ink);
+                if(streak>=3&&!Reduced)Halo(g,x,214,12,Gold);
+                g.Icon("star",x,214,16,i<streak?Gold:Rim);
+            }
             for(int lane=0;lane<Lanes;lane++){
                 float x=StepX(lane),w=LaneWidth-8;
                 bool selected=lane==StepLane;

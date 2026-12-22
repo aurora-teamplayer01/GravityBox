@@ -15,7 +15,7 @@ namespace AlienPet.Abyss
         // Retain the small release tube for the intro, training and album.
         // Daily rooms have a clear 378-point centre plus a 78-point service
         // ring for instruments. No fitting intrudes on the inspection area.
-        internal const int Arrival=8, Count=9;
+        internal const int Arrival=8, Vault=9, Count=10;
         const float Extension=78, BenchDepth=99;
         float bench;
         static readonly string[] Rooms={"Observation","Nutrition","Wash","Sleep","Sun lamp","Play","Training","Evolution"};
@@ -25,9 +25,11 @@ namespace AlienPet.Abyss
         {
             set.Clear();fx.Clear();
             bool large=room<6;
+            bool tall=room==Vault;
             if(room==Arrival)room=0;
+            if(tall)room=6;
             bench=large?BenchDepth:0;
-            Bay(room,large);
+            Bay(room,large,tall);
             switch(room){
                 case 0: Diagnostics();break;
                 case 1: Nutrition();break;
@@ -42,7 +44,7 @@ namespace AlienPet.Abyss
             lights=fx.Upload(Rooms[room]+" • illumination",180);
         }
 
-        void Bay(int room,bool large)
+        void Bay(int room,bool large,bool tall)
         {
             int hue=Hue[room];
             float add=large?Extension:0;
@@ -58,7 +60,7 @@ namespace AlienPet.Abyss
 
             // Rear glass, lip and rail. Only the rear shell is rendered.
             // In the training room the ceiling is high above the playfield.
-            float cap=room==6?470:room==7?409:369;
+            float cap=tall?638:room==6?470:room==7?409:369;
             set.Cowl(190+add,-3,cap,hue,Glass);
             set.Cowl(189+add,0,9,Dark,Solid);
             set.Cowl(188+add,9,11,hue,Lamp);

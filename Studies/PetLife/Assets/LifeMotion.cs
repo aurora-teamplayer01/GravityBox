@@ -38,7 +38,7 @@ namespace AlienPet.Abyss
             }
         }
         Follow eyes,mouth,skull,ribs,body,lure;
-        void ResetAct(){acting=Act.None;contact=0;}
+        void ResetAct(){acting=Act.None;contact=0;travelBody=default;indentation=nuzzle=default;}
         void React(Act a){
             acting=a;actedAt=time;
             contact=p.X<1?0:Clamp((p.X-195)/83,-1,1);
@@ -47,18 +47,14 @@ namespace AlienPet.Abyss
         static float Wave(float t,float a,float peak,float b)=>Ramp(t,a,peak)*(1-Ramp(t,peak,b));
         static float HoldPose(float t,float a,float hi,float lo,float b)=>Ramp(t,a,hi)*(1-Ramp(t,lo,b));
 
-        float Blinking(){
-            float t=Repeat(lifeTime,11.87f);
-            return Max(Wave(t,2.11f,2.19f,2.34f),Wave(t,5.76f,5.84f,5.96f))+
-                   Wave(t,6.01f,6.09f,6.26f)+Wave(t,10.3f,10.39f,10.57f);
-        }
         float lastSim,slimeBeat,landing=-10,refusal=-10;
         int landed,tinyPull;
         void SlimeFace(){
+            pet.Soil=Grime;
             var s=campaign.Slime;
             var now=campaign.Matter.SimulationTime;
             if(now+.001f<lastSim||s.Landings<landed||s.Refusals<tinyPull){
-                slimeBeat=0;landing=refusal=-10;
+                slimeBeat=0;landing=refusal=-10;incoming=default;contactSpeed=0;
                 eyes=mouth=skull=body=lure=default;
             }
             lastSim=now;
@@ -67,6 +63,9 @@ namespace AlienPet.Abyss
             lifeTime+=elapsed;
             if(s.Landings>landed)landing=slimeBeat;
             if(s.Refusals>tinyPull)refusal=slimeBeat;
+            GlassWeight(s.Landings>landed,elapsed);
+            pet.LandingPose=GlassLanding;
+            if(pet.LandingPose && !d.Reduced)PoseGlassDrop(now);
             tinyPull=s.Refusals;landed=s.Landings;
             float pull=cloud.Power,fly=cloud.Flight;
             glass?.Draw(cloud,slimeBeat,d.Reduced,SeekingPad);
@@ -81,7 +80,7 @@ namespace AlienPet.Abyss
 
             // Aim and reacquire the real outlet in the current support frame,
             // including when hanging from a wall. Pose only the skin above it.
-            var target=(SeekingPad?campaign.Root.TransformPoint(circuit.Points[circuit.Pressed]):campaign.Owner.Outlet.position)-cloud.Mid;
+            var target=(SeekingPad && circuit.Pressed<circuit.Points.Length?campaign.Root.TransformPoint(circuit.Points[circuit.Pressed]):campaign.Owner.Outlet.position)-cloud.Mid;
             var aim=Quaternion.Inverse(cloud.Rotation)*(s.Pulling?s.PreviewVelocity:target).normalized;
             float hurry=Max(fly,pull), idle=1-hurry;
             float scan=HoldPose(Repeat(slimeBeat,5.1f),.16f,.54f,1.38f,1.92f);
@@ -114,20 +113,22 @@ namespace AlienPet.Abyss
             lifeTime+=dt*(d.Reduced?.48f:1);
             float side=dna.Side==0?-1:1;
             float age=time-actedAt;
-            float breath=Sin(lifeTime*2.35f+.25f*Sin(lifeTime*.73f));
             bool asleep=d.Sleeping&&(page==Page.Sleep||page==Page.Wake);
             bool reveal=page==Page.Reveal;
+            if(page==Page.Home)world.Reframe(.89f,anchorFeet:true);
+            else if(Performing)FrameMetamorphosis();
+            float breath=Respire(dt*strength,stage/9f,asleep,travelBody.Effort);
             Pose q=default;
             q.smile=.23f;
-            if(asleep)Dream(ref q);
+            if(asleep)Dream(ref q,breath);
             else if(Performing){
                 q.gaze=RevealGaze;
-                q.up=Beat(.08f,.51f,1.32f)*.94f-Beat(4.43f,4.72f,5.18f)*.8f;
+                q.up=Beat(.08f,.51f,1.32f)*.94f-Beat(7.23f,7.52f,7.98f)*.8f;
                 q.nod=q.up*9-12*Cocoon;
                 q.lids=RevealLids;q.joy=RevealLids*RevealSmile;
                 q.Beam(RevealSmile);
                 q.flare=RevealLift;
-                q.gape=.52f*Beat(.11f,.69f,1.19f)+.78f*Beat(3.06f,3.77f,4.85f)+.39f*RevealSmile;
+                q.gape=.52f*Beat(.11f,.69f,1.19f)+.78f*Beat(5.86f,6.57f,7.65f)+.39f*RevealSmile;
                 q.purse=Beat(.04f,.57f,1.1f);
                 q.focus=1-Cocoon;
             }else{
@@ -157,7 +158,8 @@ namespace AlienPet.Abyss
                         q.focus=1;q.tip=q.gaze*.07f;q.rise=.068f;
                     }
                 }
-                if(acting!=Act.None&&age<2.65f)Reaction(ref q,age,side);
+                bool petting=page==Page.Home&&acting==Act.Cuddle&&age-nuzzleHold<1.4f;
+                if(acting!=Act.None&&(age<2.65f||petting))Reaction(ref q,age,side);
                 if(page==Page.Home||page==Page.Win||page==Page.Toys)Signature(ref q,dna,side,age);
             }
 
@@ -177,7 +179,11 @@ namespace AlienPet.Abyss
             }
             CareActing(ref q,dna,side);
             ExerciseActing(ref q,dna,side);
+            if(page==Page.Arcade)ArcadeActing(ref q);
             Specimen(ref q,dna,age,side);
+            Attend(ref q,dna);
+            Temperament(ref q,dna);
+            Uncomfortable(ref q);
             var eye=eyes.To(new Vector4(Clamp(q.gaze,-1,1),Clamp(q.up,-1,1),
                 Clamp(q.focus,-1,1),Clamp01(q.lids)),55,dt);
             cloud.Look=eye.x;
@@ -197,13 +203,14 @@ namespace AlienPet.Abyss
             var fan=lure.To(new Vector4(Clamp(q.emotion,-1,1),whip,Clamp01(q.flare),0)*strength,24,dt);
             fan.w=tuck;
             pet.PetGesture=fan;
+            BodyPhysics(dna,torso,asleep,breath);
             pet.Paint(stage,lifeTime,dt,dna,true);
             if(!reveal){
-                turn+=torso.x;petTurn+=torso.z;
+                turn+=torso.x-pet.Tissue.GroundRoll;petTurn+=torso.z;
                 stretch*=1+torso.y;
                 if(asleep&&d.Reduced)stretch*=.77f;
             }
-            float jump=reveal||page==Page.Exercise?0:torso.w;
+            float jump=reveal||page==Page.Exercise||page==Page.Arcade&&arcade!=null?0:torso.w;
             // Leave the upper tendrils room to open on a delighted hop.
             // Only the two care rooms have both a full-size pet and a low header.
             if((page==Page.Kitchen||page==Page.Bath)&&stage>=6){
@@ -217,15 +224,29 @@ namespace AlienPet.Abyss
             // the entire game, so catching never makes the pet pop in size.
             if(page==Page.Toys)factor*=1-(toy==0?.36f:.18f)*Ramp(stage,3,9);
             if(page==Page.Rest)factor*=1-.12f*Ramp(stage,4,9);
+            bool volleyRoom=page==Page.Toys&&toy==0;
             if(signal!=null)signal.Place(pet.Root,px,py-jump);
+            else if(volleyRoom&&volleyLift>0){
+                // Keep the contact shadow on the deck while the whole pet
+                // is in free flight. Camera looks slightly down at the deck.
+                world.Place(pet.Root,px,py+volleyLift,factor*(1-volleyLift*.005f),HomeDepth);
+                pet.Root.position+=Vector3.up*(volleyLift/(1600*Cos(11*Deg2Rad)));
+            }
             else world.Place(pet.Root,px,py-jump,factor,HomeDepth);
             // Use the same gradual framing for every album page. A changed
             // training family must not reset the perceived size of the pet.
             float size=stage==0?.99f:1.019f+.027f*stage;
             stretch=Max(.25f,stretch);
-            pet.Root.localScale=Cloud.Unit*Lerp(size,1.33f,tuck)*factor*new Vector3(1/Sqrt(stretch),stretch,1);
+            // Volume compensation on both transverse axes for the animated
+            // squash. Keep deliberate changes of size in the game or ceremony.
+            float depth=pet.Tissue.Active?1/Sqrt(1+torso.y):1;
+            pet.Root.localScale=Cloud.Unit*Lerp(size,1.33f,tuck)*factor*new Vector3(1/Sqrt(stretch),stretch,depth);
             pet.Root.localRotation*=Quaternion.Euler(0,petTurn,turn);
-            tongue.Draw(pet,symbiosis.z,symbiosis.w,lifeTime);
+            if(volleyRoom){
+                var brow=pet.MantlePoint(Vector3.up);
+                VolleyContact(ui.Local(world.View.WorldToScreenPoint(pet.Root.TransformPoint(brow))));
+            }
+            tongue.Draw(pet,symbiosis.z,symbiosis.w,lifeTime,lickDirt,scratchDirt);
             if(!d.Reduced&&page==Page.Kitchen&&acting==Act.Bite&&age<.25f&&drag<0)SwallowSnack(age);
         }
     }

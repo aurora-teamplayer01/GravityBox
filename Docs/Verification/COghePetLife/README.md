@@ -1,5 +1,35 @@
 # COghe · Pet Life
 
+**[21/12 · Vật lý và độ khó của 57 bài Mini games](MiniPhysics/review.html)** · [Kiểm chứng 9 trò và 3 nhóm bài](MiniPhysics/README.md)
+**[21/12 · Khoảng hở cửa thoát, bệ trượt và lực nhảy](Clearance/review.html)** · [Đo đạc và cách thử lại](Clearance/README.md)
+
+**[21/12 · Cư dân phòng kính, Orbit Ball và E1](Reef/review.html)** · [Kiểm thử sau khi ghép](Reef/README.md) · [Cơ quan](GlassRoutes/README.md) · [Chăm sóc](CreaturePolish/README.md) · [Hình minh hoạ và hiệu ứng](TrainingPolish/README.md)
+
+**[21/12 · Từ ống nghiệm tới vùng nước sâu](Playtest21/review.html)** · [Tóm tắt kiểm thử](Playtest21/README.md) · [Thiết kế và kết quả C11–20](Tide/README.md)
+
+**[Chăm sóc, phòng ngủ và cảnh nở E1–E10](CareResponse/README.md)**
+
+**[Bản cũ C11–C20 · Flood Lab và danh sách Mini games](FloodLab/review.html)** · [Đường giải và kiểm thử](FloodLab/README.md) · [Khắc phục kẹt hạt](Campaign/Recovery.md)
+
+**[C · Trạm nghiên cứu · 19/12/2026](StationC/review.html)** · [Phạm vi kiểm thử](StationC/README.md)
+
+**[Mực gốc, 12 ống màu và 10 lần tiến hoá](InkEvolution/review.html)** · [Kết quả kiểm thử E0–E10](InkEvolution/README.md)
+
+**[Campaign và Linh hoạt · 18/12/2026](Campaign/README.md)** · 10 phòng chính chỉ thưởng XP, 21 bài Classic và 9 trò ngắn với 36 hạng. Các bản ghi 31 bài tập và 16 thử thách bên dưới thuộc bản trước khi tách Campaign.
+
+
+**18/12/2026** · [Ngày nuôi, nắng và ngủ theo cấp](PetDays/README.md) · [Từ ngày 1 sang ngày 2](PetDays/day.jpg)
+
+**18/12/2026** · [Cùng gen, khác cách chăm](CareEvolution/review.html) · [12 dòng ở E9](CareEvolution/species.jpg) · [Cách kiểm thử](CareEvolution/README.md)
+
+**18/12/2026** · [Chuyển động trước và sau](CreatureMotion/review.html) · [Thử nghiệm chuyển động cơ thể](CreatureMotion/README.md)
+
+**17/12/2026** · [Mini games từ E1, 16 bài luyện tập](MiniGames/review.html) · [Phạm vi kiểm tra](MiniGames/README.md)
+
+**17/12/2026** · [Găng tay và âm thanh luyện tập](GlassSound/README.md) · [Video cảnh thả và Glass House](GlassSound/Glove-Glass.mp4)
+
+**17/12/2026** · [Play Lab · Thử bốn mini game, điều khiển và âm thanh](PlayLab/README.md)
+
 **17/12/2026** · [XP tập, năng lượng nắng và ngủ](TrainingRhythm/README.md)
 
 **17/12/2026** · [Tiến độ, thành tích và ảnh trước/sau](GrowingTogether/review.html) · [Phạm vi kiểm thử](GrowingTogether/README.md)
@@ -22,17 +52,19 @@ Bản tăng trưởng và chân dung được kiểm tra trên macOS. Kết qu�
 
 ## Thử buổi đầu
 
-[Phim mở đầu · Tín hiệu đầu tiên](FirstContact/FirstSignal.mp4) · [Năm cảnh quay trong Unity](FirstContact/Signal.jpg)
+[Cảnh đỡ và thả COghe bằng hai tay · Play Lab](GlassSound/Glove-Glass.mp4)
+
+[Bản lưu · Tín hiệu đầu tiên](FirstContact/FirstSignal.mp4) · [Năm cảnh quay trong Unity](FirstContact/Signal.jpg)
 
 [Video và ảnh trên bản macOS](FirstContact/review.html) · [Kết quả](FirstContact/checks.txt)
 
-1. **Gặp COghe.** Chọn nhóm tuổi. Một khoang tàu rơi xuống thung lũng. COghe nhảy vào lòng bàn tay nhà khoa học. Cô đưa bé về phòng thí nghiệm, nghiêng bàn tay cho bé trượt vào ống. Sau khi quét, bé chào người chơi và nhảy qua cổng. Chọn **Skip** bất cứ lúc nào để vào phòng đầu. Phim và đoạn chào kéo dài tổng cộng gần 17 giây.
-2. **Thoát ba phòng kính.** Kéo ngược hướng muốn bật rồi thả. Đi qua khe ở phòng hai và dùng đệm xanh ở phòng ba. Mỗi lần vượt phòng đều lưu tiến độ. Ba phòng tính chung một lượt tập.
+1. **Gặp COghe.** Chọn nhóm tuổi. Một khoang tàu rơi xuống thung lũng. Nhà khoa học khum hai tay đón COghe rồi thả bé vào ống nghiệm. Bé ở trong ống, lè lưỡi, nhảy và làm mặt trêu cho đến khi bạn chạm vào màn hình. Cú chạm đưa bé qua cổng. **Skip** chỉ bỏ qua phim. Bé vẫn đợi bạn chạm lần nữa. [Kiểm tra cảnh chuyển sang Glass House](FirstContact/GlassArrival.md).
+2. **Thoát ba phòng kính.** Bé rơi xuống sàn và nảy lên một lần ở phòng đầu. Nhắm theo mũi tên vàng, kéo ngược hướng muốn bật rồi thả. Cổng bật sáng khi chạm đúng đệm. Mỗi lần vượt phòng đều lưu tiến độ và hiện thưởng XP. Chọn **Next room** để tiếp tục.
 3. **Bé đói.** Thử kéo khi vào phòng bốn. COghe lắc đầu, hiện quả táo và rủ bạn vào bếp. Bữa đầu miễn phí. Kéo táo tới miệng để lên cấp 2 và mở phòng tắm.
 4. **Làm quen.** Xoa xà phòng, xả và lau. Chơi ba lượt bóng. Cấp 3 mở cửa phòng bốn cùng bảng luyện tập và lần tiến hoá đầu tiên. Giữ nút một giây để lên E1 và nhận trống.
-5. **Trở lại phòng bốn.** Chạm **Try room 4**, thắng Bank & Slide rồi thử môn bé gợi ý. Theo vệt nắng để hồi năng lượng. Lên E2 và nhận bong bóng. Có thể vào Train tự chọn môn.
+5. **Trở lại phòng bốn.** Thắng Bank & Slide và ba lượt tập tự chọn. Lượt tập đầu cho hai đơn vị, hai lượt sau mỗi lượt cho một. Chọn **Ink Lab** trên bảng thưởng để pha màu. Khi đủ điều kiện, chọn tiến hoá ngay hoặc phơi nắng. E2 dùng 12 Drops và 4 tinh thạch, mở bong bóng và C05.
 
-Thời gian mẫu đến E1 là **4 phút 15 giây**, đến E2 là **8 phút 20 giây** từ khi mở game. Đây là ước tính. Trước khi kết thúc bài bóng đầu tiên, hồ sơ mới giữ nguyên nhu cầu khi nghỉ. Hồ sơ đã qua intro cũ tiếp tục chơi tự do.
+Mô phỏng buổi đầu với 16 cách chọn môn và điểm phụ cho E1 ở phút 5, E2 ở phút 11 giây 44. Đây là lịch hành động mẫu, thời gian thực phụ thuộc người chơi. Bé được miễn hao nhu cầu theo giờ suốt hướng dẫn và trong 15 phút đầu. Hồ sơ chơi tự do trước khi có intro vẫn giữ lộ trình cũ.
 
 Mở `COghe - Fresh Start.command` để thử từ đầu trên hồ sơ tạm. Chạy `bash Tools/Tests/PetPlayer.sh intro`, `intro-tablet` hoặc `intro-film` sau khi build. Dùng `bash Tools/Tests/PetGlassIntro.sh` để kiểm tra lưu, lỗi ghi và mở khoá. [FirstSteps](FirstSteps/review.html) và video Lab lưu lại những phiên bản trước.
 

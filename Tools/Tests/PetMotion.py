@@ -9,6 +9,8 @@ root = Path(__file__).resolve().parents[2]
 source = root / "Artifacts/PetLifeRuns" / (sys.argv[1] if len(sys.argv)>1 else "motion-reel")
 audio = root / "Artifacts/PetLifeUnity/Assets/_Game/Venom/Resources/COgheAudio"
 out = root / "Docs/Verification/COghePetLife/Lab" / ("Growth.mp4" if source.name=="growth-reel" else "COghe.mp4")
+if source.name=="creature-reel":
+    out=out.parent.parent/"CreatureMotion"/"COghe.mp4"
 if source.name=="relay-reel-slime":
     out=out.parent.parent/"OrbitTraining"/"Spring.mp4"
 if source.name=="circuit-reel":
@@ -22,7 +24,25 @@ if source.name=="glass-story-reel":
     out=out.parent.parent/"FirstContact"/"FirstContact.mp4"
 cue_pattern = r"ACT_CUE (\d+) (\w+) ([\d.]+)"
 training=source.name=="training"
-if training or source.name=="expressions":
+if source.name=="emergence":
+    # Two full transformations from a single growth-reel, at the game's
+    # original 30 Hz. Drop only the intervening rooms and their audio cues.
+    run=source.parent/"growth-reel"
+    log=run.with_suffix(".log").read_text()
+    if "PET_ACT_PASS" not in log: raise ValueError("Incomplete growth-reel")
+    scratch=tempfile.TemporaryDirectory(dir=source.parent)
+    source=Path(scratch.name)
+    out=out.parent.parent/"CareResponse"/"emergence.mp4"
+    frames=0
+    cues=[]
+    for stage in (1,10):
+        start=int(re.search(rf"ACT_START molt{stage} (\d+)",log)[1])
+        end=int(re.search(rf"ACT_START home{stage} (\d+)",log)[1])-1
+        cues.extend((frames+int(f)-start,n,v) for f,n,v in re.findall(cue_pattern,log) if start<=int(f)<end)
+        for i in range(start,end):
+            (source/f"take-{frames:05d}.png").symlink_to(run/f"take-{i:05d}.png")
+            frames+=1
+elif training or source.name=="expressions":
     # The S1 replay samples every other frame of a 60 Hz simulation.
     # Join its real frames with the 30 Hz care and exercise captures.
     scratch=tempfile.TemporaryDirectory(dir=source.parent)
@@ -80,10 +100,21 @@ if starts:
     gain=f"'if(between(t,{a},{a+12.17}),0,0.075)':eval=frame"
 filters = [f"[1:a]atrim=duration={seconds},volume={gain}[bg]"]
 tracks = "[bg]"
-for n,(frame,name,volume) in enumerate(cues,2):
-    path=(root/"Studies/PetLife/Assets/Resources/PetArrival/FirstSignal.wav"
-          if name=="FirstSignal" else root/"Studies/PetLife/Assets/Resources/COgheAudio"/(name+".wav")
-          if name.startswith("wash_") else audio/(name+".ogg"))
+last_voice,previous=-30,None
+for frame,name,volume in cues:
+    if name=="FirstSignal":
+        path=root/"Studies/PetLife/Assets/Resources/PetArrival/FirstSignal.wav"
+    else:
+        if name==previous and int(frame)-last_voice<3: continue
+        # A fresh staged player uses the filtered WAV bank. Keep the original
+        # Ogg and hand-recorded bath clips for older study exports.
+        path=audio/(name+".wav")
+        if not path.is_file():
+            path=(root/"Studies/PetLife/Assets/Resources/COgheAudio"/(name+".wav")
+                  if name.startswith("wash_") else audio/(name+".ogg"))
+        volume=min(.72,float(volume))*(.55 if int(frame)-last_voice<3 else .90)
+        last_voice,previous=int(frame),name
+    n=len(filters)+1
     cmd += ["-i",str(path)]
     filters.append(f"[{n}:a]volume={volume},adelay={round(int(frame)*1000/30)}:all=1[v{n}]")
     tracks += f"[v{n}]"

@@ -41,7 +41,11 @@ namespace AlienPet.Abyss
             mesh.bounds=new Bounds(Vector3.back*.42f,Vector3.one*2.65f);
         }
 
-        public void Draw(HybridSkin pet,float reach,float side,float time){
+        SporeCaps caps;
+        public void Draw(HybridSkin pet,float reach,float side,float time,float clean,float scratch){
+            if(pet.Soil>0)caps??=new SporeCaps(pet.Root,material);
+            caps?.Draw(pet,time,scratch);
+            if(clean>.001f)reach=clean;
             if(reach<.025f || pet.PetMouth.x<.082f || pet.PetGesture.w>.04f){
                 renderer.enabled=false;
                 return;
@@ -50,7 +54,18 @@ namespace AlienPet.Abyss
             mount.localPosition=pet.LipSurface();
             mount.localRotation=pet.FaceRotation;
             mount.localScale=pet.FaceScale;
+            Vector3 stain=default;
+            if(clean>0){
+                // Sweep a flexible tip over the right cheek. Anchor both ends
+                // to the moving surface instead of a screen-space offset.
+                var target=pet.CheekSpot();
+                stain=mount.InverseTransformPoint(pet.Root.TransformPoint(target));
+            }
             Vector3 At(float t){
+                if(clean>0){
+                    float u=t*reach,arc=Sin(PI*u);
+                    return u*stain+new Vector3(.035f*arc,-.12f*arc,.045f-.07f*u-.238f*arc);
+                }
                 float w=t*t;
                 float tip=SmoothStep(0,1,InverseLerp(.63f,1,t));
                 float pulse=Sin(10.4f*time-6.2f*t);
@@ -82,6 +97,7 @@ namespace AlienPet.Abyss
         }
 
         public void Dispose(){
+            caps?.Dispose();
             Object.Destroy(material);
             Object.Destroy(mesh);
         }

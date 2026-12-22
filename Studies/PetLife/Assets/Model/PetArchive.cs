@@ -10,7 +10,13 @@ namespace AlienPet.Abyss
     internal sealed class PetArchive
     {
         const int Magic=0x464c4743; // CGLF
-        const int Version=6, DigestBytes=32, MaxBytes=16384;
+        const int Version=14, DigestBytes=32, MaxBytes=16384;
+        // Persistent Cxx IDs in display order. Never recycle an ID. The first
+        // ten additionally keep their v1..v11 lesson slots as a compatibility check.
+        static readonly byte[] RoomIds=new byte[PetLifeModel.CampaignLength]{
+            1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+        };
+        const int LegacyTrainingCost=12, LegacySunBudget=40, Hour=3600;
         readonly string directory;
         public byte[] Previous {get;private set;}
 
@@ -61,18 +67,24 @@ namespace AlienPet.Abyss
         }
         static void Validate(PetState p){
             Check(p.Revision>0 && p.Now>=0 && p.LastCare<=p.Now && p.Born<=p.Now &&
+                (uint)p.Parasites<=3 && p.ExtraMeals>=0 && p.ExtraMeals<=PetLifeModel.MaxExtraMeals &&
                 p.Age>=0 && p.Age<=4 && (!p.Intro || (p.Age>0 && p.Born>=0)) &&
-                p.Stage>=0 && p.Stage<=9 && p.Recovery>=0 && p.Recovery<=3 &&
+                p.Stage>=0 && p.Stage<=PetLifeModel.MaxStage && p.PetDay>=1 && p.Recovery>=0 && p.Recovery<=3 &&
                 p.XP>=0 && p.XP%2==0 && p.Drops>=0 && p.Crystals>=0 &&
                 p.Reserved>=0 && p.Reserved<=p.Drops && p.Wins>=0 &&
                 p.Sun>=0 && p.Sun<=12 && p.Bath>=0 && p.Bath<=2 &&
                 p.BathMask>=0 && p.BathMask<(p.Bath==2?3:7) &&
-                p.SleepId<=p.Revision && (p.Recovery!=2 || p.Sleeping) &&
-                (!p.Sleeping || (p.SleepEnd>p.Now && p.SleepEnd-p.Now<=3600 &&
-                                   (p.Recovery==0 || p.Recovery==2 || p.Recovery==3))));
+                p.SleepId<=p.Revision && (p.Recovery!=2 || p.Sleeping));
+            if(p.Sleeping){
+                Check(p.SleepStarted>=0 && p.SleepStarted<=p.Now && p.SleepEnd>p.Now &&
+                    p.SleepEnd-p.SleepStarted<=Hour && p.Recovery!=1 &&
+                    (p.Recovery!=2 || p.SleepEnd-p.SleepStarted==Hour));
+            }else Check(p.SleepStarted==0);
             Check(p.SunStart>=0 && p.SunStart<=p.Now+1 && p.SunUsed>=0 &&
-                p.SunUsed<=PetLifeModel.SunBudget && (p.SunStart==0)==(p.SunUsed==0));
+                p.SunUsed<=Math.Max(LegacySunBudget,PetLifeModel.SunBudget) && (p.SunStart==0)==(p.SunUsed==0));
             foreach(long t in p.TrainingXPTime)Check(t>=0 && t<=p.Now+1);
+            Check(p.CareSeconds>=0 && p.CareSeconds<=p.Now-p.Album[p.Stage].When);
+            foreach(double area in p.CareIntegral)Check(area>=0 && area<=100.0*p.CareSeconds);
             for(int i=0;i<4;i++)Check(p.Need[i]>=0 && p.Need[i]<=100 &&
                 p.Credit[i]>=0 && p.Credit[i]<30 && p.Stats[i]>=p.Album[p.Stage].Stats[i]);
             for(int i=0;i<8;i++)Check(p.Care[i]>=0 && p.XPTime[i]>=0 && p.XPTime[i]<=p.Now+1);
@@ -80,6 +92,20 @@ namespace AlienPet.Abyss
                 p.VisitPlays[i]>=0 && p.VisitPlays[i]<=3 && p.PeriodPlays[i]>=0);
             for(int i=0;i<p.Clears.Length;i++)
                 Check(p.Clears[i]>=0 && (p.Clears[i]>0)==((p.Lessons&(1<<i))!=0));
+            for(int i=PetLifeModel.FirstCampaignLength;i<RoomIds.Length;i++)Check(p.CampaignClears(i)>=0);
+            for(int i=0;i<p.ArcadeClears.Length;i++){
+                Check(p.ArcadeClears[i]==0 || (p.ArcadeClears[i]>0 && PetLifeModel.ArcadeEligible(p,i%4,i/4)));
+                Check(p.ArcadeBest[i]>=0 && (p.ArcadeBest[i]==0 || p.ArcadeClears[i]>0));
+            }
+            Check(p.TrainingWins>=0 && p.CampaignWins>=0 && p.LastTriple>=0 && p.LastTriple<=p.Now+1 &&
+                p.LastMission>=0 && p.LastMission<=p.Now+1 && (uint)p.Rotation<PetLifeModel.CampaignLength &&
+                p.LastRevisit>=-1 && p.LastRevisit<PetLifeModel.CampaignLength &&
+                (uint)p.CampaignAccess<(1u<<PetLifeModel.CampaignLength));
+            for(int i=0;i<p.AgilityClears.Length;i++){
+                Check(p.AgilityClears[i]==0 || (p.AgilityClears[i]>0 &&
+                    PetLifeModel.AgilityEligible(p,i/PetLifeModel.ArcadeTiers,i%PetLifeModel.ArcadeTiers)));
+                Check(p.AgilityBest[i]>=0 && (p.AgilityBest[i]==0 || p.AgilityClears[i]>0));
+            }
             Check(p.Opening>=0 && p.Opening<=8);
             if(p.Opening>0){
                 Check(p.Intro && (!p.Guided || (p.Stage==0 && p.Run==null && p.Recovery==0 && !p.Sleeping)));
@@ -87,9 +113,18 @@ namespace AlienPet.Abyss
             }
             if(p.Run!=null){
                 var r=p.Run;
+                Check(r.SpentBugs<=7 && r.Defeat<=2 && (r.Campaign || (r.SpentBugs==0 && r.Defeat==0)) &&
+                    (r.Defeat==0 || (!r.Won && r.Lesson>=15)));
+                Check(r.AirStop==0 || (r.Campaign && r.Lesson>=15 && r.AirStop<=r.Lesson+5));
+                if(r.Legacy && r.Skill==1)Check((uint)r.Lesson<PetLifeModel.FirstCampaignLength);
+                Check(r.EnergyCost==PetLifeModel.TrainingCost || r.EnergyCost==LegacyTrainingCost);
                 Check(r.Lights>=0 && r.Lights<=7 && !p.Sleeping && p.Recovery==0 && r.Id!=null && r.Id.Length==32 &&
-                    p.Level>=PetLifeModel.RequiredLevel(r.Skill,r.Lesson,p.Stage,p.Opening) && r.Bonus>=0 &&
-                    r.Bonus<4 && r.Bonus!=r.Skill && r.CleanCost>=0 && r.CleanCost<=3);
+                    r.Bonus>=0 && r.Bonus<4 && r.Bonus!=r.Skill && r.CleanCost>=0 && r.CleanCost<=3);
+                Check(r.ArcadeScore>=0 && (r.ArcadeScore==0 || (r.Arcade && r.Won)));
+                Check(r.AgilityGame==-1 || (!r.Legacy && r.Arcade && r.Skill==1 && r.AgilityGame>=0));
+                if(r.Arcade)Check(!r.Original && r.Lights==0 && (r.AgilityGame>=0?
+                    PetLifeModel.AgilityEligible(p,r.AgilityGame,r.Lesson):PetLifeModel.ArcadeEligible(p,r.Skill,r.Lesson)));
+                else Check(p.Level>=PetLifeModel.RequiredLevel(r.Skill,r.Lesson,p.Stage,p.Opening));
             }
         }
 
@@ -133,9 +168,99 @@ namespace AlienPet.Abyss
                 w.Write((byte)p.Opening);
                 Write(w,p.TrainingXPTime);
                 w.Write(p.SunStart);w.Write(p.SunUsed);
+                Write(w,p.ArcadeClears);Write(w,p.ArcadeBest);
+                if(run!=null){w.Write(run.Arcade);w.Write(run.ArcadeScore);}
+                w.Write(p.CareSeconds);
+                foreach(double area in p.CareIntegral)w.Write(area);
+                w.Write(p.PetDay);w.Write(p.SleepStarted);
+                if(run!=null)w.Write(run.EnergyCost);
+                w.Write(p.TrainingWins);w.Write(p.CampaignWins);w.Write(p.CampaignThisStage);
+                w.Write(p.LastTriple);w.Write(p.LastMission);w.Write(p.Rotation);
+                w.Write(p.LastRevisit);w.Write(p.CampaignAccess);
+                Write(w,p.AgilityClears);Write(w,p.AgilityBest);
+                if(run!=null){w.Write(run.Legacy);w.Write(run.AgilityGame);}
+                WriteInk(w,p.Ink);
+                foreach(var page in p.Album)WriteInk(w,page.Ink);
+                w.Write((byte)p.ExtraMeals);
+                // v14 uses the same 5-byte room records and optional air stop.
+                w.Write((byte)p.Parasites);
+                w.Write(run?.SpentBugs??(byte)0);
+                w.Write(run?.Defeat??(byte)0);
+                ulong stars=0;
+                for(int i=0;i<RoomIds.Length;i++){
+                    Check(RoomIds[i]>=1 && RoomIds[i]<=32 && p.BestStars[i]<=3);
+                    stars|=(ulong)p.BestStars[i]<<(2*(RoomIds[i]-1));
+                }
+                w.Write(stars);
+                w.Write((byte)RoomIds.Length);
+                for(int i=0;i<RoomIds.Length;i++){
+                    w.Write(RoomIds[i]);
+                    w.Write(p.CampaignClears(i));
+                }
+                if(run!=null && run.AirStop>0)w.Write(run.AirStop);
                 w.Flush();
                 using(var hash=SHA256.Create())w.Write(hash.ComputeHash(mem.GetBuffer(),0,(int)mem.Length));
                 return mem.ToArray();
+            }
+        }
+        // The paid ticket, replay cursor and unlock mask are offsets into the
+        // roster as it was written. Remap them by ID along with clear counts.
+        static void ReadRooms(BinaryReader r,PetState p,int format){
+            const int initial=PetLifeModel.FirstCampaignLength;
+            int count=format>=12?r.ReadByte():initial;
+            Check(count>=initial && count<=RoomIds.Length);
+            int rotation=p.Rotation,last=p.LastRevisit,access=p.CampaignAccess;
+            int pending=p.Run?.Campaign==true?p.Run.Lesson:-1;
+            Check((uint)rotation<count && last>=-1 && last<count && (uint)access<(1u<<count));
+            if(p.Run?.Campaign==true)Check((uint)pending<count);
+            if(format<12)return;
+            int seen=0;
+            p.CampaignAccess=0;
+            for(int slot=0;slot<count;slot++){
+                int room=Array.IndexOf(RoomIds,r.ReadByte());
+                int clears=r.ReadInt32();
+                Check(room>=0 && (seen&(1<<room))==0 && clears>=0);
+                seen|=1<<room;
+                if(room<initial)Check(p.CampaignClears(room)==clears);
+                else p.SetCampaignClears(room,clears);
+                if(slot==rotation)p.Rotation=room;
+                if(slot==last)p.LastRevisit=room;
+                if(slot==pending)p.Run.Lesson=room;
+                if((access&(1<<slot))!=0)p.CampaignAccess|=1<<room;
+            }
+            const int originalMask=(1<<initial)-1;
+            Check((seen&originalMask)==originalMask);
+        }
+        // Keep exact float weights: relaunch and album replay must not
+        // progressively quantize a colour. Empty designs cost just one byte.
+        static void WriteInk(BinaryWriter w,PetInkMix ink){
+            Check(ink!=null && ink.Valid);
+            w.Write(!ink.Empty);
+            if(ink.Empty)return;
+            foreach(int id in ink.Inks)w.Write((byte)id);
+            foreach(float value in ink.Amount)w.Write(value);
+        }
+        static void ReadInk(BinaryReader r,PetInkMix ink){
+            byte present=r.ReadByte();
+            if(present==0)return;
+            Check(present==1);
+            for(int i=0;i<ink.Inks.Length;i++)ink.Inks[i]=r.ReadByte();
+            for(int i=0;i<ink.Amount.Length;i++)ink.Amount[i]=r.ReadSingle();
+            Check(!ink.Empty && ink.Valid);
+        }
+        static void MigratePetDay(PetState p){
+            // Convert only the time observed by the old save. The new counter
+            // advances on completed sleep, never by reopening the archive.
+            long observed=p.Intro && p.Born>=0 ? 1+(p.Now-p.Born)/(24*Hour) : 1;
+            int next=PetLifeModel.DayForStage(Math.Min(PetLifeModel.MaxStage,p.Stage+1));
+            p.PetDay=Math.Max(Math.Max(1,next),(int)Math.Min(observed,int.MaxValue));
+            if(p.Sleeping)p.SleepStarted=p.SleepEnd-Hour;
+            if(p.Run!=null)p.Run.EnergyCost=LegacyTrainingCost;
+            // The old rolling window used a timestamp plus one (zero = unused).
+            if(p.SunStart>0 && p.Now+1-p.SunStart>=24*Hour){
+                Check(p.SunUsed>0 && p.SunUsed<=LegacySunBudget);
+                p.SunStart=0;
+                p.SunUsed=0;
             }
         }
         public static PetState Decode(byte[] raw){
@@ -166,16 +291,17 @@ namespace AlienPet.Abyss
                 p.LastToy=r.ReadInt32();p.LastSkill=r.ReadInt32();p.Lessons=r.ReadInt32();
                 if(r.ReadBoolean())p.Run=new PetRun{Id=r.ReadString(),Skill=r.ReadInt32(),Lesson=r.ReadInt32(),
                     Bonus=r.ReadInt32(),Won=r.ReadBoolean(),CleanCost=r.ReadDouble()};
+                if(format<12 && p.Run?.Skill==1)Check((uint)p.Run.Lesson<PetLifeModel.FirstCampaignLength);
                 int pages=r.ReadInt32();
-                Check(pages>=1 && pages<=10);
+                Check(pages>=1 && pages<=(format>=11?PetLifeModel.MaxStage+1:10));
                 for(int j=0;j<pages;j++){
                     var page=new PetMemory{When=r.ReadInt64(),Revision=r.ReadInt64(),Stage=r.ReadInt32(),
                         Family=r.ReadInt32(),Dye=r.ReadInt32(),Toy=r.ReadInt32(),Skill=r.ReadInt32(),
                         Stats=new long[4],Care=new long[8],ToyPlays=new int[9],Genes=new int[Lineage.RecipeSize]};
                     Read(r,page.Stats);Read(r,page.Care);Read(r,page.ToyPlays);Read(r,page.Genes);
-                    // v5 albums can mix frozen legacy pages with new molts.
-                    if(format>=5 && page.Genes[0]==2){
-                        Array.Resize(ref page.Genes,Lineage.PetRecipeSize);
+                    // Albums can mix original, species (v5) and care (v8) recipes.
+                    if(format>=5 && page.Genes[0]==2 || format>=8 && page.Genes[0]==3){
+                        Array.Resize(ref page.Genes,page.Genes[0]==2?Lineage.PetRecipeSize:Lineage.CareRecipeSize);
                         for(int i=Lineage.RecipeSize;i<page.Genes.Length;i++)page.Genes[i]=r.ReadInt32();
                     }
                     Check(page.Stage==j && page.Revision<=p.Revision && page.When<=p.Now);
@@ -203,6 +329,46 @@ namespace AlienPet.Abyss
                     Read(r,p.TrainingXPTime);
                     p.SunStart=r.ReadInt64();p.SunUsed=r.ReadDouble();
                 }else Check(p.XP%10==0);
+                if(format>=7){
+                    Read(r,p.ArcadeClears);Read(r,p.ArcadeBest);
+                    if(p.Run!=null){p.Run.Arcade=r.ReadBoolean();p.Run.ArcadeScore=r.ReadInt32();}
+                }
+                // Older saves start measuring from their last known timestamp.
+                if(format>=8){
+                    p.CareSeconds=r.ReadInt64();
+                    for(int i=0;i<p.CareIntegral.Length;i++)p.CareIntegral[i]=r.ReadDouble();
+                }
+                if(format>=9){
+                    p.PetDay=r.ReadInt32();p.SleepStarted=r.ReadInt64();
+                    if(p.Run!=null)p.Run.EnergyCost=r.ReadInt32();
+                }else MigratePetDay(p);
+                if(format>=10){
+                    p.TrainingWins=r.ReadInt32();p.CampaignWins=r.ReadInt32();p.CampaignThisStage=r.ReadBoolean();
+                    p.LastTriple=r.ReadInt64();p.LastMission=r.ReadInt64();p.Rotation=r.ReadInt32();
+                    p.LastRevisit=r.ReadInt32();p.CampaignAccess=r.ReadInt32();
+                    Read(r,p.AgilityClears);Read(r,p.AgilityBest);
+                    if(p.Run!=null){p.Run.Legacy=r.ReadBoolean();p.Run.AgilityGame=r.ReadInt32();}
+                }else PetLifeModel.MigrateCampaign(p);
+                if(format>=11){
+                    ReadInk(r,p.Ink);
+                    foreach(var page in p.Album)ReadInk(r,page.Ink);
+                }
+                if(format>=13)p.ExtraMeals=r.ReadByte();
+                if(format>=14){
+                    p.Parasites=r.ReadByte();
+                    byte spent=r.ReadByte(),defeat=r.ReadByte();
+                    if(p.Run==null)Check(spent==0 && defeat==0);
+                    else{p.Run.SpentBugs=spent;p.Run.Defeat=defeat;}
+                    ulong stars=r.ReadUInt64();
+                    for(int i=0;i<RoomIds.Length;i++)p.BestStars[i]=(byte)((stars>>(2*(RoomIds[i]-1)))&3);
+                }
+                ReadRooms(r,p,format);
+                // Optional checkpoint extension. Absence means start at the
+                // dock, including paid tickets from earlier v12 test builds.
+                if(format>=12 && p.Run?.Campaign==true && mem.Position<mem.Length){
+                    p.Run.AirStop=r.ReadByte();
+                    Check(p.Run.AirStop>0);
+                }
                 Check(!p.LegacyLadder || p.Stage>=2);
                 Check(mem.Position==mem.Length);
                 Validate(p);

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe Lab · Chơi thử giao diện</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f7f7;color:#16334b;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1260px,95%);margin:auto;padding:24px 0 40px}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between}
+h1,p,figure{margin:0}
+h1{font-size:clamp(20px,3vw,30px);letter-spacing:-.8px}
+small{color:#356478;font-weight:650}
+a{color:#086960;text-underline-offset:.2em}
+button{border:1px solid #bcdbdf;background:white;color:#15334a;padding:10px 14px;border-radius:20px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+button[aria-pressed=true]{background:#193957;color:white;border-color:#193957}
+button:hover{border-color:#08786e}
+nav{margin:16px auto}
+figure{text-align:center;background:#102a3b;border-radius:20px;overflow:hidden}
+img{vertical-align:middle;max-height:72vh;max-width:100%}
+p{max-width:84ch}
+footer{margin:16px 4px 28px}
+@media(max-width:700px){figure{overflow-x:auto;text-align:left}img{max-width:none;max-height:65vh}button{padding:8px 11px}nav{flex-wrap:nowrap;overflow-x:auto}button{white-space:nowrap}}
+</style>
+<main>
+<header><h1>COghe Lab · Chăm bé bằng tay</h1><small>Unity 6000.3 · macOS · 18/12/2026</small></header>
+<nav aria-label="Bộ ảnh"></nav>
+<figure><a id="full" href="screens.jpg" target="_blank" rel="noopener"><img src="screens.jpg" alt="Home, Training và Evolution trong Unity"></a></figure>
+<footer><p id="note" aria-live="polite"></p><a href="../../../ArtDirection/COghe/PetLife/MobileUI/review.html">Mở mẫu có vùng chạm</a></footer>
+<p>Chạy <b>COghe - Mobile UI.command</b> trong <b>Builds/COghePetLife</b> để bắt đầu ở Lv6, ngày 1. Thử kéo một quả táo tới miệng COghe, xoay phòng, rồi chọn biểu tượng mặt trăng. Mỗi lần mở là một phiên tạm mới.</p>
+</main>
+<script>
+const frames=[
+ ['Trong game','screens.jpg','Home, Training và Evolution trong bản macOS ở khung 430 × 932. Bé E2 này đã đủ điểm, Drops và tinh thạch. Đến ngày thứ hai mới có thể lên E3.'],
+ ['Mẫu A','../../../ArtDirection/COghe/PetLife/MobileUI/lab.png','Mẫu định hướng đã chọn. Trong game, cơ thể là hệ hạt 3D của từng bé. Tranh minh hoạ giữ vai trò nhận diện trò và giấu hình thái sắp nở.'],
+ ['Chăm sóc','care.jpg','Kéo táo đến miệng, ngâm nước ấm, chọn ngủ hoặc phơi nắng rồi chơi bóng. Tình trạng của bé và điều khiển thay đổi theo phòng.'],
+ ['Tắm','wash.jpg','Ngâm ấm, xoa xà phòng, xả bọt rồi lau khô. Bước đang làm quyết định dụng cụ nào nhận thao tác.'],
+ ['Đồ chơi','toys.jpg','Đồ đã có nằm ở đầu ngăn. Chọn bằng một chạm hoặc kéo ra sàn. Thả trống lên ô món chưa có vẫn chỉ chơi trống.'],
+ ['Bốn trò','practice.jpg','Bốn cách chơi trực tiếp trong Unity. Nén xuống phá băng, bật lấy kẹo, kéo dài làm cầu và lặn đón bóng.'],
+ ['Sang ngày','growth.jpg','Xem điều kiện, kéo chăn, chọn ngủ, đợi đến sáng hoặc dùng nút bỏ qua giả lập. Mở Evolve và giữ nút để tiến hoá.'],
+ ['Hồ sơ','diary.jpg','Chạm huy hiệu xem bốn nhu cầu và XP. Sách lưu từng hình thái đã có. Bánh răng mở âm thanh, giảm chuyển động và thông tin riêng tư.'],
+ ['Tablet','tablet.jpg','Cùng hồ sơ E2 ở khung 768 × 1024 trên Mac. Nền phòng mở rộng hai bên, khay vẫn nằm trong tầm tay.']
+];
+const nav=document.querySelector('nav'),shot=document.querySelector('img'),note=document.querySelector('#note');
+function show(i){
+ const [name,file,text]=frames[i];
+ document.querySelector('#full').href=shot.src=file;
+ shot.alt=name+' · '+text;note.textContent=text;
+ Array.from(nav.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
+ document.querySelector('figure').scrollLeft=0;
+}
+frames.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i);nav.append(b)});
+show(0);
+</script>
+</html>

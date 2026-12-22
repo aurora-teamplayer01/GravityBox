@@ -39,7 +39,7 @@ namespace AlienPet.Abyss
                 }
                 return starsLit!=stars && ports==2*tiles+(lab==LabRule.Twin?1:0);
             }
-            if(lab==LabRule.Pattern && code[(slot+codeSize/2)%codeSize]!=StampGoal)return false;
+            if(lab==LabRule.Pattern && code[Counterpart(slot)]!=StampGoal)return false;
             return true;
         }
 
@@ -69,13 +69,13 @@ namespace AlienPet.Abyss
         static int ProofMoves(int lesson,int clears){
             int rank=Math.Min(4,clears);
             switch(lesson){
-                case 0:return 3;
-                case 1:return 4;
-                case 2:return 6+2*(rank/2);
-                case 3:return 7+rank;
-                case 4:return 9+rank;
-                case 5:return 12+rank;
-                default:return 17+5*(rank/2);
+                case 0:return 3+rank;
+                case 1:return 4+rank;
+                case 2:return 6+2*rank;
+                case 3:return 7+2*rank;
+                case 4:return 9+2*rank;
+                case 5:return 12+2*rank;
+                default:return 17+4*rank;
             }
         }
         static void CheckPuzzles(){

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe · Cùng gen, khác cách chăm</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#081721;color:#f2fbff;font:17px/1.5 system-ui,sans-serif}
+body{max-width:1160px;margin:0 auto;padding:36px clamp(14px,4vw,45px) 72px}
+header,nav,.switch{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;font-weight:700;font-size:15px;letter-spacing:.04em;color:#87f1d7}
+h1,h2{letter-spacing:-.035em;line-height:1.17}
+h1{font-size:clamp(30px,4.6vw,57px);margin:35px 0 12px}
+h2{font-size:clamp(24px,3.1vw,36px);margin:45px 0 10px}
+p{max-width:810px;color:#bfd5e1;margin:0 0 22px}
+a{color:#85efd3;text-underline-offset:4px}
+button,select{font:inherit;font-weight:600;color:#cbe1eb;background:#132b39;border:1px solid #335262;padding:10px 16px;border-radius:12px;cursor:pointer}
+button[aria-pressed=true]{background:#82eed4;color:#102532;border-color:#82eed4}
+select{margin-left:auto;max-width:100%}
+.switch{padding:14px 0}
+#captures{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:5px 0 16px;padding:0}
+li{color:#c9dee9;font-size:15px}
+canvas{display:block;width:100%;border-radius:13px;background:#102636;height:auto}
+strong{display:block;margin:9px 0 2px;font-size:18px}
+img,video{display:block;max-width:100%;border-radius:18px;margin:18px auto 14px}
+video{max-height:85vh;width:100%;background:#091824}
+.caption{font-size:15px;color:#94b2c1}
+section{padding-top:6px}
+nav{font-size:15px;gap:22px}
+@media(max-width:780px){#captures{grid-template-columns:repeat(2,1fr)}select{margin-left:0}header{font-size:13px}button,select{font-size:15px;padding:9px 12px}body{padding-top:21px}}
+</style>
+<header><span>COghe &nbsp; / &nbsp; PET LIFE</span><span>UNITY &nbsp; · &nbsp; macOS &nbsp; · &nbsp; 18.12.2026</span></header>
+<h1>Cùng gen, khác cách chăm</h1>
+<p>Năm COghe cùng dòng, cùng lịch tập, cùng các động tác chăm sóc. Lúc tiến hoá, cả bốn thanh đều ở mức 95/100. Điều thay đổi là mỗi nhu cầu đã được duy trì ở mức nào trong suốt kỳ.</p>
+<nav><a href="#compare">Chọn dòng</a><a href="#before">Từ E8 sang E9</a><a href="#motion">Năm lời chào</a><a href="README.md">Cách đo</a></nav>
+<section id="compare">
+<h2>Đặt năm anh em cạnh nhau</h2>
+<div class="switch">
+<button id="family" aria-pressed="true">12 dòng ở E9</button>
+<button id="molt" aria-pressed="false">Stag từ E1 đến E9</button>
+<select id="pick" aria-label="Chọn dòng hoặc kỳ"></select>
+</div>
+<ul id="captures" aria-live="polite"></ul>
+<p class="caption" id="details"></p>
+<nav><a href="species.jpg">Xem đủ 60 mẫu E9</a><a href="stag.jpg">Xem chín kỳ của Stag</a></nav>
+</section>
+<section id="before">
+<h2>Một Kraken, năm kết quả</h2>
+<p>Cả năm lớn lên giống hệt nhau đến E8. Chỉ trong kỳ từ E8 sang E9, mỗi con mới trải qua một cách chăm khác nhau.</p>
+<a href="kraken.jpg"><img src="kraken.jpg" width="1600" alt="Kraken E8 và năm hình thái E9 với sừng cuộn, mang rủ, vây cao, râu hình trái tim hoặc mào ngọc"></a>
+</section>
+<section id="motion">
+<h2>Khi chủ về nhà</h2>
+<p>Góc trên bên trái giữ ảnh E8. Năm ô còn lại chạy đồng thời ở tốc độ thật rồi phát chậm để xem kỹ cử chỉ. Bật phát lại bằng nút trong video.</p>
+<video src="home.mp4" controls muted playsinline loop preload="metadata"></video>
+</section>
+<script>
+const byId=id=>document.getElementById(id),select=byId('pick'),list=byId('captures')
+const families=['Titan','Leviathan','Eclipse','Kraken','Mantis','Behemoth','Spectre','Stag','Watcher','Manta','Hydra','Swarm']
+const traits=[['Ăn no','#ffb65d','Phồng má rồi nuốt ực'],['Sạch sẽ','#74e9ff','Ngắm mình rồi rũ nước'],['Năng lượng','#b5f465','Nhún bật hai nhịp'],['Vui vẻ','#ff95c4','Nghiêng má, thả tim'],['Cân bằng','#c1b3ff','Cúi chào, xoè mào']]
+const atlas=new Image()
+function show(){
+ if(!atlas.naturalWidth)return
+ const row=Number(select.value)
+ const chapter=byId('molt').ariaPressed==='true'
+ list.replaceChildren()
+ traits.forEach(([title,c,gesture],i)=>{
+  const card=document.createElement('li'),canvas=document.createElement('canvas'),label=document.createElement('strong')
+  canvas.width=318;canvas.height=304
+  canvas.getContext('2d').drawImage(atlas,196+i*330,248+row*316,318,304,0,0,318,304)
+  label.style.color=c;label.textContent=title
+  card.append(canvas,label,document.createTextNode(gesture));list.append(card)
+ })
+ byId('details').textContent=chapter?'Cùng một bộ gen. Mỗi cột duy trì một cách chăm từ khi còn nhỏ. Dòng Stag được xác lập ở E2.':
+ families[row]+' · E9. Chọn dòng khác để đối chiếu hình dáng. Mỗi dòng có bộ gen và quá trình luyện tập riêng.'
+}
+function choose(chapter){
+ byId('family').setAttribute('aria-pressed',String(!chapter));byId('molt').setAttribute('aria-pressed',String(chapter))
+ const rows=chapter?Array.from({length:9},(_,i)=>'E'+(i+1)):families
+ select.replaceChildren(...rows.map((v,i)=>new Option(v,i)))
+ select.selectedIndex=chapter?0:3
+ atlas.src=chapter?'stag.jpg':'species.jpg'
+}
+atlas.onload=show;select.onchange=show
+byId('molt').onclick=()=>choose(true);byId('family').onclick=()=>choose(false);choose(false)
+</script>
+</html>

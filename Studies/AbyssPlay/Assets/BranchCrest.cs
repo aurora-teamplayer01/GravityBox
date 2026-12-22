@@ -13,6 +13,8 @@ namespace AlienPet.Abyss
         int rack,fanCount;
         Vector3 response;
         Color prior;
+        public Vector3 PetInertia;
+        AppendageWave trailing;
 
         public BranchCrest(Transform parent,Shader ornaments){
             antlers=new Sweep(parent,ornaments,"Antlers",2*(BeamSteps+1+4*(TineSteps+1)),false);
@@ -26,6 +28,7 @@ namespace AlienPet.Abyss
             gills.Enable(fanCount>0);
             prior=Color.clear;
             response=default;
+            trailing=default;
         }
 
         public void Draw(BodyPlan plan,Vector3 head,Quaternion rotation,float fan,float time,float dt,Vector4 gesture,Color color){
@@ -42,6 +45,7 @@ namespace AlienPet.Abyss
                 gills.Palette(Color.Lerp(contrast,color,.21f),Color.Lerp(contrast,plan.vein,.26f));
             }
             response=Vector3.Lerp(response,gesture,1-Exp(-17*dt));
+            trailing.Step(PetInertia,dt,36);
             antlers.Begin();
             gills.Begin();
             var cant=Quaternion.Slerp(Quaternion.identity,rotation,.52f);
@@ -76,8 +80,13 @@ namespace AlienPet.Abyss
             float width=(.123f+.029f*rack)*(.96f+.047f*d.Frame)*fan*(bulky?1.16f:1)*(.55f+.45f*age);
             float curve=.05f*d.Antenna+.004f*d.Bend;
             float sway=sign*(.05f*response.y+.005f*d.Side)*age;
+            // Rotate the hard rack at its socket, keeping the forks rigid.
+            var bend=trailing.Along(0);
+            float pivot=age*fan*(.032f*bend.x-.021f*sign*bend.y);
             Vector3 Point(float x,float y,float z){
                 var pos=basePoint+cant*new Vector3(sign*(x*span+sway*y),y*length,z*length);
+                pos.x+=pivot*y*length;
+                pos.y-=pivot*sign*(x*span+sway*y);
                 pos.x-=head.x*Min(1,x)*.58f*age;
                 pos.x=Limit(pos.x,1.76f,.19f);
                 pos.y=Limit(pos.y,d.Stage>=6?3.72f:3.27f,.24f);
@@ -127,8 +136,17 @@ namespace AlienPet.Abyss
                 float reach=(1.14f+.15f*fanCount+.006f*d.Spread+.047f*d.Edge-.16f*Abs(angle)
                     +.10f*breathe+.28f*bias*angle)*fan*(.35f+.65f*age);
                 var start=head+cant*new Vector3(sign*.34f*p.face.x,(-.10f+.125f*angle)*p.face.y,-.17f);
+                // A gill deflects across its blade more readily than it
+                // stretches lengthwise. The lower lobes trail the upper ones.
+                var axis=new Vector2(sign*reach,height+tilt).normalized;
+                float flex=.21f*age*fan*(1-.2f*angle);
                 Vector3 Point(float t,float y,float z){
                     var pos=start+cant*new Vector3(sign*reach*t,y,z-.13f*t*response.z);
+                    float u=Min(t,1);
+                    var lag=trailing.Along(u*(.86f-.14f*angle));
+                    var bend=(lag-.72f*Vector2.Dot(lag,axis)*axis)*(flex*u*u);
+                    pos.x+=bend.x;
+                    pos.y+=bend.y;
                     pos.x-=head.x*t*.60f*age;
                     pos.x=Limit(pos.x,1.73f,.19f);
                     pos.y=Max(.16f,Limit(pos.y,3.53f,.25f));

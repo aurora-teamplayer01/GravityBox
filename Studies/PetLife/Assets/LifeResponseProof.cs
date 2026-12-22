@@ -40,22 +40,31 @@ namespace AlienPet.Abyss
             Check(span>0 || playWait>0 || d.ToyPlays[2]>0,"horn reply");
         }
 
+        // Seed only the prerequisites of this training shot. Campaign tickets
+        // and the glass scene loader must never be touched by these reels.
+        void OpenTrainingTake(int sport,int index,bool advanced){
+            Check(sport!=1&&d.Run==null,"training take");
+            skill=sport;lesson=index;
+            for(int i=0;i<=lesson;i++){
+                int bit=PetLifeModel.LessonIndex(skill,i);
+                d.Clears[bit]=i<lesson?1:advanced?4:0;
+                if(d.Clears[bit]>0)d.Lessons|=1<<bit;
+                else d.Lessons&=~(1<<bit);
+            }
+            Check(m.CanTrain&&m.Unlocked(skill,lesson),"unlocked training take");
+            OpenLesson();
+            Check(page==Page.Exercise,"training controller");
+        }
+
         IEnumerator ExerciseShots(int fps,bool advanced){
-            // Seven representative interactions, including a young adult
-            // carrying a load, tracing, gliding and catching the next swing.
+            // Seven training interactions across strength, creativity and endurance.
             for(int i=0;i<3;i++){PrepareMolt();Check(m.Evolve(),"demo growth");}
-            foreach(var take in new[]{(0,0),(0,4),(2,0),(2,4),(1,7),(3,0),(3,4)}){
-                skill=take.Item1;lesson=take.Item2;
-                d.XP=1670;d.Lessons=int.MaxValue;
-                for(int i=0;i<d.Clears.Length;i++)d.Clears[i]=1;
-                int current=PetLifeModel.LessonIndex(skill,lesson);
-                if(advanced)d.Clears[current]=4;
-                else {d.Lessons&=~(1<<current);d.Clears[current]=0;}
+            foreach(var take in new[]{(0,0),(0,4),(2,0),(2,4),(0,3),(3,0),(3,4)}){
+                d.XP=1670;
                 for(int i=0;i<4;i++)d.Need[i]=95;
-                Check(m.CanTrain&&m.Unlocked(skill,lesson),"response lesson");
-                OpenLesson();ShotStart("task-"+skill+"-"+lesson);
-                // A long rank-five pulse plus the full return flight can
-                // exceed three seconds. Show the landing in this excerpt.
+                OpenTrainingTake(take.Item1,take.Item2,advanced);
+                ShotStart("task-"+skill+"-"+lesson);
+                // Include multiple beats of the advanced endurance drills.
                 int duration=advanced && skill==3 ? 5:3;
                 for(int i=0;i<fps*duration && page==Page.Exercise;i++){
                     if(i<fps/3)yield return null;

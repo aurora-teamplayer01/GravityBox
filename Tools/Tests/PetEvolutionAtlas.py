@@ -9,11 +9,15 @@ import tempfile
 from pathlib import Path
 
 
-STAGES = (0, 2, 5, 9)
 SKILLS = ("strength", "agility", "creativity", "endurance")
-FAMILIES = [f"family-{i:02d}-E{s}" for i in range(12) for s in STAGES]
 SAMPLES = [f"sample-{i:03d}" for i in range(1, 101)]
 PAIR = ["pair-A", "pair-B"]
+
+
+def family_keys(terminal):
+    # Sorting the file names puts E10 ahead of E2. Keep the display order
+    # explicit for both the original E9 cohorts and the E10 hatchling build.
+    return [f"family-{i:02d}-E{s}" for i in range(12) for s in (0, 2, 5, terminal)]
 
 
 def read_capture(source):
@@ -30,15 +34,19 @@ def read_capture(source):
             rows[key] = dict(stage=stage, name=row["name"], species=int(row["species"]), scores=history,
                              hybrid=int(row["hybrid"]), mutation=int(row["mutation"]), toy=int(row["toy"]),
                              seed=row["seed"])
-    if set(rows) != set(FAMILIES + SAMPLES + PAIR):
+    terminal = rows.get(PAIR[0], {}).get("stage")
+    if terminal not in (9, 10):
+        raise ValueError("Expected a comparison subject at E9 or E10")
+    families = family_keys(terminal)
+    if set(rows) != set(families + SAMPLES + PAIR):
         raise ValueError("Expected 12 families at four ages, 100 samples and one matched pair")
-    for i, key in enumerate(FAMILIES):
+    for i, key in enumerate(families):
         a = rows[key]
-        if (a["stage"] != STAGES[i % 4] or a["seed"] != rows[FAMILIES[i - i % 4]]["seed"]
+        if (a["stage"] != int(key.rsplit("-E", 1)[1]) or a["seed"] != rows[families[i - i % 4]]["seed"]
                 or a["species"] != (i // 4 if a["stage"] else -1)):
             raise ValueError(f"Incorrect family sequence for {key}")
-    if any(rows[k]["stage"] != 9 for k in SAMPLES + PAIR):
-        raise ValueError("The population and both comparison subjects must reach E9")
+    if any(rows[k]["stage"] != terminal for k in SAMPLES + PAIR):
+        raise ValueError(f"The population and both comparison subjects must reach E{terminal}")
     if len({rows[k]["seed"] for k in SAMPLES}) != len(SAMPLES):
         raise ValueError("Repeated individual in population")
     a, b = (rows[k] for k in PAIR)
@@ -62,6 +70,9 @@ def transcode(paths, codec, filters, destination):
 
 def make_review(source, output):
     rows = read_capture(source)
+    terminal = rows[PAIR[0]]["stage"]
+    families = family_keys(terminal)
+    sheet = f"E{terminal}.jpg"
     output.mkdir(parents=True, exist_ok=True)
     paths = [source / f"{key}.png" for key in rows]
     sizes = set()
@@ -83,27 +94,28 @@ def make_review(source, output):
         transcode(paths, "png", f"crop={side}:{side}:{x}:{y},scale={size}:{size}:flags=lanczos", temp / "%03d.jpg")
         for i, key in enumerate(rows, 1):
             (temp / f"{i:03d}.jpg").rename(temp / f"{key}.jpg")
-        transcode([temp / f"{key}.jpg" for key in FAMILIES[3::4]], "mjpeg",
-                  "scale=280:280:flags=lanczos,tile=4x3:padding=4:margin=4:color=0x081a25", temp / "E9.jpg")
+        transcode([temp / f"{key}.jpg" for key in families[3::4]], "mjpeg",
+                  "scale=280:280:flags=lanczos,tile=4x3:padding=4:margin=4:color=0x081a25", temp / sheet)
         transcode([temp / f"{key}.jpg" for key in PAIR], "mjpeg",
                   "tile=2x1:padding=4:margin=4:color=0x081a25", temp / "pair.jpg")
         encoded = json.dumps(rows, separators=(",", ":")).replace("<", r"\u003c")
         video = FILM if (output / "evolution.mp4").is_file() else ""
-        html = PAGE.replace("__DATA__", encoded).replace("__FILM__", video)
+        html = (PAGE.replace("__FILM__", video).replace("__FINAL__", str(terminal))
+                .replace("__FAMILIES__", json.dumps(families)).replace("__DATA__", encoded))
         (temp / "review.html").write_text(html, encoding="utf-8")
         targets = output / "images"
         targets.mkdir(exist_ok=True)
         for file in temp.glob("*.jpg"):
-            file.replace((output if file.name in ("E9.jpg","pair.jpg") else targets) / file.name)
+            file.replace((output if file.name in (sheet, "pair.jpg") else targets) / file.name)
         (temp / "review.html").replace(output / "review.html")
     print(output / "review.html")
 
 
 FILM = """<section id="film">
 <h2>Cử chỉ của từng loài</h2>
-<p>Chọn một loài để xem COghe ở E2, E5 và cách nó đáp lại khi được chạm ở E9.</p>
+<p>Chọn một loài để xem COghe ở E2, E5 và cách nó đáp lại khi được chạm ở E__FINAL__.</p>
 <div class="viewer">
-<video id="reel" src="evolution.mp4" controls playsinline preload="metadata" poster="images/family-00-E9.jpg" aria-label="COghe ở ba mốc tiến hoá"></video>
+<video id="reel" src="evolution.mp4" controls playsinline preload="metadata" poster="images/family-00-E__FINAL__.jpg" aria-label="COghe ở ba mốc tiến hoá"></video>
 <div id="chapters"></div>
 </div>
 </section>"""
@@ -154,7 +166,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:v
 <header><strong>COghe <small>Hồ sơ tiến hoá</small></strong><nav><a href="#compare">So sánh</a><a href="#families">12 loài</a><a href="#pets">100 cá thể</a></nav></header>
 <section id="compare">
 <div class="kicker">THÍ NGHIỆM 01</div><h1>Thứ tự luyện tập thay đổi COghe thế nào?</h1>
-<p>Cùng một COghe sơ sinh, cùng cách chăm sóc và cùng điểm số khi đạt E9. Hãy xem điều gì xảy ra khi đổi thứ tự luyện Sức mạnh và Linh hoạt.</p>
+<p>Cùng một COghe sơ sinh, cùng cách chăm sóc và cùng điểm số khi đạt E__FINAL__. Hãy xem điều gì xảy ra khi đổi thứ tự luyện Sức mạnh và Linh hoạt.</p>
 <div class="pair" id="duo"></div><div class="summary" id="totals"></div>
 <details><summary>Xem lịch sử điểm của hai nhánh</summary>
 <table><thead><tr><th>Mốc</th><th>A · Titan</th><th>B · Leviathan</th></tr></thead><tbody id="path"></tbody></table>
@@ -162,9 +174,9 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:v
 </details>
 </section>
 __FILM__
-<section id="families"><div class="kicker">THÍ NGHIỆM 02</div><h2>Từ sơ sinh đến E9</h2>
+<section id="families"><div class="kicker">THÍ NGHIỆM 02</div><h2>Từ sơ sinh đến E__FINAL__</h2>
 <p>Mỗi hàng ghi lại bốn mốc của cùng một cá thể. Chọn một ảnh để xem chỉ số, đặc điểm lai và món đồ chơi COghe nhớ ở thời điểm đó.</p>
-<div class="head"><span>Loài tại E9</span><span>E0</span><span>E2</span><span>E5</span><span>E9</span></div><div id="familial"></div>
+<div class="head"><span>Loài tại E__FINAL__</span><span>E0</span><span>E2</span><span>E5</span><span>E__FINAL__</span></div><div id="familial"></div>
 </section>
 <section id="pets"><div class="kicker">THÍ NGHIỆM 03</div><h2>100 cá thể trưởng thành</h2>
 <p>100 mã khởi tạo liên tiếp với các lịch luyện tập và chăm sóc khác nhau. Giữ cả những cá thể trông giống nhau để dễ đối chiếu. Đây là mẫu thử kỹ thuật, không đại diện cho tỉ lệ xuất hiện trong game.</p>
@@ -176,7 +188,7 @@ __FILM__
 </div>
 <div id="samples" class="grid"></div>
 </section>
-<footer>Ảnh chụp trực tiếp từ Unity trên macOS, trong cùng buồng quan sát. Mọi ảnh dùng chung khung cắt. <a href="E9.jpg">Mở ảnh tổng hợp 12 loài ở E9</a>.</footer>
+<footer>Ảnh chụp trực tiếp từ Unity trên macOS, trong cùng buồng quan sát. Mọi ảnh dùng chung khung cắt. <a href="E__FINAL__.jpg">Mở ảnh tổng hợp 12 loài ở E__FINAL__</a>.</footer>
 </main>
 <dialog id="focus" aria-labelledby="subject">
 <div class="top"><h2 id="subject"></h2><button id="dismiss" autofocus>Đóng</button></div>
@@ -186,7 +198,7 @@ __FILM__
 <script>
 const data=__DATA__;
 const byId=id=>document.getElementById(id);
-const pair=['pair-A','pair-B'], families=Object.keys(data).filter(k=>k.startsWith('family-')).sort();
+const pair=['pair-A','pair-B'], families=__FAMILIES__, terminal=__FINAL__;
 const samples=Object.keys(data).filter(k=>k.startsWith('sample-')).sort();
 const sports=['Sức mạnh','Linh hoạt','Sáng tạo','Sức bền'], ink=['#ffae89','#83f6d7','#dab6ff','#ffd288'];
 const traits=['Không đột biến','Song sinh','Lõi phát sáng','Vệ tinh','Đảo ngược','Mô phỏng','Nhật thực'];
@@ -196,21 +208,21 @@ function tile(k,tag,desc) {
  const r=data[k], name=nameOf(r), alt=name+' · E'+r.stage;
  return `<button type="button" class="tile" data-key="${k}" aria-label="${tag} ${alt}"><img loading="lazy" src="images/${k}.jpg" alt="${alt}">${tag?`<span class="badge">${tag}</span>`:''}${desc?`<span class="copy"><b>${name}</b><small>${desc}</small></span>`:''}</button>`;
 }
-byId('duo').innerHTML=pair.map((k,i)=>tile(k,(i?'B':'A')+' · E9',i?'Linh hoạt rồi đến Sức mạnh':'Sức mạnh rồi đến Linh hoạt')).join('');
-byId('totals').innerHTML=sports.map((s,i)=>`<span><i class="dot" style="--tone:${ink[i]}"></i>${s} <b>${data[pair[0]].scores[9][i]}</b></span>`).join('');
+byId('duo').innerHTML=pair.map((k,i)=>tile(k,(i?'B':'A')+' · E'+terminal,i?'Linh hoạt rồi đến Sức mạnh':'Sức mạnh rồi đến Linh hoạt')).join('');
+byId('totals').innerHTML=sports.map((s,i)=>`<span><i class="dot" style="--tone:${ink[i]}"></i>${s} <b>${data[pair[0]].scores[terminal][i]}</b></span>`).join('');
 const scoresAt=a=>a.map((value,i)=>`<b style="color:${ink[i]}">${value}</b>`).join(' · ');
 byId('path').innerHTML=data[pair[0]].scores.map((a,i)=>{
  const b=data[pair[1]].scores[i];
  return `<tr class="${a.every((v,j)=>v===b[j])?'common':''}"><th>E${i}</th><td>${scoresAt(a)}</td><td>${scoresAt(b)}</td></tr>`;
 }).join('');
 const options=(id,arr)=>arr.forEach((label,i)=>byId(id).add(new Option(label,i)));
-options('species',families.filter(k=>data[k].stage===9).map(k=>data[k].name));
+options('species',families.filter(k=>data[k].stage===terminal).map(k=>data[k].name));
 options('hybrid',sports);options('mutation',traits);
 const reel=byId('reel');
 if(reel){
  const chapters=byId('chapters');
  const length=130/30;
- chapters.innerHTML=families.filter(k=>data[k].stage===9).map(k=>
+ chapters.innerHTML=families.filter(k=>data[k].stage===terminal).map(k=>
   `<button type="button"><img src="images/${k}.jpg" loading="lazy" alt="">${data[k].name}</button>`).join('');
  const list=Array.from(chapters.children);
  const active=()=>list.forEach((button,i)=>button.setAttribute('aria-current',String(i===Math.min(list.length-1,Math.floor(reel.currentTime/length)))));
@@ -238,7 +250,7 @@ const modal=byId('focus');
 function inspect(step){
  position=(position+step+current.length)%current.length;
  const k=current[position],r=data[k],s=r.scores.at(-1),peak=Math.max(...s,1);
- const label=k.startsWith('sample')?'#'+k.slice(-3):k.startsWith('pair')?'Nhánh '+k.slice(-1):data[k.slice(0,-1)+'9'].name;
+ const label=k.startsWith('sample')?'#'+k.slice(-3):k.startsWith('pair')?'Nhánh '+k.slice(-1):data[k.split('-E')[0]+'-E'+terminal].name;
  byId('photo').src='images/'+k+'.jpg';byId('photo').alt=nameOf(r);
  byId('subject').textContent=nameOf(r)+' · E'+r.stage;
  byId('rank').textContent=(position+1)+' / '+current.length;

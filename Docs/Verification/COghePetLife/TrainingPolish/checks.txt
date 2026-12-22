@@ -1,0 +1,75 @@
+Unity 6000.3.19f1 · macOS · isolated Training test player
+SHA-256   6d200d83b271e8b0d559181113fbf7f98cc9d0c5037d154ead4f2d92a23eb5a8
+
+agility-games.log
+PET_AGILITY_SOLVED 3840 simulations at 13,15,30,60,90,120 Hz
+PET_AGILITY_PASS 20 live stages, 3840 solves, gates, input, retries, audio and rewards
+
+glass-story.log
+PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab + two drills sun E2 drops=10 needs=63,88,90,100
+
+lessons.log
+PET_LESSONS_PASS played=21 claimed=115 E2
+
+mini-games.log
+PET_MINI_SOLVED 3072 solves across all 32 replay seeds at six frame rates
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+
+tablet-agility-games.log
+PET_AGILITY_SOLVED 3840 simulations at 13,15,30,60,90,120 Hz
+PET_AGILITY_PASS 20 live stages, 3840 solves, gates, input, retries, audio and rewards
+
+tablet-mini-games.log
+PET_MINI_SOLVED 3072 solves across all 32 replay seeds at six frame rates
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+
+tablet-training-tour.log
+PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+
+training-tour.log
+PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+
+PetGestures.sh
+21 non-Slime lessons, 1512 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+21 training sound traces and clip checks passed at 15 Hz
+21 training sound traces and clip checks passed at 30 Hz
+21 training sound traces and clip checks passed at 60 Hz
+21 training sound traces and clip checks passed at 120 Hz
+
+UI vertex totals by skill and challenge
+PET_AGILITY_GAME game=0 tier=0 score=330 vertices=3983 sounds=21
+PET_AGILITY_GAME game=0 tier=1 score=600 vertices=4030 sounds=34
+PET_AGILITY_GAME game=0 tier=2 score=1075 vertices=4044 sounds=50
+PET_AGILITY_GAME game=0 tier=3 score=1425 vertices=4044 sounds=64
+PET_AGILITY_GAME game=1 tier=0 score=330 vertices=3446 sounds=18
+PET_AGILITY_GAME game=1 tier=1 score=600 vertices=3499 sounds=27
+PET_AGILITY_GAME game=1 tier=2 score=900 vertices=3550 sounds=39
+PET_AGILITY_GAME game=1 tier=3 score=1200 vertices=3503 sounds=51
+PET_AGILITY_GAME game=2 tier=0 score=405 vertices=4467 sounds=17
+PET_AGILITY_GAME game=2 tier=1 score=725 vertices=4467 sounds=22
+PET_AGILITY_GAME game=2 tier=2 score=1075 vertices=4467 sounds=32
+PET_AGILITY_GAME game=2 tier=3 score=1425 vertices=4467 sounds=42
+PET_AGILITY_GAME game=3 tier=0 score=405 vertices=2909 sounds=18
+PET_AGILITY_GAME game=3 tier=1 score=725 vertices=2909 sounds=27
+PET_AGILITY_GAME game=3 tier=2 score=1075 vertices=2909 sounds=37
+PET_AGILITY_GAME game=3 tier=3 score=1425 vertices=3177 sounds=47
+PET_AGILITY_GAME game=4 tier=0 score=330 vertices=4296 sounds=18
+PET_AGILITY_GAME game=4 tier=1 score=600 vertices=4331 sounds=28
+PET_AGILITY_GAME game=4 tier=2 score=900 vertices=4325 sounds=40
+PET_AGILITY_GAME game=4 tier=3 score=1200 vertices=4279 sounds=52
+PET_MINI_PATH 0/0 best=135 vertices=4591 cues=32
+PET_MINI_PATH 1/0 best=260 vertices=3412 cues=13
+PET_MINI_PATH 2/0 best=225 vertices=4737 cues=31
+PET_MINI_PATH 3/0 best=560 vertices=5021 cues=16
+PET_MINI_PATH 0/1 best=305 vertices=5124 cues=54
+PET_MINI_PATH 1/1 best=670 vertices=3803 cues=38
+PET_MINI_PATH 2/1 best=375 vertices=5395 cues=56
+PET_MINI_PATH 3/1 best=1110 vertices=5778 cues=26
+PET_MINI_PATH 0/2 best=455 vertices=5581 cues=92
+PET_MINI_PATH 1/2 best=905 vertices=3735 cues=46
+PET_MINI_PATH 2/2 best=550 vertices=6495 cues=85
+PET_MINI_PATH 3/2 best=1920 vertices=5814 cues=39
+PET_MINI_PATH 0/3 best=850 vertices=7294 cues=158
+PET_MINI_PATH 1/3 best=1365 vertices=4132 cues=91
+PET_MINI_PATH 2/3 best=750 vertices=7589 cues=142
+PET_MINI_PATH 3/3 best=2920 vertices=5810 cues=55

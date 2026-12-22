@@ -7,6 +7,7 @@ namespace AlienPet.Abyss
     public sealed partial class LifeGame
     {
         static readonly string[] ToyNames={"Orbit ball","Drums","Air horn","Bubbles","Spinning top","Music box","Lantern","Twin ink","Little band"};
+        static readonly string[] ToyArt={"play","drums","horn","bubbles","top","musicbox","lantern","twin","band"};
         static readonly string[] ToyIcons={"ball","drum","horn","bath","rotate","note","sun","draw","music"};
         static readonly string[] ToySounds={"drum_lo","horn_1","creature_ack_2"};
         static readonly string[] HornKeys={"horn_0","horn_1","horn_2"};
@@ -18,14 +19,15 @@ namespace AlienPet.Abyss
         };
         int toy;
         int playStep,echoIndex,toyMask,strokeN,lofts;
-        readonly int[] phrase=new int[3];
+        readonly int[] phrase=new int[3],toyShelf=new int[ToyNames.Length];
         readonly Vector2[] doodle=new Vector2[56];
-        float playWait,response,span,squish,twist,keyTurn,originX,originY,way;
+        float playWait,response,span,squish,twist,keyTurn,originX,way;
         bool lofty,answered;
         const int ToyDrag=87;
         Color Tint=>ToyInk[toy];
         float Phase=>span>0?Clamp01(1-response/span):0;
         float Motion=>d.Reduced?0:1;
+        float ToySize=>.82f+.46f*(1-Ramp(d.Stage,1,6));
         bool Busy=>span>0 || playWait>0;
         bool Handling=>drag==ToyDrag;
 
@@ -35,41 +37,65 @@ namespace AlienPet.Abyss
             if(Handling)drag=-1;
             playStep=echoIndex=toyMask=strokeN=lofts=0;
             playWait=response=span=squish=twist=keyTurn=0;
-            originX=195;originY=600;way=1;lofty=answered=false;
+            originX=195;way=1;lofty=answered=false;volley=default;volleyLift=0;
+        }
+
+        // Stable item IDs remain the keys in the save and in a duet. Early
+        // gifts such as Bubbles are shown before locked lower-index toys.
+        void ArrangeShelf(){
+            int slot=0;
+            for(int i=0;i<ToyNames.Length;i++)if(d.Toys[i]!=0)toyShelf[slot++]=i;
+            for(int i=0;i<ToyNames.Length;i++)if(d.Toys[i]==0)toyShelf[slot++]=i;
         }
 
         void Shop(){
             room=5;
+            if(drag>=0&&d.Toys[drag]!=0){
+                // An owned item can be picked up and put down on the deck.
+                // Releasing a tap works too. Dragging never buys another toy.
+                if(back){drag=-1;return;}
+                if(p.Up){toy=drag;Go(Page.Toys);return;}
+                Title(ToyNames[drag]);
+                py=473;factor=ToySize;
+                ui.Glow(195,598,111,Alpha(AquaUI,.38f));
+                ui.Box(126,618,138,10,5,Alpha(InkUI,.37f));
+                ui.Badge(ToyArt[drag],Clamp(p.X,44,346),Clamp(p.Y,129,710),104);
+                ui.Station(77,739,236,46);
+                ui.Text("Let go to play",195,762,17,LabelUI,true);
+                return;
+            }
             visible=false;
-            ui.Shade(.62f);
+            ui.Shade(.25f);
             if(Top("Toy chest",Page.Toys))return;
             Wallet();
-            Caption("Play together to lift COghe’s mood",144);
-            for(int i=0;i<9;i++){
-                float x=16+i%3*122,y=182+i/3*167;
+            if(time>=until&&string.IsNullOrEmpty(m.Error)){
+                ui.Station(30,122,330,39);
+                ui.Text("Pick a toy and drag it out",195,141,15,LabelUI,true);
+            }
+            ArrangeShelf();
+            for(int slot=0;slot<toyShelf.Length;slot++){
+                int i=toyShelf[slot];
+                float x=16+slot%3*122,y=182+slot/3*167;
                 var c=ToyInk[i];
                 int level=PetLifeModel.ToyLevel[i],price=PetLifeModel.ToyCost[i];
                 bool own=d.Toys[i]!=0,ready=own || d.Level>=level,buy=ready && !own;
                 bool picked=own && i==toy;
-                ui.Plate(x,y,114,156,21,picked?c:Rim,picked?C(0x133447):Panel);
+                ui.Plate(x,y,114,156,17,picked?SignalUI:EdgeUI,picked?C(0x285b55):ready?DeckUI:BaseUI);
                 float cx=x+57;
-                ui.Glow(cx,y+48,54,Alpha(c,own||buy?.34f:.11f));
-                ui.Dot(cx,y+49,31,Alpha(c,.16f));
-                ui.Arc(cx,y+49,31,1.6f,.42f,4.38f,Alpha(c,.68f));
-                if(i==0)Moon(cx,y+49,24);
-                else if(i==8){
-                    ui.Icon("note",cx-8,y+45,31,c);
-                    ui.Icon("note",cx+10,y+52,25,Gold);
-                }else ui.Icon(ToyIcons[i],cx,y+49,37,ready?c:Dim);
-                if(i==d.Favorite)ui.Icon("heart",x+94,y+19,16,Peach);
-                ui.Text(ToyNames[i],cx,y+96,14,White,true);
-                ui.Box(x+10,y+115,94,30,14,own?Alpha(c,.20f):Navy);
-                if(own)ui.Text(picked?"Playing":"Play",cx,y+130,13,c,true);
+                ui.Dot(cx,y+49,35,Alpha(c,ready?.28f:.10f));
+                ui.Badge(ToyArt[i],cx,y+46,ready?88:71);
+                if(i==d.Favorite)ui.Badge("heart",x+94,y+19,24);
+                ui.Text(ToyNames[i],cx,y+96,15,ready?LabelUI:SubUI,true);
+                ui.Box(x+10,y+115,94,30,14,own?SignalUI:buy?IvoryUI:DeckUI);
+                if(own)ui.Text(picked?"Playing":"Play",cx,y+130,14,InkUI,true);
+                else if(buy && price==0)ui.Text("Free",cx,y+130,14,InkUI,true);
                 else {
-                    ui.Icon(buy?"drop":"lock",x+30,y+130,15,buy?Mint:Dim);
-                    ui.Text(buy?price.ToString():"Lv "+level,x+65,y+130,13,buy?Mint:Dim,true);
+                    if(buy)ui.Badge("drop",x+30,y+130,24);
+                    else ui.Icon("lock",x+30,y+130,16,SubUI);
+                    ui.Text(buy?price.ToString():"Lv "+level,x+65,y+130,14,buy?InkUI:SubUI,true);
                 }
-                if(!Hit(x,y,114,156))continue;
+                if(Hit(x,y,114,156))drag=i;
+                if(drag!=i || !p.Up || !p.In(x,y,114,156))continue;
                 if(own){toy=i;Go(Page.Toys);return;}
                 if(!ready)Say("Unlocks at level "+level,"glass_tok",false);
                 else if(d.Recovery!=0)Say("Let's recover first","creature_hm",false);
@@ -81,13 +107,21 @@ namespace AlienPet.Abyss
 
         void Toys(bool shortcut=false){
             if(toy<0||toy>=9||d.Toys[toy]==0)toy=0;
-            room=5; py=473;factor=.82f;
+            room=5; py=473;factor=ToySize;
             if(Top(ToyNames[toy]))return;
-            ui.Icon("heart",96,94,20,Peach);
-            Meter(114,90,178,(float)d.Need[3]*.01f,Peach,9);
+            NeedBar(3);
             if(!d.Guided){
                 if(Button("Toy chest",shortcut?22:57,739,shortcut?137:276,58,shortcut?default:Mint)){Go(Page.Shop);return;}
                 if(Round("pet",351,48)){Go(Page.Home);return;}
+                // Page through owned toys only. Never interrupt a throw or
+                // the answering part of a duet, or turn a swipe into a buy.
+                if(!Busy && !Handling && playStep==0){
+                    int next=OwnedToy(1);
+                    if(next!=toy){
+                        if(Round("back",48,699)){toy=OwnedToy(-1);Go(Page.Toys);return;}
+                        if(Round("arrow",342,699)){toy=next;Go(Page.Toys);return;}
+                    }
+                }
             }
 
             if(playWait>0){
@@ -108,15 +142,14 @@ namespace AlienPet.Abyss
                 case 7:cue=MirrorInk();break;
                 default:cue=Concert();break;
             }
-            Card(21,163,348,48,22);
-            Caption(playWait>0?"Again?":cue,187,playWait>0?Gold:White);
+            CareCue(playWait>0?"Again?":cue);
             int count=toy==3||toy==7?1:toy==4||toy==5?2:3;
             if(span>0){
                 float f=Phase;
                 Meter(116,696,158,f,Tint);
                 if(response<=0){
                     span=0;
-                    if(toy==0){playStep++;if(playStep>=3)ShareJoy();}
+                    if(toy==0){if(answered&&volley.Bounced&&++playStep>=3)ShareJoy();}
                     else ShareJoy();
                 }
             }else{
@@ -127,6 +160,14 @@ namespace AlienPet.Abyss
                 }
             }
             stretch*=1-Motion*.08f*squish;
+        }
+
+        int OwnedToy(int step){
+            for(int i=1;i<ToyNames.Length;i++){
+                int id=(toy+step*i+ToyNames.Length)%ToyNames.Length;
+                if(d.Toys[id]!=0)return id;
+            }
+            return toy;
         }
 
         void Reply(float seconds){
@@ -150,48 +191,83 @@ namespace AlienPet.Abyss
 
         void Moon(float x,float y,float r){
             ui.Glow(x,y,2.05f*r,Alpha(ToyInk[0],.38f));
-            ui.Orb(x,y,r,C(0xabf8ff),C(0x27729c));
-            ui.Arc(x,y,r*.83f,r*.12f,.1f,3.86f,Mint);
-            ui.Icon("star",x+.12f*r,y+.04f*r,r,C(0xfff1a2));
-            ui.Dot(x-r*.42f,y-r*.49f,r*.14f,White);
+            float spin=0,compress=0;
+            if(span>0&&!d.Reduced){
+                float t=volley.Clock;
+                spin=way*(4.1f*Min(t,volley.Hit)-4.8f*Max(0,t-volley.Hit));
+                if(answered){
+                    float touch=Clamp01((t-volley.Hit)/OrbitVolley.Contact);
+                    float bounce=Clamp01((t-volley.Floor+.015f)/.074f);
+                    compress=.16f*Sin(PI*touch)+.12f*Sin(PI*bounce);
+                }
+            }
+            ui.Ball(x,y,r*2.43f,spin,compress);
         }
 
+        OrbitVolley volley;
+        Vector2 forehead=new Vector2(195,345);
+        float volleyLift;
         string CatchMoon(){
-            float x=195,y=600,r=37;
-            if(!Busy && span==0){
+            float x=195,y=600;
+            if(!Busy){
                 if(p.Down&&p.Distance(x,y)<76)drag=ToyDrag;
                 if(Handling){
                     x=Clamp(p.X,45,345);y=Clamp(p.Y,470,639);
                     if(p.Up){
+                        float height=InverseLerp(10,154,firstY-p.Y);
                         lofty=firstY-p.Y>60;
                         if(lofty)lofts++;
                         way=Abs(x-195)>25?Sign(x-195):playStep%2==0?1:-1;
-                        originX=x;originY=y;
-                        Sound(lofty?"creature_whoosh":"glass_tok",.32f);
-                        Reply(1.87f);
+                        volley.Throw(x,y,way,height,forehead,d.Reduced);
+                        Sound("creature_whoosh",.30f+.11f*height);
+                        Reply(volley.End);
                     }
                 }
             }
+            ui.Glow(195,646,71,Alpha(Mint,.21f));
             if(span>0){
-                float f=Phase,hit=Sin(f*PI),landing=SmoothStep(0,1,f*2);
-                float vx=195+way*87;
-                x=f<.5f?Lerp(originX,vx,landing):Lerp(vx,195,SmoothStep(0,1,f*2-1));
-                y=(f<.5f?Lerp(originY,438,landing):Lerp(438,600,SmoothStep(0,1,f*2-1)))-
-                    (lofty?136:10)*hit-23*Abs(Sin(f*2*PI));
-                r*=1-.32f*hit;
-                px+=way*42*hit;py-=Motion*hit*(lofty?60:6);
-                turn=-Motion*way*hit*(lofty?15:9);
-                stretch+=Motion*(lofty?.23f:-.21f)*hit;
-                if(f>=.5f&&!answered){
-                    answered=true;
-                    Sound(lofty?"creature_pop":"creature_land");
-                    Sound("glass_tok",.35f);
+                float elapsed=span-response;
+                px+=volley.Approach(elapsed);
+                volleyLift=volley.Height(elapsed);
+                py-=volleyLift;
+            }else{
+                volleyLift=0;
+                ui.Box(x-30,639,60,6,3,Alpha(Navy,.52f));
+                Moon(x,y,37);
+            }
+            return span>0?"Catch and return!":"Tap to toss or flick up for height";
+        }
+
+        // Called after drawing the skin, at the actual projected brow rather
+        // than a hardcoded height for every species and camera angle.
+        void VolleyContact(Vector2 top){
+            forehead=top;
+            if(span<=0)return;
+            float elapsed=span-response;
+            bool landed=volley.Bounced;
+            volley.Advance(elapsed,top);
+            if(volley.Returned&&volley.End!=span){
+                span=volley.End;response=Max(0,span-elapsed);
+            }
+            if(volley.Returned&&!answered){
+                answered=true;
+                Sound("creature_pop",.42f);
+                Sound("glass_tok",.22f);
+            }
+            if(volley.Bounced&&!landed)Sound("creature_land",.32f);
+            Vector2 ball=volley.Position;
+            float air=InverseLerp(600,225,ball.y);
+            float r=volley.BallRadius(elapsed);
+            ui.Box(ball.x-29+11*air,639,58-22*air,5,2.5f,Alpha(Navy,.52f-.39f*air));
+            if(answered&&!d.Reduced){
+                float u=InverseLerp(0,.18f,elapsed-volley.Hit);
+                if(u<1)for(int i=0;i<5;i++){
+                    float a=PI*(.12f+.19f*i);
+                    float x=Cos(a),y=Sin(a);
+                    ui.Line(top.x+x*30,top.y-y*30,top.x+x*(33+19*u),top.y-y*(33+19*u),3*(1-u),Alpha(Gold,1-u));
                 }
             }
-            ui.Glow(195,646,71,Alpha(Mint,.21f));
-            ui.Box(x-30,639,60,6,3,Alpha(Navy,.52f));
-            Moon(x,y,r);
-            return span>0?"Catch and return!":"Tap to roll or flick up to toss";
+            Moon(ball.x,ball.y,r);
         }
 
         string BeatDrum(){
@@ -217,11 +293,9 @@ namespace AlienPet.Abyss
                 int striking=answered?1-phrase[1]:playStep>0?phrase[playStep-1]:-1;
                 if(i==striking)y+=squish*9;
                 Color c=i==0?Peach:Gold;
-                ui.Gradient(x-67,y,134,82,21,c,C(0x6e4056));
-                for(int j=-2;j<=2;j++)ui.Line(x+j*21-7,y+31,x+j*21+5,y+74,4,Alpha(White,.54f));
-                ui.Box(x-71,y-5,142,55,27,Navy);
-                ui.Gradient(x-68,y-4,136,48,24,White,c);
-                ui.Icon("spark",x,y+21,25,C(0xaa5e54));
+                ui.Glow(x,595,86,Alpha(c,.38f));
+                ui.Box(x-51,640,102,10,5,Alpha(InkUI,.53f));
+                ui.Badge("drums",x,y+13,137);
                 if(i==striking)ui.Glow(x,y+18,68,Alpha(White,squish*.55f));
             }
             return span>0?"Listen to my beat!":playStep==1?"One more beat":"Tap two beats on the drums";
@@ -247,8 +321,8 @@ namespace AlienPet.Abyss
                 float x=97+98*i,y=touched?552:535;
                 var c=touched?Mint:Gold;
                 ui.Box(x-12,y,24,632-y,10,c);
-                ui.Plate(x-37,y,74,42,18,c,touched?c:Panel);
-                ui.Icon("note",x,y+21,25,touched?Navy:c);
+                ui.Enamel(x-37,y,74,42,18,touched?AquaUI:HoneyUI);
+                ui.Icon("note",x,y+21,25,InkUI);
             }
             if(span>0){
                 float song=Phase*3;
@@ -326,13 +400,15 @@ namespace AlienPet.Abyss
             }
             float x=195+Motion*Sin(twist*.24f)*17;
             ui.Glow(x,598,82,Alpha(Lilac,.32f));
-            ui.Tri(new Vector2(x-57,578),new Vector2(x+57,578),new Vector2(x,648),Lilac);
-            ui.Box(x-62,555,124,47,22,Navy);
-            ui.Gradient(x-58,558,116,39,19,Lilac,C(0x804c9b));
-            ui.Box(x-8,518,16,58,8,Gold);
+            ui.Box(x-30,636,60,7,3,Alpha(InkUI,.53f));
             for(int i=0;i<4;i++){
                 float a=twist+i*PI/2;
-                ui.Dot(x+41*Cos(a),578+11*Sin(a),5,Mint);
+                if(Sin(a)<0)ui.Dot(x+65*Cos(a),589+14*Sin(a),4,Mint);
+            }
+            ui.Badge("top",x,581,137);
+            for(int i=0;i<4;i++){
+                float a=twist+i*PI/2;
+                if(Sin(a)>=0)ui.Dot(x+65*Cos(a),589+14*Sin(a),4,Mint);
             }
             return span>0?"Round and round!":playStep==0?"Swipe the top sideways":"Tap COghe to spin together";
         }
@@ -351,12 +427,13 @@ namespace AlienPet.Abyss
                 if(Handling && travel>64)Reply(3.65f);
                 ui.Glow(195,405,117,Alpha(Lilac,.15f*(1+Cos(time*7))));
             }
-            ui.Plate(99,520,194,132,19,Lilac,Panel);
-            ui.Dot(195,586,50,Navy);
-            ui.Arc(195,586,49,4,-PI/2,2*PI*keyTurn-PI/2,Mint);
+            ui.Enamel(79,520,232,132,24,GrapeUI);
+            ui.Badge("musicbox",136,580,101);
+            ui.Dot(247,586,50,Navy);
+            ui.Arc(247,586,49,4,-PI/2,2*PI*keyTurn-PI/2,Mint);
             float a=keyTurn*2*PI-Phase*PI*4;
-            float x=195+38*Cos(a),y=586+38*Sin(a);
-            ui.Line(195,586,x,y,8,Lilac);ui.Dot(x,y,11,Gold);ui.Dot(195,586,8,White);
+            float x=247+38*Cos(a),y=586+38*Sin(a);
+            ui.Line(247,586,x,y,8,Lilac);ui.Dot(x,y,11,Gold);ui.Dot(247,586,8,White);
             if(span>0){
                 float beat=8*Phase;
                 int i=Min(7,(int)beat);
@@ -391,8 +468,7 @@ namespace AlienPet.Abyss
                 ui.Icon("star",target,588,27,Mint);
             }
             ui.Glow(x,588,80,Alpha(Gold,.41f));
-            ui.Box(x-13,606,26,42,10,Gold);
-            ui.Orb(x,588,30,White,Gold);
+            ui.Badge("lantern",x,588,91);
             return span>0?"Follow my shadow":"Move the lantern to each star";
         }
 
@@ -408,7 +484,8 @@ namespace AlienPet.Abyss
                 }
                 if(p.Up && strokeN>1 && travel>=58){Reply(1.92f);Sound("creature_ack_1");}
             }
-            ui.Plate(21,505,348,159,23,Rim,Navy);
+            ui.Station(21,505,348,159);
+            ui.Box(28,512,334,145,18,Navy);
             for(int j=0;j<10;j++)ui.Dot(195,522+14*j,1.5f,Dim);
             int mirror=span>0?FloorToInt(strokeN*Phase):playWait>0?strokeN:0;
             for(int i=1;i<strokeN;i++){
@@ -435,9 +512,8 @@ namespace AlienPet.Abyss
             for(int i=0;i<3;i++){
                 float x=85+110*i;
                 bool picked=(toyMask&(1<<i))!=0;
-                var c=tones[(i+2)%4];
-                ui.Plate(x-48,539,96,106,22,c,picked?c:Panel);
-                ui.Icon(ToyPips[i],x,591,41,picked?Navy:c);
+                ui.Station(x-48,539,96,106,17,picked);
+                ui.Badge(i==0?"drums":i==1?"horn":"band",x,591,78);
                 if(!Busy && !picked && Hit(x-48,539,96,106)){
                     toyMask|=1<<i;
                     phrase[playStep++]=i;
@@ -462,7 +538,7 @@ namespace AlienPet.Abyss
                 if(i<playStep)ui.Icon(ToyPips[phrase[i]],x,496,23,cursor==i?Navy:Gold);
                 else ui.Dot(x,496,4,Rim);
             }
-            return span>0?"Two times together!":"Choose the order of the three sounds";
+            return span>0?"Two times together!":"Pick all three sounds in order";
         }
     }
 }

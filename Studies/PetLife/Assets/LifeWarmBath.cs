@@ -21,7 +21,7 @@ namespace AlienPet.Abyss
 
         void WarmBath(){
             if(fill<1){
-                if(p.Down && (p.In(52,579,286,119)||p.In(19,367,83,126))){
+                if(p.Down && (p.In(26,712,338,70)||p.In(19,367,83,126))){
                     drag=8;Sound("creature_grab",.34f);
                 }
                 if(drag==8&&p.Held){
@@ -32,15 +32,14 @@ namespace AlienPet.Abyss
                 soakClock+=dt;
                 if(!Warming){washAge=0;Sound("mbox_4",.52f);}
             }
-            Caption(fill>=1?"Ahh... warm and cosy":fill>0?"Keep filling the bath":"A warm soak first",186,Mint);
+            CareCue(fill>=1?"Ahh... warm and cosy":fill>0?"Keep filling the bath":"A warm soak first");
             bool down=drag==8&&p.Held;
-            ui.Plate(53,586,284,106,27,down?White:Mint,down?C(0x185165):Panel);
-            ui.Icon(fill==1?"heart":"drop",102,631,35,fill==1?Peach:Mint);
-            ui.Text(fill==1?"Warm soak":down?"Filling...":"Hold to fill",216,629,20,White,true);
-            Meter(88,663,214,fill,Mint,8);
-            if(!d.Guided){
-                if(Button("Back home",66,735,258,54))Go(Page.Home);
-            }else Caption("Then soap, rinse and dry",761,White);
+            float y=713+(down?3:0);
+            WashTray(-1);
+            ui.Station(26,y,338,63,17,true);
+            ui.Badge(fill>=1?"heart":"drop",128,y+29,36);
+            ui.Text(fill>=1?"Warm soak":down?"Filling...":"Hold to fill",214,y+29,20,InkUI,true);
+            if(fill>0)Meter(60,y+49,270,fill,LabelUI,6);
         }
         void DrawBasin(){
             bool bath=page==Page.Bath;

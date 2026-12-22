@@ -11,6 +11,8 @@ namespace AlienPet.Abyss
         bool framed;
         Vector2 focus,velocity,previous,lead,extent;
         Vector3 origin,right,up;
+        bool windExit;
+        Vector2 port;
 
         public void ResetFollow()=>framed=false;
         Vector2 Project(Vector3 point){
@@ -24,6 +26,14 @@ namespace AlienPet.Abyss
             var min=game.Slime.RoomMin;
             var max=game.Slime.RoomMax;
             origin=game.Root.TransformPoint((min+max)*.5f);
+            // A horizontal current can carry the pet directly through the
+            // outlet. Identify the last stretch from the room geometry once.
+            port=Project(game.Owner.Outlet.position);
+            windExit=false;
+            if(fan)foreach(var zone in fan.Zones){
+                if(zone.Flow.x*exit.x>0 && Abs(zone.Centre.y-exit.y*.001f)<zone.HalfSize.y)
+                    windExit=true;
+            }
             extent=default;
             for(int i=0;i<8;i++){
                 var corner=new Vector3((i&1)==0?min.x:max.x,(i&2)==0?min.y:max.y,(i&4)==0?min.z:max.z);
@@ -42,13 +52,13 @@ namespace AlienPet.Abyss
 
         // Called after the legacy rig, before the controller maps any screen
         // points into the lane. Hold that projection through the release.
-        public void Follow(PetUI ui,float dt,bool reduced,bool paused){
+        public void Follow(PetUI ui,float dt,bool reduced,bool paused,Vector3? arrival=null){
             var lens=game.Owner.View;
             if(!framed)FrameRoom(lens);
             var safe=Screen.safeArea;
             float metres=2*lens.orthographicSize/Max(1,Screen.height);
             var view=new Vector2(safe.width,ui.Pixel(195,98).y-ui.Pixel(195,728).y)*(.5f*metres);
-            var centre=Project(game.Matter.EscapedCount>0?game.Owner.Outlet.position:game.Slime.Centre());
+            var centre=Project(arrival??(game.Matter.EscapedCount>0?game.Owner.Outlet.position:game.Slime.Centre()));
             bool held=paused || game.Slime.Pulling || game.Owner.Lost;
             if(!framed || !held){
                 // A short, filtered prediction along the *observed* flight
@@ -63,6 +73,15 @@ namespace AlienPet.Abyss
                 float yWeight=extent.y<=view.y?.15f:.32f;
                 var target=new Vector2(Pan(desired.x,extent.x,view.x,reduced?0:xWeight),
                                        Pan(desired.y,extent.y,view.y,reduced?0:yWeight));
+                if(windExit && fan.enabled){
+                    // Lead the last gust so the opening is already on screen
+                    // before a touch freezes the view at the landing.
+                    float gap=port.x-centre.x;
+                    float weight=InverseLerp(.30f,.08f,Abs(port.y-centre.y))*
+                        InverseLerp(3*view.x,1.35f*view.x,Abs(gap));
+                    if(weight>0)target.x=Lerp(target.x,centre.x+Sign(gap)*
+                        Min(.61f*view.x,Abs(gap)*.5f),weight);
+                }
                 if(!framed){focus=target;velocity=default;framed=true;}
                 else if(step>0)focus=Vector2.SmoothDamp(focus,target,ref velocity,reduced?.19f:.095f,Infinity,step);
                 // A fast fall must not outrun the frame even on a slow

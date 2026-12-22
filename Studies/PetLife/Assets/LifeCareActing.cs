@@ -9,11 +9,12 @@ namespace AlienPet.Abyss
         // toy keys and reply phases already have authoritative gameplay state.
         void CareActing(ref Pose q,Lineage dna,float side){
             if(d.Reduced){
-                if(page==Page.Kitchen&&drag>=0&&d.Need[0]>=90){
+                if(page==Page.Kitchen&&drag>=0&&m.FullRefusal){
                     q.gape=0;q.purse=.8f;q.lids=Max(q.lids,.53f);
                 }
                 return;
             }
+            EnjoyCare(ref q,side);
             float age=acting==Act.None?float.PositiveInfinity:time-actedAt;
             switch(page){
                 case Page.Kitchen:MealActing(ref q,age,side,dna.CatchStyle==1);break;
@@ -44,8 +45,8 @@ namespace AlienPet.Abyss
                 float near=1-Ramp(p.Distance(px,py-89),35,184);
                 float look=Clamp((p.X-px)/108,-1,1);
                 q.gaze=look;q.up=Clamp((py-89-p.Y)/103,-1,1);
-                if(d.Need[0]>=90){
-                    // A full pet pulls away before the snack reaches its lips.
+                if(m.FullRefusal){
+                    // After the third treat it pulls away before the snack reaches its lips.
                     q.gape=0;q.purse=.8f;q.cheeks=.65f;
                     q.twist=-18*look*near;q.tip=-.13f*look*near;
                     q.lids=Max(q.lids,.53f*near);q.nod+=10*near;q.smile-=.57f*near;
@@ -70,7 +71,7 @@ namespace AlienPet.Abyss
                     case 4:q.lids=Max(q.lids,.54f*near);q.smile-=.77f*near;q.nod-=8*near;break;
                     case 5:q.tip+=look*.073f;q.jump+=9*sniffTwice*want;q.Beam(want);break;
                 }
-            }else if(acting==Act.No&&d.Need[0]>=90&&age<2.11f){
+            }else if(acting==Act.No&&m.FullRefusal&&age<2.11f){
                 // Full belly, then a soft smile once the head shake is over.
                 float rest=Wave(age,.66f,1.17f,2.1f);
                 q.swell+=.94f*rest;q.squash-=.119f*rest;q.up-=.87f*rest;
@@ -262,13 +263,16 @@ namespace AlienPet.Abyss
             }
             switch(toy){
                 case 0:
-                    float brace=Wave(f,.18f,.35f,.49f),bounce=Wave(f,.5f,.61f,.82f);
-                    q.twist+=way*(dna.CatchStyle==1?13:8)*(brace-bounce);
-                    float impact=Wave(f,.42f,.51f,.63f);
-                    q.squash+=-.084f*brace+.056f*bounce;
-                    q.cheeks+=.7f*impact;q.flare+=bounce;
-                    if(lofty){q.rise+=.084f*brace;q.gaze-=way*.56f*bounce;}
-                    else{q.nod-=6*brace;q.tip-=way*.127f*bounce;q.swell+=impact*.63f;}
+                    float elapsed=span-response;
+                    float brace=Wave(elapsed,volley.Push-.24f,volley.Push-.06f,volley.Push+.04f);
+                    float spring=Wave(elapsed,volley.Push-.045f,volley.Push+.06f,volley.Hit);
+                    float impact=Wave(elapsed,volley.Hit-.028f,volley.Hit+.045f,volley.Hit+.136f);
+                    float land=Wave(elapsed,volley.Land-.03f,volley.Land+.053f,volley.Land+.22f);
+                    q.twist+=way*(dna.CatchStyle==1?10:6)*(brace-land);
+                    q.squash+=-.14f*brace+.055f*spring-.09f*impact-.18f*land;
+                    q.cheeks+=.62f*impact;q.flare+=spring;q.Squeeze(.74f*land);
+                    q.lean+=way*5*(brace-land);q.swell+=land*.74f;
+                    q.roll-=way*5*spring;q.rise-=.032f*impact;
                     break;
                 case 1: // Wind up towards the free drum before hitting it.
                     float hand=phrase[1]==0?1:-1;

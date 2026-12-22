@@ -25,7 +25,7 @@ namespace AlienPet.Abyss
         void OpeningSound(){
             if(Round("note",351,48,d.Sound?Mint:Dim)){
                 d.Sound=!d.Sound;m.Save();
-                if(d.Sound)PlayMusic();else{voice.Stop();music.Stop();}
+                if(d.Sound)PlayMusic();else{voice.Stop();music.Stop();QuietTraining();}
             }
             if(!d.Sound)ui.Line(341,37,362,58,2,Peach);
         }
@@ -45,30 +45,27 @@ namespace AlienPet.Abyss
             OpeningSound();
         }
         void FinishGlassRoom(){
-            if(finishAt==0){
-                finishAt=clock+1.25f;
-                Sound("game_win");
+            if(!openingWon){
+                if(!m.CompleteGlassRoom(lesson,trail?.Collected??0))return;
+                openingWon=true;
+                PrepareAward();
+                finishAt=clock+.85f;
+                Sound("game_win",.6f);
             }
-            float f=Clamp01(1-(finishAt-clock)/1.25f);
-            Card(56,28,278,63);
-            ui.Text(lesson==2?"All three!":"Through the glass!",195,59,21,White,true);
-            Card(62,731,266,65);
-            for(int k=0;k<3;k++){
-                float x=108+k*36;
-                ui.Icon("star",x,763,23+(d.Reduced||k!=lesson?0:7*Sin(f*PI)),k<=lesson?Gold:Rim);
+            float t=clock-finishAt+.85f;
+            ui.Shade(d.Reduced?.72f:.72f*Clamp01(t*5));
+            ui.Box(47,142,296,103,22,Alpha(Navy,.94f));
+            ui.Text("ROOM "+ChapterNumbers[lesson]+"   /   GLASS HOUSE",195,172,15,AquaUI,true);
+            Title(lesson==2?"Three in a row!":"Room clear!",211);
+            AwardPanel(350,t);
+            ui.Station(73,541,244,56);
+            ui.Icon("apple",102,569,25,Peach);
+            float food=(float)d.Need[0]+(d.Reduced?0:7*(1-SmoothStep(0,1,t*1.5f)));
+            Meter(129,565,123,food*.01f,food<25?Peach:Gold,9);
+            ui.Text(RoundToInt(food).ToString(),283,569,16,White,true);
+            if(clock>=finishAt&&Button("Next room   ·   "+ChapterNumbers[lesson+1],38,673,314,60,Mint)){
+                openingWon=false;ResumeGlassStory();
             }
-            ui.Icon("drop",234,763,22,Mint);
-            ui.Text(lesson==2?"+3":"+1",265,763,18,Mint,true);
-            // Let the player see why the next launch will be refused.
-            float food=(float)d.Need[0]-7*(d.Reduced?1:SmoothStep(0,1,f*1.8f));
-            Card(95,105,200,47);
-            ui.Icon("apple",125,128,21,Peach);
-            Meter(148,124,92,food*.01f,food<25?Peach:Gold);
-            ui.Text(RoundToInt(food).ToString(),268,128,15,White,true);
-            Stars(195,702,f,Gold);
-            if(clock<finishAt)return;
-            if(m.CompleteGlassRoom(lesson))ResumeGlassStory();
-            else finishAt=clock+1;
         }
         // Only the idle preview of room four uses this framing. The live
         // lesson later loads its own camera with normal aiming coordinates.
@@ -150,23 +147,31 @@ namespace AlienPet.Abyss
         }
         void FirstMeal(){
             if(d.Opening==6){
-                Caption("Level 2    ·    Wash station unlocked",189,Mint);
-                if(Button("Give me a bath",38,692,314,62,Mint))Go(Page.Bath);
+                CareCue("Level 2   ·   Bath unlocked!");
+                ui.Station(109,553,172,105);
+                ui.Badge("wash",195,593,78);
+                ui.Text("Next up",195,641,15,LabelUI,true);
+                if(Button("Give me a bath",38,692,314,62,AquaUI)||Hit(109,553,172,105))Go(Page.Bath);
                 return;
             }
-            Caption("Drag the apple to my mouth",189,White);
-            Card(105,554,180,149);
+            bool close=p.In(75,275,240,254);
+            CareCue(drag==0&&close?"Let go to feed me!":"Drag the apple to my mouth");
             if(Hit(88,538,214,183))drag=0;
-            ui.Icon("apple",195,599,50,drag==0?Dim:Peach);
-            ui.Text("First meal",195,649,20,White,true);
-            ui.Text("Free    +55",195,678,15,Mint,true);
-            if(drag!=0){CareSwipe(195,583,195,422);return;}
+            ui.Station(88,571,214,149,20,drag==0);
+            ui.Box(146,613,98,12,6,Alpha(InkUI,.12f));
+            ui.Text("First meal",195,650,20,drag==0?InkUI:LabelUI,true);
+            ui.Box(123,673,144,30,15,drag==0?IvoryUI:AquaUI);
+            ui.Text("Free    +55",195,688,16,InkUI,true);
+            if(drag!=0){
+                ui.Badge("feed",195,578+(d.Reduced?0:3*Sin(clock*3)),104);
+                CareSwipe(195,570,195,422);return;
+            }
             if(p.Up){
                 if(p.In(75,275,240,254)){far=travel>314;Eat(0,false);}
                 else Say("A little closer!","creature_hm",false);
                 drag=-1;return;
             }
-            ui.Glow(p.X,p.Y,56,Alpha(Peach,.4f));Food(0,p.X,p.Y);
+            HeldSnack(0,close);
         }
         void FirstUnlock(){
             room=5;py=468;factor=.86f;
@@ -175,12 +180,12 @@ namespace AlienPet.Abyss
             Stars(195,322,Repeat(clock*.64f,1),Gold);
             Card(24,512,342,145);
             ui.Icon("arrow",69,559,31,Mint);
-            ui.Text("Room 4 unlocked",217,546,20,White,true);
+            ui.Text("After evolving",217,546,20,White,true);
             ui.Text(PetExercise.Title(1,3),217,574,16,Mint,true);
             ui.Line(48,601,342,601,1,Rim);
             ui.Text("First evolution ready!",195,629,17,Gold,true);
             if(Button("Evolve to E1",34,683,322,58,Lilac)){Go(Page.Evolve);return;}
-            if(Button("Try room 4",34,755,322,52)){FollowStep(Page.Train);return;}
+            if(Button("Home",34,755,322,52))Go(Page.Home);
         }
     }
 }

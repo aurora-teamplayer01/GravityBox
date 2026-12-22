@@ -24,15 +24,30 @@ class PetStarRoutes
     }
     public static void Main(string[] args){
         NarrowPassage();
-        int[] rooms={1,5,6,13,4,11,18};
+        int[] rooms={1,5,6,13,4,11,18,16,17,20,111,112,113,114,115,116,117,118,119,120};
         int scenarios=0;
         foreach(var path in args){
             var rows=File.ReadAllLines(path);
-            Check(Array.Exists(rows,x=>x.StartsWith("PET_SLIME_PASS rooms=7")),"incomplete capture "+path);
-            for(int j=0;j<rooms.Length;j++){
-                for(int clears=1;clears<=11;clears++){
-                    var t=new StarTrail(j,clears,0);
-                    int n=clears==1?1:clears<4?2:3;
+            // Retain the original ten-room captures for pre-expansion regressions.
+            int total=Array.Exists(rows,x=>x.StartsWith("PET_SLIME_PASS rooms=10 "))?10:rooms.Length;
+            Check(Array.Exists(rows,x=>x.StartsWith("PET_SLIME_PASS rooms="+total+" ")),"incomplete capture "+path);
+            for(int j=0;j<total;j++){
+                Vector2[] landings=null,normals=null;
+                if(j>=10){
+                    var pads=Array.FindAll(rows,x=>x.StartsWith("ROOM_PAD "+rooms[j]+" "));
+                    Check(pads.Length>=3,"missing tank layout "+rooms[j]);
+                    landings=new Vector2[pads.Length];
+                    normals=new Vector2[pads.Length];
+                    for(int i=0;i<pads.Length;i++){
+                        var w=pads[i].Split(' ');
+                        Check(int.Parse(w[2])==i,"pad order");
+                        landings[i]=new Vector2(F(w[3]),F(w[4]));
+                        normals[i]=new Vector2(F(w[5]),F(w[6]));
+                    }
+                }
+                for(int clears=0;clears<=11;clears++){
+                    var t=new StarTrail(j,clears,0,landings,normals);
+                    const int n=3;
                     Check(!t.Complete&&t.Count==n,"rank count");
                     Check(!t.Sample(t.At[0],false,0),"cannot collect before launch");
                     t.Retry();
@@ -41,20 +56,21 @@ class PetStarRoutes
                     t.Sample(p+Vector2.up,false,0);
                     t.Retry();
                     Check(!t.Sample(p-Vector2.up,true,1),"teleport");
-                    t=new StarTrail(j,clears,0);
+                    t=new StarTrail(j,clears,0,landings,normals);
                     string prefix="ROOM_TRACE "+rooms[j]+" ";
                     foreach(string row in rows){
                         if(!row.StartsWith(prefix,StringComparison.Ordinal))continue;
                         string[] w=row.Split(' ');
                         if(t.Sample(new Vector2(F(w[4]),F(w[5])),true,F(w[3]))){
-                            var restored=new StarTrail(j,clears,t.Mask);
-                            restored.Retry();
+                            var restored=new StarTrail(j,clears,t.Mask,landings,normals);
+                            restored.Disarm();
                             Check(restored.Mask==t.Mask && restored.At[0]==t.At[0],"restore");
                         }
                         if(t.Complete)break;
                     }
                     Check(t.Complete && t.Mask==(1<<n)-1,$"S{rooms[j]} clears {clears} mask {t.Mask} / {path}");
                     Check(!t.Sample(p,true,99),"duplicate");
+                    t.Retry();Check(t.Mask==0,"retry starts a fresh set");
                     scenarios++;
                 }
             }

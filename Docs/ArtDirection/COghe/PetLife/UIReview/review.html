@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Ba hướng giao diện</title>
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="phone.css">
+<main>
+<header><div class="brand"><span class="logo">C<span>O</span></span> COghe <span class="trail">/ &nbsp; Pet Life</span></div><a href="#notes">Kết quả rà soát ↘</a></header>
+<div class="head"><h1>Ba cách làm rõ giao diện</h1><span id="tags"></span></div>
+<nav id="pages" aria-label="Chọn màn hình"></nav>
+<section id="stage" aria-label="Đối chiếu giao diện"></section>
+<div id="verdict"></div>
+<div id="notes">
+<h2>Thử riêng phần chữ trong Unity</h2>
+<p class="sub">Cùng cảnh và cùng cỡ chữ. Bên phải bỏ lớp đậm phụ, bỏ bóng chữ lệch và căn chữ vào pixel. Bấm vào từng ô để xem ảnh đầy đủ.</p>
+<div class="type-test">
+<h3>Hiện tại</h3><h3>Chữ một lớp</h3>
+<a href="shots/current-Gold.png" aria-label="Nút Campaign ban đầu" class="sample-type" style="background-image:url(shots/current-Gold.png)"></a>
+<a href="shots/single-Gold.png" aria-label="Nút Campaign thử" class="sample-type" style="background-image:url(shots/single-Gold.png)"></a>
+<a href="shots/current-Train2.png" aria-label="Tiêu đề Training ban đầu" class="sample-type title-sample" style="background-image:url(shots/current-Train2.png)"></a>
+<a href="shots/single-Train2.png" aria-label="Tiêu đề Training thử" class="sample-type title-sample" style="background-image:url(shots/single-Train2.png)"></a>
+<a href="shots/current-Mint.png" aria-label="Tên mực ban đầu" class="sample-type ink-sample" style="background-image:url(shots/current-Mint.png)"></a>
+<a href="shots/single-Mint.png" aria-label="Tên mực thử" class="sample-type ink-sample" style="background-image:url(shots/single-Mint.png)"></a>
+</div>
+<p class="sub result">Các khoảng trống trong chữ Campaign và Training rõ hơn. Tên lọ mực vẫn nhỏ ở cả hai lượt. Muốn đọc nhanh phải thay cả cách bố trí. Ảnh chụp 2× từ cửa sổ Mac 430 × 932, giữ nguyên mật độ chữ của cửa sổ.</p>
+<h2>Nhìn từ bản đang chơi</h2>
+<p class="sub">Các ảnh gốc dưới đây chụp trong bản Unity trên Mac. Bấm ảnh để xem đủ kích thước.</p>
+<div class="audit" id="audit"></div>
+<h2>Phần nên sửa chung cho cả ba</h2>
+<div class="fixes">
+<article><h3>01 &nbsp; Chữ và đường nét</h3><p>Giữ Manrope, dùng một độ đậm thật cho mỗi dòng. Bỏ tô đậm chồng và bóng chữ lệch. Căn vị trí tĩnh theo pixel. Thử chữ SDF ở ba mật độ màn hình trước khi chuyển toàn bộ.</p></article>
+<article><h3>02 &nbsp; Hình và nền</h3><p>Vẽ lại cung, viền và lọ mực có khử răng cưa. Xuất riêng ảnh lớn cho avatar, tranh luyện tập và trứng. Đặt số nhỏ trên nền đặc. Không cần tăng độ phân giải thế giới 3D chỉ để làm nét chữ.</p></article>
+<article><h3>03 &nbsp; Vùng chạm</h3><p>Tách hồ sơ và nút pha màu. Giữ vùng bấm tối thiểu 48 × 48 đơn vị thiết kế. Để người chơi phân biệt lời nhắc với nút bấm. Giữ tay xoay riêng ở chỗ cần kéo dụng cụ.</p></article>
+</div>
+<footer>Bản so sánh thiết kế · Cảnh và COghe từ Unity, lớp giao diện đề xuất dựng bằng HTML, CSS và SVG. Mỗi màn dùng hồ sơ mẫu theo ảnh gốc. Các nút trong khung chỉ minh hoạ. Chưa thay đổi bản game hay đo trên điện thoại. <a href="README.md">Ghi chú kỹ thuật</a></footer>
+</div>
+</main>
+<script src="icons.js"></script><script src="designs.js"></script><script src="review.js"></script>
+</html>

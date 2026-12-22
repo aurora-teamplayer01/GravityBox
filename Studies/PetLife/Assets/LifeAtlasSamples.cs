@@ -17,10 +17,10 @@ namespace AlienPet.Abyss
             // Unlike the static atlas the home preview can sleep, rest and play.
             var lab=Make(Families,index,clock);
             var p=lab.Data;
-            p.XP=2710;p.Drops=260;p.Sound=true;
-            p.Born=p.Now-64*86400;p.LastCare=p.Now;
-            int[] days={0,0,0,2,5,11,19,30,45,64};
-            for(int j=0;j<10;j++)p.Album[j].When=p.Born+days[j]*86400;
+            p.XP=3350;p.Drops=260;p.Sound=true;
+            p.Born=p.Now-87*86400;p.LastCare=p.Now;p.PetDay=88;
+            int[] days={0,0,0,2,5,11,19,30,45,64,87};
+            for(int j=0;j<days.Length;j++)p.Album[j].When=p.Born+days[j]*86400;
             for(int i=0;i<4;i++)p.Need[i]=93;
             for(int i=0;i<p.Toys.Length;i++)p.Toys[i]=1;
             int[] completed={4,7,5,6};
@@ -46,14 +46,14 @@ namespace AlienPet.Abyss
                 var state=model.Data;
                 state.Age=4;state.Intro=true;state.Sound=false;
                 int wins=0;
-                for(int stage=1;stage<=9;stage++){
+                for(int stage=1;stage<=PetLifeModel.MaxStage;stage++){
                     var gate=model.Goal;
                     if(stage==1)state.Stats=new long[]{1,2,1,1};
                     else for(int i=0;i<gate.Fresh;i++){
                         int n=wins+i-1;
                         int skill;
                         if(pair){
-                            // Same seed, care and E9 totals. Swap the first
+                            // Same seed, care and E10 totals. Swap the first
                             // 60 strength and 60 agility drills in time.
                             skill=n<2?first:n<77?(n%5==0?first:second):n<120?first:n%2;
                         }else{
@@ -76,7 +76,7 @@ namespace AlienPet.Abyss
                     if(stage==2 && group!=Population && form.Species!=index)break;
                     state.Album.Add(new PetMemory(state,form));
                 }
-                if(state.Stage==9)return model;
+                if(state.Stage==PetLifeModel.MaxStage)return model;
             }
             throw new InvalidOperationException("Evolution catalog could not find specimen "+index);
         }

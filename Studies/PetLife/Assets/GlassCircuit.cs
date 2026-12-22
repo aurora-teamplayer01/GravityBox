@@ -13,20 +13,29 @@ namespace AlienPet.Abyss
         public Vector2 Door;
         public float Height;
         public BoxCollider Leaf;
+        public TankChamber Tank;
         public COgheSlimeFan Fan;
         public int StartFanAt;
         public BoxCollider Duct;
         public int Pressed {get;private set;}
         public override bool ControlsExit=>true;
-        public override bool ExitUnlocked=>Pressed==Points.Length;
+        public override bool ExitUnlocked=>Pressed==Points.Length && (!Tank || !Tank.Moving);
+        public void ResumeAirStop(VenomCampaign game,byte completed){
+            if(!Tank || !Tank.Restore(game,this,completed))return;
+            Pressed=completed;
+            Leaf.enabled=!ExitUnlocked;
+        }
         public override void ResetMechanism(VenomCampaign game){
             Pressed=0;
+            if(Tank)Tank.ResetRoom(game,this);
             Leaf.enabled=true;
             if(Fan)Fan.enabled=false;
             if(Duct)Duct.enabled=true;
         }
         public override void StepMechanism(VenomCampaign game,float dt){
-            if(ExitUnlocked || !game.Owner.CanControl)return;
+            if(!game.Owner.CanControl)return;
+            if(Tank){Tank.Step(game,this,dt);if(Tank.Exhausted)return;}
+            if(ExitUnlocked || Tank && Tank.Moving)return;
             var root=game.Root;
             Vector2 normal=Normals[Pressed],pt=Points[Pressed];
             float half=Widths[Pressed]*.5f;
@@ -41,6 +50,7 @@ namespace AlienPet.Abyss
                 if(Mathf.Abs(Vector2.Dot(v,normal))>.01f || Mathf.Abs(v.x*normal.y-v.y*normal.x)>half)continue;
                 if(++hits<2)continue;
                 Pressed++;
+                if(Tank)Tank.Trip(this);
                 if(Pressed==StartFanAt){
                     if(Fan)Fan.enabled=true;
                     if(Duct)Duct.enabled=false;

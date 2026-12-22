@@ -41,6 +41,8 @@ namespace AlienPet.Abyss
             Debug.Log($"ACT_START {s} {sampleIndex} E{d.Stage}");
         }
         void PrepareMolt(){
+            SeedMoltRoute(d);
+            d.PetDay=System.Math.Max(d.PetDay,m.NextMoltDay);
             var g=m.Goal;
             d.XP=g.XP;d.Drops=g.Drops;d.Crystals=g.Crystals;d.Wins=g.Fresh;
             for(int k=0;k<4;k++){d.Stats[k]=Math.Max(g.Min,d.Stats[k]);d.Need[k]=95;}
@@ -60,36 +62,51 @@ namespace AlienPet.Abyss
                 else yield return Release(214,376);
                 Check(pet.PetSkull.sqrMagnitude<490 && Abs(pet.PetSkull.x)<=.17f,"interrupted reaction");
             }
-            for(int stage=1;stage<=9;stage++){
+            for(int stage=1;stage<=PetLifeModel.MaxStage;stage++){
                 PrepareMolt();Go(Page.Evolve);
                 yield return null;
                 yield return Press(195,748);
                 for(int i=0;i<31;i++)yield return Press(195,748,false);
                 Check(d.Stage==stage&&page==Page.Reveal,"stage advance");
                 int money=d.Drops,stones=d.Crystals;
-                bool sealedOld=false,sealedNew=false;
+                bool resurfaced=false,sealedOld=false,sealedNew=false,unfurl=false;
+                float angleAtFold=0;
                 int k=0;
                 while(clock<RevealDone){
                     Check(pet.Vertices>0 && pet.Root.localScale.y>0,"empty skin");
+                    if(clock>3.70f&&clock<3.94f){
+                        Check(ViewedStage()==stage-1&&pet.PetGesture.w==0,"old silhouette after rupture");
+                        resurfaced=true;
+                    }
                     if(Abs(clock-RevealAt)<.091f){
-                        Check(pet.PetGesture.w>.999f&&incubator.Visible,"uncovered switch");
+                        Check(pet.PetGesture.w>.999f&&!incubator.Visible,"shared liquid core");
+                        angleAtFold=world.View.transform.forward.x;
                         if(ViewedStage()==stage)sealedNew=true;else sealedOld=true;
                     }
-                    if(++k>205)throw new Exception("reveal timeout");
+                    if(clock>5.47f && clock<5.82f){
+                        Check(ViewedStage()==stage && pet.PetGesture.w>.2f && pet.PetGesture.w<.8f,"new anatomy forming");
+                        Check(angleAtFold*world.View.transform.forward.x<0,"counter-angle on the new body");
+                        unfurl=true;
+                    }
+                    if(stage==1||stage==PetLifeModel.MaxStage){
+                        if(k==16||k==64||k==94||k==110||k==137||k==156||k==176||k==195||k==235)Shot($"molt-E{stage}-{k}");
+                    }
+                    if(++k>CeilToInt((RevealDone+.5f)*Time.captureFramerate))throw new Exception("reveal timeout");
                     yield return null;
                 }
-                Check(sealedOld&&sealedNew,"both forms share one folded drop");
+                Check(resurfaced&&sealedOld&&sealedNew&&unfurl,"both forms share one folded drop");
                 yield return Press(105,747);
                 yield return null;
                 Check(page==Page.Album && album==stage,"album");
                 yield return Press(105,747);
                 // Interrupt the intro, shake, rupture and new body's landing.
-                int pause=(stage%4) switch { 0=>14, 1=>61, 2=>89, _=>142 };
+                int pause=(stage%4) switch { 0=>14, 1=>61, 2=>89, _=>226 };
                 for(int i=0;i<pause;i++)yield return null;
                 Check(Performing&&ViewedStage()==(clock<RevealAt?stage-1:stage),"replay generation");
                 if(pause==61||pause==89)Check(incubator.Visible,"replay egg");
                 yield return Press(333,46);yield return null;
                 Check(!Performing&&ViewedStage()==stage&&Cocoon==0&&!incubator.Visible,"skip pose");
+                Check(Abs(world.View.transform.forward.x)<.001f,"skip resets camera");
                 yield return Press(105,747);yield return null;
                 d.Reduced=true;
                 yield return Press(105,747);yield return null;
@@ -103,6 +120,7 @@ namespace AlienPet.Abyss
                 yield return Press(75+(i%3)*118,593+(i/3)*122);
                 yield return Release(140+i*20,453);
                 Check(acting==Act.Bite&&taste==i&&d.Drops==before-PetLifeModel.FoodCost[i],"meal");
+                Check(gainNeed==0&&time-gainTime<.15f,"food gain visible on bite");
                 for(int j=0;j<57;j++){
                     yield return null;
                     if(j==35)Shot("meal-"+i);
@@ -110,6 +128,13 @@ namespace AlienPet.Abyss
                 }
             }
             d.Need[0]=100;
+            for(int treat=1;treat<=PetLifeModel.MaxExtraMeals;treat++){
+                yield return Press(75,593);yield return Release(187,429);
+                Check(acting==Act.Bite&&d.ExtraMeals==treat,"accepted extra meal");
+                for(int j=0;j<34;j++)yield return null;
+                Check(pet.PetTorso.x>.58f,"round belly");
+                if(treat==3)Shot("belly");
+            }
             int unspent=d.Drops;
             yield return Press(191,594);yield return Release(187,429);
             Check(acting==Act.No&&unspent==d.Drops,"full refusal");
@@ -119,7 +144,7 @@ namespace AlienPet.Abyss
                 yield return null;
                 Check(pet.Vertices>0 && pet.PetGesture.w==0,"resting pose");
             }
-            Debug.Log("PET_MOTION_PASS hatch, interrupt, 9 reveals, replay/skip/reduced, 6 foods, full, E9 idle");
+            Debug.Log("PET_MOTION_PASS hatch, interrupt, 10 reveals, replay/skip/reduced, 6 foods, full, E10 idle");
         }
         IEnumerator DailyScenes(int fps,bool reel){
             if(reel){
@@ -173,7 +198,7 @@ namespace AlienPet.Abyss
                 else yield return null;
             }
             if(reel)for(int i=0;i<fps*2;i++)yield return null;
-            Check(d.Sleeping,"nap");fake+=3600;m.Tick();
+            Check(d.Sleeping,"nap");fake+=m.Remaining;m.Tick();
         }
         IEnumerator Acting(){
             int fps=Time.captureFramerate;
@@ -194,20 +219,20 @@ namespace AlienPet.Abyss
                 ShotStart("home0");
                 for(int i=0;i<fps*2;i++)yield return null;
             }
-            for(int stage=1;stage<=9;stage++){
+            for(int stage=1;stage<=PetLifeModel.MaxStage;stage++){
                 PrepareMolt();
-                if(!full&&stage!=1&&stage!=3&&stage!=9){Check(m.Evolve(),"fixture");continue;}
+                if(!full&&stage!=1&&stage!=3&&stage!=PetLifeModel.MaxStage){Check(m.Evolve(),"fixture");continue;}
                 Go(Page.Evolve);ShotStart("molt"+stage);yield return null;
                 for(int i=0;i<fps;i++)yield return Press(195,747,i==0);
                 yield return Press(195,747,false);
                 Check(page==Page.Reveal&&d.Stage==stage,"evolve");
-                for(int i=0;i<fps*7;i++)yield return null;
+                for(int i=0;i<CeilToInt(fps*(RevealDone+.5f));i++)yield return null;
                 yield return Press(284,751);Check(page==Page.Home,"reveal exit");
                 ShotStart("home"+stage);
                 for(int i=0;i<fps*2;i++){
-                    if(reel&&stage==9&&i==6)yield return Press(110,382);
-                    else if(reel&&stage==9&&i==7){var swipe=Press(209,377,false);swipe.DX=99;yield return swipe;}
-                    else if(reel&&stage==9&&i==8)yield return Release(209,377);
+                    if(reel&&stage==PetLifeModel.MaxStage&&i==6)yield return Press(110,382);
+                    else if(reel&&stage==PetLifeModel.MaxStage&&i==7){var swipe=Press(209,377,false);swipe.DX=99;yield return swipe;}
+                    else if(reel&&stage==PetLifeModel.MaxStage&&i==8)yield return Release(209,377);
                     else yield return null;
                 }
             }

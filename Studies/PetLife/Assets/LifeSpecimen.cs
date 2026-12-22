@@ -27,15 +27,16 @@ namespace AlienPet.Abyss
                 q.rise+=.087f*surge;q.roll+=side*10*surge;
                 q.smile+=surge;q.gape+=.18f*surge;
                 tasteReach=.64f*Beat(2.07f,2.37f,2.83f);
+                ArrivalExpression(ref q,ref fan,ref reach,ref tasteReach,ref side);
             }else if(Performing){
-                float snap=Beat(3.24f,3.82f,4.54f);
+                float snap=Beat(6.04f,6.62f,7.34f);
                 reach=(.19f+.085f*dna.Stage/9)*snap;
-                fan=Max(Beat(1.03f,1.5f,1.94f),Beat(4.29f,4.93f,5.33f));
+                fan=Max(Beat(1.03f,1.5f,1.94f),Beat(7.09f,7.73f,8.13f));
                 q.nod+=8*snap-7*fan;
                 q.smile+=.54f*snap;
                 q.roll+=side*(6*snap-5*fan);
                 q.swell+=.95f*fan;
-                tasteReach=Beat(3.45f,3.99f,4.56f);
+                tasteReach=Beat(6.25f,6.79f,7.36f);
             }else if(page==Page.Evolve&&hold>0){
                 fan=Ramp(hold,.04f,.88f);
                 q.squash-=.13f*fan;q.rise-=.08f*fan;

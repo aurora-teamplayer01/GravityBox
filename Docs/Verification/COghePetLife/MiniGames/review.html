@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Phòng luyện tập E1–E4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#081622;color:#edf7fa;font:16px/1.5 -apple-system,system-ui,sans-serif;padding:32px 5vw 48px;max-width:1230px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+small{color:#80edd1;letter-spacing:.1em;font-weight:650}
+h1{font-size:clamp(24px,3.5vw,38px);letter-spacing:-.04em;margin:5px 0}
+p,footer{color:#c1d2df;margin:0}nav{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;cursor:pointer;background:#172f46;border:1px solid #334b60;padding:10px 17px;font-weight:650;border-radius:22px;color:inherit}
+button:hover,button[aria-pressed=true]{background:#83f0d2;color:#0b2031;border-color:#83f0d2}
+section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.2vw,30px);margin:6px 0 28px}
+figure{margin:0}
+a{color:inherit}img{display:block;max-height:57vh;width:100%;max-width:26.3vh;margin:0 auto;aspect-ratio:430/932;border-radius:18px;border:1px solid #345365;object-fit:contain;background:#0d2131}
+a:hover img{border-color:#82edcd}
+h2{font-size:18px;letter-spacing:-.02em;margin:17px 0 4px;color:var(--tone)}
+figcaption p{font-size:15px}
+footer{font-size:14px;border-top:1px solid #2c465a;padding-top:18px}
+@media(max-width:800px){section{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}button{padding:9px 13px}body{padding:20px 4vw}h2{font-size:16px}figcaption p{font-size:14px}}
+</style>
+<header>
+<div><small>COghe Lab &nbsp; / &nbsp; PET LIFE</small><h1>Bốn cách chơi với cơ thể mềm</h1>
+<p>Chọn từng kỳ để so sánh. Chạm ảnh để xem kích thước gốc.</p></div>
+<nav aria-label="Kỳ tiến hoá"><button>E1</button><button>E2</button><button>E3</button><button>E4</button><button>Hành trình</button></nav>
+</header>
+<section aria-live="polite"></section>
+<footer>Ảnh chụp bản Unity trên macOS. Cùng một trò dùng cùng cách điều khiển qua bốn kỳ. Mỗi bài mở khi COghe đã đạt kỳ tương ứng và thắng bài trước cùng môn. <a href="README.md">Xem kết quả kiểm tra</a></footer>
+<script>
+const names=["Smash Lab","Candy Vault","Living Bridge","Bubble Dive"]
+const colors=["#ffae88","#80f2d0","#d4b2ff","#79dbff"]
+const descriptions=[
+["Chọn cột và nén COghe. Khi đủ lực, thả tay để phá cả cột băng.","Kéo ngược hướng viên kẹo, thả để bật tới. Đổi góc cho cú thứ hai.","Kéo tua nối sao thành đường dốc. Kẹo lăn về miệng COghe.","Lướt ngang đón bốn bóng. Nếu hụt, bóng sẽ quay lại."],
+["Đập ô cam đúng lúc để phá luôn những ô bên cạnh.","Mượn mặt trống vàng làm điểm bật, đổi hướng tới viên kẹo tiếp theo.","Bẻ đường vòng tránh gai. Có thể tháo riêng móc vừa nối sai.","Giữ để thu hẹp thân khi đến cửa hẹp. Học cách giữ hướng trong lúc luồn qua."],
+["Ghép lực từ ô chớp với tia đang chạy ngang.","Ngắm nơi viên kẹo sắp tới. Cân nhắc khi nào nên bật qua trống.","Tính cả lối ra trước khi đi qua sao. Một móc phụ có thể mở đường.","Dõi theo bóng đang trôi và bù lực đẩy của dòng nước."],
+["Đọc lớp giáp, ghép ô nổ và tăng lực. Hoàn thành chín cột qua ba đợt.","Đổi góc lấy tám viên kẹo. Nảy qua hai trống để ghi thêm điểm.","Chọn nhánh giữa nhiều gai và móc. Phải còn đường cho kẹo lăn xuống.","Lách qua cổng di động và luân phiên đổi làn để giữ chuỗi 16 bóng."],
+["Bấm 4 new games ngay sau lần tiến hoá đầu. Vẫn có thể chơi trống hoặc về nhà.","Bốn hệ mở cùng lúc. Tab Classic giữ 31 bài quen thuộc.","Qua bài trước và tiến hoá để mở bài sau. Xem lại điểm tốt nhất ở từng bài.","Chọn điểm phụ rồi nhận thưởng một lần. Thành tích cá nhân được lưu riêng."]
+]
+const journey=["Quà E1","Chọn môn","Mở bài","Nhận thưởng"]
+const buttons=[...document.querySelectorAll('button')]
+function show(stage){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)))
+ document.querySelector("section").innerHTML=descriptions[stage].map((desc,i)=>{
+   const title=(stage===4?journey:names)[i]
+   const src=(stage===4?"journey":"E"+(stage+1))+"-"+i+".png"
+   return '<figure style="--tone:'+colors[i]+'"><a href="'+src+'"><img src="'+src+'" alt="'+title+' · '+buttons[stage].textContent+'"></a><figcaption><h2>'+title+'</h2><p>'+desc+'</p></figcaption></figure>'
+ }).join("")
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+show(0)
+</script>
+</html>

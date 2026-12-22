@@ -77,19 +77,24 @@ namespace AlienPet.Abyss
                 starCaught=false;
                 flying=true;
                 flight=0;
+                Sfx?.Invoke("creature_whoosh",.42f,1.03f+.035f*(round%4));
             }
         }
 
         void AdvanceLeap(float dt){
             float previous=flight;
             flight+=dt;
-            if(StarLeap && previous<LeapTime*.5f && flight>=LeapTime*.5f)starCaught=PassesStar;
+            if(StarLeap && previous<LeapTime*.5f && flight>=LeapTime*.5f){
+                starCaught=PassesStar;
+                if(starCaught)Cue(Notes[3+round%3],.36f);
+            }
             if(flight<LeapTime)return;
             flying=false;
             landingOffset=Touchdown-PadX(t-(flight-LeapTime));
             float delta=Abs(landingOffset);
             bool missStar=StarLeap&&!starCaught;
             bool hit=delta<=GripZone&&!missStar;
+            if(hit)Sfx?.Invoke("creature_land",.42f,LastPad?1.17f:1.02f);
             Resolve(hit,hit?LastPad?"Candy collected!":StarLeap?"Star and landing!":"Stuck the landing!":
                 missStar?"Pass through the star first":delta<=81?"The purple edge is slick":"Aim ahead of the pad",
                 LastPad?.75f:.54f);

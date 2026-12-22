@@ -129,6 +129,23 @@ namespace AlienPet.Abyss
             else if(kind==ActionKind.Leap)PaintLeap(g,out text,out tip);
             else PaintCore(g,out text,out tip);
 
+            if(Celebrate && !Reduced){
+                // Celebrate the successful target, not a fixed point on
+                // the mascot. The next cue stays clear for fast footsteps.
+                Vector2 contact=kind switch{
+                    ActionKind.Run=>new Vector2(StepX(tappedLane),623),
+                    ActionKind.Shape=>new Vector2(stampX,stampY),
+                    ActionKind.Push when Raising=>new Vector2(195,BeamY),
+                    ActionKind.Push when Pulley=>new Vector2(151,RopeY),
+                    ActionKind.Push=>new Vector2(CoreX,CoreY),
+                    _=>new Vector2(X,Y)
+                };
+                float k=Transition;
+                PracticeLight.Flare(g,contact.x,contact.y,k,Accent,Won);
+                float pin=first+(Progress-1)*space,flash=Sin(k*PI);
+                g.Glow(pin,112,21,Fade(Mint,.50f*flash));
+                PracticeLight.Glint(g,pin+9,102,8*flash,White);
+            }
             bool responding=block>0||Won;
             Color status=responding?(positive?Mint:Coral):Accent;
             g.Plate(22,142,346,46,21,Fade(Soft,.54f),Ink);
@@ -138,14 +155,6 @@ namespace AlienPet.Abyss
             g.Text(responding?notice:text,204,165,16,responding?status:White,true);
             g.Box(18,687,354,44,18,Fade(Ink,.76f));
             g.Text(tip,195,709,14,showHelp?White:Soft);
-            if(Celebrate && !Reduced){
-                float f=Transition;
-                for(int i=0;i<8;i++){
-                    float a=i*2.4f,r=42+f*68;
-                    Gem(g,Clamp(X+r*Cos(a),18,372),Max(198,Y-37+r*Sin(a)-f*68),
-                        (i%2==0?4:3)*(1-f),i%3==0?Mint:Gold);
-                }
-            }
         }
     }
 }

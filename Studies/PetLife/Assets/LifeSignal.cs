@@ -15,6 +15,7 @@ namespace AlienPet.Abyss
 
         void BeginSignal(){
             enteringTube=false;
+            portalAt=-1;
             if(d.Intro||d.Reduced)return;
             Shader shader=Resources.Load<Shader>("PetArrival/Signal");
             if(!shader||!shader.isSupported)return;
@@ -41,7 +42,7 @@ namespace AlienPet.Abyss
         bool SignalFrame(){
             if(Button("Skip",286,25,82,50)||back||d.Intro){
                 EndSignal();
-                return true;
+                return d.Intro || FirstContact(skipFilm:true);
             }
             visible=clock>=4.04f;
             if(clock<2.46f){
@@ -58,22 +59,18 @@ namespace AlienPet.Abyss
                 petTurn=-13*Beat(4.54f,4.9f,5.19f)+23*Beat(4.95f,5.37f,5.76f);
             }else if(clock<8.16f){
                 float down=InverseLerp(5.8f,6.23f,clock);
-                float dip=HoldPose(clock,5.8f,6.23f,6.23f,6.58f);
                 px=195-12*(1-down);
-                py=522+16*dip-3*Sin(3*(clock-6))-115*(1-down*down);
+                py=422-StoryStage.Seat(clock)-115*(1-down*down);
                 factor=1.12f;
                 stretch=1+.22f*(1-down)-.22f*Beat(6.12f,6.26f,6.53f);
                 petTurn=-24*Beat(6.5f,7.05f,7.66f);
             }else{
-                float lift=Cue(8.16f,9.42f),tip=Cue(9.33f,10.1f);
-                float slide=Cue(9.49f,10.12f), sink=InverseLerp(9.99f,10.56f,clock);
-                px=195+(-85+17*lift)*(1-slide);
-                // Follow the drop only once it crosses the rim. The camera and
-                // lip move together and land on the chamber's first scan beat.
-                py=422-(94+62*lift)+35*slide+273*sink*sink-365*StoryStage.FollowDrop(clock);
+                float sink=InverseLerp(9.99f,10.56f,clock);
+                px=195;
+                py=422-StoryStage.Seat(clock)+255*sink*sink-365*StoryStage.FollowDrop(clock);
                 factor=.64f-.35f*Cue(9.89f,10.46f);
                 stretch=1-.15f*Beat(9.54f,9.88f,10.22f)+.28f*Beat(10.03f,10.39f,10.66f);
-                turn=-24*tip*(1-Cue(10.11f,10.41f));
+                turn=-5*Beat(9.6f,9.96f,10.28f);
                 petTurn=20*Beat(8.52f,9.75f,10.17f);
             }
             if(clock>7.87f&&clock<8.45f){

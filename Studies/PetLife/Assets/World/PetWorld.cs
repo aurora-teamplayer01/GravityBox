@@ -90,10 +90,10 @@ namespace AlienPet.Abyss
             if (root.gameObject.activeSelf != visible) root.gameObject.SetActive(visible);
         }
 
-        public void Draw(int room, float time, float tilt, float sun, float bath, bool sleeping, float ledge = 516f, float molt = 0, bool orbit = false)
+        public void Draw(int room, float time, float tilt, float sun, float bath, bool sleeping, float ledge = 516f, float molt = 0, bool orbit = false, bool tall = false)
         {
             room=Clamp(room,0,ChamberSet.Arrival-1);
-            int bay=room==0&&!orbit ? ChamberSet.Arrival : room;
+            int bay=tall ? ChamberSet.Vault : room==0&&!orbit ? ChamberSet.Arrival : room;
             if (this.room != bay)
             {
                 this.room = bay;
@@ -108,7 +108,7 @@ namespace AlienPet.Abyss
             lift=(516f-ledge)/Cos(Pitch*Deg2Rad);
             solid.transform.localPosition=light.transform.localPosition=Vector3.up*(lift/Pixels);
             float y = (.5f * Screen.height - safe.center.y) / zoom + 94;
-            inspecting=orbit;
+            inspecting=orbit;footZoom=1;
             float angle = orbit ? tilt : 3.4f * Clamp(tilt, -1, 1);
             yaw = Quaternion.Euler(0, angle, 0);
             // The opening, side tools and lamp travel with the inspection
@@ -117,8 +117,7 @@ namespace AlienPet.Abyss
             Quaternion rotation = Quaternion.Euler(Pitch, angle, 0);
             View.orthographicSize = .5f * Screen.height / (zoom * Pixels);
             View.transform.SetPositionAndRotation(root.position + rotation * new Vector3(x/Pixels, y/Pixels, -.7f), rotation);
-            sky.SetPositionAndRotation(View.transform.position + View.transform.forward * 1.81f, rotation);
-            sky.localScale = new Vector3(View.aspect,1,1) * (1.01f * View.orthographicSize);
+            AlignSky();
             float theta=orbit?angle*Deg2Rad:0;
             Vector4 heading=new Vector4(Sin(theta),Cos(theta),theta,bay<6?1:0);
             paint.SetVector(Orbit,heading);
@@ -138,11 +137,33 @@ namespace AlienPet.Abyss
             glow.SetVector(Mood, mood);
         }
 
+        void AlignSky(){
+            sky.SetPositionAndRotation(View.transform.position + View.transform.forward * 1.81f, View.transform.rotation);
+            sky.localScale = new Vector3(View.aspect,1,1) * (1.01f * View.orthographicSize);
+        }
+
+        float footZoom=1;
+        // Applied once after Draw. Safe-area offsets remain screen-sized
+        // even when the camera inspects the smaller pet on a wider floor.
+        public void Reframe(float zoom,float swing=0,float pitch=0,bool anchorFeet=false){
+            if(zoom==1 && swing==0 && pitch==0)return;
+            var lens=View.transform;
+            var local=Quaternion.Inverse(lens.rotation)*(lens.position-root.position);
+            float pivot=anchorFeet?0:94/Pixels;
+            local.x/=zoom;
+            local.y=pivot+(local.y-pivot)/zoom;
+            var angle=anchorFeet?lens.rotation:Quaternion.Euler(Pitch+pitch,swing,0);
+            lens.SetPositionAndRotation(root.position+angle*local,angle);
+            View.orthographicSize/=zoom;
+            footZoom=anchorFeet?zoom:1;
+            AlignSky();
+        }
+
         // Feet are in HUD units, top-left origin. Do not rewrite the scale of
         // the evolving particle rig. Factor affects only its contact shadow.
         public void Place(Transform pet, float x, float y, float factor = 1, float depth = 0, bool earlier = false)
         {
-            Vector3 local=new Vector3(x-195, (516-y-Rise(depth))/Cos(Pitch*Deg2Rad), depth);
+            Vector3 local=new Vector3(x-195, (516-y-Rise(depth))/Cos(Pitch*Deg2Rad), depth)/footZoom;
             Vector3 offset=yaw*local;
             pet.SetPositionAndRotation(root.position + offset / Pixels, inspecting ? Quaternion.identity : yaw);
             Vector3 footprint=inspecting?local:offset;

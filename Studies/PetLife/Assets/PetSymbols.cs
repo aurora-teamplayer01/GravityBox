@@ -7,6 +7,18 @@ namespace AlienPet.Abyss
         // The same silhouettes identify actions, the creature's thought bubbles,
         // the need gauges, the training map and the family album.
         public void Icon(string id,float x,float y,float size,Color c){
+            // The ten small line icons from the selected lab board fit
+            // on the shared atlas. Keep the procedural marks inside games.
+            int symbol=id switch {
+                "palette"=>0,"book"=>1,"settings"=>2,"bond"=>3,"barbell"=>4,
+                "dna"=>5,"flag"=>6,"back"=>7,"arrow"=>8,"orbit"=>9,_=>-1
+            };
+            if(symbol>=0){
+                if(c.a<=0)return;
+                var origin=new Vector2(534+96*(symbol%5),383+90*(symbol/5));
+                SpriteQuad(origin,84,84,x-size*.5f,y-size*.5f,size,size,0,c);
+                return;
+            }
             float u=size/24;
             Vector2 P(float a,float b)=>new(x+a*u,y+b*u);
             void D(float a,float b,float r)=>Dot(x+a*u,y+b*u,r*u,c);
@@ -32,8 +44,6 @@ namespace AlienPet.Abyss
                 case "ball":R(0,0,9);Arc(x-15*u,y,14*u,1.9f*u,-.63f,.63f,c);Arc(x+15*u,y,14*u,1.9f*u,PI-.63f,PI+.63f,c);break;
                 case "play":T(-6,-9,9,0,-6,9);break;
                 case "pause":L(-4,-7,-4,7,4);L(4,-7,4,7,4);break;
-                case "back":L(3,-7,-4,0);L(-4,0,3,7);break;
-                case "arrow":L(-3,-7,4,0);L(4,0,-3,7);break;
                 case "check":L(-8,0,-2,6,3);L(-2,6,8,-6,3);break;
                 case "close":L(-6,-6,6,6);L(6,-6,-6,6);break;
                 case "plus":L(-7,0,7,0);L(0,-7,0,7);break;
@@ -51,11 +61,9 @@ namespace AlienPet.Abyss
                 case "crystal":
                     L(0,-11,8,-2);L(-8,-2,0,-11);L(-8,-2,0,11);L(8,-2,0,11);
                     L(-7,-2,7,-2,1.6f);L(0,-10,-2,-2,1.2f);L(-2,-2,0,10,1.2f);break;
-                case "settings":R(0,0,6.9f,3);D(0,0,2);for(int i=0;i<8;i++){float a=i*.785398f;L(8*Cos(a),8*Sin(a),9*Cos(a),9*Sin(a),3.7f);}break;
                 case "camera":
                     L(-10,-6,-5,-6);L(-5,-6,-3,-9);L(-3,-9,3,-9);L(3,-9,5,-6);L(5,-6,10,-6);
                     L(-10,-6,-10,8);L(10,-6,10,8);L(-10,8,10,8);R(0,1,4);D(7,-3,.9f);break;
-                case "book":L(0,-6,0,8);for(int i=-1;i<=1;i+=2){L(0,-6,9*i,-8);L(0,8,9*i,6);L(9*i,-8,9*i,6);}break;
                 case "lock":R(0,-4,4.8f,2);Box(x-8*u,y-1.5f*u,u*16,u*11,2.4f*u,c);break;
                 case "rotate":Arc(x,y,8*u,2*u,-1.65f,3.86f,c);T(-4,-9,1,-4,1,-12);break;
                 case "drum":R(0,1,8);L(-7,1,7,1);L(-4,-5,-10,-10);L(5,-4,9,-10);break;

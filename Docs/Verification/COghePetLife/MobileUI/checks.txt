@@ -1,0 +1,26 @@
+adult-slime  PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0
+days  PET_DAYS_PASS day=2 stage=3 early_wake=1 skip=1 lv1=30 lv2=90
+days  PET_DAYS_PASS day=2 stage=3 early_wake=1 skip=1 lv1=30 lv2=90
+intro-tablet  PET_CONTACT_PASS skip=True S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab sun E2 drops=6 needs=71,94,100,100
+intro  PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab sun E2 drops=6 needs=71,94,100,100
+lessons  PET_LESSONS_PASS played=24 claimed=120 E0
+mac-window  PET_UI_PASS home, train, evolve, both rest choices, snack drag, wash, play, profile, settings, book
+memories  PET_MEMORIES_PASS growth XP, recovery, training records, E9, album, PNG, 960 views
+memories  PET_MEMORIES_PASS growth XP, recovery, training records, E9, album, PNG, 960 views
+mini-games  PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+mini-games  PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+motion  PET_MOTION_PASS hatch, interrupt, 9 reveals, replay/skip/reduced, 6 foods, full, E9 idle
+motion  PET_ACT_PASS frames=3073
+orbit  PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+orbit  PET_ORBIT_PASS 504 views E0/E3/E9, seven rooms, interrupted input, reduced motion and care
+rhythm  PET_RHYTHM_PASS E2 ranks 1-5, E9, XP, lamp, sleep and next day
+rhythm  PET_RHYTHM_PASS E2 ranks 1-5, E9, XP, lamp, sleep and next day
+roam  PET_ROAM_PASS E0/E9 left and right, foot, hunt, touch, cuddle, camera, rest and mood
+slime  PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+story  PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+tour  PET_TOUR_PASS paid retry, play original, normal prize, rank saved
+toys  PET_TOY_PASS completed=27 E0 E9 reduced cancelled pickup paging
+ui  PET_UI_PASS home, train, evolve, both rest choices, snack drag, wash, play, profile, settings, book
+ui  PET_UI_PASS home, train, evolve, both rest choices, snack drag, wash, play, profile, settings, book
+wash  PET_WASH_PASS wash-checks
+wash  PET_WASH_PASS slow-wash-checks

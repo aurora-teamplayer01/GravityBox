@@ -161,7 +161,9 @@ Shader "AlienPet/PetLife/Habitat"
                     c+=accent*.41*zone(column,.009,.003)*zone(y-286.,29.,3.);
                 }
                 // No fake targets in the training lane.
-                if(_Frame.w==6) c=lerp(c,half3(.03,.088,.137),.68);
+                if(_Frame.w==6) c=lerp(c,half3(.035,.19,.245),.59);
+                if(_Frame.w==0) c+=half3(.012,.124,.155)*(.3+.7*center);
+                if(_Frame.w==7) c+=half3(.065,.018,.14);
                 if(_Frame.w==3) c*=half3(.54,.53,.81);
                 if(_Frame.w==7)
                 {
@@ -337,6 +339,15 @@ Shader "AlienPet/PetLife/Habitat"
                 half shade=(.096+.904*smoothstep(90.,251.,i.screen.y))*
                     (1.-.91*smoothstep(553.,682.,i.screen.y));
                 half3 ambient=mode>4.5&&mode<10.5?half3(0.,0.,0.):half3(.003,.009,.018);
+                // Keep the daylight lab visible behind the ivory Home controls.
+                // Preserve dark ceilings on the instruction and timed action pages.
+                if(_Frame.w==0 && _Orbit.w>.5){
+                    shade=.68+.32*shade;
+                    ambient+=half3(.015,.086,.095);
+                    if(mode<-.5)ambient+=half3(.008,.11,.105);
+                }else if(_Frame.w==6||_Frame.w==7){
+                    shade=.26+.74*shade;
+                }
                 return half4((ambient+color*shade)*(1.-.75*_Mood.z),1);
             }
             ENDHLSL

@@ -15,13 +15,13 @@ static class PetLifeChecks
         if(!ok)throw new Exception("Check failed at PetLife.cs line "+line+", test clock "+clock);
         checks++;
     }
-    static PetLifeModel New(string dir=null){
+    static PetLifeModel New(string dir=null,bool guided=false){
         clock=1_000_000;
         var m=new PetLifeModel(dir,()=>clock,"0123456789abcdef0123456789abcdef");
         Check(!m.CanTrain && !m.Feed(0) && m.Data.Age==0 && !m.Data.Intro);
         m.Data.Age=4;
-        m.Data.Intro=true;
-        Check(m.Save());
+        if(guided)Check(m.StartGlassStory());
+        else {m.Data.Intro=true;Check(m.Save());}
         return m;
     }
     static PetLifeModel Reload(string dir){
@@ -42,22 +42,24 @@ static class PetLifeChecks
         // other needs, which keep decaying while the pet sleeps.
         if(p.Need[2]+m.SunLeft<75){
             Check(m.Sleep());
-            Time(m,Hour);
+            Time(m,m.Remaining);
             Check(!p.Sleeping && p.Need[2]==100);
         }
-        for(int i=0;i<2 && p.Need[2]<75;i++)Check(m.CanSun && m.Sunbathe(12));
+        if(p.Need[2]<75)Check(m.CanSun && m.Sunbathe(12));
         Check(p.Need[2]>=75);
         while(p.Need[0]<75)Check(m.Feed(0));
         if(p.Need[1]<75)Bath(m);
         while(p.Need[3]<75)Check(m.Play(0,true));
     }
     static void Clear(PetLifeModel m,int skill){
-        Check(m.Begin(skill));
+        Check(skill==1 && m.Data.Stage>=1 ? m.BeginArcade(1,0) : m.Begin(skill));
         string id=m.Data.Run.Id;
         Check(m.Win(id) && m.Reward(-1,id) && !m.Reward(-1,id));
     }
     static void Hatch(PetLifeModel m){
         Check(m.Data.Level==1 && !m.CanTrain && !m.Unlocked(0,0));
+        // Existing free-play fixture. Current onboarding is tested in Opening.
+        m.Data.XP=24;
         Check(m.Feed(0,true) && m.Data.Level==2 && m.CanTrain);
         Bath(m);
         Check(m.Play(0,true) && m.Data.XP==30 && m.Data.Level==3);
@@ -65,8 +67,30 @@ static class PetLifeChecks
         Check(m.Data.Care.SequenceEqual(new long[]{0,0,1,0,1,0,1,0}));
         Check(!m.Ready && !m.Evolve() && m.Data.Reserved==0);
         Clear(m,2);
-        Check(m.Data.Need.SequenceEqual(new double[]{76,97,78,85}));
+        Check(m.Data.Need.SequenceEqual(new double[]{76,97,84,85}));
         Check(m.Ready && m.Data.Drops==5 && m.Data.Reserved==3 && m.Data.Crystals==1);
+    }
+    static void ExtraMeals(){
+        string dir=Path.Combine(folder,"extra-meals");
+        var m=New(dir);
+        m.Data.XP=30;m.Data.Drops=7;m.Data.Reserved=5;m.Data.Need[0]=88;
+        Check(m.Feed(0) && m.PendingGain[0]==12 && !m.FullRefusal && m.Data.ExtraMeals==0);
+        Check(m.Feed(1) && m.Data.ExtraMeals==1 && m.Data.Drops==5 && m.PendingGain[0]==12);
+        Check(!m.Feed(1) && m.Data.ExtraMeals==1 && m.Feed(0));
+        m=Reload(dir);
+        Check(m.PendingGain[0]==0 && m.Data.ExtraMeals==2 && m.Feed(0) && m.FullRefusal);
+        m=Reload(dir);
+        Check(m.FullRefusal && !m.Feed(0) && !m.Feed(1,false,true));
+        Check(m.Data.Drops==5 && m.Data.Need[0]==100 && m.Data.Credit[0]==12 &&
+              m.Data.XP==30 && m.Data.Care.Sum()==1 && m.PendingGain[0]==0);
+        Time(m,4*Hour);
+        Check(!m.BellyFull && !m.FullRefusal && m.Feed(0) && m.Data.ExtraMeals==0);
+        Check(m.BellyFull && !m.FullRefusal && m.Feed(0) && m.Data.ExtraMeals==1);
+        var cared=New();
+        cared.Data.Need[1]=63;cared.Data.Need[3]=96;
+        Bath(cared);
+        Check(cared.PendingGain[1]==37 && cared.Play(0) && cared.PendingGain[3]==4);
+        Check(cared.Play(0) && cared.PendingGain[3]==4);
     }
     static void FirstSession(){
         var m=New(); Hatch(m);
@@ -95,6 +119,25 @@ static class PetLifeChecks
     // Model a possible session, not a measurement of human play time.
     // The only clock manipulation is elapsed time. The model earns every
     // point and pays every fee through its regular public actions.
+    static void Graduate(PetLifeModel m,bool timed=false){
+        for(int i=0;i<3;i++){
+            if(timed)Time(m,45);
+            Check(m.CompleteGlassRoom(i));
+        }
+        Check(m.NoticeHunger() && m.Data.XP==24 && m.Total==0);
+        if(timed)Time(m,35);
+        Check(m.Feed(0));
+        if(timed)Time(m,45);
+        Bath(m);
+        if(timed)Time(m,30);
+        Check(m.Play(0,true) && m.Ready && m.Data.XP==30);
+        Check(m.Data.Need.SequenceEqual(new double[]{79,100,84,85}));
+    }
+    static void Pass(PetLifeModel m,int lesson){
+        int xp=m.Data.XP,award=m.CampaignXP(lesson);
+        Check(award>0 && m.Begin(1,lesson) && m.Win() && m.Reward());
+        Check(m.Data.XP==xp+award && m.LastTrainingUnits==0);
+    }
     static void Opening(){
         const int meet=25;
         int cases=0;
@@ -102,71 +145,65 @@ static class PetLifeChecks
         for(int skill=0;skill<4;skill++)for(int bonus=-1;bonus<4;bonus++){
             if(bonus==skill)continue;
             string dir=bonus<0?Path.Combine(folder,"opening-"+skill):null;
-            var m=New(dir);
+            var m=New(dir,true);
             long start=clock-meet;
             Check(m.Goal.Level==3 && m.Goal.Fresh==1 && m.Goal.Min==0);
             Check(!m.Play(1) && !m.Play(3));
-            Time(m,35);Check(m.Feed(0));
-            Time(m,45);Bath(m);
-            Time(m,35);Check(m.Play(0,true));
-            Check(m.Data.XP==30 && !m.Ready);
-            for(int game=0;game<3;game++){
-                Check(m.Begin(skill));
-                string id=m.Data.Run.Id;
-                Time(m,72);Check(m.Win(id) && !m.Evolve());
-                Time(m,18);Check(m.Reward(bonus,id) && !m.Reward(bonus,id));
-                Check(m.Total==5*(game+1) && m.Data.Stats[skill]==4*(game+1));
-                if(bonus>=0)Check(m.Data.Stats[bonus]==game+1);
-                Check(m.Clears(skill,0)==game+1 && !m.Unlocked(skill,1));
-                if(game==0){
-                    Check(m.Ready && m.Data.Need.SequenceEqual(new double[]{76,97,78,85}));
-                    Time(m,20);Check(m.Evolve() && !m.Evolve());
-                    Time(m,7);first=clock-start;Check(first<=300);
-                    if(dir!=null)m=Reload(dir);
-                    Check(m.Data.Stage==1 && m.Data.Album.Count==2 && m.Dna.Main==skill);
-                    Check(m.Data.Drops==2 && m.Data.Crystals==0 && m.Data.Wins==0);
-                    Check(m.Goal.Level==3 && m.Goal.Fresh==2 && m.Goal.Min==0);
-                    Check(m.Data.Toys[1]==1 && m.Play(1) && !m.BuyToy(1) && !m.Play(3));
-                    Check(m.Data.ToyPlays[1]==1 && m.Data.Drops==2);
-                    Time(m,46);
-                }else if(game==1){
-                    Check(m.Data.Wins==1 && m.Data.Need.Min()>=60 && !m.Ready && !m.Evolve());
-                }
-            }
+            Graduate(m,true);
+            Time(m,20);Check(m.Evolve() && !m.Evolve());
+            Time(m,10);first=clock-start;Check(first<=300);
+            if(dir!=null)m=Reload(dir);
+            Check(m.Data.Stage==1 && m.Data.Album.Count==2 && m.Data.Wins==0);
+            Check(m.Data.Drops==2 && m.Data.Crystals==0 && m.Goal.XP==50);
+            Check(m.Goal.Level==3 && m.Goal.Fresh==4 && m.Goal.Min==1);
+            Check(m.Data.Toys[1]==1 && m.Play(1) && !m.BuyToy(1) && !m.Play(3));
+            Check(m.Data.ToyPlays[1]==1 && m.Data.Drops==2);
+            Time(m,46);
+            Check(m.BeginArcade(skill,0));
+            string id=m.Data.Run.Id;
+            Time(m,72);Check(m.Win(id) && !m.Evolve());
+            if(dir!=null)m=Reload(dir);
+            Check(m.Reward(bonus,id) && !m.Reward(bonus,id));
+            Check(m.Data.Wins==2 && m.Data.Need.Min()>=60 && !m.Ready && !m.Evolve());
+            Time(m,72);Pass(m,3);
             Check(m.Data.Wins==2 && m.Data.Drops==12 && m.Data.Reserved==6 && m.Data.Crystals==2);
-            Check(m.Data.Need.SequenceEqual(new double[]{68,91,54,100}) && !m.Ready && !m.Evolve());
+            Check(m.Data.Need.SequenceEqual(new double[]{71,94,72,100}) && !m.Ready);
+            for(int k=0;k<2;k++){
+                Time(m,72);
+                Check(!m.Evolve() && m.BeginArcade(skill,0) && m.Win() && m.Reward(bonus));
+            }
+            Check(m.Ready && m.Data.Wins==4 && m.Total==25 && m.Data.Drops==22);
             Time(m,28);
             for(int i=1;i<=12;i++){
                 Time(m,1);
-                Check(m.Sunbathe(1)==(i==12) && m.Ready==(i==12));
+                Check(m.Sunbathe(1)==(i==12) && m.Ready);
             }
-            Check(m.Data.Level==3 && m.Data.Need[2]==74);
+            Check(m.Data.Level==3 && m.Data.Need[2]==90 && m.SunLeft==0);
             Time(m,20);Check(m.Evolve() && !m.Evolve());
-            Time(m,7);second=clock-start;Check(second<=600);
+            Time(m,10);second=clock-start;Check(second>600 && second<=840);
             if(dir!=null)m=Reload(dir);
             var p=m.Data;
-            Check(p.Stage==2 && p.Album.Count==3 && p.Album[2].Care[0]==20 && p.Album[2].Toy==1);
-            Check(!p.LegacyLadder && p.Drops==6 && p.Crystals==0 && p.Reserved==0 && p.Wins==0);
+            Check(p.Stage==2 && p.Album.Count==3 && p.Album[2].Care[0]==30 && p.Album[2].Toy==1);
+            Check(m.Dna.SpeciesSkill==skill);
+            Check(!p.LegacyLadder && p.Drops==10 && p.Crystals==0 && p.Reserved==0 && p.Wins==0);
             Check(p.Toys[1]==1 && p.Toys[3]==1 && m.Play(3) && !m.BuyToy(3));
-            Check(p.ToyPlays[3]==1 && p.Drops==6 && !m.Play(2));
+            Check(p.ToyPlays[3]==1 && p.Drops==10 && !m.Play(2));
             for(int other=0;other<4;other++){
-                Check(m.Unlocked(other,1)==(other==skill));
-                if(other!=skill)Check(m.MissingLesson(other,1)==0 && !m.Begin(other,1));
+                Check(m.ArcadeUnlocked(other,1)==(other==skill));
+                if(other!=skill)Check(!m.BeginArcade(other,1));
             }
-            Check(m.Goal.Level==6 && m.Goal.Fresh==7 && !m.Ready && !m.Unlocked(skill,2));
+            Check(m.Goal.Level==6 && m.Goal.Fresh==7 && !m.Ready && !m.ArcadeUnlocked(skill,2));
             if(dir!=null){
-                // A new second lesson is valid from Lv3 at E2. Closing and
-                // reopening before or after winning must not double charge.
-                Check(m.Begin(skill,1));
-                string id=p.Run.Id;
+                Check(m.BeginArcade(skill,1));
+                id=p.Run.Id;
                 m=Reload(dir);
-                Check(m.Data.Level==3 && m.Data.Run.Id==id && m.Begin(skill,1));
-                Check(m.Data.Need[2]==62 && m.Win(id));
+                Check(m.Data.Level==3 && m.Data.Run.Id==id && m.BeginArcade(skill,1));
+                Check(m.Data.Need[2]==84 && m.Win(id));
                 m=Reload(dir);
                 Check(m.Data.Run.Won && m.Reward(-1,id) && !m.Reward(-1,id));
                 m=Reload(dir);
-                Check(m.Clears(skill,1)==1 && m.Total==20 && m.Data.Drops==11 &&
-                    m.Data.Crystals==1 && m.Data.Wins==1 && m.Data.Need[2]==62);
+                Check(m.ArcadeClears(skill,1)==1 && m.Total==40 && m.Data.Drops==25 &&
+                    m.Data.Crystals==3 && m.Data.Wins==3 && m.Data.Need[2]==84);
             }
             cases++;
         }
@@ -185,70 +222,67 @@ static class PetLifeChecks
         Check(p.Need.SequenceEqual(new double[]{42,43.5,89,43}));
         Time(m,-60); Time(m,60);
         Check(p.Need.SequenceEqual(new double[]{42,43.5,89,43}));
-        Check(!m.CanSun && !m.Sunbathe(12) && p.Need[2]==89 && p.Care[0]==0 && p.Sun==0);
+        Check(m.CanSun && p.Need[2]==89 && p.Care[0]==0 && p.Sun==0);
         p.Need[2]=0;
         Check(!m.Sunbathe(float.NaN) && !m.Sunbathe(float.PositiveInfinity));
-        Check(!m.Sunbathe(11.8f) && m.Sunbathe(.2f) && p.Need[2]==20 && p.Care[0]==20);
+        Check(!m.Sunbathe(11.8f) && m.Sunbathe(.2f) && p.Need[2]==30 && p.Care[0]==30);
         p.Need[2]=0;
-        Check(m.Sleep() && m.Remaining==Hour && !m.Feed(0) && !m.Sunbathe(12) && !m.Play(0));
+        Check(m.Sleep() && m.Remaining==30 && !m.Feed(0) && !m.Sunbathe(12) && !m.Play(0));
         long id=p.SleepId;
-        Time(m,Hour-1);
-        Check(m.Remaining==1 && m.Wake() && p.Need[2]==0 && !p.Sleeping);
+        Time(m,m.Remaining-1);
+        Check(m.Remaining==1 && m.Wake() && p.Need[2]==0 && !p.Sleeping && p.PetDay==1 && m.SunLeft==0);
         Check(m.Sleep() && p.SleepId!=id);
-        Time(m,5400);
+        Time(m,m.Remaining+1800);
         Check(!p.Sleeping && p.Need[2]==99.5 && p.Care[1]==100 && !m.Wake());
         m.Tick(); Check(p.Need[2]==99.5 && p.Care[1]==100);
         m=New(); p=m.Data;
         // All eight care awards must share the same timestamp in this test.
         p.Need[2]=40;
-        Check(m.Sleep());Time(m,Hour);
+        Check(m.Sleep());Time(m,m.Remaining);
         for(int j=0;j<7;j++){Array.Clear(p.Need,0,4);p.Need[2]=100;Care(m);}
-        Check(p.XP==80 && p.Credit.All(v=>v>=0 && v<30));
-        Time(m,Day-1);Care(m);Check(p.XP==80);
+        Check(p.XP==16 && p.Credit.All(v=>v>=0 && v<30));
+        Time(m,Day-1);Care(m);Check(p.XP==16);
         Time(m,1);Array.Clear(p.Need,0,4);Care(m);
-        Check(p.XP==160);
+        Check(p.XP==32);
     }
     static void SunBudget(){
         string dir=Path.Combine(folder,"daily-sun");
         var m=New(dir);
-        Check(m.SunLeft==40 && m.SunWait==0 && !m.CanSun && !m.Sunbathe(12));
+        m.Data.Need[2]=100;
+        Check(m.SunLeft==30 && !m.CanSun && !m.Sunbathe(12));
         Time(m,60);
         m.Data.Need[2]=79.25;
         Check(m.CanSun && !m.Sunbathe(3));
         Time(m,60);
         m=Reload(dir);
-        Check(m.SunLeft==40 && m.Data.Sun==3);
+        Check(m.SunLeft==30 && m.Data.Sun==3);
         string block=Path.Combine(dir,"coghe-life-"+((m.Data.Revision+1)&1)+".sav.tmp");
         Directory.CreateDirectory(block);
-        Check(!m.Sunbathe(9) && m.Error!=null && m.SunLeft==40 && m.Data.Sun==3 && m.Data.Need[2]==79.25);
+        Check(!m.Sunbathe(9) && m.Error!=null && m.SunLeft==30 && m.Data.Sun==3 && m.Data.Need[2]==79.25);
         Directory.Delete(block);
-        long first=clock;
-        Check(m.Sunbathe(9) && m.SunLeft==39.25 && m.Data.Need[2]==80 && !m.CanSun);
-        Time(m,10);
-        m.Data.Need[2]=0;
-        Check(m.Sunbathe(12) && m.Data.Need[2]==20 && m.SunLeft==19.25);
+        Check(m.PendingGain[2]==0);
+        Check(m.Sunbathe(9) && m.SunLeft==0 && m.Data.Need[2]==100 && !m.CanSun);
+        Check(m.PendingGain[2]==20.75);
         m=Reload(dir);
-        Check(m.Sunbathe(12) && m.Data.Need[2]==39.25 && m.Data.SunCredit==40);
-        Check(m.Data.XP==10 && !m.CareProgress(2).EarnNow && m.SunLeft==0 && !m.CanSun);
-        Check(!m.Sunbathe(999) && m.Data.Sun==0 && m.SunWait==Day-10);
+        Check(m.Data.XP==0 && m.Data.SunCredit==20.75 && m.Data.Credit[2]==20.75 && m.Data.Care[0]==21);
+        Check(!m.Sunbathe(999) && m.Data.Sun==0 && m.SunLeft==0);
         Time(m,-5);
         m=Reload(dir);
-        Check(m.SunWait==Day-10 && !m.Sunbathe(12));
-        Time(m,5);
-        Check(m.Sleep());
-        clock+=Hour;
+        Check(m.SunLeft==0 && !m.Sunbathe(12));
+        Time(m,Day+5);
+        Check(m.Data.PetDay==1 && m.Data.Need[2]<80 && m.SunLeft==0 && !m.Sunbathe(12));
+        Check(m.Sleep() && m.Remaining==30);
+        clock+=m.Remaining;
         m=Reload(dir);
-        Check(m.Data.Need[2]==100 && !m.CanSun && m.SunLeft==0 && m.SunWait==Day-Hour-10);
-        Check(m.Feed(0));
-        for(int i=0;i<8;i++)Clear(m,i%4);
-        Check(m.Data.Need[2]==4 && !m.CanTrain && !m.Begin(0) && !m.Sunbathe(12));
-        Time(m,first+Day-1-clock);
-        Check(m.SunWait==1 && m.SunLeft==0 && !m.Sunbathe(12));
-        Time(m,1);
-        Check(m.SunWait==0 && m.SunLeft==40 && m.CanSun && m.Sunbathe(12));
+        Check(m.Data.PetDay==2 && m.Data.Need[2]==100 && !m.CanSun && m.SunLeft==30);
+        while(m.Data.Need[0]<90)Check(m.Feed(0));
+        Bath(m); Check(m.Play(0));
+        for(int i=0;i<16;i++)Clear(m,i%4);
+        Check(m.Data.Need[2]==4 && m.Data.Need[0]>=25 && !m.CanTrain && !m.Begin(0));
+        Check(m.CanSun && m.Sunbathe(12) && m.CanTrain);
         m=Reload(dir);
-        Check(m.SunLeft==20 && m.Data.Need[2]==20 && m.Data.SunCredit==60);
-        Console.WriteLine("Sun budget passed: actual gains, reload, failed write, nap, eight wins and 24 h boundary.");
+        Check(m.SunLeft==0 && m.Data.Need[2]==34 && m.Data.SunCredit==50.75 && !m.Sunbathe(12));
+        Console.WriteLine("Sun budget passed: actual gains, reload, failed write, completed sleep, 16 wins and 24 h boundary.");
     }
     static void CareGuidance(){
         string dir=Path.Combine(folder,"care-progress");
@@ -264,24 +298,24 @@ static class PetLifeChecks
         // Stagger the two rewards. Once both slots are used, keep the real
         // care gain and fractional credit but don't promise more XP.
         p.Need[0]=70;
-        Check(m.Feed(0) && p.XP==10 && m.NextLevelXP==30);
+        Check(m.Feed(0) && p.XP==2 && m.NextLevelXP==10);
         Check(m.CareProgress(0).AwardsLeft==1 && !m.CareProgress(0).EarnNow);
         Time(m,60);
         p.Need[0]=70;
-        Check(m.Feed(0) && p.XP==20 && m.CareProgress(0).WaitSeconds==Day-60);
+        Check(m.Feed(0) && p.XP==4 && m.CareProgress(0).WaitSeconds==Day-60);
         p.Need[0]=65;
         Check(!m.CareProgress(0).EarnNow && m.CareProgress(0).AwardsLeft==0);
-        Check(m.Feed(0) && p.XP==20 && p.Need[0]==100 && m.CareProgress(0).ToNext==25);
+        Check(m.Feed(0) && p.XP==4 && p.Need[0]==100 && m.CareProgress(0).ToNext==25);
         Check(m.CareProgress(1).AwardsLeft==2);
         Time(m,Day-61);
         m=Reload(dir);p=m.Data;
         Check(m.CareProgress(0).WaitSeconds==1 && !m.CareProgress(0).EarnNow);
         Time(m,1);
         Check(m.CareProgress(0).WaitSeconds==0 && m.CareProgress(0).AwardsLeft==1);
-        Check(m.CareProgress(0).EarnNow && m.Feed(0) && p.XP==30 && m.NextLevelXP==70);
+        Check(m.CareProgress(0).EarnNow && m.Feed(0) && p.XP==6 && m.NextLevelXP==10);
         Check(m.CareProgress(0).ToNext==20 && m.CareProgress(0).WaitSeconds==60);
         Time(m,60);
-        Check(m.CareProgress(0).EarnNow && m.Feed(0) && p.XP==40);
+        Check(m.CareProgress(0).EarnNow && m.Feed(0) && p.XP==8);
         Check(m.CareProgress(0).WaitSeconds==Day-60);
 
         // Small restores count only the actual gain. A full need should
@@ -295,24 +329,24 @@ static class PetLifeChecks
         p.Need[1]=71.75;
         Check(m.CareProgress(1).EarnNow);
         Bath(m);
-        Check(p.XP==10 && m.CareProgress(1).ToNext==30);
+        Check(p.XP==2 && m.CareProgress(1).ToNext==30);
         p.Credit[0]=29.9;p.Need[0]=90;
-        Check(!m.CareProgress(0).EarnNow && m.CareProgress(0).ToNext==1 && !m.Feed(0));
+        Check(!m.CareProgress(0).EarnNow && m.CareProgress(0).ToNext==1 && m.Feed(0) && p.Credit[0]==29.9 && p.XP==2);
         p.Need[0]=89.99;
-        Check(m.CareProgress(0).EarnNow && m.Feed(0) && p.XP==20);
-        p.Need[2]=50.01;
+        Check(m.CareProgress(0).EarnNow && m.Feed(0) && p.XP==4);
+        p.Need[2]=70.01;
         Check(!m.CareProgress(2).EarnNow);
-        p.Need[2]=50;
+        p.Need[2]=70;
         Check(m.CareProgress(2).EarnNow && m.Sunbathe(12));
-        Check(m.CareProgress(2).ToNext==10 && m.CareProgress(2).EarnNow);
-        Check(m.Sunbathe(12) && p.XP==30 && !m.CareProgress(2).EarnNow);
+        Check(m.CareProgress(2).ToNext==30 && !m.CareProgress(2).EarnNow && p.XP==6);
+        p.Need[2]=80;
+        Check(!m.Sunbathe(12) && !m.CareProgress(2).EarnNow);
         Check(m.Sleep() && !m.CareProgress(3).EarnNow);
-        Time(m,Hour);
-        // The first ten minutes are protected. A nap restores 20 + 50/60
-        // points, so the remaining 9 + 10/60 must round up to 10.
+        Time(m,m.Remaining);
+        // Inside the initial grace period the nap restores exactly 20.
         Check(m.CareProgress(3).EarnNow && m.CareProgress(2).ToNext==10);
-        Check(m.Begin(0) && !m.CareProgress(3).EarnNow && m.Abandon());
-        Check(m.Play(0) && p.XP==40);
+        Check(m.Begin(1) && !m.CareProgress(3).EarnNow && m.Abandon());
+        Check(m.Play(0) && p.XP==8);
     }
     static void Recovery(bool late){
         string dir=Path.Combine(folder,late?"late":"return");
@@ -321,7 +355,8 @@ static class PetLifeChecks
         Time(m,1); Check(m.Data.Recovery==1 && !m.CanTrain && !m.Begin(1));
         Check(!m.Sleep() && !m.Play(0) && !m.Wash(0,0) && !m.Sunbathe(12));
         Check(m.Feed(0) && !m.Sleep() && m.Feed(0) && !m.Sleep());
-        Check(m.Soothe() && m.Sleep() && !m.Wake() && !m.Sleep());
+        Check(m.Soothe() && m.Sleep() && m.Remaining==Hour && !m.Wake() && !m.Sleep());
+        Check(!m.CanSkipSleep && !m.SkipSleepForTest(m.Data.SleepId));
         Time(m,Hour-1);m=Reload(dir);
         Check(m.Data.Recovery==2 && m.Remaining==1 && !m.Play(0));
         clock+=late?7*Day+1:1;
@@ -343,15 +378,15 @@ static class PetLifeChecks
         while(m.Data.Need[3]<60)Check(m.Soothe());
         while(m.Data.Need[0]<60)Check(m.Feed(0));
         if(late){
-            Check(m.Soothe()); // leave room for one hour of joy decay
-            Check(m.Sunbathe(12) && m.Sunbathe(12) && !m.Sunbathe(12));
-            Check(m.Data.Need[2]==40 && !m.CanTrain && m.Sleep());
-            Time(m,Hour-1);
+            Check(m.Soothe()); // leave room for joy decay
+            Check(m.Sunbathe(12) && !m.Sunbathe(12));
+            Check(m.Data.Need[2]==30 && !m.CanTrain && m.Sleep() && !m.CanSkipSleep);
+            Time(m,m.Remaining-1);
             m=Reload(dir);
             Check(m.Data.Sleeping && m.Remaining==1 && !m.CanTrain && m.Data.Washed && m.Data.Played);
             clock++;
             m=Reload(dir);
-            Check(m.Data.Need[2]==100 && m.SunLeft==0 && !m.Data.Sleeping);
+            Check(m.Data.Need[2]==100 && m.SunLeft==30 && !m.Data.Sleeping);
         }
         Check(m.CanTrain && m.Data.Recovery==0 && m.Data.Need.Min()>=60);
         Check(m.Data.ToyPlays[0]==1 && !m.Data.Soothed && !m.Data.Played && !m.Data.Washed);
@@ -361,14 +396,14 @@ static class PetLifeChecks
         string dir=Path.Combine(folder,"runs");
         var m=New(dir);Care(m);var p=m.Data;
         p.Need[0]=24;Check(!m.Begin(1));
-        p.Need[0]=25;p.Need[2]=11;Check(!m.CanTrain);
-        p.Need[2]=12;p.Need[1]=1;Check(m.Begin(1));
+        p.Need[0]=25;p.Need[2]=5;Check(!m.CanTrain);
+        p.Need[2]=6;p.Need[1]=1;Check(m.Begin(1));
         var id=p.Run.Id;
         Check(!m.Feed(0) && !m.Play(0) && !m.Sleep() && !m.Begin(2) && !m.Begin(1,1));
         Check(!m.Reward(-1,id) && !m.Win("old") && !m.Refund("old"));
         m=Reload(dir);
         Check(m.Begin(1) && m.Data.Run.Id==id && m.Data.Need.SequenceEqual(new double[]{21,0,0,85}));
-        Check(m.Refund(id) && !m.Refund(id) && m.Data.Need.SequenceEqual(new double[]{25,1,12,85}));
+        Check(m.Data.Run.EnergyCost==6 && m.Refund(id) && !m.Refund(id) && m.Data.Need.SequenceEqual(new double[]{25,1,6,85}));
         Check(m.Begin(1) && !m.Win(id) && m.Abandon() && !m.Abandon());
         Check(m.Total==0 && !m.CanTrain && !m.Cleared(1,0));
         Care(m);Check(m.Begin(2));
@@ -383,13 +418,15 @@ static class PetLifeChecks
         Check(m.Data.Run==null && !m.Reward() && !m.Refund());
     }
     static PetLifeModel RaiseToE2(string dir){
-        var m=New(dir);Hatch(m);
+        var m=New(dir,true);Graduate(m);
         Check(m.Data.XP==30 && m.TrainingXPLeft==0 && m.Evolve());
-        Clear(m,0);Clear(m,3);
-        Check(m.Data.XP==30 && m.LastTrainingXP==0 && m.Sunbathe(12) && m.Evolve());
+        Clear(m,0);Pass(m,3);
+        Check(m.Data.XP==50 && m.LastTrainingXP==0 && m.Sunbathe(12) && !m.Ready);
+        Clear(m,2);Clear(m,3);
+        Check(m.Evolve());
         m=Reload(dir);
-        Check(m.Data.Stage==2 && m.Data.XP==30 && m.TrainingXPLeft==4 && m.TrainingXPWait==0);
-        Check(m.SunLeft==20 && m.Data.SunCredit==0); // a molt only resets pigment history
+        Check(m.Data.Stage==2 && m.Data.XP==50 && m.TrainingXPLeft==4 && m.TrainingXPWait==0);
+        Check(m.SunLeft==0 && m.Data.SunCredit==0); // a molt only resets pigment history
         return m;
     }
     static void TrainingAwards(){
@@ -398,28 +435,28 @@ static class PetLifeChecks
         Check(m.Begin(0) && m.Refund() && m.TrainingXPLeft==4);
         Check(m.Begin(0));
         string id=m.Data.Run.Id;
-        Check(m.Begin(0) && m.Data.Need[2]==62 && m.Win(id));
+        Check(m.Begin(0) && m.Data.Need[2]==82 && m.Win(id));
         m=Reload(dir);
-        Check(!m.Reward(0,id) && !m.Reward(-1,"different") && m.Data.XP==30);
+        Check(!m.Reward(0,id) && !m.Reward(-1,"different") && m.Data.XP==50);
         string block=Path.Combine(dir,"coghe-life-"+((m.Data.Revision+1)&1)+".sav.tmp");
         Directory.CreateDirectory(block);
         Check(!m.Reward(-1,id) && m.Error!=null && m.TrainingXPLeft==4 && m.LastTrainingXP==0);
-        Check(m.Data.Run.Won && m.Data.XP==30 && m.Data.Drops==6 && m.Total==15);
+        Check(m.Data.Run.Won && m.Data.XP==50 && m.Data.Drops==10 && m.Total==25);
         Directory.Delete(block);
         Check(m.Reward(-1,id) && m.LastTrainingXP==2 && !m.Reward(-1,id));
         m=Reload(dir);
-        Check(m.Data.XP==32 && m.TrainingXPLeft==3 && m.Data.Drops==11 && m.Total==20);
+        Check(m.Data.XP==52 && m.TrainingXPLeft==3 && m.Data.Drops==25 && m.Total==40);
         for(int i=1;i<=3;i++){
             Time(m,60);
             Clear(m,i);
-            Check(m.Data.XP==32+2*i && m.TrainingXPLeft==3-i);
+            Check(m.Data.XP==52+2*i && m.TrainingXPLeft==3-i);
         }
         Check(m.TrainingXPWait==Day-180);
         Check(m.Begin(0) && m.UseOriginal() && m.Win() && m.Reward());
-        Check(m.LastTrainingXP==0 && m.Data.XP==38 && m.Data.Drops==31 && m.Data.Crystals==5 && m.Total==40);
-        Check(m.Begin(0) && m.Abandon() && m.Data.XP==38 && m.TrainingXPLeft==0);
-        Time(m,Day-Hour-181);
-        Check(m.Sleep());clock+=Hour;
+        Check(m.LastTrainingXP==0 && m.Data.XP==58 && m.Data.Drops==45 && m.Data.Crystals==7 && m.Total==60);
+        Check(m.Begin(0) && m.Abandon() && m.Data.XP==58 && m.TrainingXPLeft==0);
+        Time(m,Day-m.SleepSeconds-181);
+        Check(m.Sleep());clock+=m.Remaining;
         m=Reload(dir);
         Check(m.TrainingXPWait==1 && m.TrainingXPLeft==0);
         Care(m);
@@ -435,6 +472,7 @@ static class PetLifeChecks
         Check(m.LastTrainingXP==0 && m.Data.XP==xp+2 && m.TrainingXPWait==1);
         Time(m,1);
         Check(m.TrainingXPLeft==1 && m.TrainingXPWait==0);
+        Pass(m,4);Care(m);
         m.Data.XP=m.Goal.XP;
         Check(m.Evolve() && m.TrainingXPLeft==1);
         m=Reload(dir);
@@ -448,9 +486,10 @@ static class PetLifeChecks
     static void Lessons(){
         var m=New(); m.Data.XP=3000;
         Check(!m.Unlocked(1,1) && !m.Unlocked(4,0) && !m.Unlocked(1,-1) && !m.Unlocked(0,7));
-        for(int s=0;s<4;s++)for(int l=0;l<(s==1?10:7);l++){
+        for(int s=0;s<4;s++)for(int l=0;l<(s==1?PetLifeModel.CampaignLength:7);l++){
+            if(s==1)m.Data.CampaignAccess|=1<<l; // old rights, one room at a time
             Care(m);Check(m.Unlocked(s,l) && !m.Cleared(s,l));
-            for(int next=l+1;next<(s==1?10:7);next++){
+            for(int next=l+1;next<(s==1?PetLifeModel.CampaignLength:7);next++){
                 Check(m.MissingLesson(s,next)==l && !m.Unlocked(s,next) && !m.Begin(s,next));
             }
             Check(m.Begin(s,l) && m.Win());
@@ -458,19 +497,19 @@ static class PetLifeChecks
             if(r.Paired)Check(!m.Reward((r.Bonus+1)%4));
             Check(m.Reward() && m.Cleared(s,l));
         }
-        Check(m.Data.Lessons==int.MaxValue && m.Total==155);
+        Check(m.Data.Lessons==int.MaxValue && m.Total==105);
         // Old saves could take a side route. Keep replay rights and the paid run.
         var old=New();old.Data.XP=3000;Care(old);
         old.Data.Lessons=1<<PetLifeModel.LessonIndex(2,4);
         Check(old.Unlocked(2,4)&&!old.Unlocked(2,5)&&old.MissingLesson(2,5)==0);
         Check(old.Begin(2,4));old.Data.Lessons=0;
         Check(old.Unlocked(2,4)&&old.Begin(2,4)&&old.Win()&&old.Reward());
-        Check(PetLifeModel.LessonLevel(1,7)==25 && PetLifeModel.LessonLevel(1,9)==44);
+        Check(PetLifeModel.LessonLevel(1,7)==3 && m.CampaignMin(9)==30);
     }
     static void Ranks(){
         string dir=Path.Combine(folder,"ranks");
-        var m=New(dir); m.Data.XP=3000;
-        for(int s=0;s<4;s++)for(int l=0;l<(s==1?10:7);l++){
+        var m=New(dir); m.Data.XP=3000;m.Data.CampaignAccess=(1<<PetLifeModel.CampaignLength)-1;
+        for(int s=0;s<4;s++)for(int l=0;l<(s==1?PetLifeModel.CampaignLength:7);l++){
             Check(m.Clears(s,l)==0 && m.Begin(s,l));
             Check(!m.UseOriginal() && m.Abandon() && !m.Cleared(s,l));Care(m);
             for(int i=0;i<6;i++){
@@ -488,8 +527,8 @@ static class PetLifeChecks
             Check(m.Data.Run.Original && m.Win() && m.Reward() && m.Clears(s,l)==6);
             Care(m);
         }
-        Check(m.Data.Lessons==int.MaxValue && m.Total==31*35);
-        Check(m.Clears(1,10)==0 && m.Clears(4,1)==0 && m.Clears(0,-1)==0);
+        Check(m.Data.Lessons==int.MaxValue && m.Total==21*35);
+        Check(m.Clears(1,PetLifeModel.CampaignLength)==0 && m.Clears(4,1)==0 && m.Clears(0,-1)==0);
         Check(m.Evolve() && m.Data.Clears.All(x=>x==6));
         m=Reload(dir);
         Check(m.Data.Clears.All(x=>x==6) && m.Data.Wins==0);
@@ -506,23 +545,36 @@ static class PetLifeChecks
     }
     // v4 adds the opening chapter after v3's ladder and v2's ranks.
     // Re-create the shorter, signed envelope, keeping its original revision.
+    static int[] LegacyRecipe(int[] genes,int version){
+        if(version>=8 || version>=5 && genes[0]<3)return genes;
+        var legacy=genes.Take(version<5?Lineage.RecipeSize:Lineage.PetRecipeSize).ToArray();
+        legacy[0]=version<5?1:2;
+        return legacy;
+    }
     static void WriteOldSave(string dir,PetState p,int version){
         string path=Path.Combine(dir,"coghe-life-"+(p.Revision&1)+".sav");
         // v5 retains the v1-4 page layout when writing pre-existing pages.
         // Downgrade new recipes to the unmodified legacy fields for the fixture.
         var savedGenes=p.Album.Select(page=>page.Genes).ToArray();
-        if(version<5){
-            foreach(var page in p.Album){
-                page.Genes=page.Genes.Take(Lineage.RecipeSize).ToArray();
-                page.Genes[0]=1;
-            }
-        }
+        foreach(var page in p.Album)page.Genes=LegacyRecipe(page.Genes,version);
+        int actualXP=p.XP;
+        if(version<6)p.XP-=p.XP%10; // legacy rewards were multiples of ten
         new PetArchive(dir).Write(p);
+        p.XP=actualXP;
         for(int i=0;i<p.Album.Count;i++)p.Album[i].Genes=savedGenes[i];
         var saved=File.ReadAllBytes(path);
-        Check(BitConverter.ToInt32(saved,4)==6 && version>=1 && version<=5);
+        Check(BitConverter.ToInt32(saved,4)==14 && version>=1 && version<=8);
+        Check(p.Ink.Empty && p.Album.All(page=>page.Ink.Empty));
+        // v11: one empty marker for the live pet and each unpainted page.
+        int trailer=11+2+5*PetLifeModel.CampaignLength+1+p.Album.Count+197+(p.Run==null?0:5);
+        // v9 appends the pet day, sleep start and active run's energy cost.
+        int remove=trailer+sizeof(int)+sizeof(long)+(p.Run==null?0:sizeof(int));
+        // v8 appends the elapsed care seconds and four need integrals.
+        if(version<8)remove+=sizeof(long)+4*sizeof(double);
+        // v7 appends 16 clear counts, 16 high scores, and an active run's track and score.
+        if(version<7)remove+=32*sizeof(int)+(p.Run==null?0:5);
         // v6 appends four training timestamps, first sunlight timestamp and actual gain.
-        int remove=5*sizeof(long)+sizeof(double);
+        if(version<6)remove+=5*sizeof(long)+sizeof(double);
         remove+=version>=4?0:version==3?1:2+(version==1?31*4+(p.Run==null?0:5):0);
         var old=saved.Take(saved.Length-remove).ToArray();
         BitConverter.GetBytes(version).CopyTo(old,4);
@@ -533,7 +585,7 @@ static class PetLifeChecks
     static void Migration(int format){
         string dir=Path.Combine(folder,"legacy-"+format);
         var m=New(dir);
-        Care(m);Clear(m,0);Clear(m,1);
+        m.Data.XP=24;Care(m);Clear(m,0);Clear(m,3);
         m.Data.Reserved=6; // the old first gate reserved six of ten
         Check(m.Save());
         WriteOldSave(dir,m.Data,format);
@@ -549,6 +601,8 @@ static class PetLifeChecks
             Check(m.Dna.Species==-1 && m.Dna.Hybrid==-1 && m.Dna.Mutation==0 && m.Dna.MemoryToy==-1);
             Check(e1.SequenceEqual(Lineage.Birth(m.Data.Seed).Grow(m.Data.Stats,m.Data.Album[1].Care).Freeze()));
             Care(m);Clear(m,0);Clear(m,0);Care(m);
+            for(int k=0;k<4;k++){Care(m);Pass(m,k);}
+            Care(m);
             Check(m.Evolve() && m.Dna.Species>=0);
             var e2=m.Dna.Freeze();
             m=Reload(dir);
@@ -562,7 +616,7 @@ static class PetLifeChecks
             Check(m.Begin(2,0));
             WriteOldSave(dir,m.Data,3);
             var v3=Reload(dir);
-            Check(v3.Data.Run.Skill==2 && v3.Data.Stage==1 && v3.Data.Opening==0 && v3.Data.Wins==1);
+            Check(v3.Data.Run.Skill==2 && v3.Data.Stage==1 && v3.Data.Opening==0 && v3.Data.Wins==2);
             Console.WriteLine("v3 migrated: kept free play, E1 and active training.");
             return;
         }
@@ -581,13 +635,19 @@ static class PetLifeChecks
         Directory.Delete(blocked);
         for(int n=0;n<8;n++){Care(m);Clear(m,(n+2)%4);}
         Care(m);
+        for(int k=0;k<4;k++){Care(m);Pass(m,k);}
+        Care(m);
         m.Data.XP=150;
         Check(m.Evolve());
         // Old E2 required another eight wins. Simulate one subsequent
         // training win and a replay which was interrupted during a launch.
         m.Data.Drops=20;m.Data.Crystals=0;m.Data.Toys[3]=0;
-        Care(m);Clear(m,1);
-        m.Data.XP-=m.LastTrainingXP; // old saves had only care rewards
+        // Reconstruct the prior single-unit reward and four room clears
+        // without playing the newer triple-reward training system.
+        m.Data.Drops+=5;m.Data.Stats[1]+=4;m.Data.Stats[0]++;
+        m.Data.Crystals=m.Data.Wins=1;m.Data.Reserved=3;
+        m.Data.Clears[PetLifeModel.LessonIndex(1,0)]=4;
+        Care(m);m.Data.XP=150;
         Check(m.Begin(1,0));
         string id=m.Data.Run.Id;
         if(format==2)m.Data.Run.Lights=1;
@@ -599,7 +659,7 @@ static class PetLifeChecks
         Check(m.Data.Run.Id==id && m.Data.Run.Original==(format==1) && m.Data.Run.Lights==format-1);
         Check(m.Clears(1,0)==(format==1?1:4));
         Check(m.Win(id) && m.Reward(-1,id) && !m.Reward(-1,id));
-        int[] level={11,17,25,34,44,56,70}, wins={25,45,70,100,142,194,260};
+        int[] level={11,17,25,34,44,56,70,86}, wins={25,45,70,100,142,194,260,358};
         int previous=10;
         for(int i=0;i<wins.Length;i++){
             m=Reload(dir);
@@ -609,55 +669,203 @@ static class PetLifeChecks
             Check(g.Fresh==fresh && g.Total==5*wins[i] && g.Min==wins[i]/4 &&
                 g.Crystals==fresh && g.Drops==fresh*3);
             // Check the original transaction at each old threshold and
-            // persist as v3, then load that v3 before checking the next one.
+            // reload the migrated save before checking the next one.
             var p=m.Data;
-            p.XP=g.XP;p.Drops=g.Drops;p.Crystals=g.Crystals;p.Wins=g.Fresh;
+            p.PetDay=PetLifeModel.DayForStage(i+3);
+            p.XP=g.XP;p.Drops=g.Drops;p.Crystals=g.Crystals;p.Wins=g.Fresh;p.CampaignThisStage=true;
             for(int k=0;k<4;k++){p.Need[k]=100;p.Stats[k]=g.Total;}
             Check(m.Evolve() && p.Drops==0 && p.Crystals==0 && p.Wins==0 && !m.Evolve());
             previous=wins[i];
         }
         m=Reload(dir);
-        Check(m.Data.LegacyLadder && m.Data.Stage==9 && m.Data.Album.Count==10 && !m.Ready);
-        Console.WriteLine($"v{format} migrated: E0/E1 new prices, existing E2-E9 kept old goals, prices and pending run.");
+        Check(m.Data.LegacyLadder && m.Data.Stage==10 && m.Data.Album.Count==11 && !m.Ready);
+        Console.WriteLine($"v{format} migrated: E0/E1 new prices, E2-E9 kept old goals, prices and pending run, E10 reachable.");
     }
     static void MigrationV5(){
         string dir=Path.Combine(folder,"legacy-5");
         var m=RaiseToE2(dir);
-        var genes=m.Dna.Freeze();
+        var genes=LegacyRecipe(m.Dna.Freeze(),5);
         Check(m.Begin(0) && m.Win());
         string id=m.Data.Run.Id;
         WriteOldSave(dir,m.Data,5);
         m=Reload(dir);
-        Check(m.Data.XP==30 && m.Data.Run.Won && m.Data.Run.Id==id && m.Dna.Freeze().SequenceEqual(genes));
-        Check(m.SunLeft==40 && m.TrainingXPLeft==4 && m.Data.Album[2].Care[0]==20);
-        Check(m.Reward(-1,id) && m.Data.XP==32 && m.Data.Credit[2]==20);
-        Check(m.Sunbathe(12)); // 18 more energy crosses the old save's care threshold
+        Check(m.Data.XP==50 && m.Data.Run.Won && m.Data.Run.Id==id && m.Dna.Freeze().SequenceEqual(genes));
+        Check(m.SunLeft==30 && m.TrainingXPLeft==4 && m.Data.Album[2].Care[0]==28);
+        Check(m.Reward(-1,id) && m.Data.XP==52 && m.Data.Credit[2]==28);
+        Check(m.Sunbathe(12)); // Eighteen more energy crosses the old save's care threshold.
         m=Reload(dir);
-        Check(m.Data.XP==42 && m.Data.Credit[2]==8 && !m.Reward(-1,id) && m.TrainingXPLeft==3 && m.SunLeft==22);
-        Check(m.Dna.Freeze().SequenceEqual(genes) && m.Data.Drops==11 && m.Data.Crystals==1);
-        Console.WriteLine("v5 migrated: frozen E2, unclaimed win, fresh allowances and v6 reload.");
+        Check(m.Data.XP==54 && m.Data.Credit[2]==16 && !m.Reward(-1,id) && m.TrainingXPLeft==3 && m.SunLeft==0);
+        Check(m.Dna.Freeze().SequenceEqual(genes) && m.Data.Drops==15 && m.Data.Crystals==1);
+        Console.WriteLine("v5 migrated: frozen E2, unclaimed win, fresh allowances and v10 reload.");
+    }
+    static void MigrationV6(){
+        string dir=Path.Combine(folder,"legacy-6");
+        var m=RaiseToE2(dir);
+        Clear(m,1);
+        var genes=LegacyRecipe(m.Dna.Freeze(),6);
+        var records=m.Data.Clears.ToArray();
+        WriteOldSave(dir,m.Data,6);
+        m=Reload(dir);
+        Check(m.Data.Run==null && m.Data.XP==52 && m.TrainingXPLeft==3 && m.SunLeft==0);
+        Check(m.Begin(1,0,true) && m.Data.Run.Original);
+        string id=m.Data.Run.Id;
+        WriteOldSave(dir,m.Data,6);
+        m=Reload(dir);
+        Check(!m.Data.Run.Arcade && m.Data.Run.Original && !m.BeginArcade(1,0));
+        Check(m.Begin(1) && !m.Win(id,125) && m.Win(id) && m.Reward(-1,id));
+        m=Reload(dir);
+        Check(m.Data.ArcadeClears.All(x=>x==0) && m.Data.ArcadeBest.All(x=>x==0) && m.Data.Clears.SequenceEqual(records));
+        Check(m.Data.XP==54 && m.TrainingXPLeft==2 && m.SunLeft==0 && m.Dna.Freeze().SequenceEqual(genes));
+        Console.WriteLine("v6 migrated: kept the paid classic replay, XP window, sun quota, form and records.");
+    }
+    static void MigrationV8(){
+        string dir=Path.Combine(folder,"legacy-8");
+        var m=RaiseToE2(dir);
+        var genes=m.Dna.Freeze();
+        // A v8 player had already paid twelve energy. Carry the old cost
+        // through a second save in v9, and only refund it once.
+        m.Data.Need[2]=74;
+        Time(m,60);
+        Check(m.BeginArcade(1,0));
+        var id=m.Data.Run.Id;
+        m.Data.Need[2]=62;
+        m.Data.SunUsed=40;
+        WriteOldSave(dir,m.Data,8);
+        m=Reload(dir);
+        Check(m.Data.PetDay==2 && m.Data.CareSeconds==60 && m.Data.CareIntegral[2]==74*60);
+        Check(m.Data.SunUsed==40 && m.SunLeft==0 && m.Dna.Freeze().SequenceEqual(genes));
+        Check(m.Data.Run.Id==id && m.Data.Run.EnergyCost==12 && m.BeginArcade(1,0) && m.Save());
+        m=Reload(dir);
+        Check(m.Data.Need[2]==62 && m.Refund(id) && !m.Refund(id) && m.Data.Need[2]==74);
+        Check(m.BeginArcade(1,0) && m.Data.Need[2]==68 && m.Data.Run.EnergyCost==6);
+        m=Reload(dir);
+        Check(m.Refund() && m.Data.Need[2]==74 && m.Data.PetDay==2 && m.SunLeft==0);
+
+        // Existing one-hour sleep must keep its original deadline. Preserve
+        // the old rolling sun allowance exactly on either side of 24 hours.
+        foreach(int age in new[]{Day-1,Day}){
+            dir=Path.Combine(folder,"v8-nap-"+age);
+            m=New(dir);
+            Time(m,2*Day);
+            m.Data.SunStart=clock+1-age;
+            m.Data.SunUsed=20;
+            Check(m.Sleep());
+            m.Data.SleepEnd=clock+Hour;
+            WriteOldSave(dir,m.Data,8);
+            clock+=60;
+            m=Reload(dir);
+            Check(m.Data.PetDay==3 && m.Remaining==Hour-60 && m.SleepSeconds==Hour);
+            Check(m.SunLeft==(age==Day?30:0) && m.Save());
+            clock+=Hour-60;
+            m=Reload(dir);
+            Check(m.Data.PetDay==4 && !m.Data.Sleeping && m.Data.Need[2]==100 && m.SunLeft==30);
+        }
+        Console.WriteLine("v8 migrated: form, integrals, old/new refunds, sun expiry, sleep deadline and pet day.");
+    }
+    static void ArcadeTransactions(){
+        string dir=Path.Combine(folder,"arcade-save");
+        var m=RaiseToE2(dir);
+        var records=m.Data.Clears.ToArray();
+        int lessons=m.Data.Lessons;
+        void FailWrite(Func<bool> operation){
+            string block=Path.Combine(dir,"coghe-life-"+((m.Data.Revision+1)&1)+".sav.tmp");
+            Directory.CreateDirectory(block);
+            try{Check(!operation() && m.Error!=null);}
+            finally{Directory.Delete(block);}
+        }
+        Check(!m.ArcadeUnlocked(-1,0) && !m.ArcadeUnlocked(4,0) && !m.BeginArcade(0,-1) && !m.BeginArcade(0,4));
+        Check(!m.BeginArcade(0,1) && m.Cleared(0,0) && m.ArcadeClears(4,0)==0);
+        FailWrite(()=>m.BeginArcade(0,0));
+        Check(m.Data.Run==null && m.Data.Need[2]==88 && m.BeginArcade(0,0));
+        string id=m.Data.Run.Id;
+        Check(!m.UseOriginal() && !m.Begin(0) && !m.BeginArcade(1,0) && !m.Reward());
+        m=Reload(dir);
+        Check(m.Data.Run.Arcade && m.BeginArcade(0,0) && m.Data.Run.Id==id && m.Data.Need[2]==82);
+        Check(!m.Win(id,-1) && !m.Win("stale",100));
+        FailWrite(()=>m.Win(id,125));
+        Check(!m.Data.Run.Won && m.Data.Run.ArcadeScore==0 && m.Win(id,125) && !m.ArcadeUnlocked(0,1));
+        m=Reload(dir);
+        Check(m.Data.Run.Arcade && m.Data.Run.Won && !m.BeginArcade(0,0) && !m.Abandon() && !m.Refund());
+        Check(m.Data.Run.ArcadeScore==125 && m.ArcadeBest(0,0)==0 && !m.Win(id,250));
+        Check(!m.Reward(0,id) && !m.Reward(1,"stale"));
+        FailWrite(()=>m.Reward(1,id));
+        Check(m.Data.Run.Won && m.ArcadeClears(0,0)==0 && m.Total==25 && m.Data.XP==50 && m.Data.Drops==10);
+        Check(m.Data.Run.ArcadeScore==125 && m.ArcadeBest(0,0)==0);
+        Check(m.Reward(1,id) && !m.Reward(1,id));
+        m=Reload(dir);
+        Check(m.ArcadeClears(0,0)==1 && m.ArcadeUnlocked(0,1) && !m.ArcadeUnlocked(1,1));
+        Check(m.ArcadeBest(0,0)==125 && m.ArcadeBest(0,1)==0 && m.ArcadeBest(1,0)==0);
+        Check(m.Data.Wins==3 && m.Total==40 && m.Data.Drops==25 && m.Data.Crystals==3 && m.Data.Reserved==9);
+        Check(m.Data.XP==52 && m.TrainingXPLeft==3 && m.Data.Clears.SequenceEqual(records) && m.Data.Lessons==lessons);
+        Check(m.BeginArcade(0,1) && !m.Win(id) && m.Refund() && m.Data.Need[2]==82);
+        Check(m.BeginArcade(0,1) && m.Abandon() && m.Data.Need[2]==76 && m.ArcadeClears(0,1)==0);
+        Clear(m,0);
+        foreach(int score in new[]{100,175,130}){
+            int best=Math.Max(score,m.ArcadeBest(0,0));
+            Check(m.BeginArcade(0,0) && m.Win(arcadeScore:score) && m.Reward());
+            m=Reload(dir);
+            Check(m.ArcadeBest(0,0)==best);
+        }
+        Check(m.ArcadeBest(0,0)==175 && m.Data.Drops==45 && m.Data.Crystals==7 && m.Total==60);
+        Check(m.LastTrainingXP==0 && m.Data.XP==58 && m.TrainingXPLeft==0 && m.ArcadeClears(0,0)==4);
+        Check(m.Data.Need[2]==52);
+        m.Data.Need[2]=5;
+        Check(!m.BeginArcade(0,0) && m.Sleep() && !m.BeginArcade(0,0));
+        Time(m,3*Day+Hour);Check(m.Data.Recovery==1 && !m.BeginArcade(0,0));
+        Console.WriteLine("Arcade: separate records, common XP cap, interruption, failed writes, retry, refund and single payout passed.");
+    }
+    static void ArcadeTiers(){
+        string dir=Path.Combine(folder,"arcade-tiers");
+        var m=New(dir,true);Graduate(m);
+        for(int tier=0;tier<4;tier++){
+            // Advance only through real care/training actions on a simulated clock.
+            while(m.Data.Wins<m.Goal.Fresh){
+                int sport=m.Data.Wins%4;
+                Care(m);Check(m.BeginArcade(sport,tier-1) && m.Win() && m.Reward());
+            }
+            for(int day=0;!m.Ready && day<16;day++){
+                Care(m);
+                if(m.NeedsCampaign || m.Data.XP<m.Goal.XP)Pass(m,m.NextCampaign);
+                if(m.Data.PetDay<m.NextMoltDay){Check(m.Sleep());Time(m,m.Remaining);}
+                if(!m.Ready){Time(m,Day);Care(m);}
+            }
+            Check(m.Evolve() && m.Data.Stage==tier+1);
+            for(int s=0;s<4;s++){
+                Care(m);
+                Check(m.ArcadeUnlocked(s,tier) && m.BeginArcade(s,tier) && !m.Data.Run.Paired);
+                Check(m.Win(arcadeScore:10*(tier+1)+s) && m.Reward((s+1)%4));
+                m=Reload(dir);
+                Check(m.ArcadeClears(s,tier)==1 && !m.ArcadeUnlocked(s,tier+1));
+            }
+        }
+        Check(m.Data.Clears.Where((n,i)=>i<7 || i>=17).All(x=>x==0) && m.Data.ArcadeClears.All(x=>x>0));
+        for(int t=0;t<4;t++)for(int s=0;s<4;s++)Check(m.ArcadeBest(s,t)==10*(t+1)+s);
+        Console.WriteLine("All 16 arcade challenges claimed and restored at E1–E4 without advancing classic lessons.");
     }
     static void Forms(){
         // Every family is reachable with only free care and introductory games.
         int families=0;
         for(int i=0;i<4;i++)for(int j=i;j<4;j++){
-            var m=New(); Care(m);
-            Check(m.Begin(i) && m.Win() && m.Reward((i+1)%4));
-            Check(m.Begin(j) && m.Win() && m.Reward((j+1)%4));
-            Check(m.Evolve());
+            var m=New(null,true); Graduate(m);
+            Check(m.Evolve());Pass(m,3);
+            Check(m.BeginArcade(i,0) && m.Win() && m.Reward((i+1)%4));
+            for(int n=0;n<2;n++)Check(m.BeginArcade(j,0) && m.Win() && m.Reward((j+1)%4));
+            Care(m);Check(m.Evolve());
             families|=1<<m.Dna.Family;
             var record=m.Dna.Freeze();
             long[] total=m.Dna.Total;
-            var saved=new Lineage(m.Data.Seed,1,m.Dna.Family,total,record);
+            var saved=new Lineage(m.Data.Seed,2,m.Dna.Family,total,record,m.At(1));
             record[7]=90;total[0]=123;
             Check(saved.Freeze().SequenceEqual(m.Dna.Freeze()) && saved.Total.SequenceEqual(m.Dna.Total));
             bool invalid=false;
-            try{new Lineage(m.Data.Seed,1,m.Dna.Family,total,record);}
+            try{new Lineage(m.Data.Seed,2,m.Dna.Family,total,record,m.At(1));}
             catch(ArgumentException){invalid=true;}
             Check(invalid);
         }
-        var x=New(); Care(x);
-        for(int i=0;i<4;i++)Check(x.Begin(i) && x.Win() && x.Reward((i+1)%4));
+        var x=New(null,true);Graduate(x);Check(x.Evolve());Pass(x,3);
+        for(int i=0;i<4;i++)for(int n=0;n<(i==0?1:2);n++){
+            Care(x);Check(x.BeginArcade(i,0) && x.Win() && x.Reward((i+1)%4));
+        }
         Care(x);Check(x.Evolve() && x.Dna.Family==10);
         families|=1<<x.Dna.Family;
         Check(families==2047);
@@ -686,15 +894,16 @@ static class PetLifeChecks
                 Check(m.CanTrain && m.Unlocked(1,3));
                 for(int k=0;k<4;k++)Check(m.Unlocked(k,0));
                 Check(m.Begin(1,3) && m.Win() && m.Reward());
-                Check(m.Begin(skill,skill==1?3:0) && m.Win() && m.Reward());
-                Check(!m.Ready && m.Sunbathe(12) && m.Ready);
+                Check(m.BeginArcade(skill,0) && m.Win() && m.Reward());
+                for(int j=0;j<2;j++)Check(!m.Evolve() && m.BeginArcade(skill,0) && m.Win() && m.Reward());
+                Check(m.Ready && m.Sunbathe(12) && m.Ready);
                 m=ReloadPet();
                 Check(m.Error==null && m.Ready && m.Evolve());
                 m=ReloadPet();
                 Check(m.Error==null && m.Data.Stage==2);
                 int winner=sport[m.Dna.Species];
-                Check(winner==skill || (skill>=2 && winner==1)); // default bonuses tie Agility with Creativity or Endurance
-                Check(m.Data.Drops==6 && m.Data.Crystals==0 && m.Total==15);
+                Check(winner==skill);
+                Check(m.Data.Drops==10 && m.Data.Crystals==0 && m.Total==25);
                 unlocked|=1<<m.Dna.Species;
                 routes++;
             }
@@ -702,11 +911,37 @@ static class PetLifeChecks
         Check(unlocked==4095);
         Console.WriteLine($"Guided onboarding: all 12 species reached via {routes} fresh profiles, room 4 then a free choice, default bonuses and save reloads.");
     }
+    static void TipPigment(){
+        int[] centres={9,170,282,47};
+        var care=new long[8];
+        var toys=new int[9];
+        for(int main=0;main<4;main++){
+            var shades=new System.Collections.Generic.HashSet<float>();
+            for(int i=1;i<=64;i++){
+                var e0=Lineage.HatchPet(i.ToString("x32"));
+                var e1=e0.GrowPet(new long[]{1,2,1,1},care,toys);
+                Check(e0.PetBody().Classic && !e1.PetBody().Classic && e1.PetBody().Stage==0);
+                long[] stats={2,3,2,2};
+                stats[main]+=14;
+                var e2=e1.GrowPet(stats,care,toys);
+                var body=e2.PetBody();
+                var hue=body.AccentDegrees;
+                Check(body.PlayCoat && body.Stage==1 && body.Main==main);
+                Check(hue>=0 && hue<360 && Math.Abs((hue-centres[main]+540)%360-180)<17);
+                shades.Add(hue);
+                stats[(main+1)%4]+=100;
+                var e3=e2.GrowPet(stats,care,toys);
+                Check(e3.PetBody().AccentDegrees!=hue && e2.PetBody().AccentDegrees==hue);
+            }
+            Check(shades.Count>=16);
+        }
+    }
     static void PetHistories(){
+        TipPigment();
         // Run the real opening and gate-sized award batches. Two specialists
         // can end on identical totals by swapping the order of their first
         // four free exercises. From E3 onwards both train the same circuit.
-        int[] wins={0,1,3,10,24,46,78,122,181,260};
+        int[] wins={0,1,3,10,24,46,78,122,181,260,358};
         int[] sport={0,1,2,2,0,0,3,1,2,1,3,3};
         int[] mutations=new int[7], cross=new int[12];
         int firstForms=0, pairs=0, count=0, ties=0;
@@ -715,7 +950,7 @@ static class PetLifeChecks
             Check(page.Species==-1 && page.MemoryToy==-1 && page.Hybrid==-1 && page.Mutation==0);
             var restored=new Lineage(seed,0,page.Family,page.Total,page.Freeze());
             long[] stats={1,2,1,1};
-            for(int stage=1;stage<=9;stage++){
+            for(int stage=1;stage<=PetLifeModel.MaxStage;stage++){
                 if(stage>1)for(int i=wins[stage-1];i<wins[stage];i++){
                     int skill=i<=2?first:i<=4?second:i%4;
                     stats[skill]+=4;stats[(skill+1)%4]++;
@@ -732,6 +967,7 @@ static class PetLifeChecks
                 Check(restored.GrowPet(stats,care,toys).Freeze().SequenceEqual(recipe));
                 restored=new Lineage(seed,stage,page.Family,stats,recipe,restored);
                 Check(restored.Freeze().SequenceEqual(recipe));
+                if(stage>=2)Check(page.PetBody().AccentDegrees==restored.PetBody().AccentDegrees);
                 Check(page.MemoryToy==(stage<4?0:2));
                 Check(page.Mutation==before.Mutation || before.Mutation==0 && (stage==5 || stage==8));
                 Check(stage<6?page.Hybrid==-1:page.Hybrid==second);
@@ -866,9 +1102,15 @@ static class PetLifeChecks
         Console.WriteLine("512 histories, "+unique.Count+" body, eye and organ combinations before variation of proportions");
         var m=New();var p=m.Data;
         int money=0,wins=0;
-        for(int j=1;j<=9;j++){
+        for(int j=1;j<=PetLifeModel.MaxStage;j++){
             var g=m.Goal;
             Check(g.Fresh>wins&&g.Drops>money&&g.Crystals==g.Fresh);
+            p.PetDay=PetLifeModel.DayForStage(j);
+            if(j==2){
+                int index=PetLifeModel.LessonIndex(1,3);
+                p.Lessons|=1<<index;p.Clears[index]=1;
+            }
+            if(j>2)p.CampaignThisStage=true;
             p.XP=g.XP; p.Drops=g.Drops;p.Crystals=g.Crystals;p.Wins=g.Fresh-1;
             for(int k=0;k<4;k++){p.Stats[k]=g.Total;p.Need[k]=100;}
             Check(!m.Ready && !m.Evolve());
@@ -878,14 +1120,17 @@ static class PetLifeChecks
         }
     }
     static void Career(bool mono,int failEvery){
-        var m=New();var p=m.Data;
+        var m=New(null,true);var p=m.Data;
+        Graduate(m);Check(m.Evolve());Pass(m,3);for(int k=0;k<3;k++)Clear(m,1);Check(m.Evolve());
         int attempts=0;
         long next=clock;
-        int[] days=new int[9];
-        for(int day=1;day<=120 && p.Stage<9;day++){
-            for(int j=0;j<4 && p.Stage<9;j++){
+        int[] days=new int[PetLifeModel.MaxStage];days[0]=days[1]=1;
+        for(int day=1;day<=140 && p.Stage<PetLifeModel.MaxStage;day++){
+            for(int j=0;j<4 && p.Stage<PetLifeModel.MaxStage;j++){
                 if(j%2==0 || !m.CanTrain)Care(m);
-                Check(m.Begin(mono?1:(int)(m.Total/5%4)));
+                bool campaign=j%2==0 && m.Unlocked(1,m.NextCampaign);
+                Check(campaign ? m.Begin(1,m.NextCampaign) :
+                    m.BeginArcade(mono?1:p.TrainingWins%4,0));
                 attempts++;
                 if(failEvery!=0 && attempts%failEvery==0)Check(m.Abandon());
                 else Check(m.Win() && m.Reward());
@@ -894,6 +1139,9 @@ static class PetLifeChecks
                     if(m.Ready){Check(m.Evolve());days[p.Stage-1]=day;}
                 }
                 if(j%2==1){
+                    // Two visits a day. Tuck the pet in at the end of the
+                    // second one so a real night also advances its pet day.
+                    if(j==3 && p.Stage<PetLifeModel.MaxStage && m.CanStartSleep)Check(m.Sleep());
                     next+=Hour*12;
                     Check(clock<=next);
                     Time(m,next-clock);
@@ -901,20 +1149,24 @@ static class PetLifeChecks
             }
         }
         Console.WriteLine("Single sport "+mono+", fail every "+failEvery+" -> day "+string.Join("/",days));
-        Check(p.Stage==9 && days.Last()==(failEvery==4?87:65) && days.First()==1);
-        Check(!m.Ready && !m.Evolve() && m.Total==1300 && p.Stats.Min()>=65);
-        Check(p.Drops==520 && p.Crystals==0 && p.Level>=70 && p.Album.Count==10);
+        Check(days[8]>=60 && days[8]<=100 && days.First()==1);
+        Check(p.Stage==10 && days[9]>days[8] && days[9]<=140);
+        Check(!m.Ready && !m.Evolve() && m.Total>=1790 && p.Stats.Min()>=89);
+        Check(p.Drops==m.Total-1074 && p.Crystals==m.Total/5-358 && p.Level>=86 && p.Album.Count==11);
         Time(m,Day);Care(m);
-        int xp=p.XP;
+        int xp=p.XP,gems=p.Crystals,coins=p.Drops;
+        long total=m.Total;
         Clear(m,0);
-        Check(p.Drops==525 && p.Crystals==0 && m.Total==1305 && p.XP==xp+2);
+        Check(p.Drops==coins+15 && p.Crystals==gems && m.Total==total+15 && p.XP==xp+2);
         string dir=Path.Combine(folder,"final-"+mono+"-"+failEvery);
         new PetArchive(dir).Write(p);m=Reload(dir);
-        Check(m.Data.Stage==9 && m.Total==1305);
-        for(int i=0;i<10;i++){
+        Check(m.Data.Stage==10 && m.Total==total+15);
+        for(int i=0;i<=m.Data.Stage;i++){
             var a=p.Album[i];var b=m.Data.Album[i];
             Check(m.At(i).Stage==i && b.Genes.SequenceEqual(a.Genes) && b.Genes.SequenceEqual(m.At(i).Freeze()));
-            var before=new PetAnatomy(a.Form);var after=new PetAnatomy(b.Form);
+            Check(a.Body.Classic==(i==0) && b.Body.Classic==(i==0));
+            Check(a.Body.Stage==Math.Max(0,i-1) && b.Body.Stage==a.Body.Stage);
+            var before=new PetAnatomy(a.Body);var after=new PetAnatomy(b.Body);
             Check(before.Shape==after.Shape && before.Eyes==after.Eyes && before.ReachPercent==after.ReachPercent);
             Check(m.At(i).Previous==(i==0?null:m.At(i-1)));
             Check(before.Muscle==after.Muscle && before.Stride==after.Stride && before.Curl==after.Curl && before.Plate==after.Plate);
@@ -952,7 +1204,7 @@ static class PetLifeChecks
         // Try the last level first in every skill. Leaving and replaying
         // must not require food, energy, previous wins or a save file.
         for(int s=0;s<4;s++){
-            int count=s==1?10:7;
+            int count=s==1?PetLifeModel.CampaignLength:7;
             Check(!lab.Unlocked(s,count));
             for(int i=count-1;i>=0;i--){
                 Check(lab.Unlocked(s,i) && !lab.Cleared(s,i) && lab.Rank(s,i)==0);
@@ -962,20 +1214,20 @@ static class PetLifeChecks
                 Check(lab.Data.Need.All(n=>n>99));
             }
         }
-        Check(lab.Data.Wins==31 && PetLifeModel.TrainingLab().Data.Wins==0);
-        Check(lab.Evolve());
-        Clear(lab,0);Clear(lab,0);Check(lab.Evolve());
+        Check(lab.Data.Wins==0 && lab.Total==0 && lab.Data.Drops==500 && !lab.Evolve());
         int xp=lab.Data.XP;
         Clear(lab,0);
-        Check(lab.Data.Stage==2 && lab.Data.XP==xp && lab.Data.Need[2]==100);
+        Check(lab.Data.Stage==0 && lab.Data.XP==xp && lab.Data.Need[2]==100);
+        Check(!lab.ArcadeUnlocked(0,0) && !lab.BeginArcade(0,0));
         Check(!New().PracticeOnly);
     }
     static void Main(){
         folder=Path.Combine(Path.GetTempPath(),"PetLife-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         try{
-            FirstSession();Opening();Timers();SunBudget();CareGuidance();Recovery(false);Recovery(true);Training();TrainingAwards();Lessons();Ranks();TrainingPreview();
-            Migration(1);Migration(2);Migration(3);Migration(4);MigrationV5();Forms();GuidedSpecialists();PetHistories();Storage();AnatomyAndCosts();
+            ExtraMeals();FirstSession();Opening();Timers();SunBudget();CareGuidance();Recovery(false);Recovery(true);Training();TrainingAwards();Lessons();Ranks();TrainingPreview();
+            Migration(1);Migration(2);Migration(3);Migration(4);MigrationV5();MigrationV6();MigrationV8();ArcadeTransactions();ArcadeTiers();
+            Forms();GuidedSpecialists();PetHistories();Storage();AnatomyAndCosts();
             Career(false,0);Career(true,0);Career(false,4);Career(true,4);
             Console.WriteLine("PASS "+checks+" Pet Life assertions");
         }finally{Directory.Delete(folder,true);}

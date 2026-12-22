@@ -16,10 +16,11 @@ namespace AlienPet.Abyss
             {"Shadow Match","Missing Beat","Memory Lab","Echo Code","Ink Pipes","Twin Pipes","Lab Remix"},
             {"Track Steps","Twin Tracks","Pace Change","Hurdle Run","Low Clearance","Hill Climb","Lab Marathon"}
         };
-        static readonly string[] Flight={"Drift Pads","Star Catch","Slipstream"};
+        static readonly string[] Flight={"Twin Spires","Cargo Climb","Reactor Run","Last Grip","Switch Sides","Crane Lift","Rail Hop","Reverse Rail",
+            "Air Pocket","Deep Dive","Float Ferry","Siphon","High Tide"};
 
         public static string Title(int skill,int lesson){
-            if(skill==1 && lesson>=7 && lesson<=9)return Flight[lesson-7];
+            if(skill==1 && lesson>=7 && lesson<7+Flight.Length)return Flight[lesson-7];
             return skill>=0 && skill<4 && lesson>=0 && lesson<7 ? Names[skill,lesson] : "Training";
         }
 
@@ -38,6 +39,16 @@ namespace AlienPet.Abyss
         public float Tilt {get;private set;}
         public bool Visible=>true;
         public Action<bool> Feedback;
+        public Action<string,float,float> Sfx;
+        static readonly string[] Notes={"xylo_0","xylo_1","xylo_2","xylo_3","xylo_4","xylo_5"};
+        // Only quiet intermediate cues are throttled. A fast release must
+        // still land, lock or score, even after a cue on the previous frame.
+        float nextCue;
+        void Cue(string clip,float gain,float pitch=1){
+            if(t<nextCue)return;
+            nextCue=t+.095f;
+            Sfx?.Invoke(clip,gain,pitch);
+        }
         bool active, pressed, showHelp;
         int round, consecutiveMisses;
         float t, elapsed, block, wait, impulse;
@@ -58,8 +69,8 @@ namespace AlienPet.Abyss
                 for(int i=0;i<Target;i++)
                     heights[i+1]=heights[i]+(StarLeap?142:189)+(rank==0?(i%2)*32:(CueFor(i)%3)*16);
             }
-            if(skill==0)Target=Loads[level].Length;
-            if(skill==3)Target=Courses[level].Length;
+            if(skill==0)Target=Loads[level].Length+rank;
+            if(skill==3)Target=Courses[level].Length+rank;
             if(skill==2)Target=PuzzleRounds;
             BeginRound();
             Pose();
@@ -86,6 +97,7 @@ namespace AlienPet.Abyss
             elapsed=0;
             pressed=false;
             distance=skew=pace=0;
+            if(kind==ActionKind.Push)ResetLoad();
             aim=195; flying=false;
             if(Puzzle)SetPattern();
         }
@@ -96,6 +108,7 @@ namespace AlienPet.Abyss
             pressed=false;
             if(block>0||flying)return;
             elapsed=distance=skew=pace=0;
+            if(kind==ActionKind.Push)ResetLoad();
             if(Puzzle)CancelStamp();
         }
 
@@ -107,6 +120,12 @@ namespace AlienPet.Abyss
             impulse=1;
             if(success){Progress++;consecutiveMisses=0;}
             else {Misses++;consecutiveMisses++;}
+            if(!success){
+                bool slip=kind==ActionKind.Leap && Abs(landingOffset)>GripZone && Abs(landingOffset)<=81;
+                Sfx?.Invoke(slip?"creature_slide":"creature_hm",.37f,.96f);
+            }else if(Puzzle){
+                Sfx?.Invoke(PipeLab?"tube_out":lab==LabRule.Memory?"creature_pop":Notes[3+round%3],.40f,1.04f);
+            }
             Feedback?.Invoke(success);
         }
 
@@ -149,11 +168,13 @@ namespace AlienPet.Abyss
                 else if(pressed){
                     if(!touch.Down)elapsed+=dt;
                     switch(kind){
-                        case ActionKind.Push:PushInput(touch);break;
+                        case ActionKind.Push:PushInput(touch,dt);break;
                         case ActionKind.Leap:LeapInput(touch);break;
                     }
                 }
             }
+            if(kind==ActionKind.Push)MoveLoad(dt);
+            if(kind==ActionKind.Run)AdvanceBelt(dt);
             Pose();
             if(ui!=null)Paint(ui);
         }

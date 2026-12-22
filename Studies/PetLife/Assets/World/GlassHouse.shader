@@ -93,9 +93,10 @@ Shader "AlienPet/PetLife/GlassHouse"
                 c=lerp(c,half3(.021,.109,.127),.79*band(mouth,.97,.062));
                 c+=mint*band(mouth-1.,.064,.039)*.87;
                 c+=mint*fog((mouth-1.)*6.)*.24;
-                float arrow=path.x*_Bay.w+.79*abs(path.y);
-                float mark=band(arrow+41.,3.3,1.2)+band(arrow+62.,3.3,1.2);
-                c=lerp(c,half3(.69,1.,.88),_Bore.z*mark*band(path.y,14.,1.2)*(.83+.17*_Light.x));
+                // Advance towards the opening. _Light.x is static in reduced motion.
+                float arrow=path.x*_Bay.w+.79*abs(path.y)+21.*(1.-_Light.x);
+                float mark=band(arrow+37.,4.4,1.2)+band(arrow+59.,4.4,1.2);
+                c=lerp(c,half3(.69,1.,.88),_Bore.z*mark*band(path.y,18.,1.2)*(.83+.17*_Light.x));
                 return c;
             }
             half3 Metal(Vary i){
@@ -189,6 +190,9 @@ Shader "AlienPet/PetLife/GlassHouse"
                 return c;
             }
             half4 Frag(Vary i):SV_Target {
+                // The surface tag is constant on each triangle. Restore its
+                // integer value before exact lamp / enamel comparisons.
+                i.p.w=round(i.p.w);
                 UNITY_BRANCH
                 if(i.p.w<0.)return half4(Studio(i.p.xyz),1.);
                 if(i.p.w==2.)return half4(Glass(i.p.xyz),1.);

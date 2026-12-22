@@ -8,23 +8,26 @@ namespace AlienPet.Abyss
 {
     // One permanent housing mesh and a pair of retracting leaves. Contact
     // and release are owned by the chamber, never by these visuals.
-    internal sealed class GlassCircuitArt : System.IDisposable
+    internal sealed partial class GlassCircuitArt : System.IDisposable
     {
         const float FasciaZ=-.123f;
         const int Ivory=0xe7faf1, Ink=0x173444, Steel=0x6c939f;
         readonly VenomCampaign game;
         readonly GlassCircuit circuit;
+        readonly GlassDrop arrival;
         readonly Transform frame,upper,lower,duct;
         readonly Material enamel;
         readonly Mesh rails,leaf;
         readonly Vector3 seam;
         readonly float half;
+        readonly bool roof;
         float clock,opening,click;
         int previous;
 
         public GlassCircuitArt(VenomCampaign game,GlassCircuit circuit,Shader glassShader){
             this.game=game;
             this.circuit=circuit;
+            arrival=circuit.GetComponent<GlassDrop>();
             previous=circuit.Pressed;
             opening=circuit.ExitUnlocked?1:0;
             enamel=new Material(glassShader);
@@ -32,6 +35,7 @@ namespace AlienPet.Abyss
             for(int i=0;i<circuit.Points.Length;i++){
                 // The coloured insert in Draw moves towards this gasket.
                 // All dimensions follow the authored contact width.
+                if(circuit.Tank && circuit.Tank.Marks[i].Car>=0)continue;
                 Vector3 n=circuit.Normals[i];
                 var across=new Vector3(n.y,-n.x,0);
                 var p=(Vector3)circuit.Points[i]*1000;
@@ -50,12 +54,13 @@ namespace AlienPet.Abyss
                     Rim( edge,-5,-124,6,10,4,Steel);
                 }
             }
+            roof=circuit.Tank && circuit.Tank.Roof;
             half=Max(16,circuit.Height*500);
             seam=(Vector3)circuit.Door*1000;
             for(int d=-1;d<=1;d+=2){
-                Vector3 stop=seam+Vector3.up*(d*(half+6));
-                shell.Housing(stop+Vector3.forward*(-56),40,13,144,Ink,5);
-                shell.Housing(stop+Vector3.forward*(-128),34,8,7,Ivory,3);
+                Vector3 stop=seam+(roof?Vector3.right:Vector3.up)*(d*(half+6));
+                shell.Housing(stop+Vector3.forward*(-56),roof?13:40,roof?40:13,144,Ink,5);
+                shell.Housing(stop+Vector3.forward*(-128),roof?8:34,roof?34:8,7,Ivory,3);
             }
             rails=shell.Upload("Sensor rails");
             frame=Mount(game.Root,rails,"Glass circuit");
@@ -68,11 +73,13 @@ namespace AlienPet.Abyss
             leaf=shell.Upload("Segmented shutter");
             upper=Mount(frame,leaf,"Upper shutter");
             lower=Mount(frame,leaf,"Lower shutter");
+            if(roof)upper.localRotation=lower.localRotation=Quaternion.Euler(0,0,90);
             if(circuit.Duct){
                 duct=Mount(frame,leaf,"Wind lock");
                 duct.localPosition=circuit.Duct.center*1000;
                 duct.localScale=new Vector3(1,circuit.Duct.size.y*1000/half,1);
             }
+            if(circuit.Tank)BuildMachinery(shell);
             Slide();
         }
 
@@ -92,15 +99,19 @@ namespace AlienPet.Abyss
             bool visible=t<1;
             upper.gameObject.SetActive(visible);
             lower.gameObject.SetActive(visible);
-            var distance=Vector3.up*(half*(1+t)*.5f);
+            var distance=(roof?Vector3.right:Vector3.up)*(half*(1+t)*.5f);
             upper.localPosition=seam+distance;
             lower.localPosition=seam-distance;
             upper.localScale=lower.localScale=new Vector3(1,Max(.005f,1-t),1);
         }
 
-        public void Draw(PetUI ui,float dt,bool reduced,bool showTarget){
+        public void Draw(PetUI ui,float dt,bool reduced,bool showTarget,StarTrail trail){
             clock+=dt;
             int count=circuit.Pressed;
+            if(circuit.Tank){
+                if(count!=previous)SelectCarPads(count);
+                DrawTank(ui,reduced,showTarget);
+            }
             if(duct && duct.gameObject.activeSelf!=circuit.Duct.enabled)
                 duct.gameObject.SetActive(circuit.Duct.enabled);
             click=count!=previous?(count>previous&&!reduced?1:0):Max(0,click-dt*2.6f);
@@ -113,17 +124,47 @@ namespace AlienPet.Abyss
             bool Within(Vector2 v,float margin)=>v.x>=left+margin && v.x<=right-margin && v.y>=94+margin && v.y<=730-margin;
             var pet=ui.Local(camera.WorldToScreenPoint(game.Slime.Centre()));
             float pulse=reduced?.5f:.5f+.5f*Sin(clock*4.6f);
-            bool guide=showTarget;
+            bool guide=showTarget && (!arrival || arrival.Settled);
             float scale=camera.pixelHeight/(2*camera.orthographicSize*ui.Unit);
             for(int i=0;i<circuit.Points.Length;i++){
-                bool done=i<count,live=i==count;
+                if(!VisiblePad(i))continue;
+                bool done=i<count,live=i==count && !(circuit.Tank && circuit.Tank.Moving);
                 var at=At(circuit.Points[i]);
                 var n=circuit.Normals[i];n.y=-n.y;
                 if(live&&guide){
                     if(!Within(at,8))Edge(ui,at,pet,left,right);
                     else if(!game.Slime.Pulling && (pet-at).sqrMagnitude>55*55){
-                        var tip=at+n*(18+5*pulse);
-                        if(Within(tip+n*9,12))Chevron(ui,tip,-n);
+                        var tip=at+n*(arrival?16+14*pulse:18+5*pulse);
+                        // A star can sit directly over its landing. Point
+                        // beside it along the same pad rather than masking it.
+                        if(trail!=null){
+                            var tangent=new Vector2(-n.y,n.x);
+                            float half=Max(0,circuit.Widths[i]*scale*.5f-13);
+                            for(int j=0;j<trail.Count;j++){
+                                if(trail.Has(j))continue;
+                                var delta=At(trail.At[j])-at;
+                                float along=Vector2.Dot(tangent,delta);
+                                float above=Vector2.Dot(n,delta);
+                                if(Abs(along)>25 || above<0 || above>(arrival?72:56))continue;
+                                var side=tangent*(along>0?-1:1)*Min(half,30);
+                                if(half+Abs(along)>26 && Within(tip+side,14))tip+=side;
+                                else tip+=n*(above+8);
+                                break;
+                            }
+                        }
+                        if(arrival && Within(tip+n*27,12)){
+                            ui.Glow(tip.x,tip.y,25+5*pulse,Alpha(Gold,.42f));
+                            // End the shaft at the neck so its squared
+                            // corners never poke out of the arrowhead.
+                            var tail=tip+n*27;
+                            var neck=tip+n*10;
+                            ui.Line(neck.x,neck.y,tail.x,tail.y,10,Navy);
+                            ui.Dot(tail.x,tail.y,5,Navy);
+                            Chevron(ui,tip,-n);
+                            neck=tip+n*7;
+                            ui.Line(neck.x,neck.y,tail.x,tail.y,5,Gold);
+                            ui.Dot(tail.x,tail.y,2.5f,Gold);
+                        }else if(Within(tip+n*9,12))Chevron(ui,tip,-n);
                     }
                 }
                 float size=circuit.Widths[i]*scale;
@@ -174,6 +215,7 @@ namespace AlienPet.Abyss
         }
 
         public void Dispose(){
+            if(machinery!=null)foreach(var mesh in machinery)if(mesh)Object.Destroy(mesh);
             if(frame)Object.Destroy(frame.gameObject);
             if(leaf)Object.Destroy(leaf);
             if(rails)Object.Destroy(rails);

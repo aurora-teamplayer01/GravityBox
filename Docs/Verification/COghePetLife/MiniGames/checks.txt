@@ -1,0 +1,61 @@
+17 Dec 2026 · COghe Pet Life · Unity macOS · temporary profiles
+Simulation Hz values are time steps, not measured frame rates.
+
+mini-games
+PET_MINI_SOLVED 3072 solves across all 32 replay seeds at six frame rates
+PET_MINI_FIRST E1 to E2 through Candy Vault and Living Bridge + sunlight
+PET_MINI_PATH 0/0 best=135 vertices=2585 cues=32
+PET_MINI_PATH 1/0 best=260 vertices=2144 cues=13
+PET_MINI_PATH 2/0 best=225 vertices=2979 cues=31
+PET_MINI_PATH 3/0 best=560 vertices=3055 cues=16
+PET_MINI_PATH 0/1 best=305 vertices=2893 cues=54
+PET_MINI_PATH 1/1 best=670 vertices=2359 cues=38
+PET_MINI_PATH 2/1 best=375 vertices=3513 cues=56
+PET_MINI_PATH 3/1 best=1110 vertices=3527 cues=26
+PET_MINI_PATH 0/2 best=455 vertices=3221 cues=92
+PET_MINI_PATH 1/2 best=905 vertices=2359 cues=46
+PET_MINI_PATH 2/2 best=550 vertices=4365 cues=85
+PET_MINI_PATH 3/2 best=1920 vertices=3547 cues=39
+PET_MINI_PATH 0/3 best=850 vertices=4448 cues=158
+PET_MINI_PATH 1/3 best=1365 vertices=2576 cues=91
+PET_MINI_PATH 2/3 best=750 vertices=5261 cues=142
+PET_MINI_PATH 3/3 best=2920 vertices=3547 cues=55
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+
+tablet-mini-games
+PET_MINI_SOLVED 3072 solves across all 32 replay seeds at six frame rates
+PET_MINI_FIRST E1 to E2 through Candy Vault and Living Bridge + sunlight
+PET_MINI_PATH 0/0 best=135 vertices=2585 cues=32
+PET_MINI_PATH 1/0 best=260 vertices=2144 cues=13
+PET_MINI_PATH 2/0 best=225 vertices=2979 cues=31
+PET_MINI_PATH 3/0 best=560 vertices=3055 cues=16
+PET_MINI_PATH 0/1 best=305 vertices=2893 cues=54
+PET_MINI_PATH 1/1 best=670 vertices=2359 cues=38
+PET_MINI_PATH 2/1 best=375 vertices=3513 cues=56
+PET_MINI_PATH 3/1 best=1110 vertices=3527 cues=26
+PET_MINI_PATH 0/2 best=455 vertices=3221 cues=92
+PET_MINI_PATH 1/2 best=905 vertices=2359 cues=46
+PET_MINI_PATH 2/2 best=550 vertices=4365 cues=85
+PET_MINI_PATH 3/2 best=1920 vertices=3547 cues=39
+PET_MINI_PATH 0/3 best=850 vertices=4448 cues=158
+PET_MINI_PATH 1/3 best=1365 vertices=2576 cues=91
+PET_MINI_PATH 2/3 best=750 vertices=5261 cues=142
+PET_MINI_PATH 3/3 best=2920 vertices=3547 cues=55
+PET_MINI_PASS all 16 challenges, care, restart, audio, unlocks, rewards, remix and exit
+
+v6 migrated: kept the paid classic replay, XP window, sun quota, form and records.
+Arcade: separate records, common XP cap, interruption, failed writes, retry, refund and single payout passed.
+All 16 arcade challenges claimed and restored at E1–E4 without advancing classic lessons.
+PASS 192123 Pet Life assertions
+PET_GLASS_INTRO_PASS 8958 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs
+24 non-Slime lessons, 1728 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+Training economy scenarios: 15
+PET_CONTACT_PASS skip=False S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab sun E2 drops=6 needs=71,94,74,100
+PET_CONTACT_PASS skip=True S1+S5+S6 hunger refused apple soak wash play E1 drums S13 Smash Lab sun E2 drops=6 needs=71,94,74,100
+PET_ARCADE_PASS 384 solves + four player paths, audio, mute, cancel, pause, restart and remix
+PET_RHYTHM_PASS E2 ranks 1-5, E9, XP, lamp, sleep and next day
+PET_MEMORIES_PASS growth XP, recovery, training records, E9, album, PNG, 960 views
+PET_STORY_PASS E0-E1, sleep, play, E2–9 render
+PET_LESSONS_PASS played=24 claimed=120 E0
+PET_SLIME_PASS rooms=7 agility=28 drops=35 crystals=7
+PET_SLIME_PASS rooms=7 agility=93 drops=35 crystals=0

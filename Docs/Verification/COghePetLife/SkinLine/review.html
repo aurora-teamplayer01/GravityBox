@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COghe · Từ râu non đến chóp sừng</title>
+<style>
+:root{color-scheme:dark;--mint:#6de5cd;--soft:#a3b9c4;--rim:#29414d}
+*{box-sizing:border-box}body{margin:0;color:#f2fbfd;background:linear-gradient(150deg,#102d38,#08151f 48%);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1160px,94%);margin:auto;padding:36px 0 60px}header,nav,section,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,section{justify-content:space-between}header{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--mint);border-bottom:1px solid var(--rim);padding-bottom:14px}
+h1,h2{letter-spacing:-.035em;line-height:1.15;margin:24px 0 10px}h1{font-size:clamp(28px,4vw,42px)}h2{font-size:25px;margin-top:0}p{color:var(--soft);max-width:80ch;margin:0 0 20px}
+button{background:#142b38;border:1px solid #34515e;cursor:pointer;border-radius:28px;color:#daedf3;padding:10px 16px;font:600 14px system-ui}
+button:hover,button:focus-visible{border-color:white}button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#071d26}
+#sports button{display:flex;align-items:center;gap:8px}#sports i{display:inline-block;height:11px;width:11px;border-radius:100%}
+#sports [aria-pressed=true]{background:#254352;color:#fff;border-color:var(--swatch)}
+#stages{gap:6px;margin:16px 0 12px}#stages button{padding:8px 12px;flex:1}
+#triptych,#kin,#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+figure{margin:0;border:1px solid var(--rim);background:#122735;border-radius:20px;overflow:hidden}
+a{display:block;background:#112635;overflow:hidden;aspect-ratio:460/290}img{display:block;width:100%;transform:translateY(-33.55%)}
+figcaption{display:flex;justify-content:space-between;padding:10px 16px;font-weight:600;align-items:center}small,footer{font-size:13px;color:var(--soft);font-weight:500}
+footer{margin:12px 0 32px;justify-content:space-between}#gallery{grid-template-columns:repeat(4,1fr)}
+#gallery a{aspect-ratio:460/427}#gallery img{transform:translateY(-25%)}#gallery figcaption{background:#132735}
+#note{margin-top:18px;font-size:14px}button:disabled{opacity:.45;cursor:default}
+@media(max-width:760px){main{padding-top:20px}#triptych,#kin,#gallery{gap:6px}#gallery{grid-template-columns:repeat(2,1fr)}figure{border-radius:12px}figcaption{font-size:14px;padding:6px;flex-wrap:wrap}small{font-size:11px}#sports{display:grid;grid-template-columns:1fr 1fr;gap:6px}#sports button{justify-content:center}#stages button{min-width:43px;padding:7px}#triptych,#kin{grid-template-columns:1fr 1fr}#triptych figure:last-child,#kin figure:last-child{grid-column:span 2}header{font-size:10px}section{display:block}}
+</style>
+<main>
+<header><span>COghe　/　EVOLUTION LAB</span><span>UNITY　·　macOS</span></header>
+<h1>Từ râu non đến chóp sừng</h1>
+<p>Chọn một hướng luyện tập rồi xem cùng một COghe lớn lên. Màu trên đầu râu, chóp sừng và đầu tua đi theo chỉ số lúc lột xác. Da vẫn giữ lớp mực đen bóng từ khi mới nở.</p>
+<section><nav id="sports" aria-label="Hướng luyện tập"></nav><button id="compare" aria-pressed="false">So với bản cũ</button></section>
+<nav id="stages" aria-label="Mốc tiến hoá"></nav>
+<div id="triptych" aria-live="polite"></div>
+<footer><span id="caption"></span><span>Chạm ảnh để xem khung hình gốc.</span></footer>
+<h2>Cùng điểm luyện tập, khác màu bẩm sinh</h2>
+<p id="scores"></p>
+<div id="kin" style="margin-bottom:34px"></div>
+<h2>12 dòng trưởng thành</h2>
+<p>Mỗi ảnh E10 dưới đây là một cá thể trong phòng quan sát. Các mẫu có lịch sử luyện tập khác nhau, gồm cả những con từng đổi môn chính.</p>
+<div id="gallery"></div>
+<p id="note">Ảnh chụp từ bản chạy thực tế. Mỗi nhóm luyện tập phía trên có một mã cá thể riêng. Khi so với bản cũ, hai ảnh cùng cấp dùng chung hồ sơ và cùng góc máy. Không dùng mực tiêm trong các ảnh này.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const sports=['Sức mạnh','Linh hoạt','Sáng tạo','Sức bền'];
+const palette=['#ff8562','#40dbbf','#d181ff','#ffc554'];
+const families=['Titan','Leviathan','Eclipse','Kraken','Mantis','Behemoth','Spectre','Stag','Watcher','Manta','Hydra','Swarm'];
+let sport=0,stage=2,compare=false;
+const card=(path,label,tag)=>`<figure><a href="images/${path}.png" target="_blank" rel="noopener"><img loading="lazy" src="images/${path}.png" alt="${label} · ${tag}"></a><figcaption>${label}<small>${tag}</small></figcaption></figure>`;
+function draw(){
+  Array.from(el('sports').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===sport));
+  Array.from(el('stages').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
+  el('compare').disabled=stage<2;
+  el('compare').setAttribute('aria-pressed',compare);
+  el('compare').innerText=stage<2?'Giữ nguyên E0 và E1':compare?'Xem quá trình lớn lên':'So với bản cũ';
+  const shot=(n,msg)=>card('line-'+sport+'-'+n,'E'+n,msg);
+  const start=Math.max(0,Math.min(8,stage-1));
+  el('triptych').innerHTML=compare
+    ? shot(1,'Mốc gốc')+card('old-'+sport+'-'+stage,'E'+stage,'Trước khi sửa')+shot(stage,'Bản mới')
+    : [start,start+1,start+2].map(n=>shot(n,n===stage?'Đang chọn':n===0?'Sơ sinh':n<stage?'Cấp trước':'Cấp sau')).join('');
+  el('scores').innerText='Ba cá thể E10 cùng đạt 1.523 điểm '+sports[sport]+' và 89 điểm ở mỗi môn còn lại. Đổi môn ở đầu trang để xem nhóm khác.';
+  const examples=[[1,5,2],[5,0,1],[3,0,4],[2,5,4]];
+  el('kin').innerHTML=examples[sport].map(i=>card('kin-'+sport+'-'+i,'Cá thể '+String(sport*6+i+1).padStart(2,'0'),sports[sport])).join('');
+  el('caption').innerText=sports[sport]+' · '+(compare?'Chọn E2–E10 để so sánh cùng một cá thể ở từng cấp.':'Chọn một cấp để xem các hình thái liền kề.');
+}
+function add(where,label,action){
+  const b=document.createElement('button'); b.innerHTML=label; b.onclick=()=>{action();draw()};el(where).append(b);return b;
+}
+sports.forEach((s,i)=>add('sports','<i style="background:var(--swatch)"></i>'+s,()=>sport=i).style.setProperty('--swatch',palette[i]));
+for(let n=0;n<=10;n++)add('stages','E'+n,()=>{stage=n;if(n<2)compare=false});
+el('compare').onclick=()=>{compare=!compare;draw()};
+el('gallery').innerHTML=families.map((s,i)=>card('family-'+String(i).padStart(2,'0')+'-E10',s,'E10')).join('');
+draw();
+</script>
+</html>

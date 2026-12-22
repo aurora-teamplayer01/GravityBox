@@ -21,7 +21,7 @@ namespace AlienPet.Abyss
 
         // The title describes an earned silhouette, never a predicted one.
         internal static string FormTitle(Lineage form){
-            if(form.Stage==0)return "Hatchling";
+            if(form.Stage==0)return form.Classic?"COghe":"Hatchling";
             if(form.Species>=0){
                 // The first pair of buds can still develop into another
                 // species during the owner's first free training period.
@@ -45,7 +45,7 @@ namespace AlienPet.Abyss
         // area on personal portraits sits between the two strips of controls.
         float portraitEdge=544;
         bool poseHeld,pairedPhoto,currentGlow,takingPhoto;
-        string formName,formStage,earlierName,earlierStage,photoDetail,photoHistory;
+        string formName,formStage,earlierName,earlierStage,photoDetail,photoHistory,portraitTitle,portraitThen;
         float growthSpan,earlierX,laterX;
         Color formColour;
         int earlier;
@@ -53,7 +53,7 @@ namespace AlienPet.Abyss
         Lineage earlierForm;
 
         void OpenPortrait(bool compare=false){
-            Lineage form=m.At(album);
+            Lineage form=d.Album[album].Body;
             formName=FormTitle(form);
             formStage="E"+album;
             formColour=album==0?Mint:tones[form.Main];
@@ -69,11 +69,13 @@ namespace AlienPet.Abyss
             earlier=pairedPhoto?Clamp(index,0,album-1):0;
             if(earlierPet!=null)earlierPet.Root.gameObject.SetActive(pairedPhoto);
             earlierStage="E"+earlier;
-            earlierName=FormTitle(m.At(earlier));
+            portraitTitle=pairedPhoto?"THEN   &   NOW":"EVOLUTION   /   "+formStage;
+            portraitThen="Then  "+earlierStage;
+            earlierName=FormTitle(d.Album[earlier].Body);
             growthSpan=Clamp01((album-earlier-1)/7f);
             earlierX=Lerp(104,80,growthSpan);
             laterX=Lerp(286,254,growthSpan);
-            photoHistory=FormHistory(d,m.At(album));
+            photoHistory=FormHistory(d,d.Album[album].Body);
             long days=System.Math.Max(0,d.Album[album].When-d.Album[earlier].When)/86400;
             photoDetail=pairedPhoto?
                 (days>0?days+(days==1?" day apart":" days apart"):"Our first day together"):
@@ -95,34 +97,42 @@ namespace AlienPet.Abyss
         // Build the earlier silhouette once per selection. Its mesh can be
         // inspected from both sides without running a second surface solver.
         void PaintEarlier(){
-            var form=m.At(earlier);
+            var form=d.Album[earlier].Body;
             if(earlierForm!=form){
                 earlierPet??=new HybridSkin(new Cloud(null){Center=Vector3.up,Look=.4f},transform,skin,fins,true);
                 earlierPet.PetFace=new Vector4(1,.25f,.51f,0);
                 earlierPet.PetMouth=new Vector4(.08f,.7f,.18f,0);
                 earlierPet.PetGesture=new Vector4(.3f,0,.18f,0);
-                earlierPet.Dye=Pigment(d.Album[earlier].Dye);
-                earlierPet.Paint(earlier,.8f,1f/60f,form,true);
+                var memory=d.Album[earlier];
+                earlierPet.Dye=earlierPet.InkTint(memory.Ink,Pigment(memory.Dye));
+                earlierPet.Paint(form.Stage,.8f,1f/60f,form,true);
+                earlierPet.ApplyInk(memory.Ink);
                 earlierForm=form;
             }
             float scale=Lerp(.61f,.46f,earlier/8f)-.09f*growthSpan;
             world.Place(earlierPet.Root,earlierX,portraitEdge,scale,earlier:true);
-            float bodyScale=earlier==0?.99f:1.019f+.027f*earlier;
+            float bodyScale=form.Stage==0?.99f:1.019f+.027f*form.Stage;
             earlierPet.Root.localScale=Cloud.Unit*scale*bodyScale*Vector3.one;
             earlierPet.Root.localRotation*=Quaternion.Euler(0,petTurn-8,0);
         }
 
         float PhotoScale(int stage,bool pair){
-            float scale=stage==0?1.72f:Lerp(1.62f,.98f,stage/9f);
-            return pair?Min(.84f,scale*(.48f+.16f*growthSpan)):scale*.91f;
+            var form=d.Album[stage].Body;
+            float scale=form.Stage==0?1.72f:Lerp(1.62f,.98f,form.Stage/9f);
+            if(pair)return Min(.84f,scale*(.48f+.16f*growthSpan));
+            // Leave clearance above the tallest fins even at a three-quarter
+            // turn. Use the same framing for all care profiles of a species.
+            if(form.CareKind>=0 && stage>1 && form.Species is 4 or 6 or 10)
+                scale*=.88f;
+            return scale*.91f;
         }
 
         void Portrait(){
             if(!takingPhoto&&!PetPhotoFile.Busy){
                 if(Round("back",36,47)||back){BackToAlbum();return;}
                 if(album>0){
-                    if(Button("Solo",76,22,112,50,pairedPhoto?default:Mint))FramePhoto(false,0);
-                    if(Button("Then & now",196,22,175,50,pairedPhoto?Mint:default))FramePhoto(true,earlier);
+                    if(Button("Solo",76,22,112,50,pairedPhoto?default:AquaUI))FramePhoto(false,0);
+                    if(Button("Then & now",196,22,175,50,pairedPhoto?AquaUI:default))FramePhoto(true,earlier);
                 }else Title("First portrait");
                 if(p.Down&&p.In(0,96,390,585)){poseHeld=true;startPose=poseAngle;}
                 if(poseHeld&&(p.Held||p.Up)){
@@ -133,18 +143,24 @@ namespace AlienPet.Abyss
                 if(pairedPhoto && album>1){
                     if(Round("back",42,731))FramePhoto(true,(earlier+album-1)%album);
                     if(Round("arrow",188,731))FramePhoto(true,(earlier+1)%album);
-                    ui.Text("Then   "+earlierStage,115,731,15,White,true);
+                    ui.Box(71,711,88,40,15,DeckUI);
+                    ui.Text(portraitThen,115,731,15,LabelUI,true);
                 }else{
                     if(Button("Face front",18,706,185,50))poseAngle=0;
                 }
-                if(Button("Save photo",220,706,151,50,Mint)){
+                if(Button("Save photo",220,706,151,50,HoneyUI)){
                     takingPhoto=true;
                     StartCoroutine(PrintPhoto());
                 }
-                if(album==d.Stage&&d.Dye!=d.Album[album].Dye){
-                    if(Button(currentGlow?"Use original glow":"Use current glow",18,774,185,48))currentGlow=!currentGlow;
-                    ui.Text(currentGlow?InkNames[d.Dye]:"Original",295,798,15,Dim,true);
-                }else Caption("Drag to turn   ·   Tap to return",798);
+                if(album==d.Stage&&(d.Dye!=d.Album[album].Dye || !d.Ink.SameAs(d.Album[album].Ink))){
+                    if(Button(currentGlow?"Show original":"Show my colour",18,774,185,48))currentGlow=!currentGlow;
+                    ui.Box(220,778,151,40,15,DeckUI);
+                    ui.Text(currentGlow?(d.Ink.Empty && (uint)d.Dye<InkNames.Length?InkNames[d.Dye]:"My ink"):"Original",295,798,15,White,true);
+                }else{
+                    ui.Box(52,778,286,40,15,DeckUI);
+                    ui.Icon("rotate",79,798,20,AquaUI);
+                    ui.Text("Drag to turn   ·   Tap to return",210,798,15,White,true);
+                }
             }
             petTurn=poseAngle;
             py=portraitEdge;
@@ -163,11 +179,12 @@ namespace AlienPet.Abyss
             ui.Gradient(0,96,390,167,0,Alpha(Navy,.97f),Alpha(Navy,0));
             ui.Gradient(0,504,390,177,0,Alpha(Navy,0),Navy);
             ui.Box(0,565,390,116,0,Alpha(Navy,.90f));
-            ui.Icon("pet",150,143,25,accent);
-            ui.Text("COghe",211,142,24,White,true);
-            ui.Line(46,143,120,143,1,Rim);
-            ui.Line(270,143,344,143,1,Rim);
-            ui.Text(pairedPhoto?"THEN   &   NOW":"EVOLUTION   /   "+formStage,195,180,14,Gold,true);
+            ui.Station(118,111,154,47);
+            ui.Icon("pet",149,133,25,SignalUI);
+            ui.Text("COghe",211,134,23,LabelUI,true);
+            ui.Icon("spark",94,133,21,Gold);
+            ui.Icon("spark",296,133,21,Gold);
+            ui.Text(portraitTitle,195,180,14,SignalUI,true);
             if(pairedPhoto){
                 if(photoHistory!=null){
                     ui.Box(32,210,326,38,19,Alpha(Navy,.78f));
@@ -196,8 +213,8 @@ namespace AlienPet.Abyss
         }
 
         void LabelSpecimen(float x,string stage,string name,Color tint){
-            ui.Plate(x-23,532,46,29,14,Alpha(tint,.7f),Slate);
-            ui.Text(stage,x,546,14,tint,true);
+            ui.Box(x-24,532,48,29,12,tint);
+            ui.Text(stage,x,546,14,InkUI,true);
             ui.Text(name,x,589,name.Length>16?13:16,White,true);
         }
 

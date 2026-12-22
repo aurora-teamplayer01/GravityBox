@@ -12,6 +12,8 @@ namespace AlienPet.Abyss
             m=new PetLifeModel(null,()=>fake,qa.EndsWith("growth-reel")?16.ToString("x32"):"0123456789abcdef0123456789abcdef");
             Application.targetFrameRate=-1;Time.captureFramerate=qa.EndsWith("lessons")?20:(qa.EndsWith("reel")||qa.EndsWith("motionchecks"))?30:60;
             if(qa.Contains("glass-story"))Time.captureFramerate=60;
+            if(qa.EndsWith("arcade")){next=Page.Arcade;Time.captureFramerate=30;}
+            if(qa.EndsWith("mini-games")||qa.EndsWith("agility-games"))Time.captureFramerate=30;
             if(qa.EndsWith("slow-wash-checks"))Time.captureFramerate=15;
             Application.runInBackground=true;
 #if UNITY_STANDALONE
@@ -25,13 +27,28 @@ namespace AlienPet.Abyss
         System.Collections.IEnumerator script;
         void Drive(){
 #if UNITY_STANDALONE
+            // Loading a campaign scene restores the mobile frame cap. Replay
+            // keeps fixed dt but need not wait for display refresh in batch.
+            if(Application.isBatchMode && Application.targetFrameRate>0)Application.targetFrameRate=-1;
             if(qa.EndsWith("slime",StringComparison.OrdinalIgnoreCase)){SlimeProof();return;}
             p=default;back=false;
             try{
                 if(script==null)script=atlas?.Filming==true?AtlasTurntable():
                     atlas!=null?AtlasProof():
+                    qa.EndsWith("continuity")?ContinuityProof():
+                    qa.EndsWith("ink-checks")?InkProof():
+                    qa.EndsWith("care-forms")||qa.EndsWith("care-welcome-reel")?CareProof():
+                    qa.EndsWith("arcade")?ArcadeProof():
+                    qa.EndsWith("agility-games")?AgilityProof():
+#if UNITY_STANDALONE_OSX
+                    qa.EndsWith("mini-reel")||qa.EndsWith("mini-sampler")?MiniLabProof():
+#endif
+                    qa.EndsWith("mini-games")?MiniProof():
                     qa.EndsWith("rhythm")?RhythmProof():
+                    qa.EndsWith("lab-ui")?MobileProof():
+                    qa.EndsWith("pet-days")?DaysProof():
                     qa.EndsWith("memories")?MemoryProof():
+                    qa.EndsWith("creature-reel")?CreatureReel():
                     qa.EndsWith("circuit-reel")?CircuitReel():
                     qa.EndsWith("orbit-checks")?OrbitProof():
                     qa.EndsWith("roam-checks")?RoamProof():
@@ -55,7 +72,8 @@ namespace AlienPet.Abyss
         }
         System.Collections.IEnumerator FormGrid(){
             void Grow(int first,int second){
-                var g=m.Goal;d.XP=g.XP;d.Drops=g.Drops;d.Crystals=g.Crystals;d.Wins=g.Fresh;
+                SeedMoltRoute(d);
+                var g=m.Goal;d.PetDay=m.NextMoltDay;d.XP=g.XP;d.Drops=g.Drops;d.Crystals=g.Crystals;d.Wins=g.Fresh;
                 for(int k=0;k<4;k++){d.Stats[k]=Math.Max(g.Min,d.Stats[k]);d.Need[k]=95;}
                 long free=Math.Max(0L,g.Total-m.Total);
                 long share=first==second?0:free/2;
@@ -65,12 +83,12 @@ namespace AlienPet.Abyss
             for(int branch=0;branch<4;branch++){
                 m=new PetLifeModel(null,()=>fake,"0123456789abcdef0123456789abcde"+branch);
                 d.Age=4;d.Intro=true;
-                for(int i=0;i<=9;i++){
+                for(int i=0;i<=PetLifeModel.MaxStage;i++){
                     if(i!=0)Grow(branch,branch);
                     Go(Page.Home);
                     for(int j=0;j<23;j++)yield return null;
                     for(int j=0;j<20&&pet.ClosedEyes>.09f;j++)yield return null;
-                    var o=new PetAnatomy(m.Dna);
+                    var o=new PetAnatomy(d.Album[d.Stage].Body);
                     Debug.Log($"PET_FORM {branch} E{i} build={o.Build} plumes={o.Plumes} limbs={o.Arms} antlers={o.Antlers} gills={o.Gills} eyes={o.Eyes} spines={o.Spines} verts={pet.Vertices}");
                     Shot($"line-{branch}-{i}");yield return null;
                 }
@@ -83,66 +101,62 @@ namespace AlienPet.Abyss
                 string seed=(1+row*pairs.Length+col).ToString("x32");
                 m=new PetLifeModel(null,()=>fake,seed);
                 d.Age=4;d.Intro=true;
-                for(int stage=1;stage<=9;stage++)Grow(first,second);
-                Check(d.Stage==9&&m.Dna.Family==(row<4?row:4+col),"E9 family");
+                for(int stage=1;stage<=PetLifeModel.MaxStage;stage++)Grow(first,second);
+                Check(d.Stage==PetLifeModel.MaxStage&&m.Dna.Family==(row<4?row:4+col),"E10 family");
                 Go(Page.Home);
                 for(int j=0;j<23;j++)yield return null;
                 for(int j=0;j<20&&pet.ClosedEyes>.09f;j++)yield return null;
-                var o=new PetAnatomy(m.Dna);
+                var o=new PetAnatomy(d.Album[d.Stage].Body);
                 string id=$"kin-{row}-{col}";
-                Debug.Log($"PET_KIN {id} E9 seed={seed} branch={first}/{second} family={m.Dna.Family} stats={string.Join(",",d.Stats)} build={o.Build} shape={o.Shape} arms={o.Arms} antlers={o.Antlers} gills={o.Gills} eyes={o.Eyes} plumes={o.Plumes} spines={o.Spines} verts={pet.Vertices}");
+                Debug.Log($"PET_KIN {id} E10 seed={seed} branch={first}/{second} family={m.Dna.Family} stats={string.Join(",",d.Stats)} build={o.Build} shape={o.Shape} arms={o.Arms} antlers={o.Antlers} gills={o.Gills} eyes={o.Eyes} plumes={o.Plumes} spines={o.Spines} verts={pet.Vertices}");
                 Shot(id);yield return null;
                 if((row==0&&col==1)||(row==1&&col==2)||(row==2&&col==3)||(row==3&&col==0)){
                     Go(Page.Album);yield return Press(350,48);yield return Release(350,48);
                     for(int k=0;k<188;k++)yield return null;
-                    Check(page==Page.Portrait&&album==9,"portrait of adult");
+                    Check(page==Page.Portrait&&album==PetLifeModel.MaxStage,"portrait of adult");
                     Shot("card-"+row);yield return null;
                     Debug.Log($"PET_PORTRAIT {id} {formName}");
                 }
             }
-            Debug.Log("PET_FORMS_PASS 40 lineage portraits, 30 E9 comparisons");
+            Debug.Log("PET_FORMS_PASS 44 lineage portraits, 30 E10 comparisons");
         }
         System.Collections.IEnumerator Lessons(){
-            d.Age=4;d.Intro=true;d.XP=1670;m.Save();Go(Page.Home);
-            if(qa.EndsWith("adult-lessons")){
-                for(int e=0;e<9;e++){PrepareMolt();Check(m.Evolve(),"E9 exercises");}
-            }
+            d.Age=4;d.Intro=true;m.Save();Go(Page.Home);
+            int fixtureStage=qa.EndsWith("adult-lessons")?PetLifeModel.MaxStage:2;
+            while(d.Stage<fixtureStage){PrepareMolt();Check(m.Evolve(),"exercise fixture");}
+            d.XP=Math.Max(d.XP,1670);
             long initial=m.Total;
-            // Glass physics is tested independently. Seed its seven prerequisites.
-            for(int i=0;i<7;i++){
-                int bit=PetLifeModel.LessonIndex(1,i);
-                d.Lessons|=1<<bit;d.Clears[bit]=1;
-            }
-            int count=0;
-            for(int i=0;i<4;i++)for(int j=i==1?7:0;j<(i==1?10:7);j++){
+            // The Campaign scenes have their own glass physics suite.
+            int count=0,campaignWins=d.CampaignWins;
+            foreach(int i in new[]{0,2,3})for(int j=0;j<7;j++){
                 for(int k=0;k<4;k++)d.Need[k]=100;
                 d.Need[3]=j%2==0?80:15;
                 skill=i;lesson=j;
                 Check(m.Unlocked(i,j),"prerequisite "+i+"."+j);
                 bool replay=qa.EndsWith("master-lessons")||qa.EndsWith("adult-lessons");
                 if(replay){int bit=PetLifeModel.LessonIndex(i,j);d.Lessons|=1<<bit;d.Clears[bit]=4;}
-                var previous=m.Total;OpenLesson();yield return null;
-                int actions=0;bool summit=false,collected=false;
+                var previous=m.Total;
+                int units=m.TrainingUnits;
+                OpenLesson();yield return null;
+                int actions=0;
                 for(int f=0;f<1200&&page==Page.Exercise;f++){
                     if(f==7)Shot($"lesson-{i}-{j}");
                     if(f==17)Shot($"play-{i}-{j}");
-                    if(i==1 && exercise.Progress==exercise.Target-1 && actions==exercise.Progress && !summit){
-                        summit=true;Shot($"summit-{j}");
-                    }
-                    if(i==1 && exercise.Won && !collected){collected=true;Shot($"candy-{j}");}
                     var action=exercise.Demo(dt);
                     if(action.Down)actions++;
                     yield return action;
                 }
                 Debug.Log($"PET_DRILL skill={skill} lesson={lesson+1} inputs={actions} misses={exercise.Misses} rank={PriorClears+1}");
-                Check(page==Page.Bonus&&d.Run.Won&&d.Need[2]==88,"win "+i+"."+j);
+                Check(page==Page.Bonus&&d.Run.Won&&d.Need[2]==94,"win "+i+"."+j);
                 yield return Press(195,685);
                 for(int k=0;k<32;k++)yield return Press(195,685,false);
                 yield return Release(195,685);
-                Check(page==Page.Win&&d.Run==null&&m.Total==previous+5&&m.Cleared(i,j),"reward");
+                Check(m.Total==previous+5*units,"drill reward");
+                Check(page==Page.Win&&d.Run==null&&m.Cleared(i,j),"reward");
                 Check(m.Clears(i,j)==(replay?5:1),"rank after reward");
                 count++;
             }
+            Check(count==21 && d.CampaignWins==campaignWins,"training only");
             Debug.Log($"PET_LESSONS_PASS played={count} claimed={m.Total-initial} E{d.Stage}");
         }
         System.Collections.IEnumerator Story(){
@@ -152,7 +166,8 @@ namespace AlienPet.Abyss
             yield return Press(195,577);yield return Release(195,577);
             for(int i=0;i<100;i++)yield return null;
             Shot("01-meet");yield return null;
-            d.Intro=true;m.Save(); // Existing free-play player, no guided chapter.
+            // Existing profile with the equivalent of the first three wins.
+            d.Intro=true;d.XP=24;m.Save();
             yield return Press(195,685);yield return Release(195,685);
             Check(page==Page.Home&&d.Intro,"first home");
             for(int i=0;i<142;i++)yield return null;
@@ -160,16 +175,16 @@ namespace AlienPet.Abyss
             yield return Press(60,615);yield return Release(60,615);
             Shot("03-kitchen");yield return null;
             yield return Press(72,600);yield return Release(28,204);
-            Check(d.XP==0,"miss");
+            Check(d.XP==24,"miss");
             yield return Press(72,600);yield return Press(133,460,false);yield return Release(195,396);
-            Check(d.XP==10&&d.Need[0]==80,"food");
+            Check(d.XP==26&&d.Need[0]==80,"food");
             yield return Press(39,48);yield return Press(151,610);yield return null;
             Shot("04-bath");yield return null;
             for(int i=0;i<3;i++){
                 var wash=WashGesture(i);
                 while(wash.MoveNext())yield return wash.Current;
             }
-            Check(bathDone&&d.XP==20&&d.Need[1]==100,"bath");Shot("clean");yield return null;
+            Check(bathDone&&d.XP==28&&d.Need[1]==100,"bath");Shot("clean");yield return null;
             yield return Press(39,48);yield return Press(335,610);yield return null;
             Shot("05-play");yield return null;
             for(int j=0;j<3;j++){
@@ -179,10 +194,11 @@ namespace AlienPet.Abyss
             }
             Check(d.XP==30&&d.Need[3]>=80,"toy");
             yield return Press(39,48);
-            yield return Press(195,740);yield return null;
+            yield return Press(100,688);yield return null;
             Shot("06-train");yield return null;
             for(int j=0;j<2;j++){
-                yield return Press(83,510);yield return null;
+                foreach(var touch in PickTraining(ShelfPackStart))yield return touch;
+                yield return null;
                 if(j==0){Shot("07-map");yield return null;}
                 yield return Press(195,178);yield return Release(195,178);yield return null;
                 Check(page==Page.Exercise,"entry");
@@ -194,7 +210,7 @@ namespace AlienPet.Abyss
                     yield return Press(353,47);
                 }
                 for(int frame=0;frame<3600&&page==Page.Exercise;frame++)yield return exercise.Demo(dt);
-                Check(page==Page.Bonus&&d.Run.Won&&d.Need[2]==78-j*12,"lesson or duplicate charge");
+                Check(page==Page.Bonus&&d.Run.Won&&d.Need[2]==84-j*6,"lesson or duplicate charge");
                 yield return null;Shot("09-bonus");yield return null;
                 yield return Press(196,685);
                 for(int k=0;k<93;k++)yield return Press(196,685,false);
@@ -208,7 +224,7 @@ namespace AlienPet.Abyss
             yield return Press(195,751);
             for(int k=0;k<69;k++)yield return Press(195,751,false);
             yield return Release(195,751);Check(page==Page.Reveal&&d.Stage==1&&d.Drops==7 && d.Crystals==1,"commit");
-            for(int i=0;i<405;i++){if(i==217)Shot("12-bloom");yield return null;}
+            for(int i=0;i<Mathf.CeilToInt((RevealDone+.25f)*60);i++){if(i==384)Shot("12-bloom");yield return null;}
             Shot("13-e1");yield return null;yield return Press(103,751);yield return null;
             Check(page==Page.Album,"album");Shot("14-album");yield return null;
             yield return Press(45,316);yield return null;Check(album==0,"prev");
@@ -223,22 +239,26 @@ namespace AlienPet.Abyss
             yield return Press(345,316);yield return null;Check(album==1,"next");
             yield return Press(283,751);yield return null;
             Shot("15-dye");yield return null;
-            yield return Press(110,618);yield return Press(195,752);yield return null;
-            Check(d.Dye!=0,"dye");
+            yield return Press(108,614);
+            for(int j=0;j<45;j++)yield return Press(195,412,false);
+            yield return Release(195,412);
+            yield return Press(293,772);yield return Release(293,772);
+            Check(page==Page.Home && d.Ink.Inks[0]==2 && d.Ink.Valid,"save ocean ink");
             Go(Page.Sun);yield return null;Shot("16-sun");yield return null;
             for(int i=0;i<741;i++)yield return Press(195+109*Mathf.Sin(clock*.7f),490,i==0);
-            Check(d.Need[2]==80,"sun");
+            Check(d.Need[2]==100 && m.SunLeft==0,"sun");
             yield return Release(185,494);yield return Press(39,48);yield return Release(39,48);
-            yield return Press(74,738);yield return Release(74,738);
+            yield return Press(85,54);yield return Release(85,54);
             yield return Press(196,772);yield return null;
             yield return Press(190,640);yield return Press(190,420,false);yield return Release(190,420);
             yield return Press(195,750);yield return null;
             Check(d.Sleeping,"nap");Shot("17-sleep");yield return null;
-            fake+=3601;m.Tick();Check(!d.Sleeping&&d.Need[2]>99,"waking");
+            fake+=m.Remaining;m.Tick();Check(!d.Sleeping&&d.Need[2]==100&&d.PetDay==2,"waking");
             Go(Page.Shop);yield return null;Shot("18-shop");yield return null;
             // Accelerate only this transient test profile for a high-detail render.
-            for(int st=2;st<=9;st++){
-                var g=m.Goal;d.XP=g.XP;d.Drops=g.Drops;d.Crystals=g.Crystals;d.Wins=g.Fresh;
+            for(int st=2;st<=PetLifeModel.MaxStage;st++){
+                SeedMoltRoute(d);
+                var g=m.Goal;d.PetDay=m.NextMoltDay;d.XP=g.XP;d.Drops=g.Drops;d.Crystals=g.Crystals;d.Wins=g.Fresh;
                 for(int j=0;j<4;j++){d.Stats[j]=Math.Max(d.Stats[j],g.Min);d.Need[j]=95;}
                 d.Stats[2]+=Math.Max(0L,g.Total-m.Total);
                 Check(m.Evolve(),"late stage");
@@ -246,8 +266,8 @@ namespace AlienPet.Abyss
                 for(int k=0;k<9;k++)yield return null;
                 Shot("home-e"+st);yield return null;
             }
-            Go(Page.Evolve);yield return null;Shot("19-e9");yield return null;
-            Debug.Log("PET_STORY_PASS E0-E1, sleep, play, E2–9 render");
+            Go(Page.Evolve);yield return null;Shot("19-e10");yield return null;
+            Debug.Log("PET_STORY_PASS E0-E1, sleep, play, E2–10 render");
         }
 #endif
     }

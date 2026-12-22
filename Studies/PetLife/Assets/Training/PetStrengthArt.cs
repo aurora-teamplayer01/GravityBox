@@ -29,7 +29,7 @@ namespace AlienPet.Abyss
             Dial(g,17,498,356,176);
             Vector2 origin=GuideOrigin,dir=Direction;
             Vector2 goal=origin+dir*StrokeLength;
-            Vector2 tipAt=origin+dir*Clamp(distance,0,StrokeLength+StrokeMargin+9);
+            Vector2 tipAt=origin+dir*Clamp(Reach,0,StrokeLength+StrokeMargin+9);
             g.Line(origin.x,origin.y,goal.x,goal.y,13,Ink);
             g.Line(origin.x,origin.y,goal.x,goal.y,3,Rim);
             if(pressed)g.Line(origin.x,origin.y,tipAt.x,tipAt.y,4,signal);
@@ -53,6 +53,10 @@ namespace AlienPet.Abyss
             if(!pressed)tipAt=origin;
             g.Dot(tipAt.x,tipAt.y,12,signal);
             g.Dot(tipAt.x-3,tipAt.y-4,4,White);
+            if(pressed && !Reduced){
+                Vector2 load=origin+dir*(Travel*StrokeLength);
+                g.Arc(load.x,load.y,15,2,0,2*PI,Fade(White,.70f));
+            }
         }
 
         void PaintWheel(PetUI g,Color signal){
@@ -75,7 +79,8 @@ namespace AlienPet.Abyss
             g.Orb(x,y,37,White,Silver);
             g.Dot(x,y,31,Ocean);
             for(int i=0;i<6;i++){
-                float a=i*PI/3+dir*Travel*2.3f;
+                // Arc length divided by contact radius, including the rise.
+                float a=i*PI/3+dir*Travel*(Sloped?103.6f:83)/39;
                 g.Dot(x+26*Cos(a),y+26*Sin(a),2.4f,Silver);
             }
             g.Orb(x,y,21,Coral,Ink);

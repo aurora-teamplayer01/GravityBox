@@ -14,7 +14,7 @@ namespace AlienPet.Abyss
         [DllImport("__Internal")] static extern void PetFrame(int phase,int stage,int branch,float clock,double start,double cost,int vertices,int target,int economy,int gc);
         [DllImport("__Internal")] static extern void PetFlush(int status);
         [DllImport("__Internal")] static extern void PetMark(int stage,int branch);
-        enum Pass { settle, home, reveal, touch, repeat, end }
+        enum Pass { settle, home, reveal, touch, repeat, end, orbit, feed, egg, menu, smash, candy, bridge, dive, mini }
         bool phoneRun,phoneInterrupted,phoneApex;
         Pass phonePass;
         int branch,trialStage,phoneContact;
@@ -23,9 +23,17 @@ namespace AlienPet.Abyss
         int variant;
         string testRoot;
         void PhoneInit(){
+            if(m!=null)return; // The existing profile owns subsequent scene loads.
             var mode=Environment.GetEnvironmentVariable("PET_PHONE_TEST");
             foreach(var a in Environment.GetCommandLineArgs())if(a.StartsWith("petPhone=",StringComparison.Ordinal))mode=a.Substring(9);
-#if PET_EVOLUTION_LAB
+#if PET_MINI_LAB
+            if(mode!="mini")return;
+            phoneRun=true;
+            m=PetLifeModel.MiniGameLab();next=Page.Train;
+            Screen.sleepTimeout=SleepTimeout.NeverSleep;
+            PetStart(Screen.width,Screen.height,AbyssBudget.PortraitPixels,4);
+            PhoneEnter(Pass.settle);mobileScript=PhoneMiniRoute();
+#elif PET_EVOLUTION_LAB
             if(mode!="atlas")return;
             phoneRun=true;
             Screen.sleepTimeout=SleepTimeout.NeverSleep;
@@ -33,6 +41,15 @@ namespace AlienPet.Abyss
             PetStart(Screen.width,Screen.height,AbyssBudget.PortraitPixels,2);
             AtlasStage(0,0);
 #else
+            if(mode=="preview"||mode=="mobile"){
+                m=MobilePreview();next=Page.Home;
+                if(mode=="preview"){Debug.Log("PET_PREVIEW E2 Mobile UI, temporary household");return;}
+                phoneRun=true;trialStage=d.Stage;branch=2;
+                Screen.sleepTimeout=SleepTimeout.NeverSleep;
+                PetStart(Screen.width,Screen.height,AbyssBudget.PortraitPixels,3);
+                PhoneEnter(Pass.settle);mobileScript=PhoneMobileRoute();
+                return;
+            }
             if(mode!="full"&&mode!="apex")return;
             phoneRun=true;phoneApex=mode=="apex";
             Screen.sleepTimeout=SleepTimeout.NeverSleep;
@@ -45,12 +62,14 @@ namespace AlienPet.Abyss
             branch=kinds[variant];
             m=new PetLifeModel(Path.Combine(testRoot,"line"+branch),null,"0123456789abcdef0123456789abcde"+branch);
             d.Age=4;d.Intro=true;
-            if(phoneApex)while(d.Stage<9)PhoneGrow();
+            if(phoneApex)while(d.Stage<PetLifeModel.MaxStage)PhoneGrow();
             trialStage=d.Stage;
             Go(Page.Home);
             PhoneEnter(Pass.settle);
         }
         void PhoneGrow(){
+            d.PetDay=Math.Max(d.PetDay,m.NextMoltDay);
+            SeedMoltRoute(d); // Same bench-only fixture as MobilePreview.
             var g=m.Goal;
             d.XP=g.XP;d.Drops=g.Drops;d.Crystals=g.Crystals;d.Wins=g.Fresh;
             for(int k=0;k<4;k++){d.Stats[k]=Math.Max(g.Min,d.Stats[k]);d.Need[k]=95;}
@@ -73,6 +92,7 @@ namespace AlienPet.Abyss
 #if PET_EVOLUTION_LAB
             AtlasStep(elapsed);
 #else
+            if(mobileScript!=null){PhoneMobileFrame();return;}
             switch(phonePass){
                 case Pass.settle:
                     if(elapsed>(variant==0&&(d.Stage==0||phoneApex)?3.0:1.2))
@@ -80,13 +100,13 @@ namespace AlienPet.Abyss
                     break;
                 case Pass.home:
                     if(elapsed<(phoneApex?4:5.5))break;
-                    if(d.Stage==9){PhoneEnter(Pass.touch);break;}
+                    if(d.Stage==PetLifeModel.MaxStage){PhoneEnter(Pass.touch);break;}
                     // Includes the real save + first frame of the new animation.
                     PhoneGrow();trialStage=album=d.Stage;BeginReveal(false);PhoneEnter(Pass.reveal);
                     break;
                 case Pass.touch:
                     if(elapsed>=(phoneApex?9:18)){
-                        if(phoneApex){album=9;BeginReveal(true);PhoneEnter(Pass.repeat);}
+                        if(phoneApex){album=d.Stage;BeginReveal(true);PhoneEnter(Pass.repeat);}
                         else PhoneEnter(Pass.end);
                         break;
                     }
@@ -128,8 +148,8 @@ namespace AlienPet.Abyss
                     if(elapsed>=(branch==0 && trialStage==0 ? 2.5 : .27))PhoneEnter(Pass.home);
                     break;
                 case Pass.home:
-                    if(elapsed<(trialStage==9 ? 3.0 : 1.2))break;
-                    if(trialStage==9)PhoneEnter(Pass.touch);
+                    if(elapsed<(trialStage==PetLifeModel.MaxStage ? 3.0 : 1.2))break;
+                    if(trialStage==PetLifeModel.MaxStage)PhoneEnter(Pass.touch);
                     else AtlasStage(branch,trialStage+1);
                     break;
                 case Pass.touch:
