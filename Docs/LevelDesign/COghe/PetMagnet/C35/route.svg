@@ -1,0 +1,657 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3407" height="2465" viewBox="0 0 6814 4930" role="img" aria-labelledby="title desc">
+<title id="title">C35 · Split Field</title>
+<desc id="desc">Sơ đồ kỹ thuật theo tỉ lệ. Từ 00 qua 43 chốt, ra lỗ ở đáy. Vòng xanh hút, vòng đỏ đẩy. Chi tiết trong hồ sơ C35.</desc>
+<defs>
+ <pattern id="grid" width="500" height="500" patternUnits="userSpaceOnUse"><path d="M500 0H0V500" stroke="#224453" fill="none" stroke-width="3"/></pattern>
+ <clipPath id="room"><rect width="6590" height="4020" rx="20"/></clipPath>
+</defs>
+<rect width="100%" height="100%" fill="#061b27"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" transform="translate(112 369)">
+<text x="0" y="-232.94" font-size="109" fill="#e9f5f6" text-anchor="start">C35   /   Split Field</text>
+<text x="6590" y="-259.36" font-size="46" fill="#a8c2cb" text-anchor="end">MAGNET LAB   •   PM1-e967c9ad4a</text>
+<text x="0" y="-119.98" font-size="53" fill="#a8c2cb" text-anchor="start">6590 × 4020 mm     •     43 chốt     •     Lỗ ở đáy</text>
+<text x="5968" y="-120.32" font-size="52" fill="#49d5ff" text-anchor="end">→  ←   HÚT</text>
+<text x="6590" y="-120.32" font-size="52" fill="#ff816b" text-anchor="end">←  →   ĐẨY</text>
+<rect x="0" y="0" width="6590" height="4020" rx="20" fill="#0b2837" />
+<rect x="0" y="0" width="6590" height="4020" rx="20" fill="url(#grid)" />
+<g clip-path="url(#room)">
+<g><title>M03 · -4.65 m/s² · R 288 mm</title>
+<circle cx="5141" cy="830" r="288" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M5329.55 814.05L5357.68 830L5329.55 845.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5249.09 985.314L5249.34 1017.65L5221.46 1001.26" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5060.54 1001.26L5032.66 1017.65L5032.91 985.314" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4952.45 845.95L4924.32 830L4952.45 814.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5032.91 674.686L5032.66 642.35L5060.54 658.736" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5221.46 658.736L5249.34 642.35L5249.09 674.686" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="5141" cy="830" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="5141" y="843.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M10 · +4.1 m/s² · R 279 mm</title>
+<circle cx="2507" cy="517" r="279" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M2715.35 532.95L2687.22 517L2715.35 501.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2597.36 705.411L2597.11 673.075L2624.99 689.461" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2389.01 689.461L2416.89 673.075L2416.64 705.411" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2298.65 501.05L2326.78 517L2298.65 532.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2416.64 328.589L2416.89 360.925L2389.01 344.539" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2624.99 344.539L2597.11 360.925L2597.36 328.589" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2507" cy="517" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="2507" y="530.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M10 · -3.45 m/s² · R 268 mm</title>
+<circle cx="2569" cy="815" r="268" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M2743.55 799.05L2771.68 815L2743.55 830.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2670.09 958.19L2670.34 990.526L2642.46 974.14" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2495.54 974.14L2467.66 990.526L2467.91 958.19" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2394.45 830.95L2366.32 815L2394.45 799.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2467.91 671.81L2467.66 639.474L2495.54 655.86" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2642.46 655.86L2670.34 639.474L2670.09 671.81" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2569" cy="815" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="2569" y="828.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M12 · +3.85 m/s² · R 275 mm</title>
+<circle cx="1816" cy="792" r="275" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M2021.55 807.95L1993.42 792L2021.55 776.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1904.96 977.987L1904.71 945.65L1932.59 962.037" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1699.41 962.037L1727.29 945.65L1727.04 977.987" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1610.45 776.05L1638.58 792L1610.45 807.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1727.04 606.013L1727.29 638.35L1699.41 621.963" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1932.59 621.963L1904.71 638.35L1904.96 606.013" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1816" cy="792" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="1816" y="805.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M14 · -3.15 m/s² · R 282 mm</title>
+<circle cx="1077" cy="845" r="282" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M1261.35 829.05L1289.48 845L1261.35 860.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1182.99 996.677L1183.24 1029.01L1155.36 1012.63" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M998.638 1012.63L970.76 1029.01L971.012 996.677" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M892.65 860.95L864.52 845L892.65 829.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M971.012 693.323L970.76 660.987L998.638 677.373" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1155.36 677.373L1183.24 660.987L1182.99 693.323" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1077" cy="845" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="1077" y="858.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M18 · +4.5 m/s² · R 292 mm</title>
+<circle cx="1553" cy="1728" r="292" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M1770.45 1743.95L1742.32 1728L1770.45 1712.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1647.91 1924.29L1647.66 1891.96L1675.54 1908.34" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1430.46 1908.34L1458.34 1891.96L1458.09 1924.29" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1335.55 1712.05L1363.68 1728L1335.55 1743.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1458.09 1531.71L1458.34 1564.04L1430.46 1547.66" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1675.54 1547.66L1647.66 1564.04L1647.91 1531.71" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1553" cy="1728" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="1553" y="1741.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M20 · -3.45 m/s² · R 274 mm</title>
+<circle cx="2236" cy="1811" r="274" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M2414.75 1795.05L2442.88 1811L2414.75 1826.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2339.19 1957.83L2339.44 1990.16L2311.56 1973.78" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2160.44 1973.78L2132.56 1990.16L2132.81 1957.83" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2057.25 1826.95L2029.12 1811L2057.25 1795.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2132.81 1664.17L2132.56 1631.84L2160.44 1648.22" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2311.56 1648.22L2339.44 1631.84L2339.19 1664.17" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2236" cy="1811" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="2236" y="1824.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M20 · +3.55 m/s² · R 262 mm</title>
+<circle cx="2302" cy="2101" r="262" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M2498.45 2116.95L2470.32 2101L2498.45 2085.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2386.41 2279.11L2386.16 2246.77L2414.04 2263.16" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2189.96 2263.16L2217.84 2246.77L2217.59 2279.11" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2105.55 2085.05L2133.68 2101L2105.55 2116.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2217.59 1922.89L2217.84 1955.23L2189.96 1938.84" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2414.04 1938.84L2386.16 1955.23L2386.41 1922.89" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2302" cy="2101" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="2302" y="2114.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M22 · -4.65 m/s² · R 288 mm</title>
+<circle cx="2984" cy="1970" r="288" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M3172.55 1954.05L3200.68 1970L3172.55 1985.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3092.09 2125.31L3092.34 2157.65L3064.46 2141.26" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2903.54 2141.26L2875.66 2157.65L2875.91 2125.31" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2795.45 1985.95L2767.32 1970L2795.45 1954.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2875.91 1814.69L2875.66 1782.35L2903.54 1798.74" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3064.46 1798.74L3092.34 1782.35L3092.09 1814.69" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2984" cy="1970" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="2984" y="1983.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M26 · +4.1 m/s² · R 279 mm</title>
+<circle cx="4530" cy="1562" r="279" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M4738.35 1577.95L4710.22 1562L4738.35 1546.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4620.36 1750.41L4620.11 1718.08L4647.99 1734.46" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4412.01 1734.46L4439.89 1718.08L4439.64 1750.41" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4321.65 1546.05L4349.78 1562L4321.65 1577.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4439.64 1373.59L4439.89 1405.92L4412.01 1389.54" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4647.99 1389.54L4620.11 1405.92L4620.36 1373.59" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="4530" cy="1562" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="4530" y="1575.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M26 · -3.45 m/s² · R 268 mm</title>
+<circle cx="4468" cy="1860" r="268" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M4642.55 1844.05L4670.68 1860L4642.55 1875.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4569.09 2003.19L4569.34 2035.53L4541.46 2019.14" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4394.54 2019.14L4366.66 2035.53L4366.91 2003.19" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4293.45 1875.95L4265.32 1860L4293.45 1844.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4366.91 1716.81L4366.66 1684.47L4394.54 1700.86" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4541.46 1700.86L4569.34 1684.47L4569.09 1716.81" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="4468" cy="1860" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="4468" y="1873.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M29 · -3.15 m/s² · R 282 mm</title>
+<circle cx="5578" cy="1985" r="282" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M5762.35 1969.05L5790.48 1985L5762.35 2000.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5683.99 2136.68L5684.24 2169.01L5656.36 2152.63" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5499.64 2152.63L5471.76 2169.01L5472.01 2136.68" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5393.65 2000.95L5365.52 1985L5393.65 1969.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5472.01 1833.32L5471.76 1800.99L5499.64 1817.37" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5656.36 1817.37L5684.24 1800.99L5683.99 1833.32" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="5578" cy="1985" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="5578" y="1998.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M32 · +3.85 m/s² · R 275 mm</title>
+<circle cx="5611" cy="3000" r="275" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M5816.55 3015.95L5788.42 3000L5816.55 2984.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5699.96 3185.99L5699.71 3153.65L5727.59 3170.04" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5494.41 3170.04L5522.29 3153.65L5522.04 3185.99" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5405.45 2984.05L5433.58 3000L5405.45 3015.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5522.04 2814.01L5522.29 2846.35L5494.41 2829.96" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5727.59 2829.96L5699.71 2846.35L5699.96 2814.01" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="5611" cy="3000" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="5611" y="3013.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M35 · +4.1 m/s² · R 279 mm</title>
+<circle cx="4334" cy="3220" r="279" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M4542.35 3235.95L4514.22 3220L4542.35 3204.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4424.36 3408.41L4424.11 3376.08L4451.99 3392.46" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4216.01 3392.46L4243.89 3376.08L4243.64 3408.41" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4125.65 3204.05L4153.78 3220L4125.65 3235.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4243.64 3031.59L4243.89 3063.92L4216.01 3047.54" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4451.99 3047.54L4424.11 3063.92L4424.36 3031.59" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="4334" cy="3220" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="4334" y="3233.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M35 · -3.45 m/s² · R 268 mm</title>
+<circle cx="4396" cy="3518" r="268" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M4570.55 3502.05L4598.68 3518L4570.55 3533.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4497.09 3661.19L4497.34 3693.53L4469.46 3677.14" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4322.54 3677.14L4294.66 3693.53L4294.91 3661.19" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4221.45 3533.95L4193.32 3518L4221.45 3502.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4294.91 3374.81L4294.66 3342.47L4322.54 3358.86" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4469.46 3358.86L4497.34 3342.47L4497.09 3374.81" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="4396" cy="3518" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="4396" y="3531.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M37 · +4.5 m/s² · R 292 mm</title>
+<circle cx="3611" cy="3058" r="292" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M3828.45 3073.95L3800.32 3058L3828.45 3042.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3705.91 3254.29L3705.66 3221.96L3733.54 3238.34" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3488.46 3238.34L3516.34 3221.96L3516.09 3254.29" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3393.55 3042.05L3421.68 3058L3393.55 3073.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3516.09 2861.71L3516.34 2894.04L3488.46 2877.66" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3733.54 2877.66L3705.66 2894.04L3705.91 2861.71" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="3611" cy="3058" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="3611" y="3071.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M39 · -3.45 m/s² · R 274 mm</title>
+<circle cx="2941" cy="3174" r="274" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M3119.75 3158.05L3147.88 3174L3119.75 3189.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3044.19 3320.83L3044.44 3353.16L3016.56 3336.78" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2865.44 3336.78L2837.56 3353.16L2837.81 3320.83" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2762.25 3189.95L2734.12 3174L2762.25 3158.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2837.81 3027.17L2837.56 2994.84L2865.44 3011.22" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3016.56 3011.22L3044.44 2994.84L3044.19 3027.17" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2941" cy="3174" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="2941" y="3187.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<g><title>M39 · +3.55 m/s² · R 262 mm</title>
+<circle cx="2875" cy="3464" r="262" fill="#49d5ff" fill-opacity=".066" stroke="#49d5ff" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M3071.45 3479.95L3043.32 3464L3071.45 3448.05" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2959.41 3642.11L2959.16 3609.77L2987.04 3626.16" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2762.96 3626.16L2790.84 3609.77L2790.59 3642.11" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2678.55 3448.05L2706.68 3464L2678.55 3479.95" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2790.59 3285.89L2790.84 3318.23L2762.96 3301.84" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2987.04 3301.84L2959.16 3318.23L2959.41 3285.89" stroke="#49d5ff" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2875" cy="3464" r="25" fill="#082231" stroke="#49d5ff" stroke-width="6"/>
+<text x="2875" y="3477.26" font-size="39" fill="#49d5ff" text-anchor="middle">+</text>
+</g>
+<g><title>M42 · -4.65 m/s² · R 288 mm</title>
+<circle cx="1346" cy="3733" r="288" fill="#ff816b" fill-opacity=".066" stroke="#ff816b" stroke-width="5" stroke-opacity=".72" stroke-dasharray="16 12"/>
+<path d="M1534.55 3717.05L1562.68 3733L1534.55 3748.95" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1454.09 3888.31L1454.34 3920.65L1426.46 3904.26" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1265.54 3904.26L1237.66 3920.65L1237.91 3888.31" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1157.45 3748.95L1129.32 3733L1157.45 3717.05" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1237.91 3577.69L1237.66 3545.35L1265.54 3561.74" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1426.46 3561.74L1454.34 3545.35L1454.09 3577.69" stroke="#ff816b" stroke-width="7.54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1346" cy="3733" r="25" fill="#082231" stroke="#ff816b" stroke-width="6"/>
+<text x="1346" y="3746.26" font-size="39" fill="#ff816b" text-anchor="middle">−</text>
+</g>
+<path d="M6019 890L5674 710" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5851.56 824.352L5830.36 791.581L5869.37 790.219" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5674 710L5299 800" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5506.31 770.043L5468.8 759.247L5497.32 732.606" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5299 800L4954 940" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5148.33 881.915L5109.64 876.844L5133.86 846.24" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4954 940L4559 850" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4767.58 917.268L4738.75 890.957L4776.13 879.73" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4559 850L4194 630" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4380.05 764.617L4360.91 730.605L4399.93 731.644" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4559 850L4194 1020" stroke="#caacff" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="13 13"/>
+<path d="M4398.9 945.8L4360 942.684L4382.65 910.9" stroke="#caacff" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4194 630L3834 510" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4022.85 593.243L3996.73 564.245L4035.03 556.718" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4194 1020L3834 1170" stroke="#caacff" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="13 13"/>
+<path d="M4035.94 1106.71L3997.2 1102L4021.13 1071.17" stroke="#caacff" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3834 510L3479 570" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M3675.24 556.356L3638.55 543.033L3668.82 518.394" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3834 1170L3479 1140" stroke="#caacff" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="13 13"/>
+<path d="M3670.57 1175.51L3638.36 1153.47L3673.82 1137.14" stroke="#caacff" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3479 570L3099 630" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M3307.56 616.558L3271.02 602.839L3301.55 578.529" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3479 1140L3099 980" stroke="#caacff" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="13 13"/>
+<path d="M3296.05 1083.85L3272.23 1052.94L3310.99 1048.37" stroke="#caacff" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3099 630L2724 800" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2933.79 726.03L2894.92 722.515L2917.9 690.964" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3099 980L2724 800" stroke="#caacff" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="13 13"/>
+<path d="M2917.37 914.17L2895.09 882.124L2934.03 879.461" stroke="#caacff" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2724 800L2379 860" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2570.32 846.267L2533.57 833.118L2563.72 808.336" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2379 860L1984 740" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2190.97 822.997L2164.09 794.71L2202.17 786.159" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1984 740L1619 880" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1823.1 822.333L1784.51 816.518L1809.31 786.386" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1619 880L1259 1080" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1462.12 989.179L1423.09 988.839L1443.42 955.524" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1259 1080L904 1310" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1105.19 1202.59L1066.23 1204.9L1084.25 1170.28" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M904 1310L524 1540" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M737.442 1433.31L698.43 1434.42L717.506 1400.38" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524 1540L899 1770" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M708.139 1630.36L727.014 1664.52L688.01 1663.17" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M899 1770L989 1770" stroke="#ffd964" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="8 12"/>
+<circle cx="989" cy="1770" r="13" fill="#ffd964" />
+<path d="M989 1770L1334 1980" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1158.06 1850.37L1177.05 1884.46L1138.04 1883.25" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1334 1980L1729 2080" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1520.96 2007.47L1549.14 2034.47L1511.51 2044.8" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1729 2080L2094 2160" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1900.24 2097.82L1929.28 2123.9L1891.99 2135.43" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2094 2160L2454 2090" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2254.87 2109.11L2291.87 2121.53L2262.21 2146.9" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2454 2090L2809 1940" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2609.5 2003.4L2648.26 2007.92L2624.48 2038.86" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2809 1940L3189 2080" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2990.88 1986.49L3016.08 2016.29L2977.57 2022.62" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3189 2080L3564 2130" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M3363.43 2083.84L3394.54 2107.41L3358.34 2122" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3564 2130L3909 2040" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M3716.4 2070.35L3754.11 2080.41L3726.12 2107.6" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3909 2040L4304 1890" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4084.94 1952.6L4123.51 1958.54L4098.61 1988.59" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4304 1890L4669 1860" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4469.23 1857.1L4504.64 1873.51L4472.38 1895.48" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4669 1860L5029 2000" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4841.3 1906.35L4865.96 1936.6L4827.34 1942.23" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5029 2000L5384 2220" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5203.25 2085.34L5221.97 2119.59L5182.97 2118.07" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5384 2220L5764 2450" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5570.49 2310.38L5589.57 2344.42L5550.56 2343.31" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5764 2450L6139 2680" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5948.14 2540.36L5967.01 2574.52L5928.01 2573.17" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6139 2680L5794 2910" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5990.28 2802.28L5951.36 2805.1L5968.93 2770.25" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5794 2910L5399 3125" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5619.54 3026.88L5580.51 3026.2L5601.13 2993.06" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5399 3125L5034 3300" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M5239.02 3223.05L5200.09 3220.37L5222.38 3188.33" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5034 3300L4674 3480" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4876.7 3400.17L4837.72 3398.14L4859.48 3365.74" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4674 3480L4556 3480" stroke="#ffd964" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="8 12"/>
+<circle cx="4556" cy="3480" r="13" fill="#ffd964" />
+<path d="M4556 3480L4201 3585" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4399.06 3546.49L4361.05 3537.66L4388.14 3509.57" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4201 3585L3821 3430" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M4018.31 3531.27L3994.15 3500.63L4032.85 3495.62" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3821 3430L3446 3290" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M3641.52 3383.54L3616.45 3353.63L3654.99 3347.47" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3446 3290L3101 3420" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M3295.03 3367.46L3256.47 3361.42L3281.45 3331.43" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3101 3420L2706 3555" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2924.63 3500.62L2886.28 3493.39L2912.18 3464.19" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2706 3555L2172 3640" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M2457.58 3614.03L2421.03 3600.36L2451.53 3576.01" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2172 3640L1618 3730" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1913.63 3701.48L1877.04 3687.92L1907.46 3663.47" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1618 3730L1044 3815" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M1349.4 3789.24L1313 3775.17L1343.76 3751.15" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1044 3815L450 3840" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M763.546 3846.07L728.816 3828.27L761.927 3807.6" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450 3840L141 4020" stroke="#bbdbe3" stroke-width="6" stroke-linecap="round" fill="none" />
+<path d="M318.799 3938.71L279.774 3939.16L299.42 3905.44" stroke="#bbdbe3" stroke-width="9.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="0" y="0" width="6590" height="4020" rx="20" fill="none" stroke="#769fb0" stroke-width="9"/>
+<circle cx="141" cy="4020" r="76" fill="#082231" stroke="#67efb6" stroke-width="12"/>
+<text x="141" y="4034.96" font-size="44" fill="#67efb6" text-anchor="middle">EXIT</text>
+<g><title>00 · Xuất phát · 6019, 3130 mm</title>
+<rect x="5909" y="847" width="220" height="86" rx="20" fill="#67efb6" />
+<text x="6019" y="909.04" font-size="56" fill="#082231" text-anchor="middle">00</text>
+</g>
+<g><title>M01 · Bệ thường · 5674, 3310 mm</title>
+<rect x="5571" y="667" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="5674" y="729.04" font-size="56" fill="#082231" text-anchor="middle">01</text>
+</g>
+<g><title>M02 · Bệ thường · 5299, 3220 mm</title>
+<rect x="5196" y="757" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="5299" y="819.04" font-size="56" fill="#082231" text-anchor="middle">02</text>
+<circle cx="5299" cy="704" r="42" fill="#49d5ff" stroke="#071f2d" stroke-width="7"/>
+<text x="5299" y="721.68" font-size="52" fill="#082231" text-anchor="middle">3</text>
+</g>
+<g><title>M03 · Bệ thường · 4954, 3080 mm</title>
+<rect x="4851" y="897" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="4954" y="959.04" font-size="56" fill="#082231" text-anchor="middle">03</text>
+</g>
+<g><title>M04 · Bệ thường · 4559, 3170 mm</title>
+<rect x="4456" y="807" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="4559" y="869.04" font-size="56" fill="#082231" text-anchor="middle">04</text>
+<circle cx="4559" cy="754" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="4559" y="771.68" font-size="52" fill="#082231" text-anchor="middle">+</text>
+</g>
+<g><title>M05 · In chìa · 4194, 3390 mm</title>
+<rect x="4091" y="587" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="4194" y="649.04" font-size="56" fill="#082231" text-anchor="middle">05</text>
+<rect x="4159" y="678" width="70" height="52" rx="12" fill="#082231" />
+<text x="4194" y="717.94" font-size="41" fill="#d6edf0" text-anchor="middle">K</text>
+</g>
+<g><title>M05 · In đĩa · 4194, 3000 mm</title>
+<rect x="4091" y="977" width="206" height="86" rx="20" fill="#caacff" />
+<text x="4194" y="1039.04" font-size="56" fill="#082231" text-anchor="middle">05b</text>
+<rect x="4159" y="1068" width="70" height="52" rx="12" fill="#082231" />
+<text x="4194" y="1107.94" font-size="41" fill="#caacff" text-anchor="middle">D</text>
+</g>
+<g><title>M06 · Công tắc · 3834, 3510 mm</title>
+<rect x="3731" y="467" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="3834" y="529.04" font-size="56" fill="#082231" text-anchor="middle">06</text>
+<rect x="3799" y="558" width="70" height="52" rx="12" fill="#082231" />
+<text x="3834" y="597.94" font-size="41" fill="#d6edf0" text-anchor="middle">P</text>
+</g>
+<g><title>M06 · Bệ thường · 3834, 2850 mm</title>
+<rect x="3731" y="1127" width="206" height="86" rx="20" fill="#caacff" />
+<text x="3834" y="1189.04" font-size="56" fill="#082231" text-anchor="middle">06b</text>
+</g>
+<g><title>M07 · Công tắc · 3479, 3450 mm</title>
+<rect x="3376" y="527" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="3479" y="589.04" font-size="56" fill="#082231" text-anchor="middle">07</text>
+<rect x="3444" y="618" width="70" height="52" rx="12" fill="#082231" />
+<text x="3479" y="657.94" font-size="41" fill="#d6edf0" text-anchor="middle">P</text>
+</g>
+<g><title>M07 · Bệ thường · 3479, 2880 mm</title>
+<rect x="3376" y="1097" width="206" height="86" rx="20" fill="#caacff" />
+<text x="3479" y="1159.04" font-size="56" fill="#082231" text-anchor="middle">07b</text>
+</g>
+<g><title>M08 · Ổ khóa · 3099, 3390 mm</title>
+<rect x="2996" y="587" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="3099" y="649.04" font-size="56" fill="#082231" text-anchor="middle">08</text>
+<rect x="3057" y="678" width="84" height="52" rx="12" fill="#082231" />
+<text x="3099" y="717.94" font-size="41" fill="#d6edf0" text-anchor="middle">K°</text>
+</g>
+<g><title>M08 · Ổ đĩa · 3099, 3040 mm</title>
+<rect x="2996" y="937" width="206" height="86" rx="20" fill="#caacff" />
+<text x="3099" y="999.04" font-size="56" fill="#082231" text-anchor="middle">08b</text>
+<rect x="3057" y="1028" width="84" height="52" rx="12" fill="#082231" />
+<text x="3099" y="1067.94" font-size="41" fill="#caacff" text-anchor="middle">D°</text>
+</g>
+<g><title>M09 · Bệ thường · 2724, 3220 mm</title>
+<rect x="2621" y="757" width="206" height="86" rx="20" fill="#ff816b" />
+<text x="2724" y="819.04" font-size="56" fill="#082231" text-anchor="middle">09</text>
+<circle cx="2724" cy="704" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="2724" y="721.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M10 · Bệ thường · 2379, 3160 mm</title>
+<rect x="2276" y="817" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="2379" y="879.04" font-size="56" fill="#082231" text-anchor="middle">10</text>
+<circle cx="2283" cy="818" r="16" fill="#67efb6" stroke="#071f2d" stroke-width="5"/>
+</g>
+<g><title>M11 · Bệ thường · 1984, 3280 mm</title>
+<rect x="1881" y="697" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="1984" y="759.04" font-size="56" fill="#082231" text-anchor="middle">11</text>
+<circle cx="1984" cy="644" r="42" fill="#ffd964" stroke="#071f2d" stroke-width="7"/>
+<text x="1984" y="661.68" font-size="52" fill="#082231" text-anchor="middle">★</text>
+</g>
+<g><title>M12 · Bám có hạn · 1619, 3140 mm</title>
+<rect x="1516" y="837" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="1619" y="899.04" font-size="56" fill="#082231" text-anchor="middle">12</text>
+<rect x="1577" y="928" width="84" height="52" rx="12" fill="#082231" />
+<text x="1619" y="967.94" font-size="41" fill="#d6edf0" text-anchor="middle">T−</text>
+</g>
+<g><title>M13 · Bệ thường · 1259, 2940 mm</title>
+<rect x="1156" y="1037" width="206" height="86" rx="20" fill="#ff816b" />
+<text x="1259" y="1099.04" font-size="56" fill="#082231" text-anchor="middle">13</text>
+<circle cx="1259" cy="984" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="1259" y="1001.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M14 · Bệ thường · 904, 2710 mm</title>
+<rect x="801" y="1267" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="904" y="1329.04" font-size="56" fill="#082231" text-anchor="middle">14</text>
+</g>
+<g><title>M15 · Bệ thường · 524, 2480 mm</title>
+<rect x="421" y="1497" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="524" y="1559.04" font-size="56" fill="#082231" text-anchor="middle">15</text>
+<circle cx="428" cy="1498" r="16" fill="#67efb6" stroke="#071f2d" stroke-width="5"/>
+</g>
+<g><title>M16 · Xe trượt · 899, 2250 mm</title>
+<rect x="796" y="1727" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="899" y="1789.04" font-size="56" fill="#082231" text-anchor="middle">16</text>
+<rect x="864" y="1818" width="70" height="52" rx="12" fill="#082231" />
+<text x="899" y="1857.94" font-size="41" fill="#d6edf0" text-anchor="middle">↔</text>
+</g>
+<g><title>M17 · Bệ thường · 1334, 2040 mm</title>
+<rect x="1231" y="1937" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="1334" y="1999.04" font-size="56" fill="#082231" text-anchor="middle">17</text>
+</g>
+<g><title>M18 · Bệ thường · 1729, 1940 mm</title>
+<rect x="1626" y="2037" width="206" height="86" rx="20" fill="#ff816b" />
+<text x="1729" y="2099.04" font-size="56" fill="#082231" text-anchor="middle">18</text>
+<circle cx="1729" cy="1984" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="1729" y="2001.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M19 · Bệ thường · 2094, 1860 mm</title>
+<rect x="1991" y="2117" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="2094" y="2179.04" font-size="56" fill="#082231" text-anchor="middle">19</text>
+<circle cx="2094" cy="2064" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="2094" y="2081.68" font-size="52" fill="#082231" text-anchor="middle">+</text>
+</g>
+<g><title>M20 · Bệ thường · 2454, 1930 mm</title>
+<rect x="2351" y="2047" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="2454" y="2109.04" font-size="56" fill="#082231" text-anchor="middle">20</text>
+<circle cx="2358" cy="2048" r="16" fill="#67efb6" stroke="#071f2d" stroke-width="5"/>
+</g>
+<g><title>M21 · In nêm · 2809, 2080 mm</title>
+<rect x="2706" y="1897" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="2809" y="1959.04" font-size="56" fill="#082231" text-anchor="middle">21</text>
+<rect x="2774" y="1988" width="70" height="52" rx="12" fill="#082231" />
+<text x="2809" y="2027.94" font-size="41" fill="#d6edf0" text-anchor="middle">N</text>
+</g>
+<g><title>M22 · Bệ thường · 3189, 1940 mm</title>
+<rect x="3086" y="2037" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="3189" y="2099.04" font-size="56" fill="#082231" text-anchor="middle">22</text>
+<circle cx="3189" cy="1984" r="42" fill="#ffd964" stroke="#071f2d" stroke-width="7"/>
+<text x="3189" y="2001.68" font-size="52" fill="#082231" text-anchor="middle">★</text>
+</g>
+<g><title>M23 · Chổi quét · 3564, 1890 mm</title>
+<rect x="3461" y="2087" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="3564" y="2149.04" font-size="56" fill="#082231" text-anchor="middle">23</text>
+<rect x="3529" y="2178" width="70" height="52" rx="12" fill="#082231" />
+<text x="3564" y="2217.94" font-size="41" fill="#d6edf0" text-anchor="middle">B</text>
+</g>
+<g><title>M24 · Bệ thường · 3909, 1980 mm</title>
+<rect x="3806" y="1997" width="206" height="86" rx="20" fill="#ff816b" />
+<text x="3909" y="2059.04" font-size="56" fill="#082231" text-anchor="middle">24</text>
+<circle cx="3909" cy="1944" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="3909" y="1961.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M25 · Rãnh nêm · 4304, 2130 mm</title>
+<rect x="4201" y="1847" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="4304" y="1909.04" font-size="56" fill="#082231" text-anchor="middle">25</text>
+<rect x="4262" y="1938" width="84" height="52" rx="12" fill="#082231" />
+<text x="4304" y="1977.94" font-size="41" fill="#d6edf0" text-anchor="middle">N°</text>
+</g>
+<g><title>M26 · Bệ thường · 4669, 2160 mm</title>
+<rect x="4566" y="1817" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="4669" y="1879.04" font-size="56" fill="#082231" text-anchor="middle">26</text>
+<circle cx="4669" cy="1764" r="42" fill="#49d5ff" stroke="#071f2d" stroke-width="7"/>
+<text x="4669" y="1781.68" font-size="52" fill="#082231" text-anchor="middle">3</text>
+</g>
+<g><title>M27 · Bệ thường · 5029, 2020 mm</title>
+<rect x="4926" y="1957" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="5029" y="2019.04" font-size="56" fill="#082231" text-anchor="middle">27</text>
+<circle cx="4933" cy="1958" r="16" fill="#67efb6" stroke="#071f2d" stroke-width="5"/>
+</g>
+<g><title>M28 · Bám có hạn · 5384, 1800 mm</title>
+<rect x="5281" y="2177" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="5384" y="2239.04" font-size="56" fill="#082231" text-anchor="middle">28</text>
+<rect x="5342" y="2268" width="84" height="52" rx="12" fill="#082231" />
+<text x="5384" y="2307.94" font-size="41" fill="#d6edf0" text-anchor="middle">T−</text>
+</g>
+<g><title>M29 · Bệ thường · 5764, 1570 mm</title>
+<rect x="5661" y="2407" width="206" height="86" rx="20" fill="#ff816b" />
+<text x="5764" y="2469.04" font-size="56" fill="#082231" text-anchor="middle">29</text>
+<circle cx="5764" cy="2354" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="5764" y="2371.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M30 · Bệ thường · 6139, 1340 mm</title>
+<rect x="6036" y="2637" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="6139" y="2699.04" font-size="56" fill="#082231" text-anchor="middle">30</text>
+</g>
+<g><title>M31 · Bệ thường · 5794, 1110 mm</title>
+<rect x="5691" y="2867" width="206" height="86" rx="20" fill="#ff816b" />
+<text x="5794" y="2929.04" font-size="56" fill="#082231" text-anchor="middle">31</text>
+<circle cx="5794" cy="2814" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="5794" y="2831.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M32 · Bệ thường · 5399, 895 mm</title>
+<rect x="5296" y="3082" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="5399" y="3144.04" font-size="56" fill="#082231" text-anchor="middle">32</text>
+<circle cx="5303" cy="3083" r="16" fill="#67efb6" stroke="#071f2d" stroke-width="5"/>
+</g>
+<g><title>M33 · Bệ thường · 5034, 720 mm</title>
+<rect x="4931" y="3257" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="5034" y="3319.04" font-size="56" fill="#082231" text-anchor="middle">33</text>
+<circle cx="5034" cy="3204" r="42" fill="#caacff" stroke="#071f2d" stroke-width="7"/>
+<text x="5034" y="3221.68" font-size="52" fill="#082231" text-anchor="middle">R</text>
+</g>
+<g><title>M34 · Kiện hàng · 4674, 540 mm</title>
+<rect x="4571" y="3437" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="4674" y="3499.04" font-size="56" fill="#082231" text-anchor="middle">34</text>
+<rect x="4639" y="3528" width="70" height="52" rx="12" fill="#082231" />
+<text x="4674" y="3567.94" font-size="41" fill="#d6edf0" text-anchor="middle">C</text>
+</g>
+<g><title>M35 · Bệ thường · 4201, 435 mm</title>
+<rect x="4098" y="3542" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="4201" y="3604.04" font-size="56" fill="#082231" text-anchor="middle">35</text>
+</g>
+<g><title>M36 · Bệ thường · 3821, 590 mm</title>
+<rect x="3718" y="3387" width="206" height="86" rx="20" fill="#ff816b" />
+<text x="3821" y="3449.04" font-size="56" fill="#082231" text-anchor="middle">36</text>
+<circle cx="3821" cy="3334" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="3821" y="3351.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M37 · Bệ thường · 3446, 730 mm</title>
+<rect x="3343" y="3247" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="3446" y="3309.04" font-size="56" fill="#082231" text-anchor="middle">37</text>
+</g>
+<g><title>M38 · Răng chắn · 3101, 600 mm</title>
+<rect x="2998" y="3377" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="3101" y="3439.04" font-size="56" fill="#082231" text-anchor="middle">38</text>
+<rect x="3066" y="3468" width="70" height="52" rx="12" fill="#082231" />
+<text x="3101" y="3507.94" font-size="41" fill="#d6edf0" text-anchor="middle">T</text>
+</g>
+<g><title>M39 · Bệ thường · 2706, 465 mm</title>
+<rect x="2603" y="3512" width="206" height="86" rx="20" fill="#d6edf0" />
+<text x="2706" y="3574.04" font-size="56" fill="#082231" text-anchor="middle">39</text>
+<circle cx="2610" cy="3513" r="16" fill="#67efb6" stroke="#071f2d" stroke-width="5"/>
+</g>
+<g><title>M40 · Bệ thường · 2172, 380 mm</title>
+<rect x="2074" y="3597" width="196" height="86" rx="20" fill="#d6edf0" />
+<text x="2172" y="3659.04" font-size="56" fill="#082231" text-anchor="middle">40</text>
+<circle cx="2172" cy="3544" r="42" fill="#ffd964" stroke="#071f2d" stroke-width="7"/>
+<text x="2172" y="3561.68" font-size="52" fill="#082231" text-anchor="middle">★</text>
+</g>
+<g><title>M41 · Bệ thường · 1618, 290 mm</title>
+<rect x="1520" y="3687" width="196" height="86" rx="20" fill="#ff816b" />
+<text x="1618" y="3749.04" font-size="56" fill="#082231" text-anchor="middle">41</text>
+<circle cx="1618" cy="3634" r="42" fill="#ff816b" stroke="#071f2d" stroke-width="7"/>
+<text x="1618" y="3651.68" font-size="52" fill="#082231" text-anchor="middle">!</text>
+</g>
+<g><title>M42 · Bệ thường · 1044, 205 mm</title>
+<rect x="946" y="3772" width="196" height="86" rx="20" fill="#d6edf0" />
+<text x="1044" y="3834.04" font-size="56" fill="#082231" text-anchor="middle">42</text>
+</g>
+<g><title>M43 · Mở cửa thoát · 450, 180 mm</title>
+<rect x="352" y="3797" width="196" height="86" rx="20" fill="#67efb6" />
+<text x="450" y="3859.04" font-size="56" fill="#082231" text-anchor="middle">43</text>
+<rect x="394" y="3888" width="112" height="52" rx="12" fill="#082231" />
+<text x="450" y="3927.94" font-size="41" fill="#67efb6" text-anchor="middle">OUT</text>
+</g>
+<text x="0" y="4161.96" font-size="44" fill="#a8c2cb" text-anchor="start">Mỗi mũi tên nối hai lần đáp, không biểu diễn quỹ đạo. Chỉ các cực của chốt kế tiếp có lực.</text>
+<rect x="0" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="51" y="4276.62" font-size="43" fill="#67efb6" text-anchor="middle">00</text>
+<text x="128" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Xuất phát</text>
+<rect x="823" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="874" y="4276.62" font-size="43" fill="#67efb6" text-anchor="middle">●</text>
+<text x="951" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Tự lưu tại bệ</text>
+<rect x="1647" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="1698" y="4276.62" font-size="43" fill="#ffd964" text-anchor="middle">★</text>
+<text x="1775" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Sao</text>
+<rect x="2471" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="2522" y="4276.62" font-size="43" fill="#ff816b" text-anchor="middle">!</text>
+<text x="2599" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Laser sau 3 s</text>
+<rect x="3295" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="3346" y="4276.62" font-size="43" fill="#ff816b" text-anchor="middle">+</text>
+<text x="3423" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Lực bật</text>
+<rect x="4118" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="4169" y="4276.62" font-size="43" fill="#49d5ff" text-anchor="middle">3</text>
+<text x="4246" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Khiên 3 lượt</text>
+<rect x="4942" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="4993" y="4276.62" font-size="43" fill="#caacff" text-anchor="middle">R</text>
+<text x="5070" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Gọi về bệ</text>
+<rect x="5766" y="4228" width="102" height="68" rx="17" fill="#183a49" />
+<text x="5817" y="4276.62" font-size="43" fill="#caacff" text-anchor="middle">┄</text>
+<text x="5894" y="4276.96" font-size="44" fill="#e9f5f6" text-anchor="start">Nhánh phụ</text>
+<rect x="0" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="51" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">B</text>
+<text x="128" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">Chổi quét</text>
+<rect x="823" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="874" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">↔</text>
+<text x="951" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">Xe trượt</text>
+<rect x="1647" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="1698" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">C</text>
+<text x="1775" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">Kiện hàng</text>
+<rect x="2471" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="2522" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">D</text>
+<text x="2599" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">In đĩa</text>
+<rect x="3295" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="3346" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">OUT</text>
+<text x="3423" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">Mở cửa thoát</text>
+<rect x="4118" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="4169" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">K</text>
+<text x="4246" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">In chìa</text>
+<rect x="4942" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="4993" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">K°</text>
+<text x="5070" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">Ổ khóa</text>
+<rect x="5766" y="4320" width="102" height="68" rx="17" fill="#183a49" />
+<text x="5817" y="4368.62" font-size="43" fill="#e9f5f6" text-anchor="middle">P</text>
+<text x="5894" y="4368.96" font-size="44" fill="#e9f5f6" text-anchor="start">Công tắc</text>
+<rect x="0" y="4412" width="102" height="68" rx="17" fill="#183a49" />
+<text x="51" y="4460.62" font-size="43" fill="#e9f5f6" text-anchor="middle">D°</text>
+<text x="128" y="4460.96" font-size="44" fill="#e9f5f6" text-anchor="start">Ổ đĩa</text>
+<rect x="823" y="4412" width="102" height="68" rx="17" fill="#183a49" />
+<text x="874" y="4460.62" font-size="43" fill="#e9f5f6" text-anchor="middle">N°</text>
+<text x="951" y="4460.96" font-size="44" fill="#e9f5f6" text-anchor="start">Rãnh nêm</text>
+<rect x="1647" y="4412" width="102" height="68" rx="17" fill="#183a49" />
+<text x="1698" y="4460.62" font-size="43" fill="#e9f5f6" text-anchor="middle">T</text>
+<text x="1775" y="4460.96" font-size="44" fill="#e9f5f6" text-anchor="start">Răng chắn</text>
+<rect x="2471" y="4412" width="102" height="68" rx="17" fill="#183a49" />
+<text x="2522" y="4460.62" font-size="43" fill="#e9f5f6" text-anchor="middle">T−</text>
+<text x="2599" y="4460.96" font-size="44" fill="#e9f5f6" text-anchor="start">Bám có hạn</text>
+<rect x="3295" y="4412" width="102" height="68" rx="17" fill="#183a49" />
+<text x="3346" y="4460.62" font-size="43" fill="#e9f5f6" text-anchor="middle">N</text>
+<text x="3423" y="4460.96" font-size="44" fill="#e9f5f6" text-anchor="start">In nêm</text>
+</g></svg>

@@ -10,13 +10,19 @@ namespace AlienPet.Abyss
     internal sealed class GlassGuide
     {
         readonly Transform power,end;
+        internal Transform Impact=>end;
         readonly VenomCampaign campaign;
         readonly Vector3? intake,bank;
         readonly Transform[] dots;
         readonly LineRenderer band,finger,arrow;
         readonly Camera lens;
         readonly COgheSlimeControl control;
-        readonly string[] labels=new string[106];
+        static readonly string[] labels=BuildLabels();
+        static string[] BuildLabels(){
+            var values=new string[151];
+            for(int i=0;i<values.Length;i++)values[i]=i+"%";
+            return values;
+        }
 
         public GlassGuide(VenomCampaign game){
             control=game.Slime;
@@ -49,7 +55,7 @@ namespace AlienPet.Abyss
                 if(t.TryGetComponent<Renderer>(out var r))r.forceRenderingOff=true;
             }
             dots=trail.ToArray();
-            for(int i=0;i<labels.Length;i++)labels[i]=i+"%";
+            control.PetGuideOwnsPower=true;
         }
 
         public void Draw(PetUI ui,float liquid,bool reduced,bool showNavigation=true,bool showGhost=true){
@@ -99,7 +105,7 @@ namespace AlienPet.Abyss
             if(!control.Pulling || !band.enabled)return;
             var c=Point(band.GetPosition(0));
             var handle=Point(band.GetPosition(1));
-            Color accent=control.Anchored?Mint:C(0xffad87);
+            Color accent=!control.Anchored?C(0xffad87):control.PreviewVelocity.magnitude>COgheSlimeControl.MaxSpeed*1.051f?C(0xff7969):Mint;
             var delta=handle-c;
             var start=c+delta.normalized*Min(20,delta.magnitude);
             ui.Line(start.x,start.y,handle.x,handle.y,4,Alpha(Navy,.56f));
@@ -113,14 +119,16 @@ namespace AlienPet.Abyss
                 float dist=Vector2.Distance(c,tip);
                 foreach(var dot in dots)if(dot.gameObject.activeSelf){
                     var at=Point(dot.position);
-                    if(Vector2.Distance(c,at)<dist+7)continue;
+                    if(at.y<105 || at.y>730 || Vector2.Distance(c,at)<dist+7)continue;
                     ui.Dot(at.x,at.y,3.1f,Alpha(Navy,.78f));
                     ui.Dot(at.x,at.y,1.85f,White);
                 }
                 if(end.gameObject.activeSelf){
                     var at=Point(end.position);
-                    ui.Dot(at.x,at.y,7,Navy);
-                    ui.Arc(at.x,at.y,5,2,0,2*PI,Gold);
+                    if(at.y>109 && at.y<727){
+                        ui.Dot(at.x,at.y,7,Navy);
+                        ui.Arc(at.x,at.y,5,2,0,2*PI,Gold);
+                    }
                 }
                 // Do not obscure the face while the head is still solid.
                 float len=Min(26,dist-Lerp(32,17,liquid));
@@ -139,7 +147,7 @@ namespace AlienPet.Abyss
             float y=Clamp(pivot.y-10,103,728);
             bool aiming=control.PreviewVelocity.sqrMagnitude>0;
             float powerRatio=control.Power<1?Clamp01(control.Power):
-                Clamp(control.PreviewVelocity.magnitude/COgheSlimeControl.MaxSpeed,1,1.05f);
+                Clamp(control.PreviewVelocity.magnitude/COgheSlimeControl.MaxSpeed,1,1.5f);
             string label=!aiming?"Pull":!control.Anchored?"Wait":labels[RoundToInt(100*powerRatio)];
             ui.Plate(x-27,y-13,54,26,13,accent,Navy);
             ui.Text(label,x,y,14,accent,true);

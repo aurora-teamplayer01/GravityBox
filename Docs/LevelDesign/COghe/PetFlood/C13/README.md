@@ -4,6 +4,8 @@
 
 ## Tuyến đang chơi
 
+**22/12/2026** · Đã giãn đoạn cuối. Tâm P16 và P17 cách nhau 400 mm theo chiều ngang. Xem [bố trí và phép thử mới](../../PetFoundry/TIDES.md). Các số đo cũ thuộc phiên bản trước. Xem [trợ lực đang dùng](../../PetFoundry/EARLY.md).
+
 **[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Ký sinh trùng bò trên kính. Chạm viên thuốc để hồi lực bật.
 
 Nhấn đối trọng cho thang bên kia nhô lên, đi vòng qua bậc cao rồi đổi sang hai thang độc lập. Chờ thang nâng xong mới đổi hướng. Hai ròng rọc đầu đi ngược nhau.
@@ -29,8 +31,8 @@ Phòng rộng **3950 × 2090 mm**. Tọa độ (x, y) tính từ đáy trái nh�
 | 13 | 3475, 483 | Bệ trên ray 4 | Ray 4 lên 261 |
 | 14 | 3950, 945 | Vách phải · hẹn giờ | Đổi chốt |
 | 15 | 3499, 1130 | Bệ | Đổi chốt |
-| 16 | 3129, 1370 | Bệ | Đổi chốt |
-| 17 | 3500, 1607 | Bệ | Mở cửa |
+| 16 | 3104, 1370 | Bệ | Đổi chốt |
+| 17 | 3504, 1607 | Bệ | Mở cửa |
 
 **Nghiệm thu trên Mac.** Đường qua 17 chốt và cửa cần 18 cú trên lượt thử 30 và 60 Hz. Đã thử thêm 10 cú kéo tự do. Chưa đo độ khó với người chơi hoặc chi phí trên máy thật. Thông số, hình và số lần bật ở bản 2 dưới đây là tài liệu lịch sử.
 

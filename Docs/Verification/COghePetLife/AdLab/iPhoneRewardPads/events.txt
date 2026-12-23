@@ -1,0 +1,188 @@
+iPhone 13 Pro Max · Ad Lab · 22/12/2026
+Time from launch (s), event, then counters for the current profile.
+
+[cadence] Tần suất tự nhiên
+0.00 START cadence at 1284x2778 breaks=0 videos=0 wait=0 moves=0
+2.02 Home banner OK breaks=0 videos=0 wait=0 moves=0
+2.02 CASE cadence fresh test profile breaks=0 videos=0 wait=0 moves=0
+2.81 C01 gameplay breaks=0 videos=0 wait=0 moves=0
+9.72 C01 receipt First three rooms stars=3 banner=False breaks=0 videos=0 wait=0 moves=0
+10.52 C02 gameplay breaks=0 videos=0 wait=0 moves=0
+18.00 pulse Slime None room 2 breaks=0 videos=0 wait=0 moves=0
+24.57 C02 receipt First three rooms stars=3 banner=False breaks=0 videos=0 wait=0 moves=0
+25.37 C03 gameplay breaks=0 videos=0 wait=0 moves=0
+36.02 pulse Slime None room 3 breaks=0 videos=0 wait=0 moves=0
+39.37 C03 receipt First three rooms stars=3 banner=False breaks=0 videos=0 wait=0 moves=0
+40.17 C04 gameplay breaks=0 videos=0 wait=0 moves=0
+54.02 pulse Slime None room 4 breaks=0 videos=0 wait=0 moves=0
+57.72 C04 receipt Ready stars=3 banner=True breaks=0 videos=0 wait=0 moves=0
+57.74 INTER screen breaks=1 videos=0 wait=90 moves=2
+57.75 interstitial start breaks=1 videos=0 wait=90 moves=2
+63.09 REMOVE screen via Win breaks=1 videos=0 wait=90 moves=2
+63.47 one-time invitation breaks=1 videos=0 wait=90 moves=2
+65.54 return Map breaks=1 videos=0 wait=90 moves=2
+65.56 play Smash Lab breaks=1 videos=0 wait=90 moves=2
+70.50 pause 4s wait unchanged at 90 breaks=1 videos=0 wait=90 moves=1
+72.02 pulse Arcade None room 0 breaks=1 videos=0 wait=88 moves=1
+76.77 win Smash Lab pair=1 Waiting for a second lesson breaks=1 videos=0 wait=86 moves=0
+78.32 play Candy Vault breaks=1 videos=0 wait=86 moves=0
+82.30 win Candy Vault pair=0 90 s break breaks=1 videos=0 wait=84 moves=0
+83.84 first pair suppressed breaks=1 videos=0 wait=84 moves=0
+90.02 pulse Slime None room 16 breaks=1 videos=0 wait=79 moves=0
+108.02 pulse Slime None room 16 breaks=1 videos=0 wait=61 moves=0
+126.03 pulse Slime None room 16 breaks=1 videos=0 wait=43 moves=0
+144.03 pulse Slime None room 16 breaks=1 videos=0 wait=25 moves=0
+162.03 pulse Slime None room 16 breaks=1 videos=0 wait=7 moves=0
+168.81 water C16 retries=16 elapsed=84.93 breaks=1 videos=0 wait=0 moves=0
+169.88 play Living Bridge breaks=1 videos=0 wait=0 moves=0
+180.03 pulse Bonus None room 0 breaks=1 videos=0 wait=0 moves=0
+180.56 win Living Bridge pair=1 Waiting for a second lesson breaks=1 videos=0 wait=0 moves=0
+182.13 play Bubble Dive breaks=1 videos=0 wait=0 moves=0
+192.78 win Bubble Dive pair=0 Ready breaks=1 videos=0 wait=0 moves=0
+194.31 INTER screen breaks=2 videos=0 wait=90 moves=2
+194.33 interstitial start breaks=2 videos=0 wait=90 moves=2
+198.03 pulse Win Interstitial room 0 breaks=2 videos=0 wait=90 moves=2
+200.05 return Train breaks=2 videos=0 wait=90 moves=2
+200.05 PASS real interval 134.51s breaks=2 videos=0 wait=90 moves=2
+200.05 PASS cadence breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Booster pad 0/0 breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Campaign win 0/0 breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Mini game win 0/0 breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Low energy 0/0 breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Sleep pod 0/0 breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Daily gift 0/0 breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Safe return 0/0 breaks=2 videos=0 wait=90 moves=2
+200.05 SLOT Incubator 0/0 breaks=2 videos=0 wait=90 moves=2
+200.81 FINISH status=1 measuredInter=2 offers=1 manual=0 shownVideos=0 breaks=2 videos=0 wait=90 moves=2
+
+[rewards] Thưởng & chăm sóc
+0.00 START rewards at 1284x2778 breaks=0 videos=0 wait=0 moves=0
+2.01 Home banner OK breaks=0 videos=0 wait=0 moves=0
+2.01 CASE rewards fresh test profile breaks=0 videos=0 wait=0 moves=0
+2.01 reward cases, scratch E4, C04 result staged, real inputs for all claims breaks=0 videos=0 wait=0 moves=0
+3.06 offer Campaign eligible, video 15s breaks=0 videos=0 wait=0 moves=0
+3.64 PLAY Campaign duration=15 breaks=0 videos=1 wait=90 moves=2
+18.01 pulse Win Video room 0 breaks=0 videos=1 wait=90 moves=2
+18.65 PASS Campaign 15.02s drops 119->122 crystals 22->22 energy 94.0->94.0 day 5->5 count 1/1 breaks=0 videos=1 wait=90 moves=2
+19.96 PASS C04 pending interstitial cancelled by reward breaks=0 videos=1 wait=90 moves=2
+28.16 offer Training eligible, video 15s breaks=0 videos=1 wait=86 moves=0
+28.75 PLAY Training duration=15 breaks=0 videos=2 wait=90 moves=2
+36.01 pulse Win Video room 0 breaks=0 videos=2 wait=90 moves=2
+43.75 PASS Training 15.02s drops 137->152 crystals 25->28 energy 88.0->88.0 day 5->5 count 1/1 breaks=0 videos=2 wait=90 moves=2
+46.55 PASS free gift +10 before video breaks=0 videos=2 wait=90 moves=2
+48.58 PASS no fill and 4 protected age codes, no video on gift tap breaks=0 videos=2 wait=90 moves=2
+48.58 offer Gift eligible, video 15s breaks=0 videos=2 wait=90 moves=2
+49.16 PLAY Gift duration=15 breaks=0 videos=3 wait=90 moves=2
+51.25 PASS Gift left early, no payment, original gift retained breaks=0 videos=3 wait=90 moves=2
+51.25 offer Gift eligible, video 15s breaks=0 videos=3 wait=90 moves=2
+51.83 PLAY Gift duration=15 breaks=0 videos=4 wait=90 moves=2
+54.01 pulse Home Video room 0 breaks=0 videos=4 wait=90 moves=2
+66.83 PASS Gift 15.02s drops 162->172 crystals 28->28 energy 88.0->88.0 day 5->5 count 2/1 breaks=0 videos=4 wait=90 moves=2
+68.17 staged 3 energy, tap Rest breaks=0 videos=4 wait=90 moves=2
+68.55 offer Energy eligible, video 15s breaks=0 videos=4 wait=90 moves=2
+69.13 PLAY Energy duration=15 breaks=0 videos=5 wait=90 moves=2
+72.02 pulse Sun Video room 0 breaks=0 videos=5 wait=90 moves=2
+84.13 PASS Energy 15.02s drops 172->172 crystals 28->28 energy 3.0->33.0 day 5->5 count 1/1 breaks=0 videos=5 wait=90 moves=2
+85.83 offer Sleep eligible, video 15s breaks=0 videos=5 wait=90 moves=2
+86.42 PLAY Sleep duration=15 breaks=0 videos=6 wait=90 moves=2
+90.02 pulse Sleep Video room 0 breaks=0 videos=6 wait=90 moves=2
+101.42 PASS Sleep 15.02s drops 172->172 crystals 28->28 energy 33.0->100.0 day 5->6 count 1/1 breaks=0 videos=6 wait=90 moves=2
+102.33 PASS REWARD CASES 5 earned, 1 cancelled, 0 interstitials, banner back at Home breaks=0 videos=6 wait=90 moves=2
+102.33 PASS rewards breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Booster pad 0/0 breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Campaign win 1/1 breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Mini game win 1/1 breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Low energy 1/1 breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Sleep pod 1/1 breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Daily gift 2/1 breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Safe return 0/0 breaks=0 videos=6 wait=90 moves=2
+102.33 SLOT Incubator 0/0 breaks=0 videos=6 wait=90 moves=2
+103.07 FINISH status=1 measuredInter=0 offers=0 manual=0 shownVideos=6 breaks=0 videos=6 wait=90 moves=2
+
+[boosters] Bệ trợ lực & hồi sinh
+0.00 START boosters at 1284x2778 breaks=0 videos=0 wait=0 moves=0
+2.01 Home banner OK breaks=0 videos=0 wait=0 moves=0
+2.01 CASE boosters fresh test profile breaks=0 videos=0 wait=0 moves=0
+2.14 C08 seek P2 via drag breaks=0 videos=0 wait=0 moves=0
+5.06 C08 P2 stationary countdown, base shield=3 power=True breaks=0 videos=0 wait=0 moves=0
+8.71 OFFER C8 pad=2 benefit=Preview 5 landings breaks=0 videos=0 wait=0 moves=0
+8.71 C08 P2 countdown=3.000s modal=Boost breaks=0 videos=0 wait=0 moves=0
+9.83 PLAY Boost duration=15 breaks=0 videos=1 wait=90 moves=2
+9.84 C08 video start with unused free charge breaks=0 videos=1 wait=90 moves=2
+18.01 pulse Slime Video room 8 breaks=0 videos=1 wait=90 moves=2
+24.83 C08 video earned after 14.99s, five guides, free upgrade retained breaks=0 videos=1 wait=90 moves=2
+26.88 C12 seek P3 via drag breaks=0 videos=1 wait=90 moves=2
+30.69 C12 P3 stationary countdown, base shield=3 power=False breaks=0 videos=1 wait=88 moves=1
+33.76 OFFER C12 pad=3 benefit=Block 3 extra hits breaks=0 videos=1 wait=85 moves=1
+33.76 C12 P3 countdown=3.003s modal=Boost breaks=0 videos=1 wait=85 moves=1
+34.91 C12 free upgrade 3->6, no video breaks=0 videos=1 wait=85 moves=1
+36.03 pulse Slime None room 12 breaks=0 videos=1 wait=84 moves=1
+41.25 PASS C12 laser consumed one spare, 6->5 breaks=0 videos=1 wait=79 moves=1
+41.98 C12 revive fixture: fresh attempt with pickups disabled for unshielded laser hit breaks=0 videos=1 wait=79 moves=1
+53.90 C12 laser P6, free retry and opt-in revive on P5 breaks=0 videos=1 wait=70 moves=0
+53.91 PLAY Revive duration=15 breaks=0 videos=2 wait=90 moves=2
+54.03 pulse Slime Video room 12 breaks=0 videos=2 wait=90 moves=2
+68.91 C12 revive earned after 14.99s, physics frozen, duplicate blocked breaks=0 videos=2 wait=90 moves=2
+70.90 PASS C12 safe return P5, 6 switches, stars, energy retained, no refill on retry breaks=0 videos=2 wait=89 moves=2
+71.63 PASS booster cases boosters breaks=0 videos=2 wait=89 moves=2
+71.63 PASS boosters breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Booster pad 1/1 breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Campaign win 0/0 breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Mini game win 0/0 breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Low energy 0/0 breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Sleep pod 0/0 breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Daily gift 0/0 breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Safe return 1/1 breaks=0 videos=2 wait=89 moves=2
+71.63 SLOT Incubator 0/0 breaks=0 videos=2 wait=89 moves=2
+72.03 pulse Home None room 0 breaks=0 videos=2 wait=89 moves=2
+72.36 FINISH status=1 measuredInter=0 offers=0 manual=0 shownVideos=2 breaks=0 videos=2 wait=89 moves=2
+
+[egg] Bỏ quảng cáo & ủ trứng
+0.00 START egg at 1284x2778 breaks=0 videos=0 wait=0 moves=0
+2.01 Home banner OK breaks=0 videos=0 wait=0 moves=0
+2.01 CASE egg fresh test profile breaks=0 videos=0 wait=0 moves=0
+5.08 REMOVE screen via Settings breaks=0 videos=0 wait=0 moves=0
+7.10 Remove Ads local confirmed breaks=0 videos=0 wait=0 moves=0
+11.16 PLAY Molt duration=15 breaks=0 videos=1 wait=90 moves=2
+13.23 egg video 1 reduced=0 breaks=0 videos=1 wait=90 moves=2
+15.26 PLAY Molt duration=15 breaks=0 videos=2 wait=90 moves=2
+18.01 pulse Evolve Video room 0 breaks=0 videos=2 wait=90 moves=2
+30.82 egg video 2 reduced=300 breaks=0 videos=2 wait=90 moves=2
+32.83 PASS egg breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Booster pad 0/0 breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Campaign win 0/0 breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Mini game win 0/0 breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Low energy 0/0 breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Sleep pod 0/0 breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Daily gift 0/0 breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Safe return 0/0 breaks=0 videos=2 wait=90 moves=2
+32.83 SLOT Incubator 2/1 breaks=0 videos=2 wait=90 moves=2
+33.57 FINISH status=1 measuredInter=0 offers=0 manual=1 shownVideos=2 breaks=0 videos=2 wait=90 moves=2
+
+[limit] Thử giới hạn liên tiếp
+0.00 START limit at 1284x2778 breaks=0 videos=0 wait=0 moves=0
+2.01 Home banner OK breaks=0 videos=0 wait=0 moves=0
+2.01 CASE limit fresh test profile breaks=0 videos=0 wait=0 moves=0
+2.79 PLAY Gift duration=15 breaks=0 videos=1 wait=90 moves=2
+4.18 PLAY Gift duration=15 breaks=0 videos=2 wait=90 moves=2
+5.58 PLAY Gift duration=15 breaks=0 videos=3 wait=90 moves=2
+6.99 PLAY Gift duration=15 breaks=0 videos=4 wait=90 moves=2
+8.41 PLAY Gift duration=15 breaks=0 videos=5 wait=90 moves=2
+9.81 PLAY Gift duration=15 breaks=0 videos=6 wait=90 moves=2
+11.21 PLAY Gift duration=15 breaks=0 videos=7 wait=90 moves=2
+12.61 PLAY Gift duration=15 breaks=0 videos=8 wait=90 moves=2
+14.41 PASS 8 early exits counted, ninth video blocked, free gift retained breaks=0 videos=8 wait=90 moves=2
+18.01 pulse Home None room 0 breaks=0 videos=8 wait=90 moves=2
+18.06 HOME staying 3.25s wait 90->90 breaks=0 videos=8 wait=90 moves=2
+18.44 PASS capped across Gift and Energy breaks=0 videos=8 wait=90 moves=2
+23.71 RECHARGE menu staying 5.25s wait 90->85 difference=5 breaks=0 videos=8 wait=85 moves=2
+23.71 PASS limit breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Booster pad 0/0 breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Campaign win 0/0 breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Mini game win 0/0 breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Low energy 0/0 breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Sleep pod 0/0 breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Daily gift 8/0 breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Safe return 0/0 breaks=0 videos=8 wait=85 moves=2
+23.71 SLOT Incubator 0/0 breaks=0 videos=8 wait=85 moves=2
+24.44 FINISH status=1 measuredInter=0 offers=0 manual=0 shownVideos=8 breaks=0 videos=8 wait=84 moves=2

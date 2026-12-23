@@ -7,6 +7,40 @@ namespace AlienPet.Abyss
     public sealed partial class LifeGame
     {
         StarTrail trail;
+        // Stable cell IDs survive tuning of a jump or movement of a carrier.
+        static readonly string[,] FoundryStarKeys={
+            {"31","d5","58"},{"c1","24","a0"},{"25","21","e5"},{"b2","11","d6"},{"33","17","e4"},
+            {"e1","22","e5"},{"32","e3","36"},{"c1","21","f7"},{"24","31","i4"},{"32","e1","98"},
+            {"M07","M22","M36"},{"M08","M17","M37"},{"M06","M17","M38"},{"M05","M18","M39"},{"M11","M22","M40"},
+            {"M07","M19","M41"},{"M10","M22","M42"},{"M09","M19","M43"},{"M09","M25","M44"},{"M09","M24","M45"}
+        };
+        Vector2 lowForkStar,highForkStar;
+        int forkStart;
+        void FoundryStars(Vector2[] pads){
+            var t=circuit.Tank;
+            forkStart=-1;
+            for(int i=0;i<pads.Length;i++){
+                if(t.HasAlt(i)&&forkStart<0)forkStart=i;
+                for(int j=0;j<3;j++){
+                    if(t.Marks[i].Key!=FoundryStarKeys[lesson-20,j])continue;
+                    var offset=new Vector2((PriorClears+lesson+j)%2==0?.012f:-.012f,.055f);
+                    trail.At[j]=pads[i]+offset;
+                    if(lesson==29&&j==1){
+                        lowForkStar=trail.At[j];
+                        highForkStar=t.AltPoints[i]+offset;
+                    }
+                }
+            }
+        }
+        void FreeStars(){
+            trail.UseRoomStars(circuit.Free.Stars);
+#if UNITY_STANDALONE
+            if(qa!=null)for(int i=0;i<trail.Count;i++){
+                var p=trail.At[i];
+                Debug.Log(System.FormattableString.Invariant($"ROOM_STAR {Rooms[lesson]} {i} {p.x:R} {p.y:R}"));
+            }
+#endif
+        }
         int seenRescues;
         static readonly string[] RoomTips={
             "Drag back and release to reach the light",
@@ -35,9 +69,11 @@ namespace AlienPet.Abyss
                 if(circuit && circuit.Tank && seenRescues!=circuit.Tank.Rescues){
                     seenRescues=circuit.Tank.Rescues;trail.Disarm();
                 }
+                // The open branch at C30 determines which cell holds star two.
+                if(lesson==29 && !circuit.Free)trail.At[1]=circuit.Tank.UsedAlt(forkStart)?highForkStar:lowForkStar;
                 var here=campaign.Root.InverseTransformPoint(state.Centre());
                 if(trail.Sample(here,state.Launches>0&&(d.Guided||d.Run!=null),time)){
-                    if(d.Run!=null)d.Run.Lights=trail.Mask;
+                    if(d.Run!=null){d.Run.Lights=trail.Mask;StageFieldSave();}
                     Sound(trail.Complete?"mbox_7":"mbox_4",.5f);
                 }
             }

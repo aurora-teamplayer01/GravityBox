@@ -1,9 +1,13 @@
 # COghe · Nuôi một sinh vật biết nhớ
 
-[Bản chơi Unity và hướng dẫn thử](../Docs/Verification/COghePetLife/README.md) · [Ảnh trong game](../Docs/Verification/COghePetLife/review.html)
-**Campaign 1.8** · [Cư dân phòng kính và thưởng sao](../Docs/Verification/COghePetLife/Reef/README.md) · [Bản thử C11–C20](../Docs/Verification/COghePetLife/FloodLab/README.md) · [Tài liệu thử Campaign và phần thưởng](../Docs/Verification/COghePetLife/Campaign/README.md) · [Kế hoạch C11–C30](pet-life/CAMPAIGN_EXPANSION.md)
+**[Magnet Lab · Campaign C31–40](../Docs/LevelDesign/COghe/PetMagnet/README.md)** · [Ảnh trong game](../Docs/Verification/PetMagnet/review.html) · [Kiểm chứng](../Docs/Verification/PetMagnet/README.md). Mười phòng mới dùng lực hút và đẩy theo vị trí từng hạt. Ba phòng có hai đường in dấu. Bốn phòng có nước dâng, dòng ngược và cá tuần tra.
 
-**Game Design Document 1.8 · 21/12/2026 · Nhánh `codex/coghe-pet-life` · Nền phát hành `5bdd3701`**
+**[Thiết kế Campaign C21–30 · Kho hình dạng](../Docs/LevelDesign/COghe/PetFoundry/README.md)** · [Duyệt từng phòng](../Docs/LevelDesign/COghe/PetFoundry/review.html) · [Booster miễn phí từ C03](../Docs/LevelDesign/COghe/PetFoundry/EARLY.md) · [XP tăng theo phòng, chơi lại nhận ⅓](../Docs/LevelDesign/COghe/PetFoundry/BALANCE.md). Đã có trong Pet Life. [Bản chơi và kiểm thử](../Docs/Verification/COghePetLife/Foundry/README.md) · [Cơ quan trong Unity](../Docs/LevelDesign/COghe/PetFoundry/MECHANISMS.md).
+
+[Bản chơi Unity và hướng dẫn thử](../Docs/Verification/COghePetLife/README.md) · [Ảnh trong game](../Docs/Verification/COghePetLife/review.html)
+**Campaign 1.9** · [Cư dân phòng kính và thưởng sao](../Docs/Verification/COghePetLife/Reef/README.md) · [Bản thử C11–C20](../Docs/Verification/COghePetLife/FloodLab/README.md) · [Tài liệu thử Campaign và phần thưởng](../Docs/Verification/COghePetLife/Campaign/README.md) · [Kế hoạch C11–C40](pet-life/CAMPAIGN_EXPANSION.md)
+
+**Game Design Document 1.9 · 22/12/2026 · Nhánh `codex/coghe-pet-life` · Nền phát hành `5bdd3701`**
 
 **Phụ lục ngày 22/12/2026** · [Kế hoạch kiếm tiền 02 và trợ lực theo phòng](pet-life/campaign-ads/PLAN.md) · [Mô phỏng dùng offline](pet-life/campaign-ads/COghe-Campaign-Ads.html) · [Cửa hàng, giá thử và Studio Club](pet-life/MONETIZATION.md). Các đề xuất này chưa thay đổi luật của bản chơi 1.8.
 
@@ -45,15 +49,15 @@ Luật cân bằng hiện tại nằm trong [PetLifeModel](../Studies/PetLife/As
 | Đồng hồ mẫu | Hành động | Phản hồi và tính năng mở ra |
 |---|---|---|
 | 0:25 | Xem phim hoặc bỏ phim, chạm ở lời mời | Bé rơi xuống sàn Glass House. Các mục nhà, cửa hàng và tiến hoá chưa xuất hiện |
-| 1:10 | C01 · Bật lên nút vàng rồi qua cửa | +8 XP. No 45 → 38, Năng lượng 90 → 88 |
-| 1:55 | C02 · Luồn qua khe | +8 XP. No 38 → 31, Năng lượng 88 → 86 |
-| 2:40 | C03 · Chạm các chốt qua nhiều bề mặt | +8 XP, tổng 24. No 31 → 24, Năng lượng 86 → 84 |
+| 1:10 | C01 · Bật lên nút vàng rồi qua cửa | +3 XP. No 45 → 38, Năng lượng 90 → 88 |
+| 1:55 | C02 · Luồn qua khe | +6 XP. No 38 → 31, Năng lượng 88 → 86 |
+| 2:40 | C03 · Chạm các chốt qua nhiều bề mặt | +15 XP, tổng 24. No 31 → 24, Năng lượng 86 → 84 |
 | 3:15 | Thử C04, về bếp cho ăn | Bé lắc đầu báo đói. Táo đầu +55 No. +2 XP, tổng 26 |
 | 4:00 | Ngâm, xoa, xả và lau | Sạch 42 → 100. Tổng 28 XP |
 | 4:30 | Tung hoặc lăn bóng | Vui 45 → 85. Tổng 30 XP, Lv3. Quà khởi đầu gồm 5 Drops, 1 tinh thạch và 5 điểm nền chia 1/2/1/1 |
 | **5:00** | Giữ để lên E1, xem hoạt cảnh | Chi 3 Drops và 1 tinh thạch. Mở C04, bốn nhóm tập và trống |
 | 5:46 | Gõ hai nhịp cho bé đáp lại | Vui 100. Có thể chọn C04 trước hoặc sau lượt tập đầu |
-| 8:10 | C04 và một bài tự chọn, mỗi lượt 72 giây | C04 +20 XP. Bài tập đầu cho 2 đơn vị. Tổng 50 XP, 15 điểm tập, 12 Drops và 2 tinh thạch. Năng lượng 84 → 72 |
+| 8:10 | C04 và một bài tự chọn, mỗi lượt 72 giây | C04 +21 XP. Bài tập đầu cho 2 đơn vị. Tổng 51 XP, 15 điểm tập, 12 Drops và 2 tinh thạch. Năng lượng 84 → 72 |
 | 10:34 | Hai lượt tự chọn tiếp, có thể đổi môn hoặc ghé Ink Lab | Mỗi lượt cho một đơn vị. Tổng 25 điểm tập, 22 Drops và 4 tinh thạch trước khi mua sắm. Năng lượng 72 → 60, No còn 63. Đủ lên E2 |
 | 11:14 | Tuỳ chọn phơi nắng đủ 12 giây | Năng lượng 60 → 90. Có thể giữ lượt nắng lại cho hôm nay |
 | **11:44** | Xem E2 nở | Chi 12 Drops và 4 tinh thạch. Mở bong bóng, C05 và hạng tiếp của các trò đã thắng |
@@ -88,7 +92,7 @@ E0 là giọt COghe của bản Google Play, thân thấp đen bóng, hai mắt 
 - **Home** theo [mẫu phòng lab sáng](../Docs/ArtDirection/COghe/PetLife/MobileUI/lab.png). Chạm huy hiệu góc trái để xem chỉ số. Vòng quanh huy hiệu thể hiện XP lên cấp, bên cạnh là Lv, Day và bậc E. Sách mở album, bánh răng mở cài đặt, trái tim mở trò đoán ý. COghe ở giữa, có khoảng trống cho những hình thái rộng. Khay dưới chân bé đưa thẳng đến **Feed · Wash · Rest · Play**, mỗi cung màu biểu thị một nhu cầu. Ba nút **Train**, **Campaign** và **Evolve** nằm dưới khay. Ở E10, **My form** mở hình thái cuối và ảnh so sánh.
 - **Ở nhà**, bé bò vài nhịp rồi dừng lại khám phá. Có lúc đuổi đốm sáng, hắt hơi, nghiêng đầu nghe, ngáp, nhún nhảy, ra hiệu điều mình cần, tự chải chuốt hoặc cúi chào. Vuốt trúng chỗ bé đang đứng để âu yếm. Bé dừng lại trong lúc chủ chạm. Khi kiệt sức hoặc bật giảm chuyển động, bé ở yên trên bệ. Đi lại tự phát không làm thay đổi tâm trạng, điểm hay tài nguyên.
 - **Chăm sóc** dùng thao tác với đồ vật của phương án B. Đưa đồ ăn đến gần miệng, di xà phòng, kéo vòi, lau khăn, chạm giường để ngủ hoặc đưa món đồ chơi đã sở hữu ra sàn. Bỏ tay ngoài vùng ăn sẽ trả món về khay. Mua đồ cần xác nhận riêng. **Rest** cho chọn ngủ hay phơi nắng và báo thời lượng, lượt nắng còn lại. **Care** trong huy hiệu hiển thị cả bốn số đo và tiến độ nhận XP. Lúc kiệt sức, khay đưa về các bước phục hồi.
-- **Campaign** ở giữa khay Home, hiển thị XP thực nhận và điều kiện của 20 phòng. **Train** mở thẳng danh sách **Mini games**. Linh hoạt có 5 trò mới cùng Candy Vault. Ba môn khác giữ 21 bài trong ba nhóm và ba trò ngắn. Xem bài miễn phí.
+- **Campaign** ở giữa khay Home, hiển thị XP thực nhận và điều kiện của 40 phòng. **Train** mở thẳng danh sách **Mini games**. Linh hoạt có 5 trò mới cùng Candy Vault. Ba môn khác giữ 21 bài trong ba nhóm và ba trò ngắn. Xem bài miễn phí.
 - **Evolve** dùng cùng một quả trứng bí ẩn cho mọi dòng. Thẻ chính chỉ dẫn một việc tiếp theo, luôn ghi chi phí tiến hoá. **Details** mở toàn bộ điều kiện, gồm cả ngày nuôi từ E3. Khi chỉ thiếu ngày, **Go to bed** mở phòng ngủ. Đủ điều kiện mới cho giữ nút xác nhận tiến hoá. Album chỉ chứa hình thái đã có.
 - Mỗi phòng 3D dùng góc chính diện hơi nhìn xuống mặt bàn, hậu cảnh có chuyển động nhỏ. Vuốt nền trống mới xoay nhẹ phòng. Cử chỉ chạm vào đồ vật theo đồ vật đến lúc thả. Bài Slime giữ góc chính diện, camera di chuyển theo bé. Lệnh UI không xuyên xuống thế giới. Portrait điện thoại và tablet, vùng chạm ≥48 px logic, biểu tượng đi cùng phản ứng, tiếng Anh mặc định.
 - **Bận** trong 30–60 giây vẫn chăm được một nhu cầu. **Rảnh** trong 3–6 phút đủ chơi hai lượt. Khi các thanh đều tốt, COghe có thể chủ động làm trò hoặc nằm cạnh người chơi, không dựng thêm việc vặt để lấp thời gian.
@@ -232,9 +236,9 @@ Nếu chỉ thiếu ngày, Home hiện bong bóng mặt trăng và dẫn đến 
 
 ### Nguồn XP chính
 
-- **C01–C03** nhận 8 XP mỗi phòng, **C04–C20** nhận 20 XP mỗi phòng khi thắng lần đầu. Tổng 364 XP. Đủ ba sao nhận thêm 3 Drops. Điểm môn và tinh thạch giữ nguyên. Không ghi vào lịch sử chuyên môn. Thắng đi thẳng đến bảng XP.
-- Sau C10, mục tiêu ôn đổi theo bước 3 trong mười phòng đầu. Qua C20, vòng ôn mở rộng ra cả 20 phòng. Thắng mục tiêu được 20 XP khi đủ 24 giờ kể từ lần nhận 20 XP xoay vòng, 8 XP cho mục tiêu hợp lệ tiếp theo trong cửa sổ. Luôn có một phòng ôn C01–C03 ở bản gốc cho 8 XP. Chọn một trong hai sẽ đổi mục tiêu, không nhận đôi. Ôn tự do các phòng khác không có XP.
-- **C04–C20** chỉ tăng lực khi ngón tay kéo vượt vạch cũ. Từ 2 tới 26 điểm Linh hoạt, phần thưởng tăng từ 0 tới 5% tốc độ khi kéo tối đa. Các cú 0–100% và ba phòng mở đầu giữ đường bay cũ. C11–C20 đã áp dụng Sức mạnh và Sức bền. Biến hình chuyên biệt nằm trong [kế hoạch C21–C30](pet-life/CAMPAIGN_EXPANSION.md).
+- **C01–C30** nhận tổng 9.267 XP khi thắng lần đầu, tăng từ 3 lên 1.269 theo [bảng thưởng](../Docs/LevelDesign/COghe/PetFoundry/BALANCE.md). [C31–C40](../Docs/LevelDesign/COghe/PetMagnet/README.md) cộng thêm 29.793 XP, tổng 39.060 XP cho 40 phòng. Đủ ba sao nhận thêm 3 Drops. Giữ nguyên điểm môn và tinh thạch.
+- Thắng lại nhận ⅓ XP ngay cả khi lặp cùng phòng. Mục tiêu ôn dịch 7 vị trí trong các chương đã qua và chỉ đóng vai trò gợi ý. Miễn phí khi nhặt booster từ C03. Chơi được C21–25 từ E4 và 120 điểm luyện, C26–35 từ E5 và 230 điểm luyện, C36–40 từ E6 và 390 điểm luyện, lần lượt sau phòng liền trước.
+- **C04–C40** chỉ tăng lực khi ngón tay kéo vượt vạch cũ. Từ 2 tới 26 điểm Linh hoạt, phần thưởng tăng từ 0 tới 5% tốc độ khi kéo tối đa. Các cú 0–100% và ba phòng mở đầu giữ đường bay cũ. C11–C20 đã áp dụng Sức mạnh và Sức bền. Biến hình chuyên biệt nằm trong [kế hoạch C21–C30](pet-life/CAMPAIGN_EXPANSION.md).
 
 **Mỗi trò cần tới thân mềm.** Nếu thay COghe bằng một viên bi mà vẫn chơi giống hệt, phải tìm lại vai trò của bé. Thời lượng mục tiêu 25–60 giây cho bài cơ bản, 60–90 giây cho bài phối hợp. Dạy một động tác, cho lặp ở hoàn cảnh khác, sau đó mới ghép. Không cần thắng mọi bài khó để được tiến hoá.
 
@@ -324,7 +328,7 @@ Ba phòng đầu chạy theo câu chuyện. C04 mở ở E1. C05, C06–07 và C
 | 4 | Hạng 5 | Thu vùng bắt về 59 mm | Đề khó nhất trong giới hạn của bài |
 | Từ 5 | Hạng 5 · Mix | Xoay vòng 8 bộ ba sao cho mỗi phòng | Tiếp tục đổi đề, giữ trần tốc độ và độ chính xác |
 
-Hạng tăng khi thắng bài nâng hạng. Thử lại, tạm dừng và bỏ cuộc giữ nguyên đề. **Pause → Play original** giữ hạng của bài, vẫn nhận thưởng nếu đây là bài tập. Ở Campaign, chỉ phòng ôn dễ được +8 XP khi chơi bản gốc. Đủ ba sao khi về đích được +3 Drops cho mỗi lần thắng, trừ PracticeOnly. Lượt đang chơi dở từ bản cũ giữ mục tiêu gốc.
+Hạng tăng khi thắng bài nâng hạng. Thử lại, tạm dừng và bỏ cuộc giữ nguyên đề. **Pause → Play original** giữ hạng của bài, vẫn nhận thưởng nếu đây là bài tập. Ở Campaign, chơi lại bản gốc cũng được ⅓ XP. Đủ ba sao khi về đích được +3 Drops cho mỗi lần thắng, trừ PracticeOnly. Lượt đang chơi dở từ bản cũ giữ mục tiêu gốc.
 
 Ở phòng kính, sao nằm trên đường bay, không cản thân và có thể nhặt theo bất kỳ thứ tự nào. Chỉ dẫn ưu tiên nút vàng rồi lối ra. Cửa mở khi đã nhấn đủ nút. Thoát thiếu sao vẫn hoàn thành màn. Kỷ lục giữ số sao cao nhất của từng phòng. Khi thử lại, đặt lại sao và các nút. Các bài canh lực, vị trí, nhịp nới vùng trúng sau hai lần hụt liên tiếp tại một trạm. Bài tạo hình cho sửa từng ô và xoay tại chỗ. Không dùng giới hạn giờ, không cộng dồn độ khó do thua.
 
@@ -334,7 +338,7 @@ Mục tiêu khi thử với người chơi là hiểu vì sao phải đổi các
 
 ### Cột mốc luyện tập
 
-Từ E2, Train → Records tổng hợp 21 bài của ba nhóm và 20 phòng Campaign, mỗi nhóm có lối vào phù hợp. Mini games đếm riêng 36 thử thách. Bảng Campaign ghi thưởng trực tiếp theo trạng thái hiện tại.
+Từ E2, Train → Records tổng hợp 21 bài của ba nhóm và 40 phòng Campaign, mỗi nhóm có lối vào phù hợp. Mini games đếm riêng 36 thử thách. Bảng Campaign ghi thưởng trực tiếp theo trạng thái hiện tại.
 
 ### Một lượt được tính như thế nào
 

@@ -19,7 +19,7 @@ static class PetGlassIntro
     static void WriteFailure(string dir,PetLifeModel m,Func<bool> action){
         var state=m.Data;
         long revision=state.Revision;
-        int opening=state.Opening,coins=state.Drops,crystals=state.Crystals,xp=state.XP;
+        int opening=state.Opening,coins=state.Drops,crystals=state.Crystals;long xp=state.XP;
         var need=state.Need.ToArray();
         var tmp=Path.Combine(dir,"coghe-life-"+((revision+1)&1)+".sav.tmp");
         Directory.CreateDirectory(tmp);
@@ -63,7 +63,7 @@ static class PetGlassIntro
             Transition(room+2,()=>m.CompleteGlassRoom(room));
             Check(!m.CompleteGlassRoom(room) && !m.Unlocked(1,room) && m.Clears(1,room)==1);
             Check(m.Data.Need[2]==90-2*(room+1) && m.Data.PetDay==1);
-            Check(m.Data.Drops==0 && m.Data.Reserved==0 && m.Data.XP==8*(i+1));
+            Check(m.Data.Drops==0 && m.Data.Reserved==0 && m.Data.XP==new[]{3,9,24}[i]);
             Check(m.Total==0 && m.Data.Wins==0 && m.Data.Crystals==m.Data.Wins);
         }
         Check(m.Data.Need.SequenceEqual(new double[]{24,42,84,45}));
@@ -109,7 +109,7 @@ static class PetGlassIntro
             m=Open(dir);
             Check(m.Data.Run.Won && m.Reward(-1,id) && !m.Reward(-1,id));
             m=Open(dir);
-            Check(m.Clears(1,3)==1 && m.Data.Wins==0 && m.Data.Drops==2 && m.Total==5 && m.Data.XP==50);
+            Check(m.Clears(1,3)==1 && m.Data.Wins==0 && m.Data.Drops==2 && m.Total==5 && m.Data.XP==51);
             Check(!m.Ready && !m.Evolve() && !m.NoticeHunger());
             now+=7*86400;
             m.Tick();
@@ -138,7 +138,8 @@ static class PetGlassIntro
             }
             if(m.Data.Need[2]<60)Check(m.Sunbathe(12) && m.Feed(0));
             Check(m.Ready && m.Evolve() && m.SunLeft==(first==1 && second==1?0:30) && m.Data.PetDay==1);
-            Check(m.Data.Toys[3]==1 && m.Data.Stage==2 && m.Data.XP==(first==1 && second==1?54:50));
+            // Choosing C04 twice pays seven replay XP plus four from food/sun.
+            Check(m.Data.Toys[3]==1 && m.Data.Stage==2 && m.Data.XP==(first==1 && second==1?62:51));
             if(mixed)Check(m.Data.Drops==10 && m.Data.Crystals==0 && m.Data.Need.SequenceEqual(new double[]{63,88,60,100}));
             for(int s=0;s<4;s++)Check(m.ArcadeUnlocked(s,1)==(first==s+4 || second==s+4));
         }

@@ -1,8 +1,22 @@
 # COghe Pet Life · Quảng cáo và trợ lực Campaign
 
-**Mốc game áp dụng** · GDD 1.8 · `codex/coghe-pet-life` · commit `22b69d59`. [Tải bản duyệt gói trong một tệp HTML](COghe-Campaign-Ads.html) rồi mở bằng trình duyệt. Bản này gồm mô phỏng, ảnh minh hoạ, bảng tính và tám mục kế hoạch. Có thể tạo lại bằng `python3 PLANS/pet-life/campaign-ads/export.py PLANS/pet-life/campaign-ads/COghe-Campaign-Ads.html` từ thư mục gốc, với Python Markdown 3.7.
+**[Thiết kế Campaign C21–30 · Kho hình dạng](../../../Docs/LevelDesign/COghe/PetFoundry/README.md)** · [Duyệt từng phòng](../../../Docs/LevelDesign/COghe/PetFoundry/review.html) · [Booster miễn phí từ C03](../../../Docs/LevelDesign/COghe/PetFoundry/EARLY.md) · [XP tăng theo phòng, chơi lại nhận ⅓](../../../Docs/LevelDesign/COghe/PetFoundry/BALANCE.md). Đã có trong Pet Life. [Bản chơi và kiểm thử](../../../Docs/Verification/COghePetLife/Foundry/README.md) · [Cơ quan trong Unity](../../../Docs/LevelDesign/COghe/PetFoundry/MECHANISMS.md).
 
-**Bản duyệt 02 · 22/12/2026.** [Mở mô phỏng](index.html). Đề xuất này thay vị trí và nhịp quảng cáo trong [kế hoạch 01](../MONETIZATION.md). Các gói Studio mua một lần, tủ đồ, quyền khôi phục và quy tắc bảo vệ gia đình vẫn giữ. Dừng thử video mượn phông và bỏ ngủ khi đo booster để tránh lẫn kết quả. Đây là mô phỏng thiết kế dựa trên mã và ảnh Unity, chưa triển khai vào game hoặc AdMob.
+## Ad Lab hiện tại · 30 phòng
+
+[Hướng dẫn thử, giới hạn và kiểm tra](../../../Docs/Verification/COghePetLife/AdLab/README.md) · [Giao diện](../../../Docs/Verification/COghePetLife/AdLab/review.html) · [Bố trí trợ lực](../../../Docs/LevelDesign/COghe/PetFoundry/EARLY.md). Ad Lab chạy tại máy, dùng video mô phỏng và mua thử. Chưa gắn SDK quảng cáo hoặc thanh toán thật. Video, banner, xen kẽ và đề nghị mua chỉ dành cho hồ sơ người lớn đủ điều kiện.
+
+**Tám vị trí video tự chọn** gồm nâng trợ lực tại bệ, nhân đôi Drops sau Campaign từ C04, nhân đôi Drops và tinh thạch sau luyện tập, thêm 30 năng lượng khi còn dưới 6, kết thúc giấc ngủ, tăng quà ngày từ 10 lên 20 Drops, hồi sinh ở bệ an toàn và giảm 5 phút ủ từ E5. XP và chỉ số luyện tập giữ nguyên. Mỗi video chỉ cấp quà sau khi xem đủ. Mở video nhân đôi sẽ hủy xen kẽ dự kiến ở màn kết quả đó.
+
+**Trợ lực** có ngay khi đáp bệ từ C03. Từ C04, đứng yên 3 giây trên đúng bệ an toàn để mở bảng lựa chọn. Từ C06, người chơi còn lượt nâng miễn phí có thể chọn dùng lượt, xem video để dành lượt hoặc tiếp tục với trợ lực cơ bản. Không đợi thêm 5 giây. Các nâng cấp là 5 lần báo điểm đáp, 3 lớp khiên bổ sung hoặc tiêu hao 1/4 oxy gốc. Checkpoint luôn miễn phí.
+
+**Tần suất** tối đa 8 video thưởng trong 24 giờ, tính cả video đóng sớm. Riêng booster tối đa 1 đề nghị mỗi vé, 3 video mỗi phiên và 6 video trong 24 giờ. Video booster đầu tiên trong 24 giờ qua được miễn khoảng cách với quảng cáo toàn màn trước. Sau đó cần 90 giây chơi chủ động kể từ quảng cáo toàn màn gần nhất. Vẫn áp dụng giới hạn chung và riêng cho lần đầu.
+
+## Bản duyệt 02 · Tài liệu lịch sử
+
+Các mục 1–8 bên dưới lưu đề xuất ban đầu cho 20 phòng và các phương án từng được cân nhắc. Những mô tả như nạp 5 giây, ẩn video khi còn lượt miễn phí hay dừng thử video bỏ ngủ thuộc bản cũ. Để thử bản hiện tại, dùng hướng dẫn Ad Lab ở trên.
+
+**Mốc của bản 02** · 22/12/2026 · GDD 1.8 · `codex/coghe-pet-life` · commit `22b69d59`. [Mở mô phỏng](index.html) · [Kế hoạch 01](../MONETIZATION.md) · [Tải bản duyệt HTML](COghe-Campaign-Ads.html). Có thể tạo lại tệp duyệt bằng `python3 PLANS/pet-life/campaign-ads/export.py PLANS/pet-life/campaign-ads/COghe-Campaign-Ads.html` từ thư mục gốc với Python Markdown 3.7.
 
 ## 1. Chốt thử nghiệm
 

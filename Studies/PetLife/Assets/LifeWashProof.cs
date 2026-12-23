@@ -12,7 +12,7 @@ namespace AlienPet.Abyss
         IEnumerator WashGesture(int step,bool gallery=false){
             int fps=Time.captureFramerate;
             if(step==0 && Warming){
-                double before=d.Need[1];int xp=d.XP;
+                double before=d.Need[1];long xp=d.XP;
                 for(int i=0;i<fps*4&&Warming;i++){
                     if(i==fps*3/2 && gallery)Shot("soak");
                     yield return Press(195,748,i==0);
@@ -60,7 +60,7 @@ namespace AlienPet.Abyss
             for(int pass=0;pass<(reel?1:3);pass++){
                 if(pass==1)while(d.Stage<PetLifeModel.MaxStage){PrepareMolt();Check(m.Evolve(),"grow for bath");}
                 d.Reduced=pass==2;
-                int xp=d.XP;
+                long xp=d.XP;
                 d.Need[1]=70;Go(Page.Bath);
                 if(reel)ShotStart("bath");
                 for(int i=0;i<3;i++){
@@ -92,13 +92,13 @@ namespace AlienPet.Abyss
                     if(f==fps*2/3||f==fps*5/3)Shot($"clean-{pass}-{f}");
                     yield return null;
                 }
-                int cleanXP=xp+(pass<2?PetLifeModel.CareXP:0);
+                long cleanXP=xp+(pass<2?PetLifeModel.CareXP:0);
                 Check(d.Need[1]==100&&d.XP==cleanXP&&Foam()==0&&wetAmount==0,"clean reward");
                 yield return Press(161,420);yield return Release(246,464);
                 Check(d.Bath==0&&d.BathMask==0&&d.XP==cleanXP,"single clean reward");
             }
             if(reel){
-                d.XP=2500;d.Drops=500;
+                d.XP=PetLifeModel.FloorXP(64);d.Drops=500;
                 for(int j=0;j<3;j++){
                     int meal=j==0?2:j==1?3:4;
                     d.Need[0]=31;Go(Page.Kitchen);yield return null;

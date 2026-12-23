@@ -28,36 +28,13 @@ namespace AlienPet.Abyss
             bool Healthy()=>!campaign.Owner.Lost && !campaign.Owner.Completed &&
                 matter.EscapedCount==0 && matter.Bodies.Length==32 && float.IsFinite(s.Centre().sqrMagnitude);
             while(Now()<.8f)yield return null;
-            // Hold on the first amber grip until it releases, or miss the
-            // valve, wait for the surface animation and explicitly retry.
-            if(lesson==10 || lesson==17){
-                if(lesson==10){
-                    while(circuit.Pressed==0 && Now()<3)yield return PilotGesture();
-                    Check(circuit.Pressed==1,"first grip");
-                }else{
-                    yield return Press(195,422);
-                    yield return Press(330,422,false);
-                    yield return Release(330,422);
-                }
-                for(int n=0;n<8;n++)yield return null;
+            if(circuit && circuit.Free){
                 yield return Press(37,47);yield return Release(37,47);
-                float frozen=Now(),breath=t.Breath,grip=t.Grip;
+                float frozen=Now(),breath=t.Breath;
                 for(int n=0;n<18;n++)yield return null;
-                Check(page==Page.Pause && frozen==Now() && breath==t.Breath && grip==t.Grip,"paused timers");
+                Check(page==Page.Pause && frozen==Now() && breath==t.Breath,"paused timers");
                 yield return Press(195,420);yield return Release(195,420);
-                float limit=Now()+6.4f;
-                while(!DiveLost && t.Slips==0 && Now()<limit)yield return null;
-                Check(lesson==10?t.Slips==1:loss==1,"fall or drowning");
-                Check(Healthy(),"recovery kept all particles");
-                if(DiveLost){
-                    while(!CanRetryDive)yield return null;
-                    for(int n=0;n<20;n++)yield return null;
-                    yield return Press(195,DivePanelY+190);yield return Release(195,555);
-                    Check(!DiveLost && t.Breath>.99f,"oxygen retry");
-                }else{
-                    yield return Press(352,47);yield return Release(352,47);
-                }
-                while(Now()<.72f)yield return null;
+                while(Now()<.91f)yield return null;
             }
             string charged=null;
             var random=new System.Random(301+lesson);
@@ -113,7 +90,7 @@ namespace AlienPet.Abyss
                 Check(Healthy(),"lost particle or bypass "+i);
                 if(circuit){
                     Check(circuit.ExitUnlocked!=circuit.Leaf.enabled,"door mismatch");
-                    if(circuit.ExitUnlocked)Check(!t && circuit.Pressed==circuit.Points.Length,"early exit");
+                    if(circuit.ExitUnlocked)Check(circuit.Free?circuit.Free.Mask==(1<<circuit.Free.Required)-1:!t && circuit.Pressed==circuit.Points.Length,"early exit");
                 }
             }
             Debug.Log($"PET_WANDER_PASS C{lesson+1} launches={s.Launches} energy={d.Need[2]:F2} escaped={matter.EscapedCount}");

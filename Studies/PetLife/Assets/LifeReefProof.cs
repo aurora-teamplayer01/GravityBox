@@ -124,13 +124,10 @@ namespace AlienPet.Abyss
                 Debug.Log("PET_REEF_PASS C5 crawler, weaker launch, paid retry and pill");
             }else{
                 bool fish=roomId==17;
-                if(fish){
-                    while(slime.Launches==0 && Now()<2)yield return PilotGesture();
-                }else{
-                    yield return Press(195,422);yield return Press(330,422,false);yield return Release(330,422);
-                }
+                Check(Pool.Flooded,"expected a water room");
+                while(!(fish?reef.Warning>0:Pool.Breath<1) && !DiveLost)yield return PilotGesture();
                 bool seen=false;
-                for(int i=0;i<540 && !DiveLost;i++){
+                for(int i=0;i<780 && !DiveLost;i++){
                     if(!seen && (fish?reef.Warning>.33f:Pool.Breath<.24f)){seen=true;Shot("danger");}
                     yield return null;
                 }

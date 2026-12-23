@@ -23,7 +23,7 @@ static class PetDays
     static void Timers(){
         for(int level=1;level<=90;level++){
             var m=New();var p=m.Data;
-            p.XP=level==1?0:level==2?10:30+40*(level-3);
+            p.XP=PetLifeModel.FloorXP(level);
             int seconds=Math.Min(3600,30+60*(level-1));
             Check(p.Level==level && m.SleepSeconds==seconds && m.Sleep());
             Check(m.Remaining==seconds && !m.Sleep() && !m.CanTrain);
@@ -39,13 +39,14 @@ static class PetDays
 
     static void Relaunch(string dir){
         var m=New(dir);
-        // One campaign room and a full dose of sunshine cross Lv2 together.
-        Check(m.Begin(1,0) && m.Win() && m.Reward() && m.Data.XP==8);
+        // Two campaign rooms and a full dose of sunshine cross Lv2 together.
+        Check(m.Begin(1,0) && m.Win() && m.Reward() && m.Data.XP==3);
+        Check(m.Begin(1,1) && m.Win() && m.Reward() && m.Data.XP==9);
         m.Data.Need[2]=25;
         Check(!m.Sunbathe(6) && m.Data.Sun==6 && m.Save());
         m=new PetLifeModel(dir,()=>now,Seed);
         Check(m.Sunbathe(6) && m.SunLeft==0 && m.Data.Need[2]==55);
-        Check(m.Data.XP==10 && m.Sleep() && m.Remaining==90);
+        Check(m.Data.XP==11 && m.Sleep() && m.Remaining==90);
         long cancelled=m.Data.SleepId;
         now+=37;
         m=new PetLifeModel(dir,()=>now,Seed);
@@ -60,7 +61,7 @@ static class PetDays
         finally{Directory.Delete(block);}
         Check(m.Data.PetDay==1 && m.Data.Sleeping && m.SunLeft==0 && m.Data.Need[2]==55);
         Check(m.SkipSleepForTest(id) && m.Error==null && m.Data.PetDay==2 && m.Data.Now==now);
-        int xp=m.Data.XP;
+        long xp=m.Data.XP;
         m=new PetLifeModel(dir,()=>now,Seed);
         Check(m.Data.Need[2]==100 && m.SunLeft==30 && !m.CanSun && !m.SkipSleepForTest(id));
         Check(m.Data.XP==xp && m.Data.PetDay==2 && m.Data.SleepCredit==45);
@@ -94,7 +95,7 @@ static class PetDays
                 Check(m.Begin(1,next) && m.Win() && m.Reward() && m.LastCampaignXP>0);
             }
             Check(!m.NeedsCampaign && p.Wins==g.Fresh);
-            int earned=p.XP;
+            long earned=p.XP;
             for(int k=0;k<4;k++)p.Need[k]=100;
             Check(m.NextMoltDay==days[i]);
             while(p.PetDay<days[i]){

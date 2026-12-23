@@ -39,10 +39,10 @@ namespace AlienPet.Abyss
 
         // This is the progress token, not a prediction of the new form.
         // Artwork has no text or controls. Only the reveal may read the next page.
-        void IncubatorWindow(bool ready){
+        void IncubatorWindow(bool ready,float nudge=0){
             visible=false;
             ui.Box(7,153,376,279,28,EdgeUI);
-            ui.Art(1028,205,505,373,9,155,372,275,26);
+            ui.Art(1028,205,505,373,9+nudge,155,372,275,26);
             float light=ready?.22f+hold*.20f:.07f;
             ui.Glow(195,276,128,Alpha(C(0xffebbb),light));
             if(!d.Reduced){
@@ -127,7 +127,7 @@ namespace AlienPet.Abyss
             ui.Badge("drop",147,624,28);ui.Text(moltCost,189,624,19,LabelUI,true);
             ui.Line(230,611,230,637,1,EdgeUI);
             ui.Badge("crystal",266,624,30);ui.Text(moltGems,309,624,19,LabelUI,true);
-            if(ready)ui.Text("Your new shape stays until the next stage.",195,665,13,SubUI,true);
+            if(ready)ui.Text(AdLab?IncubationHint():"Your new shape stays until the next stage.",195,665,13,SubUI,true);
 
             if(Hit(100,764,190,56)||Hit(38,597,314,54)){
                 showMoltDetails=true;drag=-1;hold=0;return;
@@ -156,6 +156,13 @@ namespace AlienPet.Abyss
             EvolutionSeal(action,39,681,312,76,hold);
             if(hold<1)return;
             hold=0;drag=-1;
+            if(AdLab){
+                if(m.BeginIncubation()){
+                    Go(Page.Evolve);
+                    Sound("creature_curious_1");
+                }
+                return;
+            }
             if(!m.Evolve())return;
             album=d.Stage;
             BeginReveal(false);

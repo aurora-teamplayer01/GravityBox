@@ -80,7 +80,7 @@ namespace AlienPet.Abyss
 
             // Aim and reacquire the real outlet in the current support frame,
             // including when hanging from a wall. Pose only the skin above it.
-            var target=(SeekingPad && circuit.Pressed<circuit.Points.Length?campaign.Root.TransformPoint(circuit.Points[circuit.Pressed]):campaign.Owner.Outlet.position)-cloud.Mid;
+            var target=(SeekingPad && !circuit.Free && circuit.Pressed<circuit.Points.Length?campaign.Root.TransformPoint(circuit.Points[circuit.Pressed]):campaign.Owner.Outlet.position)-cloud.Mid;
             var aim=Quaternion.Inverse(cloud.Rotation)*(s.Pulling?s.PreviewVelocity:target).normalized;
             float hurry=Max(fly,pull), idle=1-hurry;
             float scan=HoldPose(Repeat(slimeBeat,5.1f),.16f,.54f,1.38f,1.92f);
@@ -184,6 +184,7 @@ namespace AlienPet.Abyss
             Attend(ref q,dna);
             Temperament(ref q,dna);
             Uncomfortable(ref q);
+            if(InStudio)StudioPose(ref q);
             var eye=eyes.To(new Vector4(Clamp(q.gaze,-1,1),Clamp(q.up,-1,1),
                 Clamp(q.focus,-1,1),Clamp01(q.lids)),55,dt);
             cloud.Look=eye.x;

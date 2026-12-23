@@ -160,7 +160,7 @@ namespace AlienPet.Abyss
                         yield return Press(185,cy);yield return Release(185,cy);
                     }
                     Check(page==Page.Arcade&&arcadeTier==t&&d.Run==null,"free entry");
-                    int xp=d.XP,coins=d.Drops,crystals=d.Crystals,prior=d.Lessons;
+                    long xp=d.XP;int coins=d.Drops,crystals=d.Crystals,prior=d.Lessons;
                     double energy=d.Need[2];
                     long stat=d.Stats[s];
                     yield return Press(41,43);yield return Release(41,43);

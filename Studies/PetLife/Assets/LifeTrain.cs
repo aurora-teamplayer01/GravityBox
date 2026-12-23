@@ -114,13 +114,14 @@ namespace AlienPet.Abyss
             finishAt=0;original=d.Run?.Original??(skill==1 && lesson==m.CampaignFallback);
             if(skill==1){
                 if((uint)lesson>=Rooms.Length || !Application.CanStreamedLevelBeLoaded(lesson+1)){
-                    if(d.Run!=null)m.Refund();Go(Page.Map);Say("Room unavailable. Energy returned.","creature_hm",false);
+                    if(d.Run!=null)CloseAdTicket(true);Go(Page.Map);Say("Room unavailable. Energy returned.","creature_hm",false);
                 }else Travel(lesson+1,Page.Slime);
             }else SetupExercise();
         }
         void Feedback(bool ok)=>React(ok?Act.Hit:Act.Miss);
         bool StartRun(){
-            if(m.Begin(skill,lesson,original)){Sound("game_level_start",.36f);return true;}
+            bool first=d.Run==null;
+            if(m.Begin(skill,lesson,original)){if(first)ads?.Action();Sound("game_level_start",.36f);return true;}
             if(campaign)Travel(0,Page.Rest);else Go(Page.Rest);
             return false;
         }
@@ -176,9 +177,13 @@ namespace AlienPet.Abyss
         void Slime(){
             var s=campaign.Slime;
             if(openingWon){FinishGlassRoom();return;}
+            circuitArt?.DrawWaterGlass(ui);
             if(!DiveLost)BenchRails();
             if(d.Opening==4){HungryGlass();return;}
-            if(UpdateReef())return;
+            if(UpdateReef()){
+                if(Recalling && !PlayHeader())Footer("Flying back to the checkpoint");
+                return;
+            }
             if(trail!=null && !GlassLanding)ReadTrail();
             if(d.Guided){
                 if(campaign.Owner.Completed && campaign.Matter.EscapedCount==32){
@@ -188,10 +193,12 @@ namespace AlienPet.Abyss
             }
             // Persist the last safe landing with the paid attempt, even
             // when the app is suspended halfway through the carriage ride.
-            if(circuit && circuit.Tank && d.Run!=null && circuit.Tank.AirStop!=d.Run.AirStop){
+            if(circuit && circuit.Tank && d.Run!=null &&
+                (circuit.Tank.AirStop!=d.Run.AirStop || fieldDirtyAt==d.Revision)){
                 d.Run.AirStop=circuit.Tank.AirStop;
                 m.Save();
             }
+            fieldDirtyAt=-1;
             if(!campaign.Owner.Completed && PlayHeader())return;
             if(GlassLanding){ShowGlassDrop();return;}
             if(campaign.Owner.Completed&&!d.Guided)TrainingTitle();
@@ -202,9 +209,15 @@ namespace AlienPet.Abyss
                 if(Button("Try again",53,720,284,60,Mint))RetryRoom();
                 return;
             }
+            if(ReadRecall()){
+                Footer(Recalling?"Flying back to the checkpoint":"Keep holding to fly back");
+                if(Pool.HoldingRecall)Meter(98,794,194,recallHeld/RecallSeconds,Lilac,5);
+                return;
+            }
+            if(AdLab && ReadBoostOffer())return;
             var pos=ui.Pixel(p.X,p.Y);
             if(p.Down&&p.Y>80&&p.Y<750){
-                s.PetExtraSpeed=PetCampaignTrial.ExtraSpeed(lesson,d.Stats[1]);
+                s.PetExtraSpeed=MaxJumpBonus;
                 s.PetJumpScale=JumpScale(d.Parasites);
                 campaign.BeginPointer(pos);
             }
@@ -217,8 +230,11 @@ namespace AlienPet.Abyss
                     campaign.EndPointer(pos);
                 }
             }
-            if(d.Guided)GlassLessonFooter();
+            if(circuit && circuit.Free)FreeStatus();
+            else if(d.Guided)GlassLessonFooter();
             else if(reef.Warning>0)Footer("Jump away from the fish!");
+            else if(laserIndex>=0 && laserSeconds<LaserDelay)Footer("Laser!   Jump before it fires");
+            else if(laserIndex>=0)Footer("Shield held!   Jump to the next pad");
             else if(time<reefUntil)Footer(reefNote);
             else if(circuit && circuit.Tank && circuit.Tank.Notice!=null)Footer(circuit.Tank.Notice);
             else if(SeekingPad && circuit.Tank)Footer(circuit.Tank.Hint(circuit));
@@ -232,20 +248,20 @@ namespace AlienPet.Abyss
             if(d.Guided){GlassPause();return;}
             Caption("Retries cost no extra energy.",303);
             if(Button("Continue",45,390,300,61,AquaUI)||back){
-                if(campaign&&campaign.Owner.Paused)campaign.Owner.TogglePause();
+                if(campaign&&campaign.Owner.Paused&&!Recalling)campaign.Owner.TogglePause();
                 Go(campaign?Page.Slime:Page.Exercise);return;
             }
             if(Button("Leave lesson",45,469,300,58)){
-                if(d.Run!=null)m.Abandon();
+                if(d.Run!=null)CloseAdTicket();
                 if(campaign)Travel(0,Page.Map);else Go(Page.Map);
                 return;
             }
             if(PriorClears>0){
                 if(Button("Play original",45,548,300,58)){RestartPractice();return;}
-                Caption(skill==1?(m.CampaignXP(lesson,true)>0?"Review   ·   +8 XP   ·   Rank saved":"Practice   ·   No XP or rank change"):"Same rewards   ·   Rank stays here",637);
+                Caption(skill==1?(m.CampaignXP(lesson,true)>0?"Review   ·   +"+m.CampaignXP(lesson,true)+" XP   ·   Rank saved":"Practice   ·   No XP or rank change"):"Same rewards   ·   Rank stays here",637);
             }
             if(d.Parasites>0 && campaign && Button("Leave for a bath",45,660,300,55,AquaUI)){
-                if(d.Run!=null && !m.Abandon())return;
+                if(d.Run!=null && !CloseAdTicket())return;
                 Travel(0,Page.Bath);return;
             }
             if(d.Run!=null)Caption("Leaving ends this attempt.",d.Parasites>0 && campaign?748:695,Gold);
@@ -284,6 +300,7 @@ namespace AlienPet.Abyss
                     System.Array.Copy(d.Stats,prePrizeStats,4);
                 }
                 if(a==1&&m.Reward(bonus,run.Id)){
+                    RecordAdWin(run);
                     campaignWon=false;PrepareReceipt();
                     trainingReceipt=m.LastTrainingXP>0?"+"+m.LastTrainingXP+" XP":null;
                     claimed=bonus;original=run.Original;gameWon=run.Arcade;
@@ -316,20 +333,26 @@ namespace AlienPet.Abyss
             // committed payout, including a claim resumed after relaunch.
             bool xp=HasRecords && trainingReceipt!=null;
             int columns=1+(d.Stage<PetLifeModel.MaxStage?1:0)+(xp?1:0);
+            int units=m.LastTrainingUnits*(receiptDoubled?2:1);
             float drop=195-(columns-1)*55;
             PrizeBadge("drop",drop-18,31,.11f,AquaUI);
-            ui.Text("+"+(5*m.LastTrainingUnits),drop+15,566,20,LabelUI,true);
+            ui.Text("+"+(5*units),drop+15,566,20,LabelUI,true);
             if(d.Stage<PetLifeModel.MaxStage){
                 PrizeBadge("crystal",drop+92,32,.23f,Lilac);
-                ui.Text("+"+m.LastTrainingUnits,drop+125,566,20,LabelUI,true);
+                ui.Text("+"+units,drop+125,566,20,LabelUI,true);
             }
             if(xp){
                 float chip=390-drop;
                 ui.Box(chip-39,550,78,32,16,AquaUI);
                 ui.Text(trainingReceipt,chip,566,16,InkUI,true);
             }
-            ui.Line(50,597,340,597,1,EdgeUI);
-            ui.Text("Wallet    "+d.Drops+" Drops    "+d.Crystals+" Crystals",195,622,15,SignalUI,true);
+            if(CanOfferReward(RewardSlot.Training)){
+                string offer=m.BonusCrystals>0?"Video ad   ·   2× Drops & Crystals":"Video ad   ·   2× Drops";
+                if(VideoButton(offer,37,602,316,51)){StartReward(RewardSlot.Training);return;}
+            }else{
+                ui.Line(50,597,340,597,1,EdgeUI);
+                ui.Text(receiptDoubled?"Double loot collected!":"Wallet    "+d.Drops+" Drops    "+d.Crystals+" Crystals",195,622,15,SignalUI,true);
+            }
             if(m.PracticeOnly){
                 if(Button("Choose lesson",37,687,316,60,AquaUI)){Go(Page.Map);return;}
                 if(Button("Change skill",37,757,316,53))Go(Page.Train);

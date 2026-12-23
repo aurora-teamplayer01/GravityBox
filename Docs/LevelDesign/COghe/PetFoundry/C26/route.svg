@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C26 · Luồng ấm" viewBox="-150 -150 6710 2910">
+<rect x="0" y="0" rx="90" width="6410" height="2610" fill="#e8f4ef" stroke="#689999" stroke-width="18"/>
+<path d="M230 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M580 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M930 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M1280 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M1630 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M1980 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M2330 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M2680 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M3030 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M3380 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M3730 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M4080 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M4430 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M4780 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M5130 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M5480 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M5830 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M6180 14V2596" stroke="#dbeae5" stroke-width="6" />
+<path d="M14 2390H6396" stroke="#dbeae5" stroke-width="6"/>
+<path d="M14 2080H6396" stroke="#dbeae5" stroke-width="6"/>
+<path d="M14 1770H6396" stroke="#dbeae5" stroke-width="6"/>
+<path d="M14 1460H6396" stroke="#dbeae5" stroke-width="6"/>
+<path d="M14 1150H6396" stroke="#dbeae5" stroke-width="6"/>
+<path d="M14 840H6396" stroke="#dbeae5" stroke-width="6"/>
+<path d="M14 530H6396" stroke="#dbeae5" stroke-width="6"/>
+<path d="M14 220H6396" stroke="#dbeae5" stroke-width="6"/>
+<circle cx="4080" cy="1460" r="129" stroke="#cc6253" stroke-dasharray="22 17" stroke-width="9" fill="#ffbd8f" fill-opacity=".35"/>
+<circle cx="1980" cy="2080" r="129" stroke="#cc6253" stroke-dasharray="22 17" stroke-width="9" fill="#ffbd8f" fill-opacity=".35"/>
+<circle cx="1280" cy="1150" r="129" stroke="#cc6253" stroke-dasharray="22 17" stroke-width="9" fill="#ffbd8f" fill-opacity=".35"/>
+<g data-land="f2"><path d="M5830 1770L5480 1770" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(5655.0 1770.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="e1"><path d="M5480 1770L5130 2080" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(5305.0 1925.0) rotate(138.46822925891715)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="d1"><path d="M5130 2080L4780 2080" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(4955.0 2080.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="c2"><path d="M4780 2080L4430 1770" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(4605.0 1925.0) rotate(-138.46822925891715)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="b3"><path d="M4430 1770L4080 1460" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(4255.0 1615.0) rotate(-138.46822925891715)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="a3"><path d="M4080 1460L3730 1460" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(3905.0 1460.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="93"><path d="M3730 1460L3380 1460" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(3555.0 1460.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="82"><path d="M3380 1460L3030 1770" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(3205.0 1615.0) rotate(138.46822925891715)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="72"><path d="M3030 1770L2680 1770" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(2855.0 1770.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="61"><path d="M2680 1770L2330 2080" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(2505.0 1925.0) rotate(138.46822925891715)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="51"><path d="M2330 2080L1980 2080" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(2155.0 2080.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="41"><path d="M1980 2080L1630 2080" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(1805.0 2080.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="32"><path d="M1630 2080L1280 1770" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(1455.0 1925.0) rotate(-138.46822925891715)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="22"><path d="M1280 1770L930 1770" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(1105.0 1770.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="12"><path d="M930 1770L580 1770" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(755.0 1770.0) rotate(180.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="03"><path d="M580 1770L230 1460" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(405.0 1615.0) rotate(-138.46822925891715)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="14"><path d="M230 1460L580 1150" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(405.0 1305.0) rotate(-41.53177074108285)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="24"><path d="M580 1150L930 1150" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(755.0 1150.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="34"><path d="M930 1150L1280 1150" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(1105.0 1150.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="45"><path d="M1280 1150L1630 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(1455.0 995.0) rotate(-41.53177074108285)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="55"><path d="M1630 840L1980 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(1805.0 840.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="65"><path d="M1980 840L2330 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(2155.0 840.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="75"><path d="M2330 840L2680 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(2505.0 840.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="85"><path d="M2680 840L3030 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(2855.0 840.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="95"><path d="M3030 840L3380 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(3205.0 840.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="a6"><path d="M3380 840L3730 530" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(3555.0 685.0) rotate(-41.53177074108285)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="b6"><path d="M3730 530L4080 530" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(3905.0 530.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="c6"><path d="M4080 530L4430 530" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(4255.0 530.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="d5"><path d="M4430 530L4780 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(4605.0 685.0) rotate(41.53177074108285)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="e5"><path d="M4780 840L5130 840" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(4955.0 840.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="f6"><path d="M5130 840L5480 530" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(5305.0 685.0) rotate(-41.53177074108285)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="g7"><path d="M5480 530L5830 220" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(5655.0 375.0) rotate(-41.53177074108285)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<g data-land="h7"><path d="M5830 220L6180 220" fill="none" stroke="#297e81" stroke-width="16" /><path transform="translate(6005.0 220.0) rotate(0.0)" d="M-19 -30L40 0L-19 30Z" fill="#297e81"/></g>
+<path data-pin="h7" d="M6180 220L6410 220" stroke="#09a885" stroke-width="20" stroke-dasharray="20 12"/>
+<g transform="translate(5830 1770)" data-pin="g2"><title>g2 · Bệ</title>
+<path fill="#143747" d="M-98 55Q-111 17-81-2Q-65-92-7-80Q66-92 78 0Q125 27 86 61Q0 90-98 55"/>
+<circle cx="-31" cy="-11" r="24" fill="#fff"/><circle cx="-27" cy="-10" r="12" fill="#103747"/>
+<circle cx="31" cy="-11" r="24" fill="#fff"/><circle cx="35" cy="-10" r="12" fill="#103747"/>
+<path d="M-22 28Q0 52 22 28" fill="none" stroke="#b6f8e7" stroke-width="10"/>
+</g>
+<g transform="translate(5480 1770)" data-pin="f2"><title>f2 · Nguồn</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M4-46L-34 4H4L-6 44L34-6H-2Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(5130 2080)" data-pin="e1"><title>e1 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(4780 2080)" data-pin="d1"><title>d1 · Đĩa</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M-48 17H48M-32 2V-20H32V2Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(4430 1770)" data-pin="c2"><title>c2 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(4080 1460)" data-pin="b3"><title>b3 · Quạt nóng</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#cf5543" stroke="#fff" stroke-width="10"/><path d="M0 0C-93-92 86-70 0 0C108-38 40 90 0 0C-14 112-99-10 0 0Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(3730 1460)" data-pin="a3"><title>a3 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(3380 1460)" data-pin="93"><title>93 · Hốc mát</title>
+<circle r="113" fill="#bae6d3" stroke="#059577" stroke-width="12" stroke-dasharray="97 21"/>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#277db2" stroke="#fff" stroke-width="10"/><path d="M-38-23L38 23M-38 23L38-23M0-42V42" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(3030 1770)" data-pin="82"><title>82 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(2680 1770)" data-pin="72"><title>72 · Đĩa</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M-48 17H48M-32 2V-20H32V2Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(2330 2080)" data-pin="61"><title>61 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(1980 2080)" data-pin="51"><title>51 · Quạt nóng</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#cf5543" stroke="#fff" stroke-width="10"/><path d="M0 0C-93-92 86-70 0 0C108-38 40 90 0 0C-14 112-99-10 0 0Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(1630 2080)" data-pin="41"><title>41 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(1280 1770)" data-pin="32"><title>32 · Hốc mát</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#277db2" stroke="#fff" stroke-width="10"/><path d="M-38-23L38 23M-38 23L38-23M0-42V42" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(930 1770)" data-pin="22"><title>22 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(580 1770)" data-pin="12"><title>12 · Van</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M29 0a29 29 0 1 0-58 0a29 29 0 1 0 58 0M-42-38L42 38M-42 38L42-38" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(230 1460)" data-pin="03"><title>03 · Bệ</title>
+<circle r="113" fill="#bae6d3" stroke="#059577" stroke-width="12" stroke-dasharray="97 21"/>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(580 1150)" data-pin="14"><title>14 · Bàn nâng</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M0 30V-34M-23-12L0-35L23-12M-40 37H40" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(930 1150)" data-pin="24"><title>24 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(1280 1150)" data-pin="34"><title>34 · Quạt nóng</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#cf5543" stroke="#fff" stroke-width="10"/><path d="M0 0C-93-92 86-70 0 0C108-38 40 90 0 0C-14 112-99-10 0 0Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(1630 840)" data-pin="45"><title>45 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(1980 840)" data-pin="55"><title>55 · Hốc mát</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#277db2" stroke="#fff" stroke-width="10"/><path d="M-38-23L38 23M-38 23L38-23M0-42V42" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(2330 840)" data-pin="65"><title>65 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(2680 840)" data-pin="75"><title>75 · Đĩa</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M-48 17H48M-32 2V-20H32V2Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(3030 840)" data-pin="85"><title>85 · Bệ</title>
+<circle r="113" fill="#bae6d3" stroke="#059577" stroke-width="12" stroke-dasharray="97 21"/>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(3380 840)" data-pin="95"><title>95 · Bàn nâng</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M0 30V-34M-23-12L0-35L23-12M-40 37H40" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(3730 530)" data-pin="a6"><title>a6 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(4080 530)" data-pin="b6"><title>b6 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(4430 530)" data-pin="c6"><title>c6 · Dốc tím</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#775ba5" stroke="#fff" stroke-width="10"/><path d="M-47-34L47 31M-45 3L0 33" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(4780 840)" data-pin="d5"><title>d5 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(5130 840)" data-pin="e5"><title>e5 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<g transform="translate(5480 530)" data-pin="f6"><title>f6 · Van</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M29 0a29 29 0 1 0-58 0a29 29 0 1 0 58 0M-42-38L42 38M-42 38L42-38" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(5830 220)" data-pin="g7"><title>g7 · Chắn cửa</title>
+<rect x="-91" y="-76" rx="33" width="182" height="152" fill="#155565" stroke="#fff" stroke-width="10"/><path d="M-36 28V-30H36V28M-14-26V14M14-26V14" fill="none" stroke="white" stroke-linejoin="round" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(6180 220)" data-pin="h7"><title>h7 · Bệ</title>
+<circle r="35" stroke="#337d81" fill="#fff" stroke-width="13"/>
+</g>
+<path data-pin="e1" transform="translate(5130 1959) scale(1.04)" d="M0-69L23-22 74-19 36 17 47 67 0 43-47 67-36 17-74-19-23-22Z" fill="#ffcb54" stroke="#9a5a08" stroke-width="8"/>
+<path data-pin="22" transform="translate(930 1649) scale(1.04)" d="M0-69L23-22 74-19 36 17 47 67 0 43-47 67-36 17-74-19-23-22Z" fill="#ffcb54" stroke="#9a5a08" stroke-width="8"/>
+<path data-pin="e5" transform="translate(5130 719) scale(1.04)" d="M0-69L23-22 74-19 36 17 47 67 0 43-47 67-36 17-74-19-23-22Z" fill="#ffcb54" stroke="#9a5a08" stroke-width="8"/>
+<g class="gift" transform="translate(4520 1680)"><circle r="88" fill="#ecfff7"/><path d="M0-95L92 0 0 95-92 0Z" fill="#009874" stroke="#fff" stroke-width="12"/><path d="M0-38V38M-38 0H38" stroke="#fff" stroke-width="20" stroke-linecap="round"/></g>
+<g transform="translate(6410 220)"><circle r="103" fill="#1c4954" stroke="#09b78d" stroke-width="29"/><circle r="57" fill="none" stroke="#ecfff1" stroke-width="13"/></g></svg>

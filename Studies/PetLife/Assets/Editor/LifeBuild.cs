@@ -56,6 +56,10 @@ namespace AlienPet.Abyss
                 }
         }
         public static void Build(){
+            Get<Texture2D>("PetLife/Resources/PhotoStudio/Dawn.png");
+            Get<Texture2D>("PetLife/Resources/PhotoStudio/Reef.png");
+            var studio=Get<Shader>("PetLife/Resources/PhotoStudio/Observatory.shader");
+            if(ShaderUtil.ShaderHasError(studio))throw new InvalidOperationException(studio.name);
             PetLabAtlas.Bake();
             PetEffectsImport.Bake();
             var target=Enum.Parse<BuildTarget>(Environment.GetEnvironmentVariable("PET_TARGET"));
@@ -97,7 +101,7 @@ namespace AlienPet.Abyss
                 definition.SceneSequence=LifeGame.Rooms.Select(k=>"COgheSlimeS"+k).ToArray();
                 if(code>=111){
                     definition.Id="coghe.pet.c"+(i+1);
-                    definition.Title="Tank "+(i+1);
+                    definition.Title=LifeGame.CampaignTitle(i);
                     TankLayout.Expand(game,i+1);
                 }
                 AssetDatabase.CreateAsset(definition,$"Assets/Playable/Room{i+1}.asset");
@@ -110,6 +114,8 @@ namespace AlienPet.Abyss
             EditorBuildSettings.scenes=scenes.Select(x=>new EditorBuildSettingsScene(x,true)).ToArray();
             EditorSceneManager.OpenScene(scenes[0]);
             var build=new BuildPlayerOptions{scenes=scenes,locationPathName=Environment.GetEnvironmentVariable("ABYSS_OUTPUT"),target=target};
+            if(Environment.GetEnvironmentVariable("PET_AD_LAB")=="1")
+                build.extraScriptingDefines=new[]{"PET_AD_LAB"};
             if(target==BuildTarget.iOS && Environment.GetEnvironmentVariable("PET_TRAINING_LAB")=="1")
                 build.extraScriptingDefines=new[]{"PET_TRAINING_LAB"};
             if(target==BuildTarget.iOS && Environment.GetEnvironmentVariable("PET_EVOLUTION_LAB")=="1")

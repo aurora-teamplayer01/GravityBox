@@ -126,6 +126,63 @@ namespace AlienPet.Abyss
             }
         }
 
+        // The transparent volume is behind the HUD. Clipping it to the hint
+        // bar instead of the physical floor made the water appear to float.
+        Vector2 waterTop,waterBase;
+        public void DrawWaterGlass(PetUI ui){
+            var t=circuit.Tank;
+            if(!t || !t.Flooded)return;
+            var view=game.Owner.View;
+            var low=game.Slime.RoomMin;
+            var high=game.Slime.RoomMax;
+            bool inset=t.WetMin<t.WetMax;
+            Vector2 Project(float x,float y)=>ui.Local(view.WorldToScreenPoint(
+                game.Root.TransformPoint(new Vector3(x,y,-.012f))));
+            waterTop=Project(inset?t.WetMin:low.x,t.Surface);
+            waterBase=Project(inset?t.WetMax:high.x,low.y);
+            var viewport=view.pixelRect;
+            Vector2 left=ui.Local(viewport.min),right=ui.Local(viewport.max);
+            float a=waterTop.x,b=waterBase.x,surface=waterTop.y,floor=waterBase.y;
+            if(b<left.x-20 || a>right.x+20 || floor<right.y-12)return;
+            if(surface<left.y){
+                ui.Gradient(a,surface,b-a,floor-surface,0,C(0x3adff8,.14f),C(0x1381cc,.27f));
+                ui.Box(a,surface,b-a,2,0,C(0x87edff));
+            }
+            // Full-width pools already have the chamber's glass and frame.
+            // An inset tank has its own open lip, a scale and a plinth.
+            // The glass stays fixed as the water rises. No new solid ledge.
+            if(!inset)return;
+            float lip=Max(t.HighWater,t.Water)+.035f;
+            float rim=Project(t.WetMin,lip).y;
+            if(rim>left.y+10)return;
+            var ice=C(0xcdfaff,.84f);
+            var seal=C(0x19485d,.75f);
+            ui.Gradient(a,rim,b-a,surface-rim,0,C(0xaffafa,.075f),C(0xaffafa,.02f));
+            ui.Gradient(a,floor-12,b-a,12,0,Alpha(seal,0),Alpha(seal,.55f));
+            ui.Box(a-6,floor,b-a+12,7,2,seal);
+            ui.Box(a-5,floor,b-a+10,2,0,ice);
+            const float interval=.05f;
+            int steps=FloorToInt((lip-low.y)/interval);
+            float tick=(floor-rim)*interval/(lip-low.y);
+            for(int side=-1;side<=1;side+=2){
+                float edge=side<0?a:b;
+                if(edge<left.x-20 || edge>right.x+20)continue;
+                float outer=edge+side*6;
+                ui.Line(outer,rim,outer,floor,2,seal);
+                ui.Line(edge+side*3,rim,edge+side*3,floor,5,C(0x94e2f1,.42f));
+                ui.Line(edge,rim,edge,floor,1.6f,ice);
+                for(int k=1;k<=steps && floor-k*tick>rim+10;k++){
+                    float y=floor-k*tick;
+                    ui.Line(edge-side*3,y,edge-side*(k%2==0?14:9),y,1.2f,Alpha(ice,.7f));
+                }
+                ui.Box(outer-8,rim-3,16,7,3,seal);
+                ui.Box(outer-7,rim-2,14,3,1.5f,ice);
+                ui.Box(outer-9,floor-5,18,14,4,seal);
+                ui.Box(outer-7,floor-4,14,10,3,C(Ivory));
+                ui.Dot(outer,floor+1,2.4f,C(Steel));
+            }
+        }
+
         void DrawTank(PetUI ui,bool reduced,bool play){
             var t=circuit.Tank;
             if(swing){
@@ -138,8 +195,8 @@ namespace AlienPet.Abyss
             var blue=C(0x87edff);
             float now=reduced?0:clock;
             if(t.Flooded){
-                var a=At(new(game.Slime.RoomMin.x,t.Surface));
-                var b=At(new(game.Slime.RoomMax.x,game.Slime.RoomMin.y));
+                var a=waterTop;
+                var b=waterBase;
                 // Tablets show more of the tank than the centred phone HUD.
                 // Clip the water at the camera edges, not the control column.
                 var viewport=view.pixelRect;
@@ -147,21 +204,40 @@ namespace AlienPet.Abyss
                 float w=Min(ui.Local(viewport.max).x,b.x)-x;
                 float y=Max(96,a.y),h=Min(733,b.y)-y;
                 if(w>0&&h>0){
-                    ui.Gradient(x,y,w,h,0,C(0x3adff8,.14f),C(0x1381cc,.27f));
-                    if(a.y>96)ui.Box(x,y,w,2,1,blue);
-                    for(int i=0;i<12;i++){
+                    // Tiny paired arrows follow the rising meniscus, then
+                    // disappear when the physical tide reaches its stop.
+                    if(t.Rising && a.y>126 && w>64){
+                        float top=y-10-3*Sin(now*4);
+                        for(int side=-1;side<=1;side+=2){
+                            float cx=x+w*.5f+side*(w*.5f-16);
+                            ui.Dot(cx,top,9,Navy);
+                            ui.Line(cx,top-4,cx,top+5,2,blue);
+                            ui.Line(cx,top-4,cx-4,top,2,blue);
+                            ui.Line(cx,top-4,cx+4,top,2,blue);
+                        }
+                    }
+                    for(int i=0;i<12 && w>16 && h>12;i++){
                         float r=Repeat(.17f+i*.382f+now*(.12f+.03f*(i%3)),1);
-                        float cx=x+w*((i+.5f)/12)+Sin(i+now*2)*3;
-                        ui.Arc(cx,y+(1-r)*h,1.5f+i%4,.94f,0,PI*2,Alpha(blue,.52f));
-                        if(a.y>96 && i%2==0)ui.Box(cx-9,y+4+Sin(now*3+i),18,1.2f,.6f,Alpha(blue,.64f));
+                        float cx=x+8+(w-16)*((i+.5f)/12)+Sin(i+now*2)*3;
+                        ui.Arc(cx,y+6+(1-r)*(h-12),1.5f+i%4,.94f,0,PI*2,Alpha(blue,.52f));
+                        if(a.y>96 && i%2==0 && cx>x+9 && cx<x+w-9)ui.Box(cx-9,y+4+Sin(now*3+i),18,1.2f,.6f,Alpha(blue,.64f));
                     }
                 }
                 for(int i=0;i<t.Marks.Length;i++){
                     var spot=circuit.Points[i];
-                    if(!t.Marks[i].Air||!VisiblePad(i)||spot.y>t.Surface+.02f)continue;
+                    if(!t.WetColumn(spot.x)||!t.Pocket(circuit,i,spot)||!VisiblePad(i)||spot.y>t.Surface+.02f)continue;
                     var q=At(spot);
                     float r=circuit.Widths[i]*.5f*scale;
                     if(q.x<x-r || q.x>x+w+r || q.y<y-10 || q.y>h+y+r)continue;
+                    if(circuit.Free && t.Marks[i].Air){
+                        // Rest under the air bell to breathe. Bubbles stay inside its footprint.
+                        for(int j=0;j<5;j++){
+                            float age=Repeat(now*.62f+j*.37f,1);
+                            float dx=(j-2)*.29f*r;
+                            float rise=r*(.2f+.48f*age);
+                            ui.Arc(q.x+dx,q.y-rise,1.65f+j%3,1.25f,0,PI*2,Alpha(White,1-age*.68f));
+                        }
+                    }
                     ui.Arc(q.x,q.y,r,2,PI,2*PI,blue);
                     ui.Arc(q.x,q.y,r-4,1.4f,3.75f,4.32f,White);
                 }
@@ -179,10 +255,13 @@ namespace AlienPet.Abyss
                         if(pt.x<x+7 || pt.x>x+w-7 || pt.y<y+7 || pt.y>y+h-7)continue;
                         var tip=new Vector2(dir.x,-dir.y);
                         var normal=new Vector2(-tip.y,tip.x);
-                        var shade=Alpha(blue,.88f*Sin(u*PI));
-                        var root=pt-tip*6;
-                        ui.Line(pt.x,pt.y,root.x-normal.x*3,root.y-normal.y*3,1.7f,shade);
-                        ui.Line(pt.x,pt.y,root.x+normal.x*3,root.y+normal.y*3,1.7f,shade);
+                        var shade=Alpha(field.Against?Gold:blue,.95f*Sin(u*PI));
+                        var root=pt-tip*(field.Against?7:6);
+                        for(int side=-1;side<=1;side+=2){
+                            var wing=root+normal*(side*(field.Against?4:3));
+                            if(field.Against)ui.Line(pt.x,pt.y,wing.x,wing.y,4,Alpha(Navy,shade.a));
+                            ui.Line(pt.x,pt.y,wing.x,wing.y,1.8f,shade);
+                        }
                     }
                 }
                 if(!reduced && game.Slime.Flying && game.Matter.EscapedCount==0){
@@ -203,12 +282,14 @@ namespace AlienPet.Abyss
                 }
                 if(play && t.Breath<1){
                     float f=t.Breath;
-                    ui.Box(135,104,120,19,10,Navy);
-                    ui.Icon("drop",148,113,13,blue);
+                    ui.Box(135,104,t.Oxygen?183:120,19,10,Navy);
+                    ui.Icon("drop",148,113,13,t.Oxygen?Mint:blue);
                     ui.Box(160,110,86,7,4,C(0x33576f));
-                    ui.Box(160,110,Max(4,f*86),7,3,f<.25f?Gold:blue);
+                    ui.Box(160,110,Max(4,f*86),7,3,f<.25f?Gold:t.Oxygen?Mint:blue);
+                    if(t.Oxygen)ui.Text(t.DeepTank?"1/4 drain":"1/2 drain",281,113,12,Mint,true);
                 }
             }
+            if(circuit.Free)return;
             if(t.Number==13){
                 var a=At(t.Centres[0]);var b=At(t.Centres[1]);
                 float y=At(new(0,.155f)).y;
@@ -223,6 +304,7 @@ namespace AlienPet.Abyss
                 }
             }
             for(int i=0;i<t.Marks.Length;i++){
+                if(t.Number>=21)break; // Horizontal grips are drawn by the Foundry tools.
                 if(!t.Marks[i].Amber||!VisiblePad(i))continue;
                 var p=At(circuit.Points[i]);
                 float h=circuit.Widths[i]*scale;
@@ -235,6 +317,7 @@ namespace AlienPet.Abyss
                     ui.Line(p.x-3,y-3,p.x+3,y+3,2,k<lit?Gold:Dim);
                 }
             }
+            if(t.Number>=21)DrawFoundry(ui,reduced,play);
         }
     }
 }

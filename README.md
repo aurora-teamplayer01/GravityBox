@@ -1,14 +1,32 @@
 # COghe Lab · Pet Life
 
-**Bản chơi thử macOS · 21/12/2026 · `codex/coghe-pet-life`**
+**[C31–40 · Flux Lab](Docs/Verification/PetFlux/review.html)** · [Bản vẽ và độ khó](Docs/LevelDesign/COghe/PetFlux/README.md) · [Kiểm thử](Docs/Verification/PetFlux/README.md)
+
+Chọn **Campaign Lab → Campaign → 31–40**. Tìm ba chốt theo thứ tự tùy ý. Thử màng bật ở C31, trống quay C32, ray tăng tốc C33 và gel hãm C34. Từ C35, các cơ quan phối hợp để có thể đổi hướng nhiều lần trong một cú phóng.
+
+**[C21–30 · Storm Lab](Docs/Verification/PetStorm/review.html)** · [Bản vẽ và độ khó](Docs/LevelDesign/COghe/PetStorm/README.md) · [Kết quả chạy thử](Docs/Verification/PetStorm/README.md)
+
+Mở **Campaign Lab → Campaign → 21–30**. Mỗi phòng có ba chốt độc lập. Thử lướt trên băng chuyền, mượn đệm tròn để đổi hướng, đợi nhịp nam châm hoặc men theo rìa dòng xoáy. Chạm giữ bản đồ để xem vị trí của các cơ quan. Những vòm bong bóng sát đáy ở C29–30 cho phép dừng lại lấy hơi.
+
+**[C11–20 · Tự tìm đường trong hộp kính](Docs/Verification/PetFreeGlass/review.html)** · [Hồ sơ từng phòng](Docs/LevelDesign/COghe/PetFreeGlass/README.md) · [Kiểm thử Unity](Docs/Verification/PetFreeGlass/README.md)
+
+Trong **Campaign Lab**, chọn chương **11–20**. Chạm giữ bản đồ nhỏ phía dưới để xem cả phòng. Mỗi chốt có ký hiệu riêng và chuyển sang dấu ✓ khi được kích hoạt. Chỉ cần sáng đủ chốt rồi thoát, thứ tự do người chơi chọn. Các bệ trợ lực, cờ và sao đều tùy chọn. Hình và kết quả cũ về C11–C20 trong Tide, Reef, Boosters và Ad Lab ghi lại phiên bản trước thay đổi này.
+
+**[Bốn booster và laser · xem ảnh trong game](Docs/Verification/COghePetLife/Boosters/review.html)** · [Luật và vị trí theo màn](Docs/LevelDesign/COghe/PetFoundry/EARLY.md) · [Kết quả kiểm tra](Docs/Verification/COghePetLife/Boosters/README.md)
+
+**[Lưu trữ · Magnet Lab trước khi thay bằng Flux Lab](Docs/LevelDesign/COghe/PetMagnet/README.md)** · [Ảnh trong game](Docs/Verification/PetMagnet/review.html) · [Kiểm chứng](Docs/Verification/PetMagnet/README.md). Bản cũ dùng lực hút và đẩy theo vị trí từng hạt. Ba phòng có hai đường in dấu. Bốn phòng có nước dâng, dòng ngược và cá tuần tra.
+
+**[Lưu trữ C21–30 cũ · Kho hình dạng](Docs/LevelDesign/COghe/PetFoundry/README.md)** · [Duyệt từng phòng](Docs/LevelDesign/COghe/PetFoundry/review.html) · [Booster miễn phí từ C03](Docs/LevelDesign/COghe/PetFoundry/EARLY.md) · [XP tăng theo phòng, chơi lại nhận ⅓](Docs/LevelDesign/COghe/PetFoundry/BALANCE.md). Bố cục cũ đã được thay bằng Storm Lab. [Bản chơi và kiểm thử cũ](Docs/Verification/COghePetLife/Foundry/README.md) · [Cơ quan trong Unity](Docs/LevelDesign/COghe/PetFoundry/MECHANISMS.md).
+
+**Bản chơi thử macOS và iOS · 22/12/2026 · `codex/coghe-pet-life`**
 
 **[Kế hoạch kiếm tiền 02 · Pet Life](PLANS/pet-life/campaign-ads/PLAN.md)** · [Bản tương tác để tải về và mở offline](PLANS/pet-life/campaign-ads/COghe-Campaign-Ads.html) · [Kinh tế, cửa hàng và thuê bao](PLANS/pet-life/MONETIZATION.md)
 
-Kế hoạch ngày 22/12 áp dụng cho bản 20 phòng Campaign, 57 bài luyện và 10 lần tiến hoá. Banner, xen kẽ, Remove Ads, video nâng booster và thời gian ủ là đề xuất đang chờ duyệt. Bản game này chưa bật quảng cáo hay thanh toán thật.
+**[Ad Lab · Thử tần suất trong game](Docs/Verification/COghePetLife/AdLab/README.md)** · [8 vị trí video thưởng trong game](Docs/Verification/COghePetLife/AdLab/review.html#rewards). Mở `COghe - Ad Lab.command` trên Mac. Thử C06 bệ 4, đứng yên 3 giây để mở bảng nâng booster. Xem số lượt mở video và nhận thưởng tại **Settings → Reward videos**. Bản thử có banner, xen kẽ, Remove Ads và Studio mô phỏng. Bản thường chưa bật quảng cáo hay thanh toán thật.
 
 **[Sao, sinh vật và tương tác mới · ảnh và video Unity](Docs/Verification/COghePetLife/Reef/review.html)** · [Thử nghiệm và cách tái hiện](Docs/Verification/COghePetLife/Reef/README.md)
 
-Trong Campaign, nhặt đủ ba sao rồi thoát sẽ được **+3 Drops**. Có thể về đích khi thiếu sao. Ở C05–08 và C11–15, né các sinh vật xanh bò trên kính. Nếu bị bám, lấy viên thuốc hoặc chọn **Pause → Leave for a bath** rồi tắm cho bé. Tại C16–20, rời vùng cá trước khi vòng đỏ khép kín. Nếu hết hơi hoặc bị cắn, chạm **Retry** để chơi lại miễn phí.
+Trong Campaign, nhặt đủ ba sao rồi thoát sẽ được **+3 Drops**. Có thể về đích khi thiếu sao. Ở C05–08 và C19, né các sinh vật xanh bò trên kính. Nếu bị bám, lấy viên thuốc hoặc chọn **Pause → Leave for a bath** rồi tắm cho bé. Tại C17 và C20, rời vùng cá trước khi vòng đỏ khép kín. Nếu hết hơi hoặc bị cắn, chạm **Retry** để chơi lại miễn phí.
 
 **[Ngoại hình E0–E10 · so sánh từng lần tiến hoá](Docs/Verification/COghePetLife/SkinLine/review.html)** · [Phòng pha màu](Docs/Verification/COghePetLife/InkEvolution/review.html)
 
@@ -18,11 +36,11 @@ Từ E2, râu cong và vây non của E1 phát triển theo từng dòng. Mắt,
 
 Trên Mac, chạy `Builds/COghePetLife/COghe - Ink Lab.command` để thử E0 ngay trong một phiên tạm. Khi chơi thường, chạm **bảng màu trên Home** hoặc **Album → Ink lab**. Kéo một trong 12 ống lên thân, giữ để mực lan, thả ra rồi pha thêm. Tối đa 4 màu. Nếu đã đầy, chọn màu mới, chạm ô cần thay rồi tiêm. **Undo** lùi một thao tác, **Reset** trả về màu tự nhiên, **Done** lưu. Quay lại sẽ bỏ bản thử. Màu đi theo bé khi tiến hoá. Mỗi trang album ghi riêng màu đã có lúc nở.
 
-**[Từ ống nghiệm tới C20 · video, phần thưởng, nước và tiến hoá](Docs/Verification/COghePetLife/Playtest21/review.html)** · [Kiểm thử C11–20](Docs/Verification/COghePetLife/Tide/README.md) · [Phục hồi khi hạt vướng kính](Docs/Verification/COghePetLife/Campaign/Recovery.md)
+**[Từ ống nghiệm tới C20 · video, phần thưởng, nước và tiến hoá](Docs/Verification/COghePetLife/Playtest21/review.html)** · [Lưu trữ C11–20 cũ](Docs/Verification/COghePetLife/Tide/README.md) · [Phục hồi khi hạt vướng kính](Docs/Verification/COghePetLife/Campaign/Recovery.md)
 
-**[Campaign · ảnh trong game và kiểm thử](Docs/Verification/COghePetLife/Campaign/README.md)** · [Kế hoạch C11–C30](PLANS/pet-life/CAMPAIGN_EXPANSION.md) · [Thiết kế 5 trò Linh hoạt](Studies/PetLife/Assets/Training/Agility.md)
+**[Campaign · ảnh trong game và kiểm thử](Docs/Verification/COghePetLife/Campaign/README.md)** · [Kế hoạch C11–C40](PLANS/pet-life/CAMPAIGN_EXPANSION.md) · [Thiết kế 5 trò Linh hoạt](Studies/PetLife/Assets/Training/Agility.md)
 
-Từ Home, chọn **Campaign** để kiếm XP, **Train** để tăng điểm môn và lấy tài nguyên. Bản thử mở nhanh trên Mac bằng `Builds/COghePetLife/COghe - Campaign Lab.command`. Để xuất iOS dùng `python3 Tools/build-pet-life.py --ios --campaign-lab`. Bản này mở một bé E4 tạm, cả 20 phòng và 5 trò Linh hoạt có thể thử ngay. **Settings → Return to my pet** trở lại hồ sơ thường. Thoát hẳn app sẽ đặt lại bé thử.
+Từ Home, chọn **Campaign** để kiếm XP, **Train** để tăng điểm môn và lấy tài nguyên. Bản thử mở nhanh trên Mac bằng `Builds/COghePetLife/COghe - Campaign Lab.command`. Để xuất iOS dùng `python3 Tools/build-pet-life.py --ios --campaign-lab`. Bản này mở một bé E4 tạm, cả 40 phòng và 5 trò Linh hoạt có thể thử ngay. **Settings → Return to my pet** trở lại hồ sơ thường. Để chọn chương 3, bấm nút chuyển chương ở góc phải tới khi thấy Room 21. Thoát hẳn app sẽ đặt lại bé thử.
 
 **[Giao diện mới · So sánh mẫu A với game trên Mac](Docs/Verification/COghePetLife/MobileUI/review.html)** · [Ảnh Home, Training và Evolution](Docs/Verification/COghePetLife/MobileUI/screens.jpg) · [Thao tác và kiểm thử](Docs/Verification/COghePetLife/MobileUI/README.md) · [Hiệu năng iPhone 13 Pro Max](Docs/Verification/COghePetLife/MobileUI/iPhone.md)
 
@@ -78,11 +96,11 @@ Thử cặp A/B trong **Compare**. Cả hai sinh ra từ cùng một mã, đư�
 
 Sức mạnh dùng hướng và lực kéo. Sức bền dùng nhịp chân, nhảy và cúi. Sáng tạo gồm ghép hình, nhớ mã và xoay ống. Mỗi môn mở bài mới theo thứ tự.
 
-**Campaign · 20 phòng kính, một cách điều khiển.** Khi COghe đang bám, đặt ngón tay trong vùng chơi, kéo ngược hướng muốn bật rồi thả. Camera đứng yên lúc ngắm và theo bé suốt đường bay. Hãy dùng thân bé đáp lên nút vàng, nảy qua đệm hoặc đẩy thùng. C08 **Twin Spires**, C09 **Cargo Climb** và C10 **Reactor Run** nối tiếp C07 bằng chính thao tác này. Mọi phòng mới chỉ thay bố trí và cơ quan tự kích hoạt. C11–C20 có 15–24 điểm chạm, với dải bám giới hạn, đối trọng và toa đổi hướng. Từ C16, lực cản làm bé mất đà, lực nổi giúp bé lên cao hơn. Tìm van và túi khí để lấy lại hơi. C20 kết thúc bằng cửa mái.
+**Campaign · 40 phòng kính, một cách điều khiển.** Khi COghe đang bám, đặt ngón tay trong vùng chơi, kéo ngược hướng muốn bật rồi thả. Camera đứng yên lúc ngắm và theo bé suốt đường bay. Hãy dùng thân bé đáp lên nút vàng, nảy qua đệm hoặc đẩy thùng. C08 **Twin Spires**, C09 **Cargo Climb** và C10 **Reactor Run** nối tiếp C07 bằng chính thao tác này. Mọi phòng mới chỉ thay bố trí và cơ quan tự kích hoạt. C11–20 có 1–3 chốt tự do. Căn góc để lách qua khe trơn, bám mặt dưới hoặc vào luồng gió giữa các vách nảy. C15, C19 và C20 có kính dễ vỡ. Hai cú đủ đà hoặc một cú mạnh với Power sẽ phá vách. C16, C17 và C20 có nước. C18 và C20 dùng cửa theo nhịp. C21–30 mở lỗ thoát sau khi chạm đủ ba chốt, theo thứ tự tuỳ chọn. C24, C26, C29 và C30 có nước. C27 đổi cực hai nam châm đối pha. C31–40 cũng có ba chốt mỗi phòng. Các phòng C36, C39 và C40 có bể nước. C37 có ray đổi chiều, C38 có ba trống quay. Chọn C31 ở E5 với tổng 230 điểm luyện. C36 cần E6 và tổng 390 điểm luyện. Để thử cả chương ngay, chọn **Campaign Lab → Campaign → 31–40** bằng nút đổi chương góc phải. Đưa COghe qua viên sáng để dùng trợ lực miễn phí, từ C03.
 
 **Train → Mini games** mở một danh sách cuộn. Vuốt lên để tới các nhóm Sức mạnh, Sáng tạo và Sức bền. Ba nhóm có 21 bài, mỗi bài tăng dần qua 5 hạng. Trên Mac, chạy `Builds/COghePetLife/COghe - All Mini Games.command` để thử cả 57 bài trong hồ sơ tạm. [Xem 12 clip và đường tăng độ khó](Docs/Verification/COghePetLife/MiniPhysics/review.html). Khi trở về từ bài tập, danh sách giữ vị trí vừa xem.
 
-Chơi lại một bài đã nhận thưởng để thử hạng tiếp theo. Hạng 5 tiếp tục đổi đề ở chế độ Mix. Mỗi bài có hạng riêng, kể cả sau khi COghe tiến hoá. **Pause → Play original** giữ hạng. Luyện tập vẫn có thưởng, Campaign bản gốc chỉ có +8 XP cho phòng ôn dễ được ghi trên bản đồ. Mỗi bài đã qua ở hồ sơ cũ được ghi nhận một lần thắng vì trước đây game chỉ lưu cờ hoàn thành.
+Chơi lại một bài đã nhận thưởng để thử hạng tiếp theo. Hạng 5 tiếp tục đổi đề ở chế độ Mix. Mỗi bài có hạng riêng, kể cả sau khi COghe tiến hoá. **Pause → Play original** giữ hạng. Luyện tập vẫn có thưởng, chơi lại ở Campaign luôn nhận ⅓ XP kể cả khi giữ hạng. Mỗi bài đã qua ở hồ sơ cũ được ghi nhận một lần thắng vì trước đây game chỉ lưu cờ hoàn thành.
 
 **Glass House và biểu cảm mới** · [Xem 49 giây trong game](Docs/Verification/COghePetLife/Lab/Expressions.mp4) · [So sánh trước và sau](Docs/Verification/COghePetLife/review.html#compare) · [Kết quả kiểm tra](Docs/Verification/COghePetLife/Lab/GlassHouse.txt)
 
@@ -101,7 +119,7 @@ Chơi lại một bài đã nhận thưởng để thử hạng tiếp theo. H�
 Game dùng tiếng Anh, chơi ngoại tuyến và lưu tiến độ trên máy. Hồ sơ Pet Life độc lập với Alien Pet: Escape Puzzle. Mở [phòng trưng bày](Docs/Verification/COghePetLife/review.html) từ máy để chọn cảnh trong video. Các lần biến hình E1, E3 và E9 bắt đầu ở **00:22**, **00:32** và **00:42**.
 
 1. **Gặp COghe.** Chọn nhóm tuổi. Một khoang tàu rơi xuống thung lũng. Nhà khoa học khum hai tay đón COghe. Trong phòng thí nghiệm, cô mở hai tay ngay trên miệng ống để bé thả mình xuống. Sau khi quét, bé ở lại trong ống nghiệm, nảy lên, lè lưỡi và trêu người chơi. **Skip** bỏ đoạn phim. Chạm một lần nữa để bé bật qua cổng rồi rơi và nảy trên sàn Glass House.
-2. **Thoát ba phòng kính.** Ở phòng đầu, đáp lên nút vàng dưới sàn rồi bật qua lỗ sáng. Phòng hai giữ nguyên ba khe hẹp. Phòng ba, lần lượt chạm các nút sáng bằng thân COghe, từ vách phải lên trần rồi xuống bệ và sàn. Bảng thắng đếm 8 XP sau mỗi phòng và chờ bấm **Next room**. Tiến độ được lưu trước khi bấm. Bé nhận quà khởi đầu sau khi chăm xong.
+2. **Thoát ba phòng kính.** Ở phòng đầu, đáp lên nút vàng dưới sàn rồi bật qua lỗ sáng. Phòng hai giữ nguyên ba khe hẹp. Phòng ba, lần lượt chạm các nút sáng bằng thân COghe, từ vách phải lên trần rồi xuống bệ và sàn. Bảng thắng đếm lần lượt 3, 6, 15 XP và chờ bấm **Next room**. Tiến độ được lưu trước khi bấm. Bé nhận quà khởi đầu sau khi chăm xong.
 3. **Bé đói.** Thử kéo khi vào phòng bốn. COghe lắc đầu, hiện quả táo và rủ bạn vào bếp. Bữa đầu miễn phí. Kéo táo tới miệng để mở phòng tắm.
 4. **Làm quen.** Ngâm bé, xoa xà phòng, xả và lau. Chơi ba lượt bóng. Cấp 3 mở lần tiến hoá đầu tiên. E1 mở phòng bốn và các trò ngắn. Giữ nút một giây để lên E1 và nhận trống.
 5. **Trở lại phòng bốn.** Thắng Bank & Slide và ba lượt tập tự chọn. Lượt tập đầu cho hai đơn vị, hai lượt sau mỗi lượt cho một. Chọn **Ink Lab** trên bảng thưởng để pha màu. Khi đủ điều kiện, chọn tiến hoá ngay hoặc phơi nắng. E2 dùng 12 Drops và 4 tinh thạch, mở bong bóng và C05.
@@ -113,14 +131,14 @@ Mô phỏng buổi đầu với 16 cách chọn môn và điểm phụ cho E1 �
 | Phần chơi | Nội dung |
 | --- | --- |
 | Chăm sóc | 8 khu, từ buồng quan sát đến phòng tiến hoá. Theo dõi độ no, vệ sinh, năng lượng và niềm vui. Có 6 món ăn, 9 đồ chơi, đèn phơi nắng và buồng ngủ. |
-| Campaign | 20 phòng kính dùng cùng thao tác kéo ngược rồi thả. Thắng lần đầu +8 XP ở C01–03, +20 XP ở C04–20. Không tăng điểm luyện hoặc ví. |
+| Campaign | 40 phòng kính. Thắng lần đầu từ 3 tới 5.169 XP. Lượt sau nhận đúng ⅓. Đủ 3 sao được thêm 3 Drops. |
 | Luyện tập | **57 bài** gồm 36 hạng của 9 mini game và [21 bài theo nhóm](Studies/PetLife/Assets/Training/README.md). |
 | Tiến hoá | E0 là sơ sinh. Các mốc E1–E10 kết hợp cấp chăm sóc, ngày nuôi, điểm luyện tập, lượt thắng và tài nguyên. Có 12 dòng cơ thể, 36 cặp dòng và môn phụ, 6 kiểu đột biến. Album lưu từng hình thái. Nhuộm lại màu vẫn giữ cấu trúc cơ thể. |
 | Chuyển động | COghe cuộn mình thành trứng. Vỏ rung ba nhịp, rạn sáng rồi vỡ tung. Từ khối mực, thân mới vươn lên, các chi mở ra và COghe chào chủ. |
 
 E1 là Hatchling, hình thái sơ sinh của bản Pet Life trước đây. E2 là Fledgling, chốt dòng cơ thể dựa vào kỳ luyện tự chọn đầu tiên, thói quen và đặc điểm bẩm sinh. E3–E5 phát triển cơ quan chính. E6 ghi dấu môn bổ trợ đã tập từ sau E2. E7–E10 làm rõ dáng trưởng thành. Có cơ hội xuất hiện một đột biến ở E5 hoặc E8. Sau khi nở, Album nhắc lại hành động đã góp phần tạo ra hình dạng này. Các trang đã lưu trước khi có 12 dòng vẫn dùng công thức ban đầu.
 
-**Chăm sóc và luyện tập.** Từ E2, chạm bong bóng ở Home để đi thẳng đến nhu cầu hoặc môn còn thiếu. Care hiển thị tiến độ lên cấp, số điểm cần hồi và thời gian chờ lần nhận XP tiếp theo. Training → Records tổng hợp 21 bài và 20 phòng Campaign, đánh dấu bài đã thắng và bài đạt hạng 5. Chạm một môn để mở bài đang cần luyện. Xem [nhịp nuôi và 15 kịch bản đã chạy](PLANS/pet-life/CHECKS.md#nhịp-luyện-tập-và-nghỉ).
+**Chăm sóc và luyện tập.** Từ E2, chạm bong bóng ở Home để đi thẳng đến nhu cầu hoặc môn còn thiếu. Care hiển thị tiến độ lên cấp, số điểm cần hồi và thời gian chờ lần nhận XP tiếp theo. Training → Records tổng hợp 21 bài và 40 phòng Campaign, đánh dấu bài đã thắng và bài đạt hạng 5. Chạm một môn để mở bài đang cần luyện. Xem [nhịp nuôi và 15 kịch bản đã chạy](PLANS/pet-life/CHECKS.md#nhịp-luyện-tập-và-nghỉ).
 
 **Chụp chân dung.** Trong Album, chọn một kỳ đã đạt, bấm máy ảnh rồi chọn Solo hoặc Then & now để đặt một hình thái trước đó cạnh bé. Vuốt xoay, chọn màu nếu đã nhuộm và bấm Save photo để lưu PNG vào `~/Pictures/COghe` trên macOS. Ở E9 có lối tắt trong bảng tiến hoá. Ảnh không có nút điều khiển hay mã cá thể và không tự đăng lên mạng.
 

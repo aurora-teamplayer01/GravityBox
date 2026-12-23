@@ -12,8 +12,12 @@ namespace AlienPet.Abyss
         static readonly string[][] Actions={
             new[]{"Push the core","Reverse the push","Lift and push","Pull the rope","Push up slopes","Brake at the dock","Chain the moves"},
             new[]{"Aim and relaunch","Slip through gaps","Spring and dive","Bank and return","Climb the well","Follow the current","Wind and bounce","Climb both sides","Open the cargo door","Power the lab",
-                "Jump before grip fades","Switch walls","Raise the lift","Ride the two cars","Reverse the rail",
-                "Open the bubble vent","Dive under the lip","Free the float","Feed the intake","Flood the roof"},
+                "Silk and glass","Updraft","Two undersides","Spring alley","Cracked glass",
+                "Submerged duct","Twin currents","Twin shutters","Pinball well","Storm chamber",
+                "Twin slits","Pinball chute","Pull and push","Rising spiral","Opposing belts",
+                "Underwater gate","Shifting poles","Pinball tower","Twin vortices","The final surge",
+                "Springboard","Spinning drum","Accelerator","Gel pocket","Twin springs",
+                "Tidal jets","Reversing rail","Spiral tower","Ice and gel","Final chamber"},
             new[]{"Match the silhouettes","Fill the pattern","Find matching pairs","Repeat the code","Turn the pipes","Light both stars","Mix the puzzles"},
             new[]{"Tap on the beat","Swap feet","Vary your pace","Jump the gate","Duck under bars","Keep your stride","Finish the race"}
         };

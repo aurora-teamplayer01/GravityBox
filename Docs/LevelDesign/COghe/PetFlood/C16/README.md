@@ -4,7 +4,9 @@
 
 ## Tuyến đang chơi
 
-**[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Rời vùng cá sọc trước khi bị cắn. Hết hơi thì nổi lên mặt nước. Cả hai trường hợp thua đều chờ Retry và giữ vé. Mốc khí chỉ khôi phục khi mở lại một lượt còn sống.
+**22/12/2026** · Đã giãn đoạn cuối. Tâm P19 và P20 cách nhau 415 mm theo chiều ngang. Có dòng ngược từ P5 tới P6. Xem [bố trí và phép thử mới](../../PetFoundry/TIDES.md). Các số đo cũ thuộc phiên bản trước. Xem [trợ lực đang dùng](../../PetFoundry/EARLY.md).
+
+**[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Khiên đỡ từng cú cắn của cá sọc. Hết hơi hoặc bị cắn khi hết khiên thì chờ Retry và giữ vé. Mốc khí chỉ khôi phục khi mở lại một lượt còn sống.
 
 Lặn mở dòng nâng, lấy hơi trên phao, vượt bậc khô rồi trở xuống bể thứ hai trước cú bật lên cột nước. Đặt lực đủ lớn khi rời đáy. Dùng vùng bọt nâng giữa x 3505–3825 để tới trạm khí, sau đó chọn cung thấp để lặn lại.
 
@@ -33,7 +35,7 @@ Phòng rộng **4360 × 2220 mm**. Độ sâu ban đầu 342 mm. Tọa độ (x,
 | 17 | 332, 228 | Bệ trên ray 4 · khí | Ray 4 lên 686 |
 | 18 | 0, 1242 | Vách trái · hẹn giờ | Đổi chốt |
 | 19 | 446, 1437 | Bệ | Đổi chốt |
-| 20 | 850, 1635 | Bệ | Mở cửa |
+| 20 | 861, 1635 | Bệ | Mở cửa |
 
 **Nghiệm thu trên Mac.** Đường qua 20 chốt và cửa cần 21 cú trên lượt thử 30 và 60 Hz. Đã thử thêm 10 cú kéo tự do. Chưa đo độ khó với người chơi hoặc chi phí trên máy thật. Thông số, hình và số lần bật ở bản 2 dưới đây là tài liệu lịch sử.
 

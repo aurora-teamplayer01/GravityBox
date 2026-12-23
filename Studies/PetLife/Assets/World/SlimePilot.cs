@@ -23,33 +23,45 @@ namespace AlienPet.Abyss
             new Vector2[] { new(145,1f), new(1,.98f), new(10,.96f), new(52,.9f), new(91,.83f), new(140,.2f), new(185,.2f), new(120,.9f), new(175,.5f), new(140,.9f), new(90,.9f), new(96,.64f) }, // S17
             new Vector2[] { new(110,.8f), new(72,.88f), new(140,.96f), new(68,.94f), new(145,.61f), new(-75,.13f), new(5,.6f), new(10,.2f), new(70,.9f), new(20,.3f), new(5,.6f), new(100,.9f), new(50,.9f), new(75,.9f) }, // S20
         };
-        static Vector2 TankShot(VenomCampaign game,GlassCircuit c){
+        static readonly bool otherPath=System.Environment.GetEnvironmentVariable("PET_QA")?.Contains("alt-")==true;
+        static readonly bool highTide=System.Environment.GetEnvironmentVariable("PET_QA")?.Contains("tide-bare-")==true;
+        static Vector2 TankShot(VenomCampaign game,GlassCircuit c,int k){
             Vector2 pos=game.Root.InverseTransformPoint(game.Slime.Centre());
-            int k=c.Pressed;
-            var n=c.ExitUnlocked?Vector2.zero:c.Normals[k];
-            var goal=c.ExitUnlocked?c.Door:c.Points[k]+n*.029f;
+            bool exit=k==c.Points.Length;
+            var n=exit?Vector2.zero:c.Normals[k];
+            var goal=exit?c.Door:(otherPath&&c.Tank.HasAlt(k)?c.Tank.AltPoints[k]:c.Points[k])+n*.029f;
             Vector2 d=goal-pos;
             // Find a one-finger throw for the visible ledge. Integrate
             // through the moving water line, respecting currents, buoyancy
             // and drag. Solver is desktop QA only, never a gameplay assist.
-            bool wall=c.ExitUnlocked || n.x!=0;
+            bool wall=exit || n.x!=0;
             var v=Vector2.zero;
             float best=float.PositiveInfinity;
+            bool field=c.Tank.HasField;
             const float dt=1f/120;
             for(int ticks=9;ticks<120;ticks+=3){
                 float t=ticks*dt;
                 var launch=d/t+Vector2.up*(4.905f*t);
                 var end=launch;
-                for(int it=0;it<8;it++){
+                float miss=0;
+                for(int it=0;it<(field?12:8);it++){
                     var pt=pos;
                     end=launch;
                     for(int a=0;a<ticks;a++){
                         var force=Vector2.down*9.81f;
                         if(c.Tank.Flooded)force+=c.Tank.WaterAcceleration(pt,end);
+                        if(field)force+=c.Tank.MagnetAcceleration(pt);
                         end+=force*dt;
                         pt+=end*dt;
                     }
-                    launch=Vector2.ClampMagnitude(launch+(goal-pt)/t,5);
+                    // A repelling core can push successive guesses to opposite
+                    // sides. Rank the trajectory we measured, never a guess
+                    // that has not yet been integrated.
+                    if(field){
+                        miss=(goal-pt).magnitude;
+                        if(miss<.001f || it==11)break;
+                    }
+                    launch=Vector2.ClampMagnitude(launch+(goal-pt)/t*(field?.63f:1f),5);
                 }
                 float speed=launch.magnitude;
                 bool submerged=c.Tank.Flooded && pos.y<.13f && goal.y<.13f;
@@ -57,6 +69,7 @@ namespace AlienPet.Abyss
                 if(!wall && d.y<-.03f)merit+=9*Max(0,(submerged?.65f:1.28f)-launch.y);
                 if(!wall && end.y>-.32f)merit+=10;
                 merit+=100*Max(0,1.04f-speed,speed-3.29f);
+                if(field)merit+=miss*90;
                 if(merit<best){best=merit;v=launch;}
             }
             float angle=Atan2(v.y,v.x)*Rad2Deg;
@@ -64,13 +77,87 @@ namespace AlienPet.Abyss
             Debug.Log($"TANK_QA n={launches} pad={k} at={pos:F3} goal={goal:F3} air={c.Tank.Breath:F2} shot={shot:F3}");
             return shot;
         }
+        // Only the desktop proof can read these fingers. Neither level
+        // creation nor input prediction has a route table.
+        static string[] freeInput;
+        static bool recordedRoute;
+        static int lastFreeRoom;
+        static bool FreeShot(VenomCampaign game,GlassCircuit c,float now,out Vector2 shot){
+            shot=default;
+            int room=c.Tank.Number;
+            if(room!=lastFreeRoom){
+                lastFreeRoom=room;
+                string custom=System.Environment.GetEnvironmentVariable("PET_THROW");
+                recordedRoute=custom==null;
+                string path=custom??FreeReplay.Path(room);
+                freeInput=path.Split(new[]{' '},System.StringSplitOptions.RemoveEmptyEntries);
+            }
+            var at=(Vector2)game.Root.InverseTransformPoint(game.Slime.Centre())-(Vector2)game.Slime.RoomMin;
+            // A pulse can push a shallow shot into the right jamb instead
+            // of through the gate. Read the landing before trying to climb.
+            // Never change an explicit PET_THROW recording.
+            if(recordedRoute && room==27 && launches>=8 && launches<17){
+                if(at.x>.67f && (c.Free.Mask&2)==0){
+                    if(at.y>.14f)shot=new Vector2(-88,.5f);
+                    else{
+                        if(Repeat(now+.1333f,2.5f)<1.25f)return false;
+                        shot=new Vector2(170,.98f);
+                    }
+                    return true;
+                }
+                if(at.x<.13f){
+                    shot=new Vector2(at.y>1.3f?-91:91,1);
+                    return true;
+                }
+            }
+            // In Sky Rail the launch pad is angled. A few centimetres of
+            // variation after emerging from the slits can send the body back
+            // off its edge. Aim again from the actual landing, not the wall.
+            if(recordedRoute && room==33 && c.Free.Mask==7 && launches>=10 && launches<20){
+                if(at.x>2.55f)shot=new Vector2(at.y>1.56f?-88:88,1);
+                else if(at.y<.25f && at.x>1.7f && at.x<2.1f)
+                    shot=new Vector2(at.x>1.90f?81:77,1);
+                else shot=new Vector2(0,1);
+                Debug.Log($"FREE_REAIM C33 n={launches} x={at.x:F3} y={at.y:F3} shot={shot}");
+                return true;
+            }
+            int cracks=0;
+            foreach(var u in c.Free.Units)if(u.Kind==FreeKind.Brittle)cracks=u.Hits;
+            if(launches<freeInput.Length){
+                var pair=freeInput[launches].Split(',');
+                float Read(int i)=>float.Parse(pair[i],System.Globalization.CultureInfo.InvariantCulture);
+                if(pair.Length>2){
+                    // A landing just before the cycle wraps must wait for the
+                    // next open window rather than flicking into a closed gate.
+                    float phase=Repeat(now+.1333f,room==20?2.7f:2.5f);
+                    if(phase<Read(2) || (pair.Length>3 && phase>Read(3)))return false;
+                }
+                shot=new Vector2(Read(0),Read(1));
+                // C40 can clear the brittle wall one flick earlier after a
+                // rotor bank. Take a short skim if already inside the wall.
+                if(recordedRoute && room==40 && launches>=10 && c.Free.Mask==7 && at.y<.1f){
+                    if(at.x<.62f)shot=new Vector2(0,.57f);
+                    else if(at.x<.9f)shot=new Vector2(180,.33f);
+                    else if(at.x<1.32f && cracks<2)shot=new Vector2(180,1);
+                }
+            }
+            Debug.Log($"FREE_AT n={launches} x={at.x*1000:F0} y={at.y*1000:F0} mask={c.Free.Mask} bank={c.Free.Motion.BestChain} cracks={cracks} air={c.Tank.Breath:F2} t={now:F2}");
+            if(launches<freeInput.Length)return true;
+            string test=System.Environment.GetEnvironmentVariable("PET_QA");
+            if(test!=null && !test.Contains("recall-")){
+                Debug.LogError($"PET_CONTROLS_FAIL C{room} replay ended before exit");
+                Application.Quit(2);
+            }
+            return false;
+        }
+
         static int instance, previousLesson=-1, launches, slitRetries;
         static bool dragging;
         static float lastClock, released, still, pressed;
         static Vector3 start, finish;
         static Vector2 cursor;
 
-        public static PetTouch Next(VenomCampaign game, PetUI ui, int lesson, float dt, GlassCircuit circuit)
+        public static PetTouch Next(VenomCampaign game, PetUI ui, int lesson, float dt, GlassCircuit circuit,int revisit=-1)
         {
             if(!game || lesson<0 || lesson>=PetLifeModel.CampaignLength || game.Owner==null ||
                !game.Slime || game.Owner.Completed || game.Owner.Lost || !game.Owner.CanControl)
@@ -119,9 +206,30 @@ namespace AlienPet.Abyss
             float settleLimit=lesson>=10 ? .89f : lesson>=7 ? 1.55f : lesson==2 ? 1.8f : lesson==1 && launches>=4 ? 1.65f : 4.6f;
             if(still<(launches==0?.25f:.50f) && wait<settleLimit) return default;
             Vector2 shot;
-            if(lesson>=10){
-                if(circuit.Tank.Moving)return default;
-                shot=TankShot(game,circuit);
+            if(circuit && circuit.Free){
+                if(!FreeShot(game,circuit,now,out shot))return default;
+            }else if(lesson>=10){
+                if(circuit.Tank.Moving || circuit.Tank.Reprinting)return default;
+                var t=circuit.Tank;
+                // Wait on the first safe bubble for a real high-water run.
+                // Neither the tide clock nor the oxygen meter is overridden.
+                if(highTide && t.RiseSeconds>0 && circuit.Pressed==t.RiseAfter){
+                    if(t.Rising)return default;
+                    Debug.Log($"PET_HIGH_TIDE C{t.Number} depth={t.Surface+.30f:F3} air={t.Breath:F2} t={now:F2}");
+                }
+                // After a recall the same gesture pilot may target a visited
+                // pad on the way back up. It cannot change any switch state.
+                int k=revisit>=0 && revisit<circuit.Pressed?revisit:circuit.Pressed;
+                if(lesson>=20){
+                    var pos=game.Root.InverseTransformPoint(slime.Centre());
+                    if(k>0 && !circuit.ExitUnlocked && wait<2 && circuit.Points[k].y-pos.y>.48f &&
+                       (!t.HasAlt(k)||t.AltPoints[k].y-pos.y>.48f))return default;
+                    // Read the vent indicator, as a player would. Leave a
+                    // landing interval before the next burst of steam.
+                    for(int i=Max(0,k-1);i<=Min(k,t.Marks.Length-1);i++)
+                        if(t.Marks[i].Kind is "fan" or "jet" && t.Cycle(i)>1.38f)return default;
+                }
+                shot=TankShot(game,circuit,k);
             }
             else if(lesson==1 && launches>=3)
             {
@@ -179,12 +287,13 @@ namespace AlienPet.Abyss
                 if(p.x>-.79f)return default;
                 shot=p.y<1.20f?new Vector2(102,.57f):new Vector2(-103,.27f);
             }
-            else if(lesson==9 && launches>=9 && launches<24)
+            else if(lesson==9 && launches>=9 && launches<40)
             {
                 // A different settling pose on the moving cargo changes
                 // the runway length. Aim under the column from this pose.
                 var p=game.Root.InverseTransformPoint(slime.Centre());
-                if(p.x<-.36f)shot=new Vector2(20,p.y>-.755f?.48f:.30f);
+                if(p.x<-.73f && launches>10 && launches%3==0)shot=new Vector2(58,.65f);
+                else if(p.x<-.36f)shot=new Vector2(20,p.y>-.755f?.48f:.30f);
                 else if(p.x<.41f)shot=new Vector2(5,Clamp((.543f-p.x-.256f)/.604f,.02f,1));
                 else if(p.y<-.42f)shot=Shots[9][11];
                 else if(p.y<-.14f)shot=Shots[9][12];
@@ -210,6 +319,7 @@ namespace AlienPet.Abyss
             cursor=new Vector2(195,422);
             if(!slime.ToLane(ui.Pixel(cursor.x,cursor.y),out start)) return default;
             float distance=Lerp(COgheSlimeControl.DeadZone+.0005f,COgheSlimeControl.MaxPull,shot.y);
+            if(circuit && circuit.Free && shot.y>1)distance+=.086f;
             float a=shot.x*Deg2Rad;
             finish=start-game.Root.TransformDirection(new Vector3(Cos(a),Sin(a),0)*distance);
             pressed=now;

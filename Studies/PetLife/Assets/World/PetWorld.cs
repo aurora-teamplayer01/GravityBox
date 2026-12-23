@@ -24,6 +24,11 @@ namespace AlienPet.Abyss
         readonly ChamberSet batches = new();
         readonly Mesh[] solids = new Mesh[ChamberSet.Count], lights = new Mesh[ChamberSet.Count];
         readonly Material paint, glow;
+        readonly MeshRenderer skyRenderer;
+        Material studio;
+        Texture2D dawn, reef;
+        int photoSet;
+        static readonly int Scene = Shader.PropertyToID("_Scene"), Pool = Shader.PropertyToID("_Pool");
         readonly Texture2D noise;
         int room = -1;
         float lift;
@@ -59,6 +64,7 @@ namespace AlienPet.Abyss
             var backdrop = Batch("Observation glass", paint);
             plate = backdrop.sharedMesh = HabitatMesh.Plate();
             sky = backdrop.transform;
+            skyRenderer = sky.GetComponent<MeshRenderer>();
             solid = Batch("Observation bay", paint);
             light = Batch("Diffused light", glow);
             Draw(0, 0, 0, 0, 0, false);
@@ -90,7 +96,7 @@ namespace AlienPet.Abyss
             if (root.gameObject.activeSelf != visible) root.gameObject.SetActive(visible);
         }
 
-        public void Draw(int room, float time, float tilt, float sun, float bath, bool sleeping, float ledge = 516f, float molt = 0, bool orbit = false, bool tall = false)
+        public void Draw(int room, float time, float tilt, float sun, float bath, bool sleeping, float ledge = 516f, float molt = 0, bool orbit = false, bool tall = false, Rect? content = null)
         {
             room=Clamp(room,0,ChamberSet.Arrival-1);
             int bay=tall ? ChamberSet.Vault : room==0&&!orbit ? ChamberSet.Arrival : room;
@@ -102,7 +108,7 @@ namespace AlienPet.Abyss
                 light.sharedMesh = lights[bay];
             }
             // Match the 390 x 844 safe-area HUD, including asymmetric notches.
-            Rect safe = Screen.safeArea;
+            Rect safe = content ?? Screen.safeArea;
             float zoom = Max(.01f, Min(safe.width / 390f, safe.height / 844f));
             float x = (.5f * Screen.width - safe.center.x) / zoom;
             lift=(516f-ledge)/Cos(Pitch*Deg2Rad);
@@ -131,6 +137,7 @@ namespace AlienPet.Abyss
             var layout=new Vector4(Screen.width/(2*zoom),Screen.height/(2*zoom),x,y-94);
             paint.SetVector(Layout,layout);
             glow.SetVector(Layout,layout);
+            if(photoSet!=0)studio.SetVector(Layout,layout);
             paint.SetVector(Frame, frame);
             paint.SetVector(Mood, mood);
             glow.SetVector(Frame, frame);
@@ -170,6 +177,41 @@ namespace AlienPet.Abyss
             paint.SetVector(earlier ? EarlierFoot : Foot, new Vector4(footprint.x, footprint.y-lift, footprint.z, Max(.01f, factor)));
         }
 
+        // Metal needs the exact vertex layout and render target to compile a
+        // pipeline. Draw a tiny plate behind the opaque sky on the first frame
+        // for eligible owners. The two large textures still load on demand.
+        public void PrepareStudio(){
+            if(studio)return;
+            studio=new Material(Resources.Load<Shader>("PhotoStudio/Observatory"));
+            var pass=new RenderParams(studio){
+                camera=View,layer=Layer,shadowCastingMode=ShadowCastingMode.Off,
+                receiveShadows=false
+            };
+            var pose=Matrix4x4.TRS(sky.position+View.transform.forward*.12f,
+                sky.rotation,sky.localScale*.005f);
+            Graphics.RenderMesh(pass,plate,0,pose);
+        }
+
+        // Reuse the sky plane behind the live 3D pet. Only the booth changes
+        // materials, keeping both textures out of the normal play path.
+        public void Studio(int look,Vector4 scene=default,Vector4 pool=default){
+            if(look!=photoSet){
+                if(look!=0){
+                    if(!studio)studio=new Material(Resources.Load<Shader>("PhotoStudio/Observatory"));
+                    if(look==2 && !reef)reef=Resources.Load<Texture2D>("PhotoStudio/Reef");
+                    if(look==1 && !dawn)dawn=Resources.Load<Texture2D>("PhotoStudio/Dawn");
+                    studio.mainTexture=look==2?reef:dawn;
+                }
+                skyRenderer.sharedMaterial=look==0?paint:studio;
+                solid.gameObject.SetActive(look==0);
+                light.gameObject.SetActive(look==0);
+                photoSet=look;
+            }
+            if(look==0)return;
+            studio.SetVector(Scene,scene);
+            studio.SetVector(Pool,pool);
+        }
+
         public void Dispose()
         {
             if (root)
@@ -179,6 +221,7 @@ namespace AlienPet.Abyss
             }
             Object.Destroy(plate);
             Object.Destroy(noise);
+            if(studio)Object.Destroy(studio);
             Object.Destroy(paint);
             Object.Destroy(glow);
             for (int i=0; i<solids.Length; i++)

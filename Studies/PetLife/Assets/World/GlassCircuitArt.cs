@@ -32,7 +32,9 @@ namespace AlienPet.Abyss
             opening=circuit.ExitUnlocked?1:0;
             enamel=new Material(glassShader);
             var shell=new HabitatMesh();
-            for(int i=0;i<circuit.Points.Length;i++){
+            if(circuit.Free)BuildFreeGlass(shell);
+            int buttons=circuit.Free?circuit.Free.Required:circuit.Points.Length;
+            for(int i=0;i<buttons;i++){
                 // The coloured insert in Draw moves towards this gasket.
                 // All dimensions follow the authored contact width.
                 if(circuit.Tank && circuit.Tank.Marks[i].Car>=0)continue;
@@ -54,7 +56,7 @@ namespace AlienPet.Abyss
                     Rim( edge,-5,-124,6,10,4,Steel);
                 }
             }
-            roof=circuit.Tank && circuit.Tank.Roof;
+            roof=circuit.Tank && (circuit.Tank.Roof || circuit.Tank.FloorExit);
             half=Max(16,circuit.Height*500);
             seam=(Vector3)circuit.Door*1000;
             for(int d=-1;d<=1;d+=2){
@@ -79,7 +81,8 @@ namespace AlienPet.Abyss
                 duct.localPosition=circuit.Duct.center*1000;
                 duct.localScale=new Vector3(1,circuit.Duct.size.y*1000/half,1);
             }
-            if(circuit.Tank)BuildMachinery(shell);
+            if(circuit.Free)MountFreeGlass(shell);
+            else if(circuit.Tank)BuildMachinery(shell);
             Slide();
         }
 
@@ -108,8 +111,13 @@ namespace AlienPet.Abyss
         public void Draw(PetUI ui,float dt,bool reduced,bool showTarget,StarTrail trail){
             clock+=dt;
             int count=circuit.Pressed;
+            var camera=game.Owner.View;
+            var pet=ui.Local(camera.WorldToScreenPoint(game.Slime.Centre()));
             if(circuit.Tank){
-                if(count!=previous)SelectCarPads(count);
+                if(!circuit.Free){
+                    if(count!=previous)SelectCarPads(count);
+                    DrawPoles(ui,reduced,pet);
+                }
                 DrawTank(ui,reduced,showTarget);
             }
             if(duct && duct.gameObject.activeSelf!=circuit.Duct.enabled)
@@ -118,17 +126,17 @@ namespace AlienPet.Abyss
             previous=count;
             float slide=circuit.ExitUnlocked?(reduced?1:Min(1,opening+dt*5)):0;
             if(slide!=opening){opening=slide;Slide();}
-            var camera=game.Owner.View;
+            if(circuit.Free){DrawFreeGlass(ui,dt,reduced);return;}
             Vector2 At(Vector2 p)=>ui.Local(camera.WorldToScreenPoint(game.Root.TransformPoint(new Vector3(p.x,p.y,FasciaZ))));
             float left=ui.Local(Screen.safeArea.min).x,right=ui.Local(Screen.safeArea.max).x;
             bool Within(Vector2 v,float margin)=>v.x>=left+margin && v.x<=right-margin && v.y>=94+margin && v.y<=730-margin;
-            var pet=ui.Local(camera.WorldToScreenPoint(game.Slime.Centre()));
             float pulse=reduced?.5f:.5f+.5f*Sin(clock*4.6f);
             bool guide=showTarget && (!arrival || arrival.Settled);
             float scale=camera.pixelHeight/(2*camera.orthographicSize*ui.Unit);
             for(int i=0;i<circuit.Points.Length;i++){
                 if(!VisiblePad(i))continue;
                 bool done=i<count,live=i==count && !(circuit.Tank && circuit.Tank.Moving);
+                if(circuit.Tank && circuit.Tank.HasAlt(i)){done&=!circuit.Tank.UsedAlt(i);live&=circuit.Tank.RouteOpen(i,false);}
                 var at=At(circuit.Points[i]);
                 var n=circuit.Normals[i];n.y=-n.y;
                 if(live&&guide){
@@ -215,6 +223,7 @@ namespace AlienPet.Abyss
         }
 
         public void Dispose(){
+            DisposeFreeGlass();
             if(machinery!=null)foreach(var mesh in machinery)if(mesh)Object.Destroy(mesh);
             if(frame)Object.Destroy(frame.gameObject);
             if(leaf)Object.Destroy(leaf);

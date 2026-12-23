@@ -36,6 +36,29 @@ Shader "AlienPet/PetLife/GlassHouse"
             };
             Vary Vert(In i) {
                 Vary o;
+                // Radial fields are thin markings, behind the pet and its
+                // trajectory. UV1 is the signed leading edge relative to
+                // the stroke, with its reverse drawn on polarity change.
+                if(i.kind.x==10.){
+                    bool vortex=i.n.z<0.;
+                    float2 pos=i.p.xy+(vortex?1.:sign(_Wind.w))*i.uv;
+                    // Reverse the winding of the whole spiral, including
+                    // the arrowheads, in clockwise fields.
+                    if(vortex && _Wind.w<0.)pos.y=-pos.y;
+                    float gain=1.;
+                    if(i.kind.y>0.){
+                        float phase=frac(_Wind.z+i.p.z);
+                        gain=saturate(6.*min(phase,1.-phase));
+                        pos+=i.n.xy*((phase-.5)*i.kind.y);
+                    }
+                    i.p.xy=float2(_Wind.x*pos.x-_Wind.y*pos.y,_Wind.y*pos.x+_Wind.x*pos.y);
+                    i.p.z=0.;
+                    half3 ink=vortex?half3(.34,1.,.8):
+                        (_Wind.w<0.?half3(.43,.93,1.):half3(1.,.59,.28));
+                    float value=i.color.r*gain*saturate(1.8*abs(_Wind.w));
+                    i.color.rgb=lerp(half3(.28,.48,.52),ink,value);
+                    i.kind.x=4.;
+                }
                 o.clip=TransformObjectToHClip(i.p);
                 o.p=float4(i.p,i.kind.x);
                 o.n=i.n;
@@ -189,6 +212,44 @@ Shader "AlienPet/PetLife/GlassHouse"
                 c=lerp(c,half3(1.,.53,.13),band(r,.19,.02));
                 return c;
             }
+            // In the accelerator, two moving bands mark the direction. The
+            // open ends and fading edges distinguish this from a physical rail.
+            half3 Accelerator(Vary i){
+                float2 uv=i.detail.xy;
+                float2 p=uv*_Wind.xy;
+                float strength=saturate(abs(_Wind.w)*1.6);
+                float2 edge=_Wind.xy-abs(p);
+                float side=band(edge.y-6.,3.,1.8);
+                float nearEnd=smoothstep(0.,29.,edge.x);
+                float chevron=p.x/119.+abs(p.y)*.006*sign(_Wind.w)-_Wind.z;
+                float pair=abs(frac(chevron)-.5);
+                float mark=band(pair-.073,.031,.016)*band(uv.y,.34,.076);
+                float dashPhase=frac((p.x/119.-_Wind.z)*sign(_Wind.w));
+                float dash=band(edge.y-19.,2.1,1.6)*smoothstep(.12,.88,dashPhase);
+                half3 c=Glass(i.p.xyz);
+                c+=half3(.016,.047,.19)*(1.-abs(uv.y))*(.2+.8*strength);
+                c+=half3(.27,.62,.96)*nearEnd*(side*.54+strength*(dash+.88*mark));
+                return c;
+            }
+
+            // Viscous amber brake. Soft trapped bubbles drift back to the top
+            // of their cells. Sparse tabs stop the edge reading as a solid wall.
+            half3 Viscous(Vary i){
+                float2 p=i.detail.xy*_Wind.xy;
+                float2 d=_Wind.xy-abs(p);
+                float rim=min(d.x,d.y);
+                float tile=d.x<d.y?p.y:p.x;
+                float tabs=band(rim-4.,2.6,1.7)*band(frac(tile/44.)-.5,.29,.045);
+                float2 grid=p/70.;
+                grid.x+=.12*sin(grid.y*2.+_Wind.z*1.5707963);
+                grid.y+=.31*floor(grid.x)-_Wind.z;
+                float2 cells=frac(grid)-.5;
+                float size=.145+.064*sin(dot(floor(grid),float2(4.6,2.3561945)));
+                float bubble=band(length(cells)-size,.017,.018);
+                float glint=band(length(cells+float2(.31,-.52)*size),.038,.017);
+                half3 c=lerp(Glass(i.p.xyz),half3(.57,.265,.08),.39+.11*fog(rim*.032));
+                return c+half3(.95,.55,.16)*(.77*tabs+smoothstep(1.,17.,rim)*(.35*bubble+.45*glint));
+            }
             half4 Frag(Vary i):SV_Target {
                 // The surface tag is constant on each triangle. Restore its
                 // integer value before exact lamp / enamel comparisons.
@@ -198,6 +259,8 @@ Shader "AlienPet/PetLife/GlassHouse"
                 if(i.p.w==2.)return half4(Glass(i.p.xyz),1.);
                 if(i.p.w==8.)return half4(Flow(i),1.);
                 if(i.p.w==9.)return half4(Rotor(i),1.);
+                if(i.p.w==11.)return half4(Accelerator(i),1.);
+                if(i.p.w==12.)return half4(Viscous(i),1.);
                 if(i.p.w>=5.)return half4(Panel(i),1.);
                 return half4(Metal(i),1.);
             }

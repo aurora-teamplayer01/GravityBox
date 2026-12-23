@@ -1,0 +1,394 @@
+[all1/C1-campaign-slime]
+PET_CAMPAIGN_PASS 30 first clears via map, all rooms using the Slime pull controller
+PET_SLIME_PASS rooms=30 agility=11 drops=15 crystals=0
+[r1/C11-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C11 fps=60 launches=16 pads=15 retry=free
+[r1/C12-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C12 fps=60 launches=17 pads=16 retry=free
+[r1/C13-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C13 fps=60 launches=18 pads=17 retry=free
+[r1/C14-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C14 fps=60 launches=19 pads=18 retry=free
+[r1/C15-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C15 fps=60 launches=20 pads=19 retry=free
+[r1/C16-rank-fast-controls-slime]
+TANK_TIME deepest=0.62 rescues=0
+PET_CONTROLS_PASS C16 fps=60 launches=21 pads=20 retry=free
+[r1/C17-rank-fast-controls-slime]
+TANK_TIME deepest=0.74 rescues=0
+PET_CONTROLS_PASS C17 fps=60 launches=22 pads=21 retry=free
+[r1/C18-rank-fast-controls-slime]
+TANK_TIME deepest=0.68 rescues=0
+PET_CONTROLS_PASS C18 fps=60 launches=23 pads=22 retry=free
+[r1/C19-rank-fast-controls-slime]
+TANK_TIME deepest=1.27 rescues=0
+PET_CONTROLS_PASS C19 fps=60 launches=24 pads=23 retry=free
+[r1/C20-rank-fast-controls-slime]
+TANK_TIME deepest=1.27 rescues=0
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+[r1/C21-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C21 fps=60 launches=28 pads=27 retry=free
+[r1/C22-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C22 fps=60 launches=30 pads=28 retry=free
+[r1/C23-rank-fast-controls-slime]
+TANK_TIME deepest=1.10 rescues=0
+PET_CONTROLS_PASS C23 fps=60 launches=30 pads=29 retry=free
+[r1/C24-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C24 fps=60 launches=31 pads=30 retry=free
+[r1/C25-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C25 fps=60 launches=33 pads=32 retry=free
+[r1/C26-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C26 fps=60 launches=34 pads=33 retry=free
+[r1/C27-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C27 fps=60 launches=35 pads=34 retry=free
+[r1/C28-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C28 fps=60 launches=39 pads=35 retry=free
+[r1/C29-rank-fast-controls-slime]
+TANK_TIME deepest=1.10 rescues=0
+PET_CONTROLS_PASS C29 fps=60 launches=37 pads=36 retry=free
+[r1/C30-rank-fast-controls-slime]
+TANK_TIME deepest=0.94 rescues=0
+PET_CONTROLS_PASS C30 fps=60 launches=39 pads=38 retry=free
+[b1/C11-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C11 fps=30 launches=16 pads=15 retry=free
+[b1/C12-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C12 fps=30 launches=17 pads=16 retry=free
+[b1/C13-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C13 fps=30 launches=18 pads=17 retry=free
+[b1/C14-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C14 fps=30 launches=19 pads=18 retry=free
+[b1/C15-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C15 fps=30 launches=20 pads=19 retry=free
+[b1/C16-bare-slow-controls-slime]
+TANK_TIME deepest=1.24 rescues=0
+PET_CONTROLS_PASS C16 fps=30 launches=21 pads=20 retry=free
+[b1/C17-bare-slow-controls-slime]
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C17 fps=30 launches=22 pads=21 retry=free
+[b1/C18-bare-slow-controls-slime]
+TANK_TIME deepest=1.36 rescues=0
+PET_CONTROLS_PASS C18 fps=30 launches=23 pads=22 retry=free
+[b1/C19-bare-slow-controls-slime]
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C19 fps=30 launches=24 pads=23 retry=free
+[b1/C20-bare-slow-controls-slime]
+TANK_TIME deepest=2.44 rescues=0
+PET_CONTROLS_PASS C20 fps=30 launches=26 pads=24 retry=free
+[b1/C21-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C21 fps=30 launches=28 pads=27 retry=free
+[b1/C22-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C22 fps=30 launches=30 pads=28 retry=free
+[b1/C23-bare-slow-controls-slime]
+TANK_TIME deepest=2.20 rescues=0
+PET_CONTROLS_PASS C23 fps=30 launches=30 pads=29 retry=free
+[b1/C24-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C24 fps=30 launches=31 pads=30 retry=free
+[b1/C25-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C25 fps=30 launches=33 pads=32 retry=free
+[b1/C26-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C26 fps=30 launches=34 pads=33 retry=free
+[b1/C27-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C27 fps=30 launches=35 pads=34 retry=free
+[b1/C28-bare-slow-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C28 fps=30 launches=39 pads=35 retry=free
+[b1/C29-bare-slow-controls-slime]
+TANK_TIME deepest=2.19 rescues=0
+PET_CONTROLS_PASS C29 fps=30 launches=37 pads=36 retry=free
+[b1/C30-bare-slow-controls-slime]
+TANK_TIME deepest=1.88 rescues=0
+PET_CONTROLS_PASS C30 fps=30 launches=39 pads=38 retry=free
+[qa2/C21-alt-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C21 fps=60 launches=28 pads=27 retry=free
+[qa2/C22-alt-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C22 fps=60 launches=30 pads=28 retry=free
+[qa2/C23-alt-rank-fast-controls-slime]
+PET_SLIME_FAIL lesson=22 page=Slime reason=controls timeout clock=65.60 launches=61 refusals=1 cancels=0 lastCancel= energy=94.000 wins=0
+[qa2/C25-alt-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C25 fps=60 launches=33 pads=32 retry=free
+[qa2/C30-alt-rank-fast-controls-slime]
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C30 fps=60 launches=39 pads=38 retry=free
+[qa3/C11-bare-wander-slime]
+PET_WANDER_PASS C11 launches=10 energy=94.00 escaped=0
+[qa3/C11-drop-finish-recall-fast-controls-slime]
+PET_RECALL_FLOOR C11 y=-0.285 automatic=0
+PET_RECALL_EXIT C11 lights=15 rescues=0
+PET_RECALL_PASS C11 fps=60 pad=11 retained=12 flightFrames=49 ticket and boosters intact
+[qa3/C11-probe-fast-controls-slime]
+PET_POWER normal=3.4 peak=5.1
+PET_BOOST_PASS C11 60Hz
+[qa3/C12-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C12 lights=16 rescues=0
+PET_RECALL_PASS C12 fps=30 pad=12 retained=13 flightFrames=17 ticket and boosters intact
+[qa3/C12-probe-bare-slow-controls-slime]
+PET_LASER elapsed=3.033 bare=True shield=0
+PET_BOOST_PASS C12 30Hz
+[qa3/C12-probe-fast-controls-slime]
+PET_LASER elapsed=3.033 bare=False shield=2
+PET_BOOST_PASS C12 60Hz
+[qa3/C13-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C13 lights=17 rescues=1
+PET_RECALL_PASS C13 fps=30 pad=12 retained=13 flightFrames=17 ticket and boosters intact
+[qa3/C14-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C14 lights=18 rescues=0
+PET_RECALL_PASS C14 fps=30 pad=14 retained=15 flightFrames=16 ticket and boosters intact
+[qa3/C15-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C15 lights=19 rescues=1
+PET_RECALL_PASS C15 fps=30 pad=14 retained=17 flightFrames=19 ticket and boosters intact
+[qa3/C16-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C16 lights=20 rescues=1
+PET_RECALL_PASS C16 fps=30 pad=16 retained=17 flightFrames=20 ticket and boosters intact
+[qa3/C16-probe-bare-slow-controls-slime]
+PET_OXYGEN bare=True rate=0.2000/s
+PET_BOOST_PASS C16 30Hz
+[qa3/C16-probe-fast-controls-slime]
+PET_OXYGEN bare=False rate=0.1000/s
+PET_BOOST_PASS C16 60Hz
+[qa3/C17-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C17 lights=21 rescues=1
+PET_RECALL_PASS C17 fps=30 pad=15 retained=20 flightFrames=23 ticket and boosters intact
+[qa3/C17-probe-fast-controls-slime]
+PET_FISH_BLOCK air=0.79 charges=2
+PET_BOOST_PASS C17 60Hz
+[qa3/C18-bare-wander-slime]
+PET_WANDER_PASS C18 launches=10 energy=94.00 escaped=0
+[qa3/C18-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C18 lights=22 rescues=0
+PET_RECALL_PASS C18 fps=30 pad=17 retained=20 flightFrames=18 ticket and boosters intact
+[qa3/C18-probe-fast-controls-slime]
+PET_RISE C18 surface=0.0741->0.0841
+PET_BOOST_PASS C18 60Hz
+[qa3/C19-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C19 lights=23 rescues=1
+PET_RECALL_PASS C19 fps=30 pad=18 retained=21 flightFrames=18 ticket and boosters intact
+[qa3/C20-finish-recall-slow-controls-slime]
+PET_SLIME_FAIL lesson=19 page=Slime reason=lost progress after recall / Slime / XP 910 clock=57.20 launches=39 refusals=1 cancels=1 lastCancel=pull below the dead zone energy=94.000 wins=0
+[qa3/C20-first-finish-recall-fast-controls-slime]
+PET_RECALL_EXIT C20 lights=24 rescues=0
+PET_RECALL_PASS C20 fps=60 pad=19 retained=20 flightFrames=42 ticket and boosters intact
+[qa3/C21-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C21 lights=27 rescues=0
+PET_RECALL_PASS C21 fps=30 pad=20 retained=21 flightFrames=16 ticket and boosters intact
+[qa3/C22-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C22 lights=28 rescues=0
+PET_RECALL_PASS C22 fps=30 pad=22 retained=23 flightFrames=16 ticket and boosters intact
+[qa3/C23-alt-rank-fast-controls-slime]
+TANK_TIME deepest=1.10 rescues=0
+PET_CONTROLS_PASS C23 fps=60 launches=30 pads=29 retry=free
+[qa3/C23-alt-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C23 depth=0.577 air=1.00 t=32.73
+TANK_TIME deepest=2.21 rescues=0
+PET_CONTROLS_PASS C23 fps=30 launches=30 pads=29 retry=free
+[qa3/C23-bare-slow-controls-slime]
+TANK_TIME deepest=2.20 rescues=0
+PET_CONTROLS_PASS C23 fps=30 launches=30 pads=29 retry=free
+[qa3/C23-bare-wander-slime]
+PET_WANDER_PASS C23 launches=3 energy=94.00 escaped=0
+[qa3/C23-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C23 lights=29 rescues=0
+PET_RECALL_PASS C23 fps=30 pad=22 retained=23 flightFrames=16 ticket and boosters intact
+[qa3/C23-rank-fast-controls-slime]
+TANK_TIME deepest=1.10 rescues=0
+PET_CONTROLS_PASS C23 fps=60 launches=30 pads=29 retry=free
+[qa3/C23-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C23 depth=0.577 air=1.00 t=32.73
+TANK_TIME deepest=2.21 rescues=0
+PET_CONTROLS_PASS C23 fps=30 launches=30 pads=29 retry=free
+[qa3/C24-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C24 lights=30 rescues=0
+PET_RECALL_PASS C24 fps=30 pad=23 retained=24 flightFrames=17 ticket and boosters intact
+[qa3/C25-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C25 lights=32 rescues=0
+PET_RECALL_PASS C25 fps=30 pad=24 retained=25 flightFrames=16 ticket and boosters intact
+[qa3/C26-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C26 lights=33 rescues=0
+PET_RECALL_PASS C26 fps=30 pad=24 retained=25 flightFrames=16 ticket and boosters intact
+[qa3/C27-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C27 lights=34 rescues=0
+PET_RECALL_PASS C27 fps=30 pad=25 retained=26 flightFrames=16 ticket and boosters intact
+[qa3/C28-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C28 lights=35 rescues=0
+PET_RECALL_PASS C28 fps=30 pad=26 retained=28 flightFrames=20 ticket and boosters intact
+[qa3/C29-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C29 lights=36 rescues=0
+PET_RECALL_PASS C29 fps=30 pad=26 retained=27 flightFrames=16 ticket and boosters intact
+[qa3/C30-bare-wander-slime]
+PET_WANDER_PASS C30 launches=10 energy=94.00 escaped=0
+[qa3/C30-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C30 lights=38 rescues=0
+PET_RECALL_PASS C30 fps=30 pad=28 retained=29 flightFrames=16 ticket and boosters intact
+[qa3/C5-probe-fast-controls-slime]
+PET_BUG_BLOCK crawler cleared, two plates intact
+PET_BOOST_PASS C5 60Hz
+[qa4/C11-drop-finish-recall-slow-controls-slime]
+PET_RECALL_FLOOR C11 y=-0.286 automatic=0
+PET_RECALL_EXIT C11 lights=15 rescues=0
+PET_RECALL_PASS C11 fps=30 pad=11 retained=12 flightFrames=24 ticket and boosters intact
+[qa4/C11-reload-slow-controls-slime]
+PET_RELOAD_PASS C11 checkpoint=11 flags=227
+[qa4/C12-plates-probe-fast-controls-slime]
+PET_LASER elapsed=3.033 bare=False shield=2
+PET_PLATES_PASS 3 defended, fourth ended run
+PET_BOOST_PASS C12 60Hz
+[qa4/C12-plates-probe-slow-controls-slime]
+PET_LASER elapsed=3.067 bare=False shield=2
+PET_PLATES_PASS 3 defended, fourth ended run
+PET_BOOST_PASS C12 30Hz
+[qa4/C16-probe-bare-slow-controls-slime]
+PET_OXYGEN bare=True rate=0.2000/s
+PET_BOOST_PASS C16 30Hz
+[qa4/C16-probe-fast-controls-slime]
+PET_OXYGEN bare=False rate=0.1000/s
+PET_BOOST_PASS C16 60Hz
+[qa4/C16-reload-slow-controls-slime]
+PET_RELOAD_PASS C16 checkpoint=16 flags=231
+[qa4/C17-probe-fast-controls-slime]
+PET_FISH_BLOCK air=0.79 charges=2
+PET_BOOST_PASS C17 60Hz
+[qa4/C18-wander-slime]
+PET_WANDER_PASS C18 launches=10 energy=94.00 escaped=0
+[qa4/C20-finish-recall-fast-controls-slime]
+PET_RECALL_EXIT C20 lights=24 rescues=0
+PET_RECALL_PASS C20 fps=60 pad=19 retained=23 flightFrames=45 ticket and boosters intact
+[qa4/C20-finish-recall-slow-controls-slime]
+PET_RECALL_EXIT C20 lights=24 rescues=0
+PET_RECALL_PASS C20 fps=30 pad=19 retained=23 flightFrames=22 ticket and boosters intact
+[qa4/C20-first-finish-recall-fast-controls-slime]
+PET_RECALL_EXIT C20 lights=24 rescues=0
+PET_RECALL_PASS C20 fps=60 pad=19 retained=20 flightFrames=42 ticket and boosters intact
+[qa4/C20-reload-slow-controls-slime]
+PET_RELOAD_PASS C20 checkpoint=19 flags=231
+[qa4/C20-resume-fast-controls-slime]
+PET_RESUME_PASS C20 cab settled after reload, 4/24 locks and original ticket retained
+TANK_TIME deepest=1.34 rescues=0
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+[qa4/C23-alt-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C23 depth=0.577 air=1.00 t=32.73
+TANK_TIME deepest=2.21 rescues=0
+PET_CONTROLS_PASS C23 fps=30 launches=30 pads=29 retry=free
+[qa4/C23-reload-slow-controls-slime]
+PET_RELOAD_PASS C23 checkpoint=22 flags=231
+[qa4/C30-alt-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C30 depth=0.890 air=1.00 t=23.93
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C30 fps=30 launches=39 pads=38 retry=free
+[qa4/C30-reload-slow-controls-slime]
+PET_RELOAD_PASS C30 checkpoint=28 flags=231
+[qa4/C5-probe-fast-controls-slime]
+PET_BUG_BLOCK crawler cleared, two plates intact
+PET_BOOST_PASS C5 60Hz
+[wet3/C16-bare-slow-controls-slime]
+TANK_TIME deepest=1.24 rescues=0
+PET_CONTROLS_PASS C16 fps=30 launches=21 pads=20 retry=free
+[wet3/C16-rank-fast-controls-slime]
+TANK_TIME deepest=0.62 rescues=0
+PET_CONTROLS_PASS C16 fps=60 launches=21 pads=20 retry=free
+[wet3/C17-bare-reef-slime]
+PET_REEF_PASS C17 bite waits for Retry, 32 points retained, one charge
+[wet3/C17-bare-slow-controls-slime]
+TANK_TIME deepest=1.47 rescues=0
+PET_CONTROLS_PASS C17 fps=30 launches=22 pads=21 retry=free
+[wet3/C17-rank-fast-controls-slime]
+TANK_TIME deepest=0.74 rescues=0
+PET_CONTROLS_PASS C17 fps=60 launches=22 pads=21 retry=free
+[wet3/C18-bare-reef-slime]
+PET_REEF_PASS C18 oxygen waits for Retry, 32 points retained, one charge
+[wet3/C18-bare-slow-controls-slime]
+TANK_TIME deepest=1.36 rescues=0
+PET_CONTROLS_PASS C18 fps=30 launches=23 pads=22 retry=free
+[wet3/C18-rank-fast-controls-slime]
+TANK_TIME deepest=0.68 rescues=0
+PET_CONTROLS_PASS C18 fps=60 launches=23 pads=22 retry=free
+[wet3/C18-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C18 depth=0.500 air=1.00 t=27.80
+TANK_TIME deepest=1.28 rescues=0
+PET_CONTROLS_PASS C18 fps=30 launches=23 pads=22 retry=free
+[wet3/C19-bare-slow-controls-slime]
+TANK_TIME deepest=2.54 rescues=0
+PET_CONTROLS_PASS C19 fps=30 launches=24 pads=23 retry=free
+[wet3/C19-rank-fast-controls-slime]
+TANK_TIME deepest=1.27 rescues=0
+PET_CONTROLS_PASS C19 fps=60 launches=24 pads=23 retry=free
+[wet3/C20-bare-slow-controls-slime]
+TANK_TIME deepest=2.44 rescues=0
+PET_CONTROLS_PASS C20 fps=30 launches=26 pads=24 retry=free
+[wet3/C20-rank-fast-controls-slime]
+TANK_TIME deepest=1.27 rescues=0
+PET_CONTROLS_PASS C20 fps=60 launches=26 pads=24 retry=free
+[wet3/C23-bare-slow-controls-slime]
+TANK_TIME deepest=2.21 rescues=0
+PET_CONTROLS_PASS C23 fps=30 launches=30 pads=29 retry=free
+[wet3/C23-rank-fast-controls-slime]
+TANK_TIME deepest=1.10 rescues=0
+PET_CONTROLS_PASS C23 fps=60 launches=30 pads=29 retry=free
+[wet3/C29-bare-slow-controls-slime]
+TANK_TIME deepest=2.19 rescues=0
+PET_CONTROLS_PASS C29 fps=30 launches=37 pads=36 retry=free
+[wet3/C29-rank-fast-controls-slime]
+TANK_TIME deepest=1.10 rescues=0
+PET_CONTROLS_PASS C29 fps=60 launches=37 pads=36 retry=free
+[wet3/C29-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C29 depth=0.620 air=1.00 t=26.93
+PET_HIGH_TIDE C29 depth=0.620 air=1.00 t=27.97
+PET_HIGH_TIDE C29 depth=0.620 air=1.00 t=29.00
+TANK_TIME deepest=4.13 rescues=0
+PET_CONTROLS_PASS C29 fps=30 launches=41 pads=36 retry=free
+[wet3/C30-alt-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C30 depth=0.890 air=1.00 t=23.93
+TANK_TIME deepest=0.00 rescues=0
+PET_CONTROLS_PASS C30 fps=30 launches=39 pads=38 retry=free
+[wet3/C30-bare-slow-controls-slime]
+TANK_TIME deepest=1.88 rescues=0
+PET_CONTROLS_PASS C30 fps=30 launches=39 pads=38 retry=free
+[wet3/C30-rank-fast-controls-slime]
+TANK_TIME deepest=0.94 rescues=0
+PET_CONTROLS_PASS C30 fps=60 launches=39 pads=38 retry=free
+[wet3/C30-tide-bare-slow-controls-slime]
+PET_HIGH_TIDE C30 depth=0.890 air=1.00 t=23.93
+TANK_TIME deepest=1.98 rescues=0
+PET_CONTROLS_PASS C30 fps=30 launches=39 pads=38 retry=free
+[wet3/C5-bare-reef-slime]
+PET_REEF_PASS C5 crawler, weaker launch, paid retry and pill
+[frames4/C11-gallery-probe-fast-controls-slime]
+PET_POWER normal=3.4 peak=5.1
+PET_BOOST_PASS C11 60Hz
+[frames4/C12-gallery-plates-probe-fast-controls-slime]
+PET_LASER elapsed=3.033 bare=False shield=2
+PET_PLATES_PASS 3 defended, fourth ended run
+PET_BOOST_PASS C12 60Hz
+[frames4/C12-gallery-probe-bare-slow-controls-slime]
+PET_LASER elapsed=3.033 bare=True shield=0
+PET_BOOST_PASS C12 30Hz
+[tablet4/C12-gallery-probe-bare-slow-controls-slime]
+PET_LASER elapsed=3.033 bare=True shield=0
+PET_BOOST_PASS C12 30Hz
+[tablet4/C16-gallery-probe-bare-slow-controls-slime]
+PET_OXYGEN bare=True rate=0.2000/s
+PET_BOOST_PASS C16 30Hz

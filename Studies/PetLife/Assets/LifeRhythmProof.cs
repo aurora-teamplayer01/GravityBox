@@ -14,7 +14,7 @@ namespace AlienPet.Abyss
             for(int i=0;i<4;i++)d.Need[i]=100;
             for(int n=1;n<=6;n++){
                 if(n==6)m=LifeAtlasSamples.Grown(clock:()=>fake);
-                int xp=d.XP,coins=d.Drops,crystals=d.Crystals;
+                long xp=d.XP;int coins=d.Drops,crystals=d.Crystals;
                 double energy=d.Need[2];
                 Go(Page.Train);yield return null;
                 foreach(var touch in BrowseTo(ShelfPackStart))yield return touch;

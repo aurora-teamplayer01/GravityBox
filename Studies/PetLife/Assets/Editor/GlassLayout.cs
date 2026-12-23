@@ -172,6 +172,7 @@ namespace AlienPet.Abyss
             if(control.StartFanAt>0)control.Fan=game.GetComponentInChildren<COgheSlimeFan>(true);
             control.Points=points.ToArray();control.Normals=normals.ToArray();control.Widths=widths.ToArray();
             CheckExit(control,game.Definition.Order);
+            LifeGame.CheckFieldRoute(control);
             if(!unit.IsChildOf(owner.Apparatus))unit.SetParent(owner.Apparatus,true);
         }
 
@@ -182,7 +183,7 @@ namespace AlienPet.Abyss
             const float clearance=.060f;
             var tank=c.Tank;
             var rim=new Vector2(.020f,c.Height*.5f+.0125f);
-            if(tank && tank.Roof)rim=new Vector2(rim.y,rim.x);
+            if(tank && (tank.Roof || tank.FloorExit))rim=new Vector2(rim.y,rim.x);
             float nearest=float.MaxValue;
             void Measure(Vector2 at,Vector2 half){
                 var d=at-c.Door;
@@ -195,6 +196,7 @@ namespace AlienPet.Abyss
                 if(n.x!=0)half=new Vector2(half.y,half.x);
                 var at=c.Points[i]-.006f*n;
                 Measure(at,half);
+                if(tank && tank.HasAlt(i))Measure(tank.AltPoints[i]-.006f*n,half);
                 if(!tank || tank.Marks[i].Car<0)continue;
                 // The same carriage can return several times. Test the entire
                 // swept rectangle, including a bound on the half-turn arc.

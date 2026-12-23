@@ -4,6 +4,8 @@
 
 ## Tuyến đang chơi
 
+**22/12/2026** · Đã giãn đoạn cuối. Tâm P13 và P14 cách nhau 395 mm theo chiều ngang. Xem [bố trí và phép thử mới](../../PetFoundry/TIDES.md). Các số đo cũ thuộc phiên bản trước. Xem [trợ lực đang dùng](../../PetFoundry/EARLY.md).
+
 Nâng cửa trái để miệng cửa cách nút 71 mm. [Đối chiếu trước và sau](../../../../Verification/COghePetLife/Clearance/README.md).
 
 **[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Ký sinh trùng bò trên kính. Chạm viên thuốc để hồi lực bật.
@@ -29,7 +31,7 @@ Phòng rộng **3650 × 2160 mm**. Tọa độ (x, y) tính từ đáy trái sau
 | 11 | 1650, 717 | Bệ | Đổi chốt |
 | 12 | 1246, 967 | Bệ | Đổi chốt |
 | 13 | 855, 733 | Bệ | Đổi chốt |
-| 14 | 472, 998 | Bệ | Đổi chốt |
+| 14 | 460, 998 | Bệ | Đổi chốt |
 | 15 | 0, 1286 | Vách trái · hẹn giờ | Đổi chốt |
 | 16 | 470, 1336 | Bệ | Mở cửa |
 

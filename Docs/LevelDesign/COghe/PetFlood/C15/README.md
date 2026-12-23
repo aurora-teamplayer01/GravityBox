@@ -4,6 +4,8 @@
 
 ## Tuyến đang chơi
 
+**22/12/2026** · Đã giãn đoạn cuối. Tâm P16 và P17 cách nhau 410 mm theo chiều ngang. Xem [bố trí và phép thử mới](../../PetFoundry/TIDES.md). Các số đo cũ thuộc phiên bản trước. Xem [trợ lực đang dùng](../../PetFoundry/EARLY.md).
+
 **[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Ký sinh trùng bò trên kính. Chạm viên thuốc để hồi lực bật.
 
 Nhấn đối trọng, kích đảo chiều trên cao, đón lại chính toa đó rồi nối chuyến qua thang, bè thấp và bè cao. Nhìn chốt vàng khi xe trở về. Hãy đợi toa đổi chiều, tránh rơi khỏi ray khi bật quá sớm.
@@ -28,8 +30,8 @@ Phòng rộng **4010 × 2460 mm**. Tọa độ (x, y) tính từ đáy trái nh�
 | 12 | 4010, 436 | Vách phải · hẹn giờ | Đổi chốt |
 | 13 | 3612, 694 | Bệ | Đổi chốt |
 | 14 | 3232, 946 | Bệ | Đổi chốt |
-| 15 | 2845, 1193 | Bệ | Đổi chốt |
-| 16 | 2467, 1458 | Bệ | Đổi chốt |
+| 15 | 2832, 1193 | Bệ | Đổi chốt |
+| 16 | 2427, 1458 | Bệ | Đổi chốt |
 | 17 | 2837, 1654 | Bệ trên ray 5 | Ray 5 sang phải 678 |
 | 18 | 4010, 1610 | Vách phải · hẹn giờ | Đổi chốt |
 | 19 | 3590, 1915 | Bệ | Mở cửa |

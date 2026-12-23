@@ -16,8 +16,10 @@ namespace AlienPet.Abyss
             {"Shadow Match","Missing Beat","Memory Lab","Echo Code","Ink Pipes","Twin Pipes","Lab Remix"},
             {"Track Steps","Twin Tracks","Pace Change","Hurdle Run","Low Clearance","Hill Climb","Lab Marathon"}
         };
-        static readonly string[] Flight={"Twin Spires","Cargo Climb","Reactor Run","Last Grip","Switch Sides","Crane Lift","Rail Hop","Reverse Rail",
-            "Air Pocket","Deep Dive","Float Ferry","Siphon","High Tide"};
+        static readonly string[] Flight={"Twin Spires","Cargo Climb","Reactor Run","Low Road","Jet Stream","Underbelly","Bank Shot","Thin Ice",
+            "Dive Bell","Cross Current","Pulse Gate","Ricochet","Storm Drain",
+            "Slipstream","Pinwheel","Gravity Hook","Whirlpool","Counterflow","Undertow","Polarity","Bank Run","Maelstrom","Storm Core",
+            "Moon Bounce","Spin Cycle","Sky Rail","Soft Landing","Double Take","Tidal Bore","Switchback","Cyclone","Deep Freeze","Supernova"};
 
         public static string Title(int skill,int lesson){
             if(skill==1 && lesson>=7 && lesson<7+Flight.Length)return Flight[lesson-7];

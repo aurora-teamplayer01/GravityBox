@@ -9,7 +9,6 @@ namespace AlienPet.Abyss
         bool openingWon;
         int awardShown;
         string awardAmount,awardLevel;
-        static int FloorXP(int level)=>level==1?0:level==2?10:30+40*(level-3);
         void PrepareAward(){
             awardShown=-1;
             awardLevel="Level "+d.Level+"    ·    "+(m.NextLevelXP-d.XP)+" XP to go";
@@ -18,13 +17,14 @@ namespace AlienPet.Abyss
         // A receipt, never a claim. The save is already committed before
         // either the tutorial panel or a full campaign celebration appears.
         void AwardPanel(float y,float elapsed){
-            int earned=m.LastCampaignXP,start=FloorXP(d.Level);
+            int earned=m.LastCampaignXP;
+            long start=PetLifeModel.FloorXP(d.Level);
             bool levelUp=d.XP-earned<start;
             float phase=d.Reduced?1:Clamp01((elapsed-.10f)/.80f);
             float amp=Sin(PI*phase),rise=d.Reduced?0:20*(1-SmoothStep(0,1,elapsed*4));
             y+=rise;
-            float total=d.XP-earned+earned*SmoothStep(0,1,phase);
-            int count=RoundToInt(total)-(d.XP-earned);
+            int count=RoundToInt(earned*SmoothStep(0,1,phase));
+            long total=d.XP-earned+count;
             if(count!=awardShown){
                 awardShown=count;
                 awardAmount=earned==0?"Practice complete":"+"+count+" XP";
@@ -41,15 +41,16 @@ namespace AlienPet.Abyss
                 }else ui.Icon("star",x,cy,28,Dim);
             }
             bool bonus=m.LastStarDrops>0;
-            ui.Text(awardAmount,bonus?127:195,y+53,earned>0?27+3*amp:bonus?14:22,HoneyUI,true);
+            ui.Text(awardAmount,bonus?127:195,y+53,earned>=1000 && bonus?22+2*amp:earned>0?27+3*amp:bonus?14:22,HoneyUI,true);
             if(bonus){
                 ui.Box(195,y+36,144,36,16,C(0x12505b));
                 ui.Icon("drop",216,y+54,21+amp*5,AquaUI);
-                ui.Text("+3 Drops",274,y+54,19,SignalUI,true);
+                ui.Text(receiptDoubled?"+6 Drops":"+3 Drops",274,y+54,19,SignalUI,true);
             }
-            int low=total<start?FloorXP(d.Level-1):start;
-            int high=total<start?start:m.NextLevelXP;
-            float progress=Clamp01((total-low)/Max(1,high-low));
+            int shownLevel=PetLifeModel.LevelForXP(total);
+            long low=PetLifeModel.FloorXP(shownLevel);
+            long high=PetLifeModel.FloorXP(shownLevel+1);
+            float progress=Clamp01((total-low)/(float)(high-low));
             Meter(65,y+85,260,progress,AquaUI,10);
             if(amp>0)ui.Glow(65+260*progress,y+90,16,Alpha(White,.85f*amp));
             ui.Text(levelUp && phase<.92f?"LEVEL UP!":awardLevel,195,y+(bonus?123:113),16,SignalUI,true);
@@ -92,7 +93,7 @@ namespace AlienPet.Abyss
             int next=lesson+1<ChapterNumbers.Length?lesson+1:m.NextCampaign;
             if(!m.Unlocked(1,next))next=m.NextCampaign;
             if(m.Unlocked(1,next)){
-                if(Button(RoomButton(next),37,687,316,60,HoneyUI)){CampaignAction(next);return;}
+                if(Button(RoomButton(next),37,687,316,60,HoneyUI)){LeaveReceipt(()=>CampaignAction(next));return;}
             }else{
                 Page target=Page.Train;
                 if(d.Stage<PetLifeModel.CampaignStage(next)){
@@ -111,14 +112,17 @@ namespace AlienPet.Abyss
                 ui.Text(hint,195,669,14,LabelUI,true);
                 string label=target==Page.Map?"Earn campaign XP":target==Page.Train?"Choose a drill":NextLabel(target);
                 if(Button(label,37,687,316,60,Mint)){
-                    if(target==Page.Map && m.CampaignReplay>=0)CampaignAction(m.CampaignReplay);
-                    else if(target==Page.Map)CampaignMap();
-                    else if(target==Page.Train)Go(Page.Train);
-                    else FollowStep(target);
+                    LeaveReceipt(()=>FollowCampaignTarget(target));
                     return;
                 }
             }
-            if(Button("Campaign",37,757,316,53)||back)CampaignMap();
+            if(Button("Campaign",37,757,316,53)||back)LeaveReceipt(CampaignMap);
+        }
+        void FollowCampaignTarget(Page target){
+            if(target==Page.Map && m.CampaignReplay>=0)CampaignAction(m.CampaignReplay);
+            else if(target==Page.Map)CampaignMap();
+            else if(target==Page.Train)Go(Page.Train);
+            else FollowStep(target);
         }
     }
 }

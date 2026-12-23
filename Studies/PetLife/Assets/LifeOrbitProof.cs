@@ -49,7 +49,7 @@ namespace AlienPet.Abyss
             foreach(int stage in new[]{0,3,PetLifeModel.MaxStage}){
                 while(d.Stage<stage){PrepareMolt();Check(m.Evolve(),"test evolution");}
                 for(int i=0;i<4;i++)d.Need[i]=95;
-                int xp=d.XP;
+                long xp=d.XP;
                 foreach(var roomPage in new[]{Page.Home,Page.Rest,Page.Kitchen,Page.Bath,Page.Sun,Page.Sleep,Page.Toys}){
                     Go(roomPage);
                     for(int i=0;i<12;i++)yield return null;

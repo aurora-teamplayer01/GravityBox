@@ -53,6 +53,7 @@ namespace AlienPet.Abyss
         Lineage earlierForm;
 
         void OpenPortrait(bool compare=false){
+            albumCamera=page==Page.Album;
             Lineage form=d.Album[album].Body;
             formName=FormTitle(form);
             formStage="E"+album;
@@ -84,6 +85,8 @@ namespace AlienPet.Abyss
         }
 
         void ClosePortrait(){
+            if(studioOpen)world?.Studio(0);
+            studioOpen=studioConfirm=albumCamera=frozenStudio=false;
             poseHeld=pairedPhoto=currentGlow=false;
             portraitEdge=544;
             if(earlierPet==null)return;
@@ -128,45 +131,63 @@ namespace AlienPet.Abyss
         }
 
         void Portrait(){
+            if(!StudioAllowed)studioOpen=studioConfirm=false;
             if(!takingPhoto&&!PetPhotoFile.Busy){
-                if(Round("back",36,47)||back){BackToAlbum();return;}
-                if(album>0){
-                    if(Button("Solo",76,22,112,50,pairedPhoto?default:AquaUI))FramePhoto(false,0);
-                    if(Button("Then & now",196,22,175,50,pairedPhoto?AquaUI:default))FramePhoto(true,earlier);
-                }else Title("First portrait");
+                if(Round("back",36,47)||back){
+                    if(studioConfirm)studioConfirm=false;
+                    else if(studioOpen)studioOpen=false;
+                    else {BackToAlbum();return;}
+                    poseHeld=false;
+                }
+                if(studioOpen)StudioControls();
+                else PortraitControls();
                 if(p.Down&&p.In(0,96,390,585)){poseHeld=true;startPose=poseAngle;}
                 if(poseHeld&&(p.Held||p.Up)){
                     poseAngle=DeltaAngle(0,startPose+(firstX-p.X)*.9f);
-                    if(p.Up&&travel<9&&p.Distance(firstX,firstY)<9){BackToAlbum();return;}
+                    if(p.Up&&travel<9&&p.Distance(firstX,firstY)<9){
+                        if(!studioOpen){BackToAlbum();return;}
+                        if(!studioConfirm)StudioGreeting();
+                    }
                 }
                 if(p.Up||ui.Interrupted)poseHeld=false;
-                if(pairedPhoto && album>1){
-                    if(Round("back",42,731))FramePhoto(true,(earlier+album-1)%album);
-                    if(Round("arrow",188,731))FramePhoto(true,(earlier+1)%album);
-                    ui.Box(71,711,88,40,15,DeckUI);
-                    ui.Text(portraitThen,115,731,15,LabelUI,true);
-                }else{
-                    if(Button("Face front",18,706,185,50))poseAngle=0;
-                }
-                if(Button("Save photo",220,706,151,50,HoneyUI)){
-                    takingPhoto=true;
-                    StartCoroutine(PrintPhoto());
-                }
-                if(album==d.Stage&&(d.Dye!=d.Album[album].Dye || !d.Ink.SameAs(d.Album[album].Ink))){
-                    if(Button(currentGlow?"Show original":"Show my colour",18,774,185,48))currentGlow=!currentGlow;
-                    ui.Box(220,778,151,40,15,DeckUI);
-                    ui.Text(currentGlow?(d.Ink.Empty && (uint)d.Dye<InkNames.Length?InkNames[d.Dye]:"My ink"):"Original",295,798,15,White,true);
-                }else{
-                    ui.Box(52,778,286,40,15,DeckUI);
-                    ui.Icon("rotate",79,798,20,AquaUI);
-                    ui.Text("Drag to turn   ·   Tap to return",210,798,15,White,true);
-                }
             }
             petTurn=poseAngle;
             py=portraitEdge;
             factor=PhotoScale(album,pairedPhoto);
             if(pairedPhoto){px=laterX;petTurn+=4;}
-            ComposePhoto();
+            if(InStudio)StudioFrame();
+            else{world.Studio(0);frozenStudio=false;ComposePhoto();}
+        }
+
+        void PortraitControls(){
+            if(album>0){
+                if(Button("Solo",76,22,112,50,pairedPhoto?default:AquaUI))FramePhoto(false,0);
+                if(Button("Then & now",196,22,175,50,pairedPhoto?AquaUI:default))FramePhoto(true,earlier);
+            }else Title("First portrait");
+            if(pairedPhoto && album>1){
+                if(Round("back",42,731))FramePhoto(true,(earlier+album-1)%album);
+                if(Round("arrow",188,731))FramePhoto(true,(earlier+1)%album);
+                ui.Box(71,711,88,40,15,DeckUI);
+                ui.Text(portraitThen,115,731,15,LabelUI,true);
+            }else if(StudioAllowed && !pairedPhoto){
+                if(Button("Front",18,706,77,50))poseAngle=0;
+                if(Button("Studio",104,706,105,50))OpenStudio();
+            }else{
+                if(Button("Face front",18,706,185,50))poseAngle=0;
+            }
+            if(Button("Save photo",220,706,151,50,HoneyUI)){
+                takingPhoto=true;
+                StartCoroutine(PrintPhoto());
+            }
+            if(album==d.Stage&&(d.Dye!=d.Album[album].Dye || !d.Ink.SameAs(d.Album[album].Ink))){
+                if(Button(currentGlow?"Show original":"Show my colour",18,774,185,48))currentGlow=!currentGlow;
+                ui.Box(220,778,151,40,15,DeckUI);
+                ui.Text(currentGlow?(d.Ink.Empty && (uint)d.Dye<InkNames.Length?InkNames[d.Dye]:"My ink"):"Original",295,798,15,White,true);
+            }else{
+                ui.Box(52,778,286,40,15,DeckUI);
+                ui.Icon("rotate",79,798,20,AquaUI);
+                ui.Text("Drag to turn   ·   Tap to return",210,798,15,White,true);
+            }
         }
 
         void BackToAlbum(){

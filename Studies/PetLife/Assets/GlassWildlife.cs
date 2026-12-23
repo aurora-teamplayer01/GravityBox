@@ -17,7 +17,7 @@ namespace AlienPet.Abyss
         internal int BugCount, PillCount;
         internal struct Shoal {
             public Vector2 Home,Half,Target,Focus;
-            public float Chase,Approach;
+            public float Chase,Approach,Quiet;
             public bool Within(Vector2 at){
                 var v=at-Home;
                 return v.x*v.x/(Half.x*Half.x)+v.y*v.y/(Half.y*Half.y)<1;
@@ -30,7 +30,8 @@ namespace AlienPet.Abyss
                     SmoothStep(0,1,InverseLerp(.85f,1,Approach)));
             }
             public bool Step(Vector2 here,bool exposed,float clock,float dt,float grace){
-                float desired=exposed && Within(here)?1:0;
+                float desired=Quiet<=0 && exposed && Within(here)?1:0;
+                Quiet=Max(0,Quiet-dt);
                 Chase=desired>0?Min(1,Chase+dt/grace):0;
                 Approach=MoveTowards(Approach,Chase,dt*1.72f);
                 // Keep fish in their own region even while the target escapes.
@@ -39,7 +40,7 @@ namespace AlienPet.Abyss
                 return Chase>=1 && (Fish(clock,0)-here).sqrMagnitude<=.038f*.038f;
             }
         }
-        internal readonly Shoal[] Shoals=new Shoal[2];
+        internal readonly Shoal[] Shoals;
         internal int ShoalCount;
         internal float Warning;
         internal float Clock;
@@ -49,12 +50,29 @@ namespace AlienPet.Abyss
             Bugs[BugCount++]=new Crawler{Home=new Vector2(mirror*x*.001f,lo+.024f),Axis=new Vector2(.039f,0)};
         }
         void Capsule(int x,int y)=>Pills[PillCount++]=new Vector2(mirror*x*.001f,y*.001f);
-        // Tank coordinates use mm measured from the initial dock-side corner.
-        void Bay(int x,int y,int rx,int ry){
-            var a=new Vector2(mirror*(x*.001f-half),lo+y*.001f);
-            Shoals[ShoalCount++]=new Shoal{Home=a,Half=new Vector2(rx,ry)*.001f,Target=a,Focus=a};
+        // Authored room coordinates. Mirroring based on exit side would
+        // put hazards in solid dividers when the exit is on the left.
+        internal GlassWildlife(float width,Vector2[] fishes,Vector2[] bugs,Vector2[] pills){
+            Shoals=new Shoal[fishes.Length];
+            foreach(var p in fishes)
+                Shoals[ShoalCount++]=new Shoal{Home=p,Half=new Vector2(.12f,.09f),Target=p,Focus=p};
+            foreach(var p in bugs){
+                var axis=Abs(p.x)>width*.5f-.04f?Vector2.up:Vector2.right;
+                Bugs[BugCount++]=new Crawler{Home=p,Axis=axis*.055f};
+            }
+            foreach(var p in pills)Pills[PillCount++]=p;
+            fixedPills=PillCount;
+        }
+        internal void Crossing(Vector2 a,Vector2 b,float surface){
+            if(ShoalCount>=Shoals.Length)return;
+            var p=(a+b)*.5f;
+            p.y=Min(surface-.072f,p.y+.085f);
+            var halfSize=new Vector2(Min(.135f,Abs(b.x-a.x)*.34f),.107f);
+            if(halfSize.x<.05f)return;
+            Shoals[ShoalCount++]=new Shoal{Home=p,Half=halfSize,Target=p,Focus=p};
         }
         internal GlassWildlife(int room,float floor,float width,bool flipped){
+            Shoals=new Shoal[2];
             lo=floor; half=width*.5f;mirror=flipped?-1:1;
             switch(room){
                 case 5:Crawl(145);Capsule(-207,425);break;
@@ -65,16 +83,6 @@ namespace AlienPet.Abyss
                     // Patrol the right-hand pane above the first two shelves.
                     Bugs[BugCount++]=new Crawler{Home=new Vector2(half-.024f,.805f),Axis=new Vector2(0,.048f)};
                     Capsule(94,331);Capsule(305,1112);break;
-                case 11:Crawl(-1440);Crawl(-1135);Capsule(-1424,244);break;
-                case 12:Crawl(-1090);Crawl(-630);Capsule(-1413,264);break;
-                case 13:Crawl(-1235);Crawl(-815);Crawl(-562);Capsule(-1200,189);Capsule(84,100);break;
-                case 14:Crawl(-1037);Crawl(-661);Crawl(365);Capsule(-432,435);Capsule(726,-240);break;
-                case 15:Crawl(-1155);Crawl(-301);Crawl(211);Capsule(-846,4);Capsule(865,108);break;
-                case 16:Bay(1605,113,153,124);break;
-                case 17:Bay(435,111,140,131);Bay(3680,121,166,135);break;
-                case 18:Bay(1938,98,152,118);Bay(2750,111,125,130);break;
-                case 19:Bay(460,119,131,148);Bay(2393,121,145,143);break;
-                case 20:Bay(3291,121,173,142);Bay(5110,245,214,155);break;
             }
             fixedPills=PillCount;
         }
@@ -91,7 +99,7 @@ namespace AlienPet.Abyss
         internal void Reset(){
             Warning=Clock=0;Threat=-1;
             for(int i=0;i<ShoalCount;i++){
-                ref var s=ref Shoals[i];s.Approach=s.Chase=0;s.Focus=s.Target=s.Home;
+                ref var s=ref Shoals[i];s.Approach=s.Chase=s.Quiet=0;s.Focus=s.Target=s.Home;
             }
         }
         internal int Threat=-1;

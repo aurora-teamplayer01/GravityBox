@@ -108,7 +108,7 @@ static class PetLifeChecks
         Time(m,1800);
         Check(m.Play(0) && p.ToyPlays[0]==4 && p.Care[3]==3);
         Check(!m.BuyToy(2) && !m.Play(2));
-        p.XP=3000;p.Drops=15;p.Reserved=12;
+        p.XP=PetLifeModel.FloorXP(77);p.Drops=15;p.Reserved=12;
         Check(!m.BuyToy(2) && m.BuyToy(2,true) && !m.BuyToy(2) && m.Play(2));
         Check(p.Drops==7 && p.Reserved==7);
         p.Need[0]=0;
@@ -134,7 +134,7 @@ static class PetLifeChecks
         Check(m.Data.Need.SequenceEqual(new double[]{79,100,84,85}));
     }
     static void Pass(PetLifeModel m,int lesson){
-        int xp=m.Data.XP,award=m.CampaignXP(lesson);
+        long xp=m.Data.XP;int award=m.CampaignXP(lesson);
         Check(award>0 && m.Begin(1,lesson) && m.Win() && m.Reward());
         Check(m.Data.XP==xp+award && m.LastTrainingUnits==0);
     }
@@ -370,7 +370,7 @@ static class PetLifeChecks
         // should lose a completed region or collect its XP a second time.
         for(int step=0;step<3;step++)for(int part=0;part<(step==2?2:3);part++){
             Check(m.Wash(step,part,true));
-            int xp=m.Data.XP;
+            long xp=m.Data.XP;
             m=Reload(dir);
             Check(m.Data.XP==xp && !m.Wash(step,part,true) && !m.CanTrain);
         }
@@ -421,11 +421,11 @@ static class PetLifeChecks
         var m=New(dir,true);Graduate(m);
         Check(m.Data.XP==30 && m.TrainingXPLeft==0 && m.Evolve());
         Clear(m,0);Pass(m,3);
-        Check(m.Data.XP==50 && m.LastTrainingXP==0 && m.Sunbathe(12) && !m.Ready);
+        Check(m.Data.XP==51 && m.LastTrainingXP==0 && m.Sunbathe(12) && !m.Ready);
         Clear(m,2);Clear(m,3);
         Check(m.Evolve());
         m=Reload(dir);
-        Check(m.Data.Stage==2 && m.Data.XP==50 && m.TrainingXPLeft==4 && m.TrainingXPWait==0);
+        Check(m.Data.Stage==2 && m.Data.XP==51 && m.TrainingXPLeft==4 && m.TrainingXPWait==0);
         Check(m.SunLeft==0 && m.Data.SunCredit==0); // a molt only resets pigment history
         return m;
     }
@@ -437,30 +437,30 @@ static class PetLifeChecks
         string id=m.Data.Run.Id;
         Check(m.Begin(0) && m.Data.Need[2]==82 && m.Win(id));
         m=Reload(dir);
-        Check(!m.Reward(0,id) && !m.Reward(-1,"different") && m.Data.XP==50);
+        Check(!m.Reward(0,id) && !m.Reward(-1,"different") && m.Data.XP==51);
         string block=Path.Combine(dir,"coghe-life-"+((m.Data.Revision+1)&1)+".sav.tmp");
         Directory.CreateDirectory(block);
         Check(!m.Reward(-1,id) && m.Error!=null && m.TrainingXPLeft==4 && m.LastTrainingXP==0);
-        Check(m.Data.Run.Won && m.Data.XP==50 && m.Data.Drops==10 && m.Total==25);
+        Check(m.Data.Run.Won && m.Data.XP==51 && m.Data.Drops==10 && m.Total==25);
         Directory.Delete(block);
         Check(m.Reward(-1,id) && m.LastTrainingXP==2 && !m.Reward(-1,id));
         m=Reload(dir);
-        Check(m.Data.XP==52 && m.TrainingXPLeft==3 && m.Data.Drops==25 && m.Total==40);
+        Check(m.Data.XP==53 && m.TrainingXPLeft==3 && m.Data.Drops==25 && m.Total==40);
         for(int i=1;i<=3;i++){
             Time(m,60);
             Clear(m,i);
-            Check(m.Data.XP==52+2*i && m.TrainingXPLeft==3-i);
+            Check(m.Data.XP==53+2*i && m.TrainingXPLeft==3-i);
         }
         Check(m.TrainingXPWait==Day-180);
         Check(m.Begin(0) && m.UseOriginal() && m.Win() && m.Reward());
-        Check(m.LastTrainingXP==0 && m.Data.XP==58 && m.Data.Drops==45 && m.Data.Crystals==7 && m.Total==60);
-        Check(m.Begin(0) && m.Abandon() && m.Data.XP==58 && m.TrainingXPLeft==0);
+        Check(m.LastTrainingXP==0 && m.Data.XP==59 && m.Data.Drops==45 && m.Data.Crystals==7 && m.Total==60);
+        Check(m.Begin(0) && m.Abandon() && m.Data.XP==59 && m.TrainingXPLeft==0);
         Time(m,Day-m.SleepSeconds-181);
         Check(m.Sleep());clock+=m.Remaining;
         m=Reload(dir);
         Check(m.TrainingXPWait==1 && m.TrainingXPLeft==0);
         Care(m);
-        int xp=m.Data.XP;
+        long xp=m.Data.XP;
         Check(m.Begin(0) && m.Win() && m.TrainingXPLeft==0);
         clock++; // award time, not Begin or Win, owns this slot
         Check(m.Reward() && m.LastTrainingXP==2 && m.Data.XP==xp+2);
@@ -477,17 +477,17 @@ static class PetLifeChecks
         Check(m.Evolve() && m.TrainingXPLeft==1);
         m=Reload(dir);
         Check(m.Data.Stage==3 && m.TrainingXPLeft==1);
-        m.Data.XP=628; // Lv18 unlocks a free toy at 630
+        m.Data.XP=PetLifeModel.FloorXP(18)-2; // A drill unlocks the free toy.
         Check(m.Data.Toys[5]==0);
         Clear(m,2);
-        Check(m.Data.XP==630 && m.Data.Level==18 && m.Data.Toys[5]==1 && m.Data.Toys[4]==0 && m.TrainingXPWait==60);
+        Check(m.Data.XP==PetLifeModel.FloorXP(18) && m.Data.Level==18 && m.Data.Toys[5]==1 && m.Data.Toys[4]==0 && m.TrainingXPWait==60);
         Console.WriteLine("Training XP passed: grant on claim, duplicate and failed writes, staggered 24 h expiry, level-up and molt.");
     }
     static void Lessons(){
-        var m=New(); m.Data.XP=3000;
+        var m=New(); m.Data.XP=PetLifeModel.FloorXP(77);
         Check(!m.Unlocked(1,1) && !m.Unlocked(4,0) && !m.Unlocked(1,-1) && !m.Unlocked(0,7));
         for(int s=0;s<4;s++)for(int l=0;l<(s==1?PetLifeModel.CampaignLength:7);l++){
-            if(s==1)m.Data.CampaignAccess|=1<<l; // old rights, one room at a time
+            if(s==1)m.Data.CampaignAccess|=1L<<l; // old rights, one room at a time
             Care(m);Check(m.Unlocked(s,l) && !m.Cleared(s,l));
             for(int next=l+1;next<(s==1?PetLifeModel.CampaignLength:7);next++){
                 Check(m.MissingLesson(s,next)==l && !m.Unlocked(s,next) && !m.Begin(s,next));
@@ -499,7 +499,7 @@ static class PetLifeChecks
         }
         Check(m.Data.Lessons==int.MaxValue && m.Total==105);
         // Old saves could take a side route. Keep replay rights and the paid run.
-        var old=New();old.Data.XP=3000;Care(old);
+        var old=New();old.Data.XP=PetLifeModel.FloorXP(77);Care(old);
         old.Data.Lessons=1<<PetLifeModel.LessonIndex(2,4);
         Check(old.Unlocked(2,4)&&!old.Unlocked(2,5)&&old.MissingLesson(2,5)==0);
         Check(old.Begin(2,4));old.Data.Lessons=0;
@@ -508,7 +508,7 @@ static class PetLifeChecks
     }
     static void Ranks(){
         string dir=Path.Combine(folder,"ranks");
-        var m=New(dir); m.Data.XP=3000;m.Data.CampaignAccess=(1<<PetLifeModel.CampaignLength)-1;
+        var m=New(dir); m.Data.XP=PetLifeModel.FloorXP(77);m.Data.CampaignAccess=(1L<<PetLifeModel.CampaignLength)-1;
         for(int s=0;s<4;s++)for(int l=0;l<(s==1?PetLifeModel.CampaignLength:7);l++){
             Check(m.Clears(s,l)==0 && m.Begin(s,l));
             Check(!m.UseOriginal() && m.Abandon() && !m.Cleared(s,l));Care(m);
@@ -535,6 +535,7 @@ static class PetLifeChecks
         Check(m.Begin(1,0));m.Data.Run.Lights=5;Check(m.Save());
         m=Reload(dir);
         Check(m.Data.Run.Lights==5 && m.UseOriginal() && m.Data.Run.Lights==0);
+        PetArchiveFixture.KeepOriginalRooms(m.Data);
         WriteOldSave(dir,m.Data,1);
         var seed=m.Data.Seed;var points=m.Total;int coins=m.Data.Drops;
         m=Reload(dir);
@@ -557,16 +558,13 @@ static class PetLifeChecks
         // Downgrade new recipes to the unmodified legacy fields for the fixture.
         var savedGenes=p.Album.Select(page=>page.Genes).ToArray();
         foreach(var page in p.Album)page.Genes=LegacyRecipe(page.Genes,version);
-        int actualXP=p.XP;
-        if(version<6)p.XP-=p.XP%10; // legacy rewards were multiples of ten
         new PetArchive(dir).Write(p);
-        p.XP=actualXP;
         for(int i=0;i<p.Album.Count;i++)p.Album[i].Genes=savedGenes[i];
-        var saved=File.ReadAllBytes(path);
-        Check(BitConverter.ToInt32(saved,4)==14 && version>=1 && version<=8);
+        var saved=PetArchiveFixture.OldXP(File.ReadAllBytes(path),p,version);
+        Check(BitConverter.ToInt32(saved,4)==16 && version>=1 && version<=8);
         Check(p.Ink.Empty && p.Album.All(page=>page.Ink.Empty));
         // v11: one empty marker for the live pet and each unpainted page.
-        int trailer=11+2+5*PetLifeModel.CampaignLength+1+p.Album.Count+197+(p.Run==null?0:5);
+        int trailer=11+2+5*PetArchiveFixture.LegacyRooms+1+p.Album.Count+197+(p.Run==null?0:5);
         // v9 appends the pet day, sleep start and active run's energy cost.
         int remove=trailer+sizeof(int)+sizeof(long)+(p.Run==null?0:sizeof(int));
         // v8 appends the elapsed care seconds and four need integrals.
@@ -637,7 +635,7 @@ static class PetLifeChecks
         Care(m);
         for(int k=0;k<4;k++){Care(m);Pass(m,k);}
         Care(m);
-        m.Data.XP=150;
+        m.Data.XP=PetLifeModel.FloorXP(6);
         Check(m.Evolve());
         // Old E2 required another eight wins. Simulate one subsequent
         // training win and a replay which was interrupted during a launch.
@@ -647,7 +645,7 @@ static class PetLifeChecks
         m.Data.Drops+=5;m.Data.Stats[1]+=4;m.Data.Stats[0]++;
         m.Data.Crystals=m.Data.Wins=1;m.Data.Reserved=3;
         m.Data.Clears[PetLifeModel.LessonIndex(1,0)]=4;
-        Care(m);m.Data.XP=150;
+        Care(m);m.Data.XP=PetLifeModel.FloorXP(6);
         Check(m.Begin(1,0));
         string id=m.Data.Run.Id;
         if(format==2)m.Data.Run.Lights=1;
@@ -665,7 +663,7 @@ static class PetLifeChecks
             m=Reload(dir);
             var g=m.Goal;
             int fresh=wins[i]-previous;
-            Check(m.Data.LegacyLadder && m.Data.Stage==i+2 && g.Level==level[i] && g.XP==30+(level[i]-3)*40);
+            Check(m.Data.LegacyLadder && m.Data.Stage==i+2 && g.Level==level[i] && g.XP==PetLifeModel.FloorXP(level[i]));
             Check(g.Fresh==fresh && g.Total==5*wins[i] && g.Min==wins[i]/4 &&
                 g.Crystals==fresh && g.Drops==fresh*3);
             // Check the original transaction at each old threshold and
@@ -789,14 +787,14 @@ static class PetLifeChecks
         Check(m.Data.Run.ArcadeScore==125 && m.ArcadeBest(0,0)==0 && !m.Win(id,250));
         Check(!m.Reward(0,id) && !m.Reward(1,"stale"));
         FailWrite(()=>m.Reward(1,id));
-        Check(m.Data.Run.Won && m.ArcadeClears(0,0)==0 && m.Total==25 && m.Data.XP==50 && m.Data.Drops==10);
+        Check(m.Data.Run.Won && m.ArcadeClears(0,0)==0 && m.Total==25 && m.Data.XP==51 && m.Data.Drops==10);
         Check(m.Data.Run.ArcadeScore==125 && m.ArcadeBest(0,0)==0);
         Check(m.Reward(1,id) && !m.Reward(1,id));
         m=Reload(dir);
         Check(m.ArcadeClears(0,0)==1 && m.ArcadeUnlocked(0,1) && !m.ArcadeUnlocked(1,1));
         Check(m.ArcadeBest(0,0)==125 && m.ArcadeBest(0,1)==0 && m.ArcadeBest(1,0)==0);
         Check(m.Data.Wins==3 && m.Total==40 && m.Data.Drops==25 && m.Data.Crystals==3 && m.Data.Reserved==9);
-        Check(m.Data.XP==52 && m.TrainingXPLeft==3 && m.Data.Clears.SequenceEqual(records) && m.Data.Lessons==lessons);
+        Check(m.Data.XP==53 && m.TrainingXPLeft==3 && m.Data.Clears.SequenceEqual(records) && m.Data.Lessons==lessons);
         Check(m.BeginArcade(0,1) && !m.Win(id) && m.Refund() && m.Data.Need[2]==82);
         Check(m.BeginArcade(0,1) && m.Abandon() && m.Data.Need[2]==76 && m.ArcadeClears(0,1)==0);
         Clear(m,0);
@@ -807,7 +805,7 @@ static class PetLifeChecks
             Check(m.ArcadeBest(0,0)==best);
         }
         Check(m.ArcadeBest(0,0)==175 && m.Data.Drops==45 && m.Data.Crystals==7 && m.Total==60);
-        Check(m.LastTrainingXP==0 && m.Data.XP==58 && m.TrainingXPLeft==0 && m.ArcadeClears(0,0)==4);
+        Check(m.LastTrainingXP==0 && m.Data.XP==59 && m.TrainingXPLeft==0 && m.ArcadeClears(0,0)==4);
         Check(m.Data.Need[2]==52);
         m.Data.Need[2]=5;
         Check(!m.BeginArcade(0,0) && m.Sleep() && !m.BeginArcade(0,0));
@@ -1154,7 +1152,7 @@ static class PetLifeChecks
         Check(!m.Ready && !m.Evolve() && m.Total>=1790 && p.Stats.Min()>=89);
         Check(p.Drops==m.Total-1074 && p.Crystals==m.Total/5-358 && p.Level>=86 && p.Album.Count==11);
         Time(m,Day);Care(m);
-        int xp=p.XP,gems=p.Crystals,coins=p.Drops;
+        long xp=p.XP;int gems=p.Crystals,coins=p.Drops;
         long total=m.Total;
         Clear(m,0);
         Check(p.Drops==coins+15 && p.Crystals==gems && m.Total==total+15 && p.XP==xp+2);
@@ -1215,7 +1213,7 @@ static class PetLifeChecks
             }
         }
         Check(lab.Data.Wins==0 && lab.Total==0 && lab.Data.Drops==500 && !lab.Evolve());
-        int xp=lab.Data.XP;
+        long xp=lab.Data.XP;
         Clear(lab,0);
         Check(lab.Data.Stage==0 && lab.Data.XP==xp && lab.Data.Need[2]==100);
         Check(!lab.ArcadeUnlocked(0,0) && !lab.BeginArcade(0,0));

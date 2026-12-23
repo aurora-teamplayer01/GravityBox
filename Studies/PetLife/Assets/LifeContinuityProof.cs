@@ -35,7 +35,7 @@ namespace AlienPet.Abyss
             for(int i=0;i<90;i++)yield return Press(195,690,i==0);
             yield return Release(195,690);
             double energy=d.Need[2];
-            int xp=d.XP,drops=d.Drops;
+            long xp=d.XP;int drops=d.Drops;
             Check(page==Page.Win && d.Run==null && GameUnlocked(1),"can continue to tier 2");
             yield return Press(195,717);yield return Release(195,717);
             Check(page==Page.Arcade && lesson==1 && d.Run==null && d.Need[2]==energy && d.XP==xp && d.Drops==drops,"next tier without double payment");

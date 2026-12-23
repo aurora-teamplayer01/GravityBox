@@ -1,0 +1,58 @@
+0.00 START full at 1284x2778 breaks=0 videos=0 wait=0 moves=0
+8.86 C01 gameplay breaks=0 videos=0 wait=0 moves=0
+16.30 C01 receipt First three rooms breaks=0 videos=0 wait=0 moves=0
+17.10 C02 gameplay breaks=0 videos=0 wait=0 moves=0
+18.02 pulse Slime None room 2 breaks=0 videos=0 wait=0 moves=0
+29.15 C02 receipt First three rooms breaks=0 videos=0 wait=0 moves=0
+29.95 C03 gameplay breaks=0 videos=0 wait=0 moves=0
+36.02 pulse Slime None room 3 breaks=0 videos=0 wait=0 moves=0
+43.92 C03 receipt First three rooms breaks=0 videos=0 wait=0 moves=0
+44.72 C04 gameplay breaks=0 videos=0 wait=0 moves=0
+54.02 pulse Slime None room 4 breaks=0 videos=0 wait=0 moves=0
+66.92 C04 receipt Ready breaks=0 videos=0 wait=0 moves=0
+66.95 interstitial start breaks=1 videos=0 wait=90 moves=2
+72.03 pulse Win Interstitial room 0 breaks=1 videos=0 wait=90 moves=2
+72.69 one-time invitation breaks=1 videos=0 wait=90 moves=2
+74.75 return Map breaks=1 videos=0 wait=90 moves=2
+74.77 play Smash Lab breaks=1 videos=0 wait=90 moves=2
+79.72 pause 4s wait unchanged at 90 breaks=1 videos=0 wait=90 moves=1
+85.99 win Smash Lab pair=1 Waiting for a second lesson breaks=1 videos=0 wait=86 moves=0
+87.54 play Candy Vault breaks=1 videos=0 wait=86 moves=0
+90.04 pulse Arcade None room 0 breaks=1 videos=0 wait=84 moves=0
+91.53 win Candy Vault pair=0 90 s break breaks=1 videos=0 wait=84 moves=0
+93.07 first pair suppressed breaks=1 videos=0 wait=84 moves=0
+108.04 pulse Slime None room 16 breaks=1 videos=0 wait=70 moves=0
+126.04 pulse Slime None room 16 breaks=1 videos=0 wait=52 moves=0
+144.04 pulse Slime None room 16 breaks=1 videos=0 wait=34 moves=0
+162.06 pulse Slime None room 16 breaks=1 videos=0 wait=16 moves=0
+178.03 water C16 retries=16 elapsed=84.91 breaks=1 videos=0 wait=0 moves=0
+179.08 play Living Bridge breaks=1 videos=0 wait=0 moves=0
+180.06 pulse Arcade None room 0 breaks=1 videos=0 wait=0 moves=0
+189.76 win Living Bridge pair=1 Waiting for a second lesson breaks=1 videos=0 wait=0 moves=0
+191.31 play Bubble Dive breaks=1 videos=0 wait=0 moves=0
+198.06 pulse Arcade None room 0 breaks=1 videos=0 wait=0 moves=0
+201.96 win Bubble Dive pair=0 Ready breaks=1 videos=0 wait=0 moves=0
+203.51 interstitial start breaks=2 videos=0 wait=90 moves=2
+209.23 return Train breaks=2 videos=0 wait=90 moves=2
+209.23 PASS real interval 134.48s breaks=2 videos=0 wait=90 moves=2
+209.23 PASS campaign breaks=2 videos=0 wait=90 moves=2
+209.23 independent reward trial breaks=2 videos=0 wait=90 moves=2
+213.33 C12 chip free breaks=0 videos=0 wait=0 moves=0
+216.06 pulse Slime Resume room 12 breaks=0 videos=0 wait=0 moves=0
+216.53 C12 extra shield earned, no time drift breaks=0 videos=0 wait=0 moves=0
+222.16 C12 laser 4->3 breaks=0 videos=0 wait=0 moves=0
+226.70 C12 chip video breaks=0 videos=0 wait=0 moves=0
+232.95 boost video start breaks=0 videos=1 wait=90 moves=2
+234.07 pulse Slime Video room 12 breaks=0 videos=1 wait=90 moves=2
+249.65 C12 extra shield earned, no time drift breaks=0 videos=1 wait=90 moves=2
+252.08 pulse Slime None room 12 breaks=0 videos=1 wait=88 moves=2
+255.28 C12 laser 4->3 breaks=0 videos=1 wait=85 moves=2
+268.47 PASS C12 win, no inter after video breaks=0 videos=1 wait=74 moves=1
+270.08 pulse Settings Desk room 0 breaks=0 videos=1 wait=74 moves=1
+273.55 Remove Ads local confirmed breaks=0 videos=1 wait=74 moves=1
+284.69 egg video 1 reduced=0 breaks=0 videos=2 wait=90 moves=2
+288.08 pulse Evolve Video room 0 breaks=0 videos=3 wait=90 moves=2
+302.27 egg video 2 reduced=300 breaks=0 videos=3 wait=90 moves=2
+304.28 PASS egg and purchase breaks=0 videos=3 wait=90 moves=2
+ERROR System.InvalidOperationException: combined count page=Evolve panel=None room=12 reason=Video this run model=
+304.35 FINISH status=-1 measuredInter=2 offers=2 shownVideos=3 breaks=0 videos=3 wait=90 moves=2

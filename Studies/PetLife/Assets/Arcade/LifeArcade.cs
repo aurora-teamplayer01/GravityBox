@@ -169,7 +169,7 @@ namespace AlienPet.Abyss
             }
             if(Button(arcadeTier<0?"All games":"Leave lesson",44,680,302,59)||back){
                 if(arcadeTier>=0){
-                    if(d.Run!=null&&!m.Abandon())return;
+                    if(d.Run!=null&&!CloseAdTicket())return;
                     Go(Page.GamePath);
                 }
                 PickArcade();

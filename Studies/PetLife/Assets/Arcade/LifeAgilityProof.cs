@@ -87,7 +87,7 @@ namespace AlienPet.Abyss
                         yield return Press(195,395);yield return Release(195,395);
                         Check(page==Page.GamePath&&d.Run==null&&!m.AgilityUnlocked(game,1),"tier prerequisite");
                     }
-                    int xp=d.XP,coins=d.Drops,crystals=d.Crystals;
+                    long xp=d.XP;int coins=d.Drops,crystals=d.Crystals;
                     long points=d.Stats[1];
                     double energy=d.Need[2];
                     float cy=282+113*tier;

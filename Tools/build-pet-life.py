@@ -23,7 +23,10 @@ args.add_argument('--training-lab',action='store_true',help='Launch directly int
 args.add_argument('--arcade-lab',action='store_true',help='Launch the four free mini games on a temporary iPhone profile')
 args.add_argument('--mini-lab',action='store_true',help='All Mini games on an isolated iPhone practice profile')
 args.add_argument('--campaign-lab',action='store_true',help='iPhone campaign and Agility trial, separate in-memory E4 pet')
+args.add_argument('--ad-lab',action='store_true',help='Local ad simulator with isolated saves, no SDK or payments')
 opt=args.parse_args()
+if opt.ad_lab and (opt.stage or opt.warm or opt.phone_bench or opt.evolution_lab or opt.training_lab or opt.arcade_lab or opt.mini_lab or opt.campaign_lab):
+    args.error('--ad-lab requires a full build without another preview')
 if opt.mini_lab and (not opt.ios or opt.warm or opt.stage or opt.evolution_lab or opt.training_lab or opt.arcade_lab or opt.campaign_lab):
     args.error('--mini-lab requires a full --ios build without other labs')
 if opt.campaign_lab and (not opt.ios or opt.stage or opt.warm or opt.evolution_lab or opt.arcade_lab or opt.training_lab or opt.phone_bench):
@@ -63,6 +66,29 @@ def mute(file):
     if old!=src:
         p.write_text(src)
 mute('VenomCampaign.cs')
+# Pet Life imports this controller from a pinned commit. Only edit the
+# disposable export, including on a second pass over a warm project.
+def patch_staged(path, replacements):
+    original=source=path.read_text()
+    for old,new in replacements:
+        if source.count(new)==1:continue
+        if source.count(old)!=1:raise RuntimeError(f'Recheck {path.name}: {old}')
+        source=source.replace(old,new)
+    if source!=original:path.write_text(source)
+
+# A door, raft or moving ledge can request a rebuild every 350 ms. Keep
+# transform synchronisation, but defer the legacy tap graph until FindPath.
+motion=b.cache/b.venom/'Runtime/VenomCampaignMotion.cs'
+patch_staged(motion,[
+    ('sealed class VenomCampaignMotion','sealed partial class VenomCampaignMotion'),
+    ('if(!force&&graphRevision.Matches(game))return;',
+     'if(DeferWalkGraph){Physics.SyncTransforms();return;}\n            if(!force&&graphRevision.Matches(game))return;'),
+    ('if(nodes.Count==0&&(!game.Definition.Passive||game.Home))BuildGraph();',
+     'if(nodes.Count==0&&!DeferWalkGraph&&(!game.Definition.Passive||game.Home))BuildGraph();'),
+    ('if(keepOff!=null&&Search(start,goal,path,avoidSlippery,true,keepOff))return true;',
+     'EnsureWalkGraph();\n            if(keepOff!=null&&Search(start,goal,path,avoidSlippery,true,keepOff))return true;'),
+])
+shutil.copyfile(root/'Studies/PetLife/Slime/PetSlimeNavigation.cs',motion.parent/'PetSlimeNavigation.cs')
 # The original trial skin used a fixed 2.2 m sphere. Keep its fail-safe
 # for small rooms, but allow the player to reach the far side of a tank.
 # Slime's per-particle RoomMin/Max checks still catch wall penetration.
@@ -78,6 +104,16 @@ if source.count(old)==1 or source.count(cached)==1:
     campaign.write_text(source.replace(old,new).replace(cached,new))
 elif source.count(new)!=1:
     raise RuntimeError('Recheck Slime room bounds before building Pet Life')
+# Allow an authored follow window for the longest magnet spans. Keep
+# framing, touch mapping and backdrop on the same camera projection.
+camera=b.cache/b.venom/'Runtime/VenomCampaignCamera.cs'
+source=camera.read_text()
+before='new Bounds(Vector3.zero,COgheSlimeControl.FollowWindow)'
+after='new Bounds(Vector3.zero,game.Slime.PetViewWindow)'
+if source.count(before)==1:
+    camera.write_text(source.replace(before,after))
+elif source.count(after)!=1:
+    raise RuntimeError('Recheck Slime follow window before building Pet Life')
 mute('Slime/COgheSlimeControl.cs')
 # The Slime control comes from a pinned experiment. Stage the extension
 # only in Pet Life, on the velocity used by both the dotted aim and launch.
@@ -118,6 +154,13 @@ if 'PetWater' not in source:
     if source.count(dry)!=1:raise RuntimeError('Recheck Slime preview for water')
     source=source.replace(dry,'if(PetWater!=null)v+=PetWater(p,v)*step;'+dry)
 if source!=control.read_text():control.write_text(source)
+# GlassGuide uses the Power transform and its own labels. Avoid formatting
+# a second, hidden TextMesh while preserving its position and the live arc.
+patch_staged(control,[
+    ('var accel=new Vector3[group.Count];','var accel=petChargeForces;'),
+    ('powerText.text=PreviewVelocity.sqrMagnitude>0?',
+     'if(!PetGuideOwnsPower)powerText.text=PreviewVelocity.sqrMagnitude>0?'),
+])
 shutil.copyfile(root/'Studies/PetLife/Slime/PetSlimeRecovery.cs',control.parent/'PetSlimeRecovery.cs')
 if not opt.warm:
     dest=b.cache/'Assets/PetLife'
@@ -165,6 +208,7 @@ env=dict(os.environ,ABYSS_OUTPUT=str(b.output),PET_TARGET=target,
          PET_LAB_ART=str(root/"Docs/ArtDirection/COghe/PetLife/MobileUI/lab.png"),
          PET_STATION_SYMBOLS=str(root/"Studies/PetLife/ArtSource/StationSymbols.png"),
          PET_LAB_PROPS=str(root/"Studies/PetLife/ArtSource/Props.png"),
+         PET_AD_LAB='1' if opt.ad_lab else '0',
          PET_CAMPAIGN_LAB='1' if opt.campaign_lab else '0',
          PET_ARCADE_LAB='1' if opt.arcade_lab else '0',
          PET_MINI_LAB='1' if opt.mini_lab else '0',
@@ -192,6 +236,9 @@ exec open -n ./COghe.app --args -pet-preview
         lab=preview.with_name('COghe - Campaign Lab.command')
         lab.write_text(preview.read_text().replace('E0 playtest','E4 Campaign and Agility trial').replace('-pet-preview','-pet-campaign-preview'))
         lab.chmod(0o755)
+        demo=preview.with_name('COghe - Ad Lab.command')
+        demo.write_text(preview.read_text().replace('Temporary E0 playtest. Your usual save is untouched. This session ends when you quit.','Ad Lab demo. Offline mock ads and payments. Separate local save.').replace('-pet-preview','-pet-ad-lab'))
+        demo.chmod(0o755)
         mobile=preview.with_name('COghe - Mobile UI.command')
         mobile.write_text(preview.read_text().replace('E0 playtest','E2 Mobile UI playtest').replace('-pet-preview','-pet-mobile-preview'))
         mobile.chmod(0o755)

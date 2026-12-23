@@ -16,7 +16,8 @@ namespace AlienPet.Abyss
         bool wasPulling;
         Vector3 firstLens,aimLens;
         float panX,panY,contactPeak;
-        int expectStars,beforeXP,beforeDrops,beforeCrystals,beforeUnits;
+        long beforeXP;
+        int expectStars,beforeDrops,beforeCrystals,beforeUnits;
         long beforeStats;
         string claimId;
         int capturedPage=-1;
@@ -46,7 +47,7 @@ namespace AlienPet.Abyss
                 heldFrames++;
             }
             wasPulling=campaign.Slime.Pulling;
-            var v=view.WorldToViewportPoint(campaign.Slime.Centre());
+            var v=view.WorldToViewportPoint(campaign.Slime.Centre()+(Recalling?floatOffset:Vector3.zero));
             bool visible=v.z>0 && v.x>.01f && v.x<.99f && v.y>.05f && v.y<.95f;
             if(!visible)Debug.LogError($"Outside safe frame at {v}, holding={wasPulling}");
             return visible;
@@ -64,7 +65,7 @@ namespace AlienPet.Abyss
             if(qa.EndsWith("reef-slime")){ReefProof();return;}
             if(qa.EndsWith("wander-slime")){WanderProof();return;}
             if(qa.EndsWith("controls-slime")){GlassControls();return;}
-            if(clock>95 || time>900) { StopSlimeProof("timeout"); return; }
+            if(clock>95 || time>1800) { StopSlimeProof("timeout"); return; }
             bool gallery=qa.EndsWith("gallery-slime");
             bool mature=qa.EndsWith("mature-gallery-slime")||qa.EndsWith("mature-film-gallery-slime");
             if(gallery && campaign){
@@ -115,7 +116,7 @@ namespace AlienPet.Abyss
                 int index=d.CampaignWins;
                 if(d.Stage<PetLifeModel.CampaignStage(index)){
                     if(index==4 && !m.Cleared(1,3)){StopSlimeProof("missing C4 before E2");return;}
-                    int earned=d.XP;
+                    long earned=d.XP;
                     PrepareMolt();
                     d.XP=System.Math.Max(earned,d.XP);
                     if(!m.Evolve()){StopSlimeProof("campaign fixture evolution");return;}
@@ -233,8 +234,8 @@ namespace AlienPet.Abyss
                 return;
             }
             if(page==Page.Win){
-                if(fullRoute && !RouteShot(30+lesson,"campaign-win-"+(lesson+1)))return;
-                int xp=ProofRank>0?0:lesson<3?8:20;
+                if(fullRoute && !RouteShot(50+lesson,"campaign-win-"+(lesson+1)))return;
+                int xp=PetLifeModel.FirstCampaignXP(lesson)/(ProofRank>0?3:1);
                 if(claimId==null || d.Run!=null || d.CampaignWins!=lesson+1 || m.Clears(1,lesson)!=ProofRank+1 ||
                    !m.Cleared(1,lesson) || d.Wins!=beforeUnits || m.Total!=beforeStats || m.LastStars!=expectStars || d.Drops!=beforeDrops+(expectStars==3?3:0) ||
                    d.Crystals!=beforeCrystals || d.XP!=beforeXP+xp || m.LastCampaignXP!=xp || m.Reward(id:claimId))

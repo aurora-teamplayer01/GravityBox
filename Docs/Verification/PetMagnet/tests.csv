@@ -1,0 +1,111 @@
+case,batch,result
+C31-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C31 fps=30 launches=40 pads=39 retry=free
+C31-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C31 fps=60 launches=40 pads=39 retry=free
+C31-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C31 fps=30 pad=29 retained=30 flightFrames=15 ticket and boosters intact
+C31-reload-slow-controls-slime,verified,PET_RELOAD_PASS C31 checkpoint=29 flags=227
+C31-wander-slime,verified,PET_WANDER_PASS C31 launches=10 energy=94.00 escaped=0
+C31-probe-fast-controls-slime,probes,PET_BOOST_PASS C31 60Hz
+C31-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C31 fps=30 launches=40 pads=39 retry=free
+C32-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C32 fps=30 launches=41 pads=40 retry=free
+C32-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C32 fps=60 launches=41 pads=40 retry=free
+C32-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C32 fps=30 pad=30 retained=33 flightFrames=24 ticket and boosters intact
+C32-reload-slow-controls-slime,verified,PET_RELOAD_PASS C32 checkpoint=30 flags=227
+C32-wander-slime,verified,PET_WANDER_PASS C32 launches=10 energy=94.00 escaped=0
+C32-probe-fast-controls-slime,probes,PET_BOOST_PASS C32 60Hz
+C32-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C32 fps=30 launches=41 pads=40 retry=free
+C33-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C33 fps=30 launches=42 pads=41 retry=free
+C33-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C33 fps=60 launches=42 pads=41 retry=free
+C33-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C33 fps=30 pad=31 retained=32 flightFrames=16 ticket and boosters intact
+C33-reload-slow-controls-slime,verified,PET_RELOAD_PASS C33 checkpoint=31 flags=227
+C33-wander-slime,verified,PET_WANDER_PASS C33 launches=10 energy=94.00 escaped=0
+C33-probe-fast-controls-slime,probes,PET_BOOST_PASS C33 60Hz
+C33-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C33 fps=30 launches=42 pads=41 retry=free
+C34-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C34 fps=30 launches=43 pads=42 retry=free
+C34-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C34 fps=60 launches=43 pads=42 retry=free
+C34-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C34 fps=30 pad=32 retained=33 flightFrames=16 ticket and boosters intact
+C34-reload-slow-controls-slime,verified,PET_RELOAD_PASS C34 checkpoint=32 flags=227
+C34-wander-slime,verified,PET_WANDER_PASS C34 launches=10 energy=94.00 escaped=0
+C34-probe-fast-controls-slime,probes,PET_BOOST_PASS C34 60Hz
+C34-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C34 fps=30 launches=43 pads=42 retry=free
+C35-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C35 fps=30 launches=45 pads=43 retry=free
+C35-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C35 fps=60 launches=45 pads=43 retry=free
+C35-alt-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C35 fps=60 launches=45 pads=43 retry=free
+C35-alt-tide-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C35 fps=30 launches=45 pads=43 retry=free
+C35-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C35 fps=30 pad=33 retained=34 flightFrames=17 ticket and boosters intact
+C35-reload-slow-controls-slime,verified,PET_RELOAD_PASS C35 checkpoint=33 flags=227
+C35-wander-slime,verified,PET_WANDER_PASS C35 launches=10 energy=94.00 escaped=0
+C35-probe-fast-controls-slime,probes,PET_BOOST_PASS C35 60Hz
+C35-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C35 fps=30 launches=45 pads=43 retry=free
+C36-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C36 fps=30 launches=45 pads=44 retry=free
+C36-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C36 fps=60 launches=45 pads=44 retry=free
+C36-tide-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C36 fps=30 launches=45 pads=44 retry=free
+C36-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C36 fps=30 pad=33 retained=34 flightFrames=16 ticket and boosters intact
+C36-reload-slow-controls-slime,verified,PET_RELOAD_PASS C36 checkpoint=33 flags=231
+C36-wander-slime,verified,PET_WANDER_PASS C36 launches=10 energy=94.00 escaped=0
+C36-probe-fast-controls-slime,probes,PET_BOOST_PASS C36 60Hz
+C36-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C36 fps=30 launches=45 pads=44 retry=free
+C37-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C37 fps=30 launches=46 pads=45 retry=free
+C37-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C37 fps=60 launches=46 pads=45 retry=free
+C37-tide-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C37 fps=30 launches=46 pads=45 retry=free
+C37-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C37 fps=30 pad=34 retained=35 flightFrames=16 ticket and boosters intact
+C37-reload-slow-controls-slime,verified,PET_RELOAD_PASS C37 checkpoint=34 flags=231
+C37-wander-slime,verified,PET_WANDER_PASS C37 launches=10 energy=94.00 escaped=0
+C37-probe-fast-controls-slime,probes,PET_BOOST_PASS C37 60Hz
+C37-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C37 fps=30 launches=46 pads=45 retry=free
+C38-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C38 fps=30 launches=47 pads=46 retry=free
+C38-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C38 fps=60 launches=47 pads=46 retry=free
+C38-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C38 fps=30 pad=36 retained=37 flightFrames=16 ticket and boosters intact
+C38-reload-slow-controls-slime,verified,PET_RELOAD_PASS C38 checkpoint=36 flags=227
+C38-wander-slime,verified,PET_WANDER_PASS C38 launches=10 energy=94.00 escaped=0
+C38-probe-fast-controls-slime,probes,PET_BOOST_PASS C38 60Hz
+C38-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C38 fps=30 launches=47 pads=46 retry=free
+C39-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C39 fps=30 launches=48 pads=47 retry=free
+C39-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C39 fps=60 launches=48 pads=47 retry=free
+C39-tide-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C39 fps=30 launches=48 pads=47 retry=free
+C39-alt-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C39 fps=60 launches=48 pads=47 retry=free
+C39-alt-tide-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C39 fps=30 launches=48 pads=47 retry=free
+C39-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C39 fps=30 pad=34 retained=35 flightFrames=16 ticket and boosters intact
+C39-reload-slow-controls-slime,verified,PET_RELOAD_PASS C39 checkpoint=34 flags=231
+C39-wander-slime,verified,PET_WANDER_PASS C39 launches=3 energy=94.00 escaped=0
+C39-probe-fast-controls-slime,probes,PET_BOOST_PASS C39 60Hz
+C39-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C39 fps=30 launches=48 pads=47 retry=free
+C40-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C40 fps=30 launches=49 pads=48 retry=free
+C40-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C40 fps=60 launches=49 pads=48 retry=free
+C40-tide-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C40 fps=30 launches=49 pads=48 retry=free
+C40-alt-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C40 fps=60 launches=49 pads=48 retry=free
+C40-alt-tide-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C40 fps=30 launches=49 pads=48 retry=free
+C40-finish-recall-slow-controls-slime,verified,PET_RECALL_PASS C40 fps=30 pad=36 retained=37 flightFrames=16 ticket and boosters intact
+C40-reload-slow-controls-slime,verified,PET_RELOAD_PASS C40 checkpoint=36 flags=231
+C40-wander-slime,verified,PET_WANDER_PASS C40 launches=10 energy=94.00 escaped=0
+C40-probe-fast-controls-slime,probes,PET_BOOST_PASS C40 60Hz
+C40-framed-slow-controls-slime,shots,PET_CONTROLS_PASS C40 fps=30 launches=49 pads=48 retry=free
+C31-magnet-booster-ads,shots,PET_BOOST_AD_PASS C31 Shield stop=2 frames=91 no autoplay
+C40-magnet-booster-ads,shots,PET_BOOST_AD_PASS C40 Oxygen stop=1 frames=91 no autoplay
+C1-journey-ads,shots,"PET_AD_PASS C1–4, training pair, optional purchase, earned vs skip, E4–5"
+C16-probe-fast-controls-slime,probes,PET_BOOST_PASS C16 60Hz
+C11-drop-finish-recall-fast-controls-slime,probes,PET_RECALL_PASS C11 fps=60 pad=11 retained=12 flightFrames=49 ticket and boosters intact
+C12-plates-probe-fast-controls-slime,probes,"PET_PLATES_PASS 3 defended, fourth ended run"
+C30-bare-slow-controls-slime,verified,PET_CONTROLS_PASS C30 fps=30 launches=39 pads=38 retry=free
+C30-rank-fast-controls-slime,verified,PET_CONTROLS_PASS C30 fps=60 launches=39 pads=38 retry=free
+C8-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C8 fps=30 launches=11 pads=9 retry=free
+C9-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C9 fps=30 launches=12 pads=4 retry=free
+C10-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C10 fps=30 launches=15 pads=6 retry=free
+C11-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C11 fps=30 launches=16 pads=15 retry=free
+C12-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C12 fps=30 launches=17 pads=16 retry=free
+C13-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C13 fps=30 launches=18 pads=17 retry=free
+C14-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C14 fps=30 launches=19 pads=18 retry=free
+C15-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C15 fps=30 launches=20 pads=19 retry=free
+C16-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C16 fps=30 launches=21 pads=20 retry=free
+C17-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C17 fps=30 launches=22 pads=21 retry=free
+C18-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C18 fps=30 launches=23 pads=22 retry=free
+C19-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C19 fps=30 launches=24 pads=23 retry=free
+C20-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C20 fps=30 launches=26 pads=24 retry=free
+C21-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C21 fps=30 launches=28 pads=27 retry=free
+C22-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C22 fps=30 launches=30 pads=28 retry=free
+C23-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C23 fps=30 launches=30 pads=29 retry=free
+C24-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C24 fps=30 launches=31 pads=30 retry=free
+C25-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C25 fps=30 launches=33 pads=32 retry=free
+C26-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C26 fps=30 launches=34 pads=33 retry=free
+C27-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C27 fps=30 launches=35 pads=34 retry=free
+C28-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C28 fps=30 launches=39 pads=35 retry=free
+C29-bare-slow-controls-slime,legacy,PET_CONTROLS_PASS C29 fps=30 launches=37 pads=36 retry=free

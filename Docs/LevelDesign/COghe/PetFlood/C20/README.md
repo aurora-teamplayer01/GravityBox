@@ -4,7 +4,9 @@
 
 ## Tuyến đang chơi
 
-**[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Rời vùng cá sọc trước khi bị cắn. Hết hơi thì nổi lên mặt nước. Cả hai trường hợp thua đều chờ Retry và giữ vé. Mốc khí chỉ khôi phục khi mở lại một lượt còn sống.
+**22/12/2026** · Đã giãn đoạn cuối. Tâm P19 và P20 cách nhau 434 mm theo chiều ngang. Có dòng ngược từ P6 tới P7. Xem [bố trí và phép thử mới](../../PetFoundry/TIDES.md). Các số đo cũ thuộc phiên bản trước. Xem [trợ lực đang dùng](../../PetFoundry/EARLY.md).
+
+**[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Khiên đỡ từng cú cắn của cá sọc. Hết hơi hoặc bị cắn khi hết khiên thì chờ Retry và giữ vé. Mốc khí chỉ khôi phục khi mở lại một lượt còn sống.
 
 Mở van đáy, cân hai phao, đi qua bể ngược dòng và kiện hàng, leo ngược về van cao. Cưỡi phao nổi theo thủy triều để bật qua cửa mái. Van 22 cấp nước tới dưới bệ chờ. Chốt 23 cho nước nâng phao tới sát mặt thoáng. Đừng bật lên mái trước khi phao tới nơi.
 
@@ -28,11 +30,11 @@ Phòng rộng **5300 × 2720 mm**. Độ sâu ban đầu 429 mm. Tọa độ (x,
 | 12 | 4897, 474 | Bệ trên ray 5 · khí | Ray 5 lên 283 |
 | 13 | 5300, 1030 | Vách phải · hẹn giờ | Đổi chốt |
 | 14 | 4891, 1238 | Bệ | Đổi chốt |
-| 15 | 4493, 974 | Bệ | Đổi chốt |
-| 16 | 4097, 737 | Bệ | Đổi chốt |
-| 17 | 3724, 978 | Bệ trên ray 6 | Ray 6 lên 342 |
-| 18 | 3354, 1554 | Bệ | Đổi chốt |
-| 19 | 3723, 1787 | Bệ | Đổi chốt |
+| 15 | 4481, 974 | Bệ | Đổi chốt |
+| 16 | 4066, 737 | Bệ | Đổi chốt |
+| 17 | 3646, 978 | Bệ trên ray 6 | Ray 6 lên 342 |
+| 18 | 3221, 1554 | Bệ | Đổi chốt |
+| 19 | 3651, 1787 | Bệ | Đổi chốt |
 | 20 | 4085, 1987 | Bệ trên ray 7 | Ray 7 sang phải 431 |
 | 21 | 5300, 1778 | Vách phải · hẹn giờ | Đổi chốt |
 | 22 | 4870, 1519 | Bệ | Mặt nước lên 1560, ray 7 lùi trái 431 trong 1,08 giây để dọn đường cho phao |

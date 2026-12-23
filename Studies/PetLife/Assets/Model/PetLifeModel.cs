@@ -17,7 +17,7 @@ namespace AlienPet.Abyss
 
     // All mutations happen on the game thread. Time, progression and appearance
     // are independent of animation duration, screen changes and physics ticks.
-    internal sealed class PetLifeModel
+    internal sealed partial class PetLifeModel
     {
         public static readonly int[] FoodLevel={1,3,6,9,12,17};
         public static readonly int[] FoodCost={0,2,3,3,4,5};
@@ -26,7 +26,18 @@ namespace AlienPet.Abyss
         public static readonly int[] ToyCost={0,0,8,0,10,0,14,0,20};
         static readonly int[] OrdinaryLevels={2,6,11,17,25,34,44};
         static readonly int[] LegacyAgilityLevels={2,6,9,11,14,17,25,25,34,44};
-        public const int MaxStage=Lineage.LastPetStage, FirstCampaignLength=10, CampaignLength=20, AgilityGames=5;
+        public const int MaxStage=Lineage.LastPetStage, FirstCampaignLength=10, CampaignLength=40, AgilityGames=5;
+        // Layout selection only. All live force, seal and recovery checks
+        // dispatch through the components installed on the chamber.
+        public static bool FreeLayout(int lesson)=>lesson>=FirstCampaignLength && lesson<CampaignLength;
+        // PetFoundry/BALANCE.md. Every official replay is worth exactly one third.
+        static readonly int[] RoomAwards=new int[CampaignLength]{
+            3,6,15,21,27,33,39,45,54,66,
+            78,90,105,123,144,168,195,225,261,303,
+            351,405,468,540,624,720,831,957,1101,1269,
+            1461,1683,1938,2229,2565,2952,3396,3906,4494,5169
+        };
+        public static int FirstCampaignXP(int lesson)=>(uint)lesson<CampaignLength?RoomAwards[lesson]:0;
         static readonly int[] Partners={2,3,1,0};
         static readonly double[] Rates={3,1.5,1,2};
         static readonly PetGate[] Gates={
@@ -76,9 +87,8 @@ namespace AlienPet.Abyss
             get{
                 if(Data.Stage>=MaxStage)return default(PetGate);
                 // Old C4 was a drill. A migrated player who already cleared
-                // or paid for it keeps E2's old 30 XP threshold. They cannot
-                // re-earn the 20 XP and C5 is only available after E2.
-                if(Data.Stage==1 && (Data.CampaignAccess&(1<<3))!=0 && !Data.CampaignThisStage && Cleared(1,3))
+                // or paid for it keeps E2's old 30 XP threshold.
+                if(Data.Stage==1 && (Data.CampaignAccess&(1L<<3))!=0 && !Data.CampaignThisStage && Cleared(1,3))
                     return new PetGate(3,3,1);
                 // Free-care saves that predate the guided opening keep their original ladder.
                 if(Data.Opening==0 && !Data.LegacyLadder){
@@ -92,7 +102,7 @@ namespace AlienPet.Abyss
         public bool NeedsCampaign=>Data.Stage==1 ? !Cleared(1,3) :
             Data.Stage>=2 && Data.Stage<MaxStage && !Data.CampaignThisStage;
         bool Home=>Data.Intro && Data.Age>=1 && Data.Age<=4 && !protectedSave;
-        bool Awake=>Home && !Data.Sleeping && Data.Run==null;
+        bool Awake=>Home && !Data.Sleeping && Data.Run==null && !Data.Incubating && !Data.HatchReveal;
         bool Healthy=>Data.Need[0]>=60 && Data.Need[1]>=60 && Data.Need[2]>=60 && Data.Need[3]>=60;
         public bool Ready {
             get {
@@ -122,7 +132,7 @@ namespace AlienPet.Abyss
         public static PetLifeModel TrainingLab(){
             var lab=new PetLifeModel{PracticeOnly=true};
             var p=lab.Data;
-            p.Age=4;p.Intro=true;p.XP=2500;p.Drops=500;
+            p.Age=4;p.Intro=true;p.XP=FloorXP(64);p.Drops=500;
             for(int i=0;i<p.Need.Length;i++)p.Need[i]=100;
             lab.Save();
             return lab;
@@ -142,13 +152,14 @@ namespace AlienPet.Abyss
             if(!Awake || (uint)stars>3 || (uint)lesson>=3 || p.Opening!=lesson+1 || Cleared(1,lesson))return false;
             p.SetCampaignClears(lesson,1);
             p.Need[0]-=7;p.Need[1]-=1;p.Need[2]-=TrainingCost/3;
-            p.XP+=8;
+            int xp=FirstCampaignXP(lesson);
+            p.XP+=xp;
             int bonus=FinishStars(p,lesson,stars);
             p.CampaignWins++;
             UnlockFreeToys();
             p.Opening++;
             if(!Save())return false;
-            LastCampaignXP=8;LastStars=stars;LastStarDrops=bonus;
+            LastCampaignXP=xp;LastStars=stars;LastStarDrops=bonus;
             LastTrainingUnits=LastTrainingXP=0;
             return true;
         }
@@ -228,6 +239,14 @@ namespace AlienPet.Abyss
             // A returning novice must be able to finish the current action
             // with the original grants. Scripted needs don't count as history.
             if(p.Guided){p.Now=t;return;}
+            if(p.Incubating && p.Now<p.MoltEnd){
+                // Skip exactly the protected interval, even after a cold launch.
+                // Any absence AFTER the timer ends still counts as normal.
+                long protectedUntil=Math.Min(t,p.MoltEnd);
+                p.LastCare+=protectedUntil-p.Now;
+                p.Now=protectedUntil;
+                if(t<=p.MoltEnd)return;
+            }
             bool changed=false;
             if(p.Sleeping && t>=p.SleepEnd){
                 Decay(p.SleepEnd);
@@ -267,7 +286,33 @@ namespace AlienPet.Abyss
             p.Now=t;
         }
 
-        internal int NextLevelXP=>Data.Level==1?10:30+40*(Data.Level-2);
+        // Closed form of the two rising price bands. The long tail is linear.
+        public static long FloorXP(int level){
+            if(level<=3)return level<=1?0:level==2?10:30;
+            if(level<=13){
+                int n=level-3;
+                return 30+n*(40+10*(n-1));
+            }
+            if(level<=86)return 1330+240*(level-13);
+            if(level<=96){
+                int n=level-86;
+                return 18850+120*n*(n+1);
+            }
+            return 32050+2400L*(level-96);
+        }
+        public static int LevelForXP(long xp){
+            if(xp<30)return xp<10?1:2;
+            if(xp>=32050)return (int)Math.Min(int.MaxValue-1,96+(xp-32050)/2400);
+            if(xp>=1330 && xp<18850)return 13+(int)(xp-1330)/240;
+            int low=xp<1330?3:86,high=low+10;
+            while(low+1<high){
+                int mid=(low+high)/2;
+                if(xp<FloorXP(mid))high=mid;
+                else low=mid;
+            }
+            return low;
+        }
+        internal long NextLevelXP=>FloorXP(Data.Level+1);
 
         int SecondsLeft(long earned){
             return earned==0?0:(int)Math.Max(0,Day-(Data.Now+1-earned));
@@ -551,7 +596,7 @@ namespace AlienPet.Abyss
             if(LessonLevel(skill,lesson)==int.MaxValue)return -1;
             // Teach every component before its combination. Respect a legacy
             // clear or paid attempt even if the old branching path skipped one.
-            if(PracticeOnly || Cleared(skill,lesson) || (skill==1 && (Data.CampaignAccess&(1<<lesson))!=0) ||
+            if(PracticeOnly || Cleared(skill,lesson) || (skill==1 && (Data.CampaignAccess&(1L<<lesson))!=0) ||
                 (Data.Run?.Skill==skill && !Data.Run.Arcade && Data.Run.Lesson==lesson))return -1;
             for(int i=0;i<lesson;i++)if(!Cleared(skill,i))return i;
             return -1;
@@ -560,13 +605,17 @@ namespace AlienPet.Abyss
         // requiring the former training ladder's level 11.
         internal static int RequiredLevel(int skill,int lesson,int stage,int opening=0)=>
             skill!=1 && stage>=2 && lesson==1 && (uint)skill<4 ? 3 : LessonLevel(skill,lesson);
-        public static int CampaignStage(int lesson)=>lesson<3?0:lesson==3?1:lesson<15?2:3;
-        public int CampaignMin(int lesson)=>lesson<4?0:lesson==4?15:lesson<7?25:lesson<15?30:50;
+        // C31 continues immediately after C30. From C21 onward use the
+        // standard molt totals so the campaign never adds another stat grind.
+        public static int CampaignStage(int lesson)=>lesson<3?0:lesson==3?1:lesson<15?2:
+            lesson<20?3:lesson<25?4:lesson<35?5:6;
+        public int CampaignMin(int lesson)=>lesson<4?0:lesson==4?15:lesson<7?25:
+            lesson<15?30:lesson<20?50:Gates[CampaignStage(lesson)-1].Total;
         public bool Unlocked(int skill,int lesson){
             var p=Data;
             if(p.Guided || LessonLevel(skill,lesson)==int.MaxValue || MissingLesson(skill,lesson)>=0)return false;
             if(skill==1){
-                if(PracticeOnly || Cleared(1,lesson) || (p.CampaignAccess&(1<<lesson))!=0)return true;
+                if(PracticeOnly || Cleared(1,lesson) || (p.CampaignAccess&(1L<<lesson))!=0)return true;
                 if(p.Stage<CampaignStage(lesson) || Total<CampaignMin(lesson))return false;
             }
             return p.Level>=RequiredLevel(skill,lesson,p.Stage,p.Opening);
@@ -582,7 +631,7 @@ namespace AlienPet.Abyss
                 int level=(p.Opening==8 && i<4) || (p.Stage>=2 && i==1) ? 3 : LegacyAgilityLevels[i];
                 bool paid=p.Run!=null && !p.Run.Arcade && p.Run.Skill==1 && p.Run.Lesson==i;
                 if(count>0 || paid || (!p.Guided && p.Intro && prior && p.Level>=level))
-                    p.CampaignAccess|=1<<i;
+                    p.CampaignAccess|=1L<<i;
                 prior&=count>0;
                 if(count>0)p.CampaignWins++;
             }
@@ -608,15 +657,20 @@ namespace AlienPet.Abyss
                 return next>=0?next:Data.Rotation;
             }
         }
-        // Keep the ten-room loop paying even while C11..C20 are locked
-        // or unfinished. Once C20 is clear, the same step visits all twenty.
-        public int CampaignReplay{
+        // A suggestion only. Seven visits every room in a 10, 20, 30 or 40 room loop.
+        int CompletedRoomsInChapters{
             get{
                 int next=FirstUncleared;
-                return next>=0 && next<FirstCampaignLength?-1:Data.Rotation;
+                return next<0?CampaignLength:next/FirstCampaignLength*FirstCampaignLength;
             }
         }
-        int FollowingRoom=>(Data.Rotation+3)%(FirstUncleared>=0?FirstCampaignLength:CampaignLength);
+        public int CampaignReplay{
+            get{
+                int count=CompletedRoomsInChapters;
+                return count==0?-1:Data.Rotation%count;
+            }
+        }
+        int FollowingRoom=>(Data.Rotation+7)%Math.Max(FirstCampaignLength,CompletedRoomsInChapters);
         public int CampaignFallback{
             get{
                 int next=CampaignReplay;
@@ -630,14 +684,11 @@ namespace AlienPet.Abyss
         }
         public int CampaignXP(int lesson,bool original=false){
             if((uint)lesson>=CampaignLength || PracticeOnly || Data.Run?.Legacy==true)return 0;
-            if(Data.Guided)return Data.Opening==lesson+1 && lesson<3?8:0;
+            int xp=FirstCampaignXP(lesson);
+            if(Data.Guided)return Data.Opening==lesson+1 && lesson<3?xp:0;
             if(!Unlocked(1,lesson))return 0;
-            if(!Cleared(1,lesson))return lesson<3?8:20;
-            if(CampaignReplay<0 || Data.LastRevisit==lesson)return 0;
-            if(lesson==CampaignFallback)return 8;
-            if(original || lesson!=Data.Rotation ||
-                (Data.Run?.Campaign==true && Data.Run.Lesson==lesson && Data.Run.Original))return 0;
-            return SecondsLeft(Data.LastMission)==0?20:8;
+            // Original mode preserves rank, not the first-clear award.
+            return Cleared(1,lesson)?xp/3:xp;
         }
         public int LastCampaignXP {get;private set;}
         public const int StarBonus=3;
@@ -650,30 +701,44 @@ namespace AlienPet.Abyss
             p.Drops+=drops;
             return drops;
         }
-        public bool SetParasites(int bug){
+        public bool BlockParasite(int bug)=>ApplyParasite(bug,true);
+        public bool SetParasites(int bug)=>ApplyParasite(bug,false);
+        bool ApplyParasite(int bug,bool blocked){
             var run=Data.Run;
             if(run==null || !run.Campaign || run.Won || run.Defeat!=0)return false;
-            if(bug==-1){
+            if(bug==-1 && !blocked){
                 if(Data.Parasites==0)return false;
                 Data.Parasites=0;
             }else{
-                if((uint)bug>2 || (run.SpentBugs&(1<<bug))!=0 || Data.Parasites>=3)return false;
+                if((uint)bug>2 || (run.SpentBugs&(1<<bug))!=0 || (!blocked && Data.Parasites>=3))return false;
                 run.SpentBugs|=(byte)(1<<bug);
-                Data.Parasites++;
+                if(!blocked)Data.Parasites++;
             }
             return Save();
         }
         public bool FailDive(byte reason){
             var run=Data.Run;
-            if(run==null || !run.Campaign || run.Lesson<15 || run.Won || run.Defeat!=0 || reason<1 || reason>2)return false;
+            if(run==null || !run.Campaign || run.Lesson<(reason==3?11:15) || run.Won || run.Defeat!=0 || reason<1 || reason>3)return false;
             run.Defeat=reason;
             return Save();
+        }
+        // Earlier free-layout chapters and Magnet Lab used a 1-based
+        // station cursor. A legacy landing must not become a seal bit.
+        // Keep the paid attempt and earned records, not the old layout's
+        // positions. Tagged tickets can be restored repeatedly as-is.
+        public void PrepareFreeChamber(){
+            var run=Data.Run;
+            if(run==null || !run.Campaign || run.Won || !FreeLayout(run.Lesson) || run.AirStop>=128)return;
+            run.AirStop=128;
+            run.Lights=run.Booster=run.SpentBugs=0;
+            Save();
         }
         public bool ResetChamber(){
             var run=Data.Run;
             if(run==null)return true;
             if(!run.Campaign || run.Won)return false;
             run.Lights=run.AirStop=run.Defeat=0;
+            run.Booster=0;
             return Save();
         }
         public int LastTrainingUnits {get;private set;}
@@ -735,7 +800,9 @@ namespace AlienPet.Abyss
                 p.Need[2]-=run.EnergyCost;
             }
             p.Run=run;
-            return Save();
+            if(!Save())return false;
+            winReceipt=null;
+            return true;
         }
 
         bool Pending(string id)=>Data.Run!=null && (id==null || id==Data.Run.Id);
@@ -778,6 +845,7 @@ namespace AlienPet.Abyss
             var run=p.Run;
             // Read the objective against its pre-clear record. A first clear
             // that completes the map must never count as a replay as well.
+            int beforeDrops=p.Drops,beforeCrystals=p.Crystals;
             int campaignXP=run.Campaign?CampaignXP(run.Lesson,run.Original):0;
             bool revisit=run.Campaign && Cleared(1,run.Lesson);
             if(bonus==-1)bonus=run.Bonus;
@@ -801,9 +869,10 @@ namespace AlienPet.Abyss
                 if(!PracticeOnly && p.CampaignWins<int.MaxValue)p.CampaignWins++;
                 if(campaignXP>0){
                     p.XP+=campaignXP;
-                    p.CampaignThisStage=true;
-                    if(revisit){
-                        if(campaignXP==20)p.LastMission=p.Now+1;
+                    // E1 explicitly needs C04. An incidental replay must not
+                    // revoke the legacy C04 training credit in Goal.
+                    if(p.Stage!=1 || (!revisit && run.Lesson==3))p.CampaignThisStage=true;
+                    if(revisit && CampaignReplay>=0){
                         p.LastRevisit=run.Lesson;
                         p.Rotation=FollowingRoom;
                     }
@@ -814,6 +883,7 @@ namespace AlienPet.Abyss
                 int drops=FinishStars(p,run.Lesson,stars);
                 p.Run=null;
                 if(!Save())return false;
+                RememberAward(run,beforeDrops,beforeCrystals);
                 LastCampaignXP=campaignXP;LastStars=stars;LastStarDrops=drops;
                 LastTrainingUnits=LastTrainingXP=0;
                 return true;
@@ -846,6 +916,7 @@ namespace AlienPet.Abyss
             p.Run=null;
             // One transaction for XP, wallet, challenge rank and consumed run.
             if(!Save())return false;
+            RememberAward(run,beforeDrops,beforeCrystals);
             LastCampaignXP=0;
             LastTrainingUnits=units;
             LastTrainingXP=earned;
@@ -865,19 +936,74 @@ namespace AlienPet.Abyss
             return false;
         }
 
-        public bool Evolve(){
+        static readonly int[] IncubationSeconds={0,15,30,90,180,360,600,900,1500,2400,3600};
+        internal const int MoltReduction=300;
+        internal static int IncubationTime(int stage)=>IncubationSeconds[stage];
+        internal static int MoltLimit(int stage)=>Math.Min(3,IncubationTime(stage)/MoltReduction);
+        internal int IncubationLeft=>Data.Incubating?(int)Math.Max(0,Data.MoltEnd-Data.Now):0;
+        internal bool CanShortenMolt=>Data.Age==3 && IncubationLeft>=MoltReduction &&
+            Data.MoltSkips<MoltLimit(Data.Stage+1);
+
+        // A reward belongs to the egg and the exact charge selected at opt-in.
+        // A timer at 5:00 when the clip starts can legitimately be shorter on return.
+        internal bool ShortenMolt(long id,int charge,long acceptedAt){
+            Tick();
+            var p=Data;
+            if(!p.Incubating || p.Age!=3 || p.MoltId!=id || p.MoltSkips!=charge ||
+               charge>=MoltLimit(p.Stage+1) || acceptedAt<p.PendingMolt.When || acceptedAt>p.Now ||
+               p.MoltEnd-acceptedAt<MoltReduction || IncubationLeft==0)return false;
+            p.MoltEnd=Math.Max(p.Now,p.MoltEnd-MoltReduction);
+            p.MoltSkips++;
+            return Save();
+        }
+
+        // Legacy non-lab and fixture callers still use a single immediate transaction.
+        public bool Evolve()=>PrepareMolt(false);
+        internal bool BeginIncubation()=>PrepareMolt(true);
+        bool PrepareMolt(bool incubate){
             Tick();
             if(!Ready)return false;
             var p=Data;
             var cost=Goal;
             var form=Dna.GrowPet(p.Stats,p.Care,p.PeriodPlays,p.CareAverages());
+            var next=new PetMemory(p,form){Dye=0};
             p.Drops-=cost.Drops;
             p.Crystals-=cost.Crystals;
-            p.Reserved=p.Wins=0;
+            p.Reserved=0;
+            if(incubate){
+                p.PendingMolt=next;
+                p.MoltDrops=cost.Drops;
+                p.MoltCrystals=cost.Crystals;
+                p.MoltEnd=p.Now+IncubationTime(next.Stage);
+                return Save();
+            }
+            return PublishMolt(next);
+        }
+
+        internal bool Hatch(){
+            Tick();
+            var p=Data;
+            if(!p.Incubating || IncubationLeft>0)return false;
+            var next=p.PendingMolt;
+            p.PendingMolt=null;
+            p.MoltEnd=p.MoltDrops=p.MoltCrystals=p.MoltSkips=0;
+            p.HatchReveal=true;
+            return PublishMolt(next);
+        }
+        internal bool AcknowledgeHatch(){
+            if(!Data.HatchReveal)return false;
+            Data.HatchReveal=false;
+            return Save();
+        }
+        bool PublishMolt(PetMemory next){
+            var p=Data;
+            p.Wins=0;
             p.CampaignThisStage=false;
             p.PreviousDye=p.Dye;
             p.Dye=0;
-            p.Album.Add(new PetMemory(p,form));
+            next.When=p.Now;
+            next.Revision=p.Revision+1;
+            p.Album.Add(next);
             UnlockMilestones();
             Array.Clear(p.Care,0,p.Care.Length);
             p.CareSeconds=0;

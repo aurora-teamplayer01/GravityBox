@@ -17,7 +17,7 @@ namespace AlienPet.Abyss
         void ResumeGlassInput(){
             // VenomLevelController automatically pauses on OS suspension.
             // A player-initiated pause has a separate page. Never close it.
-            if(DiveLost || loading || !campaign || page!=Page.Slime || !campaign.Owner.Paused)return;
+            if(adPanel!=AdPanel.None || DiveLost || Recalling || loading || !campaign || page!=Page.Slime || !campaign.Owner.Paused)return;
             ui?.ResetPointer();
             campaign.CancelPointer();
             campaign.Owner.TogglePause();

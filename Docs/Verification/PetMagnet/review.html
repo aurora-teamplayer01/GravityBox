@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Magnet Lab · COghe 31–40</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081724;color:#ecfff9;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1240px;padding:24px 4%;margin:auto}a{color:#8aeeda;text-underline-offset:4px}button{cursor:pointer;color:#c6dce4;font:inherit;font-weight:600;border:1px solid #35525e;border-radius:12px;background:transparent;padding:10px}button:hover,button:focus-visible{border-color:#81f5df}button[aria-pressed=true]{background:#7aebd5;color:#092c30;border-color:#7aebd5}header,.nav,aside{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header{justify-content:space-between}nav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:22px 0 30px}h1,h2,p,figure{margin:0}h1{font-size:clamp(25px,3vw,40px);letter-spacing:-.04em}h2{font-size:clamp(28px,3.5vw,47px);line-height:1.08;letter-spacing:-.035em;margin:8px 0 20px}small{letter-spacing:.09em;font-weight:700;color:#7debd4}p{color:#bdd1d9;margin:12px 0}.layout{display:grid;grid-template-columns:4.4fr 8fr;gap:28px;align-items:center}article,.images,figure{min-width:0}article{padding-bottom:12px}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}img{width:100%;display:block;border-radius:14px}figcaption{color:#c4e0e4;text-align:center;font-size:13px;margin-top:10px}strong{color:white}dl{display:grid;grid-template-columns:1fr auto;color:#acc5d0;border-block:1px solid #294554;padding:14px 0;gap:6px 0}dd{margin:0;color:#eefdfb;font-weight:600;font-variant-numeric:tabular-nums}aside{margin-top:24px;border-top:1px solid #294554;padding:16px 0 8px;font-size:14px}footer{color:#8ba7b5;font-size:14px}.pull{color:#7adffb}.push{color:#ffab91}a:hover img{outline:2px solid #75ddcb}summary{cursor:pointer;color:#8aeeda;font-weight:600;padding:12px 0}details img{background:#132f3e} @media(max-width:860px){.layout{grid-template-columns:1fr;gap:12px}nav{grid-template-columns:repeat(5,1fr);margin-bottom:18px}header{gap:8px}h2{margin:6px 0 10px}dl{font-size:14px;padding:10px 0}aside,.nav{gap:14px}.images{gap:5px}figcaption{font-size:11px}img{border-radius:7px}}
+</style>
+<main>
+<header><div><small>COGHE · PET LIFE &nbsp; / &nbsp; CAMPAIGN 04</small><h1>Magnet Lab</h1></div><div class="nav"><a href="map.png">Bản đồ</a><a href="iPhone/review.html">FPS iPhone</a><a href="README.md">Kiểm thử</a><a href="../../LevelDesign/COghe/PetMagnet/README.md">Thiết kế</a></div></header>
+<nav aria-label="Phòng"></nav>
+<div class="layout"><article aria-live="polite"></article><div class="images"></div></div>
+<details id="trace" open>
+<summary>Đường bay qua phòng · dữ liệu chơi thử</summary>
+<canvas id="graph" aria-label="Vị trí tâm COghe ghi trong lượt thử qua phòng" style="display:block;background:#102c3a;width:100%;border-radius:14px"></canvas>
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 10px">
+<button id="toggle" style="min-width:118px">Phát lại ×3</button>
+<input id="slider" type="range" min="0" step="1" aria-label="Thời điểm xem" style="flex:1;accent-color:#61dfc6">
+<output id="reading" style="font-variant-numeric:tabular-nums"></output>
+</div>
+<footer>Đường vàng ghi lại tâm của 32 hạt trong một lượt chơi tự động trên Mac. Kéo thanh thời gian để xem từng cú bật. Bệ xám là vị trí ban đầu, nét đứt chỉ hành trình bệ di động. Nước hiển thị ở mực ban đầu.</footer>
+</details>
+<details><summary>Sơ đồ đường đi và vị trí cơ quan</summary><a id="plan"><img alt="Sơ đồ các chốt trong phòng"></a></details>
+<aside><strong>Trợ lực trong Ad Lab</strong><a href="boost31.png">Khiên · C31</a><a href="boost40.png">Bình oxy · C40</a><span>Đứng yên 3 giây trên bệ an toàn để xem lựa chọn nâng cấp.</span></aside>
+<footer>Ảnh từ bản Unity macOS, khung dọc 430 × 932. Chạm ảnh để phóng to. Dùng phím ← → để đổi phòng.</footer>
+</main>
+<script src="routes.js"></script>
+<script>
+const panel=document.querySelector('#trace'),graph=document.querySelector('#graph'),slider=document.querySelector('#slider'),reading=document.querySelector('#reading'),toggle=document.querySelector('#toggle');
+let data,frame,begin;
+function stop(){cancelAnimationFrame(frame);frame=null;toggle.textContent='Phát lại ×3'}
+function paintTrace(){
+ const d=data;if(!d)return;
+ const last=d.samples.length-1, k=+slider.value, point=d.samples[k], shot=d.targets[point[3]-1];
+ const ctx=graph.getContext('2d'), margin=170;
+ graph.width=2200;graph.height=Math.round(2200*(d.h+2*margin)/(d.w+2*margin));
+ const scale=graph.width/(d.w+margin*2);
+ ctx.scale(scale,scale);ctx.translate(margin,margin);ctx.lineCap='round';
+ function dot(x,y,r,color){
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()
+ }
+ function line(x,y,u,v,w,c){
+  ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()
+ }
+ ctx.strokeStyle='#5a8592';ctx.lineWidth=11;ctx.strokeRect(0,0,d.w,d.h);
+ if(d.wet.length){
+  const [l,r,h]=d.wet;ctx.fillStyle='#13728f';ctx.fillRect(l,d.h-h,r-l,h);line(l,d.h-h,r,d.h-h,10,'#47cefa')
+ }
+ const [ex,ey]=d.end;dot(ex,ey,87,'#56ecbf');dot(ex,ey,54,'#072330');
+ d.bars.forEach(([x,y,w,dx,dy,a],i)=>{
+  if(dx||dy){ctx.setLineDash([23,22]);line(x,y,x+dx,y+dy,14,'#c488ff');ctx.setLineDash([])}
+  if(a>=0)line(x-w/2,d.h-a,x+w/2,d.h-a,31,'#62779a');
+  line(x-w/2,y,x+w/2,y,32,i===rooms[index].flag?'#c8abff':d.lasers.includes(i)?'#ff847c':'#9ebfc9')
+ });
+ d.fields.forEach(([i,x,y,r,pull])=>{
+  const c=pull?'#57dcff':'#ff865f';
+  if(i===shot){dot(x,y,r,c+'30');ctx.strokeStyle=c;ctx.lineWidth=7;ctx.stroke()}
+  dot(x,y,i===shot?43:20,c)
+ });
+ function path(n,c,weight){
+  ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=weight;
+  for(let j=0;j<=n;j++){const v=d.samples[j];ctx.lineTo(v[1],v[2])}ctx.stroke()
+ }
+ path(last,'#aac9d330',14);path(k,'#ffc75d',14);
+ dot(point[1],point[2],65,'#ecffff');dot(point[1],point[2],47,'#071624');
+ reading.textContent=(point[0]/1000).toFixed(1)+' s   ·   Cú '+point[3]+' / '+d.samples[last][3];
+}
+function setTrace(n){
+ stop();data=routes[n];panel.hidden=!data;if(!data)return;
+ slider.max=data.samples.length-1;slider.value=slider.max;paintTrace()
+}
+function play(t){
+ const s=data.samples;let j=+slider.value;
+ while(j<s.length-1 && s[j+1][0]<=(t-begin)*3)j++;
+ if(j!==+slider.value){slider.value=j;paintTrace()}
+ if(j===s.length-1){stop();return}
+ frame=requestAnimationFrame(play)
+}
+toggle.onclick=()=>{
+ if(frame){stop();return}
+ if(slider.value===slider.max)slider.value=0;
+ begin=performance.now()-data.samples[+slider.value][0]/3;toggle.textContent='Dừng';paintTrace();frame=requestAnimationFrame(play)
+};
+slider.oninput=()=>{stop();paintTrace()};panel.ontoggle=()=>{if(!panel.open)stop()};
+
+const rooms=[
+ {
+  "n": 31,
+  "title": "Nhìn lực hút",
+  "copy": "Cùng một lực kéo, COghe có thể vọt lên hoặc đáp sớm. Hãy nhìn vị trí của lõi xanh so với đường bay.",
+  "steps": [
+   2,
+   9,
+   37
+  ],
+  "name": "Pole Position",
+  "pads": 39,
+  "fields": 10,
+  "flag": 29,
+  "wet": false,
+  "xp": 1461
+ },
+ {
+  "n": 32,
+  "title": "Đổi phía lực đẩy",
+  "copy": "Lõi đỏ ở dưới giúp nâng người. Khi nó ở phía trên, COghe cần lấy đà để vượt qua mép kính.",
+  "steps": [
+   2,
+   8,
+   40
+  ],
+  "name": "Push Off",
+  "pads": 40,
+  "fields": 12,
+  "flag": 30,
+  "wet": false,
+  "xp": 1683
+ },
+ {
+  "n": 33,
+  "title": "Quay đầu giữa hai cực",
+  "copy": "Lấy dấu đĩa ở lượt đi, đi qua chổi in lại chìa rồi trở về phía tây. Đừng giữ nguyên góc bật sau khi đổi chiều.",
+  "steps": [
+   5,
+   17,
+   32
+  ],
+  "name": "Crosswind",
+  "pads": 41,
+  "fields": 14,
+  "flag": 31,
+  "wet": false,
+  "xp": 1938
+ },
+ {
+  "n": 34,
+  "title": "Leo bốn tầng",
+  "copy": "Ba lần nâng thay đổi điểm bật. Chờ sàn tới điểm dừng, quan sát bệ kế tiếp rồi kéo ngược hướng cần bay.",
+  "steps": [
+   8,
+   19,
+   41
+  ],
+  "name": "Coil Tower",
+  "pads": 42,
+  "fields": 15,
+  "flag": 32,
+  "wet": false,
+  "xp": 2229
+ },
+ {
+  "n": 35,
+  "title": "Hai đường xuống đáy",
+  "copy": "Một nhánh ép chìa, nhánh kia ép đĩa. Theo dấu vừa chọn cho đến đúng ổ rồi vượt các cặp nam châm để xuống cửa sàn.",
+  "steps": [
+   4,
+   9,
+   43
+  ],
+  "name": "Split Field",
+  "pads": 43,
+  "fields": 14,
+  "flag": 33,
+  "wet": false,
+  "xp": 2565
+ },
+ {
+  "n": 36,
+  "title": "Từ không khí xuống nước",
+  "copy": "Lực nổi, lực cản và lực từ cùng tác động trong bể. Bọt khí là chỗ ngừng lại lấy hơi trước khi bật qua vùng có cá.",
+  "steps": [
+   5,
+   8,
+   19
+  ],
+  "name": "Tidal Pull",
+  "pads": 44,
+  "fields": 16,
+  "flag": 33,
+  "wet": true,
+  "xp": 2952
+ },
+ {
+  "n": 37,
+  "title": "Bơi ngược dòng",
+  "copy": "Chia quãng lặn thành từng đoạn giữa các túi khí. Sau vùng nước, lực cản biến mất và COghe bật xa hơn.",
+  "steps": [
+   8,
+   11,
+   31
+  ],
+  "name": "Reverse Flow",
+  "pads": 45,
+  "fields": 18,
+  "flag": 34,
+  "wet": true,
+  "xp": 3396
+ },
+ {
+  "n": 38,
+  "title": "Leo theo nhịp hơi",
+  "copy": "Canh luồng hơi và điểm làm mát trước khi leo tầng tiếp theo. Các vòng từ vẫn tác động khi COghe đã rời vòi hơi.",
+  "steps": [
+   5,
+   14,
+   33
+  ],
+  "name": "Hot Circuit",
+  "pads": 46,
+  "fields": 19,
+  "flag": 36,
+  "wet": false,
+  "xp": 3906
+ },
+ {
+  "n": 39,
+  "title": "Chọn khuôn sau khi lặn",
+  "copy": "Vượt bể rồi chọn chìa hoặc nêm. Đường dưới có khoảng trống riêng để bật lên bệ chung và lấy ngôi sao thứ hai.",
+  "steps": [
+   8,
+   20,
+   40
+  ],
+  "name": "Twin Cores",
+  "pads": 47,
+  "fields": 19,
+  "flag": 34,
+  "wet": true,
+  "xp": 4494
+ },
+ {
+  "n": 40,
+  "title": "Thử thách tổng hợp",
+  "copy": "Từ bể nước dâng qua quạt nóng và hai đường in dấu, rồi lên cửa mái. Cuối đường, hai cực cùng tác động trong một cú nhảy.",
+  "steps": [
+   10,
+   24,
+   47
+  ],
+  "name": "Magnetic Storm",
+  "pads": 48,
+  "fields": 22,
+  "flag": 36,
+  "wet": true,
+  "xp": 5169
+ }
+];
+const nav=document.querySelector('nav'),buttons=[];
+let index=0;
+function move(i){location.hash='C'+rooms[(i+rooms.length)%rooms.length].n}
+rooms.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r.n;b.title=r.name;b.onclick=()=>move(i);nav.append(b);buttons.push(b)});
+function display(){
+index=Math.max(0,rooms.findIndex(r=>location.hash==='#C'+r.n));
+const r=rooms[index],id='C'+r.n,root='../../LevelDesign/COghe/PetMagnet/'+id+'/';
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+document.querySelector('article').innerHTML='<small>'+id+' &nbsp; / &nbsp; '+r.title.toUpperCase()+'</small><h2>'+r.name+'</h2><p><span class="pull">Xanh hút vào</span> &nbsp;·&nbsp; <span class="push">Đỏ đẩy ra</span></p><p>'+r.copy+'</p><dl><dt>Bệ cần chạm</dt><dd>'+r.pads+'</dd><dt>Chặng có từ trường</dt><dd>'+r.fields+'</dd><dt>Checkpoint</dt><dd>M'+r.flag+'</dd><dt>XP lần đầu / chơi lại</dt><dd>'+r.xp+' / '+(r.xp/3)+'</dd></dl><div class="nav"><a href="'+root+'README.md">Hồ sơ '+id+'</a><a href="'+root+'route.svg">Mở sơ đồ lớn</a></div>';
+document.querySelector('.images').innerHTML=r.steps.map(k=>{const key=String(k).padStart(2,'0'),img=id+'-'+key+'.png',cap='Từ M'+key+(k===r.pads?' · Lỗ thoát':'');return '<figure><a href="'+img+'"><img src="'+img+'" width="430" height="932" style="height:auto" alt="'+r.name+' '+cap+'"></a><figcaption>'+cap+'</figcaption></figure>'}).join('');
+const map=document.querySelector('#plan');map.href=map.firstChild.src=root+'route.svg';setTrace(r.n);
+}
+onhashchange=display;onkeydown=e=>{if(e.target===slider)return;if(e.key==='ArrowRight')move(index+1);if(e.key==='ArrowLeft')move(index-1)};display()
+</script></html>

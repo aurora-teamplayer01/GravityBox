@@ -36,6 +36,7 @@ namespace AlienPet.Abyss
                 if(script==null)script=atlas?.Filming==true?AtlasTurntable():
                     atlas!=null?AtlasProof():
                     qa.EndsWith("continuity")?ContinuityProof():
+                    qa.EndsWith("free-motion")?FreeMotionProof():
                     qa.EndsWith("ink-checks")?InkProof():
                     qa.EndsWith("care-forms")||qa.EndsWith("care-welcome-reel")?CareProof():
                     qa.EndsWith("arcade")?ArcadeProof():

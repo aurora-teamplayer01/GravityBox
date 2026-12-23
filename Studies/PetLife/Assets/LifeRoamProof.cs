@@ -18,7 +18,7 @@ namespace AlienPet.Abyss
                 float left=195,right=195,last=195,peak=0;
                 bool leftTurn=false,rightTurn=false,huntSeen=false,tongueSeen=false,sneezeSeen=false;
                 bool rearGrip=false,frontGrip=false,extension=false;
-                int xp=d.XP;
+                long xp=d.XP;
                 for(int i=0;i<60*14;i++){
                     yield return null;
                     var foot=ui.Local(world.View.WorldToScreenPoint(pet.Root.position));

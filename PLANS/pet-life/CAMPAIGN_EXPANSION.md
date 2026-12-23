@@ -1,6 +1,10 @@
 # COghe · Từ phòng kính đến cuộc trốn thoát lớn
 
-**Kế hoạch C11–C30 · Pet Life · 18/12/2026**
+**[Magnet Lab · Campaign C31–40](../../Docs/LevelDesign/COghe/PetMagnet/README.md)** · [Ảnh trong game](../../Docs/Verification/PetMagnet/review.html) · [Kiểm chứng](../../Docs/Verification/PetMagnet/README.md). Mười phòng mới dùng lực hút và đẩy theo vị trí từng hạt. Ba phòng có hai đường in dấu. Bốn phòng có nước dâng, dòng ngược và cá tuần tra.
+
+**[Thiết kế Campaign C21–30 · Kho hình dạng](../../Docs/LevelDesign/COghe/PetFoundry/README.md)** · [Duyệt từng phòng](../../Docs/LevelDesign/COghe/PetFoundry/review.html) · [Booster miễn phí từ C03](../../Docs/LevelDesign/COghe/PetFoundry/EARLY.md) · [XP tăng theo phòng, chơi lại nhận ⅓](../../Docs/LevelDesign/COghe/PetFoundry/BALANCE.md). Đã có trong Pet Life. [Bản chơi và kiểm thử](../../Docs/Verification/COghePetLife/Foundry/README.md) · [Cơ quan trong Unity](../../Docs/LevelDesign/COghe/PetFoundry/MECHANISMS.md).
+
+**Kế hoạch C11–C40 · Pet Life · 18/12/2026**
 
 [Luật bản đang chơi](../COGHE_PET_LIFE_GDD.md) · [Tài liệu thử Campaign và Train](../../Docs/Verification/COghePetLife/Campaign/README.md) · [Hồ sơ Linh hoạt](../../Studies/PetLife/Assets/Training/Agility.md)
 

@@ -45,18 +45,22 @@ namespace AlienPet.Abyss
             return result;
         }
         public long[] Stats=new long[4], Care=new long[8];
-        public int XP, Drops, Crystals, Reserved, Wins;
+        public long XP;
+        public int Drops, Crystals, Reserved, Wins;
         // Wins is the number of training UNITS toward the next molt. Keep
         // actual game counts separate, including the three guided rooms.
         public int TrainingWins, CampaignWins;
         internal bool CampaignThisStage;
         internal long LastTriple, LastMission;
+        // UTC days, independent of sleep and of the in-game pet day.
+        internal long GiftDay=-1, EnergyDay=-1;
+        internal bool GiftDoubled;
         internal int Rotation, LastRevisit=-1;
         // The original ten indices 7..16 remain stable in Lessons/Clears.
         // Migrated players also keep access to lessons they could start.
-        internal int CampaignAccess;
+        internal long CampaignAccess;
         public int PetDay=1;
-        public int Level => XP<10?1:XP<30?2:3+(XP-30)/40;
+        public int Level => PetLifeModel.LevelForXP(XP);
         public int Stage => Album.Count-1;
         public int Bath, BathMask, Recovery;
         public float Sun;
@@ -67,6 +71,13 @@ namespace AlienPet.Abyss
         public int Favorite => Favourite(ToyPlays);
         public PetRun Run;
         public List<PetMemory> Album=new List<PetMemory>(PetLifeModel.MaxStage+1);
+        // Paid and resolved, but not yet visible, unlocked or counted by Stage.
+        internal PetMemory PendingMolt;
+        internal long MoltEnd;
+        internal int MoltSkips,MoltDrops,MoltCrystals;
+        internal bool HatchReveal;
+        internal bool Incubating=>PendingMolt!=null;
+        internal long MoltId=>PendingMolt?.Revision??0;
         public long SleepStarted, SleepEnd, SleepId, Now, LastCare, Born;
         public long Revision;
         // Times in Unix seconds. Each need has two slots in its rolling 24-hour window.
@@ -122,8 +133,9 @@ namespace AlienPet.Abyss
         public bool Legacy;
         public bool Campaign=>!Legacy && Skill==1 && !Arcade;
         public int AgilityGame=-1;
-        public int Lights, ArcadeScore;
-        public byte AirStop, SpentBugs, Defeat; // 1 = oxygen, 2 = fish
+        public int Lights, ArcadeScore, Booster;
+        public byte AirStop, SpentBugs, Defeat; // 1 = oxygen, 2 = fish, 3 = laser
+        public bool Revived;
         // Refund the actual fee even if an update changes the price mid-run.
         public int EnergyCost=PetLifeModel.TrainingCost;
         public double CleanCost;
@@ -135,7 +147,7 @@ namespace AlienPet.Abyss
         public readonly int Level, XP, Min, Total, Fresh, Drops, Crystals;
         public PetGate(int level,int wins,int previous,int xp=0){
             Level=level;
-            XP=xp>0?xp:30+40*(level-3);
+            XP=xp>0?xp:checked((int)PetLifeModel.FloorXP(level));
             Min=wins/4;
             Total=wins*5;
             // Each transformation requires its own training, even if the

@@ -1,0 +1,137 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COghe • Kho hình dạng</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#143845;font:16px/1.48 system-ui,-apple-system,sans-serif}
+main{max-width:1250px;margin:0 auto;padding:24px 34px 34px}button,input,select{font:inherit;color:inherit}
+button,select{background:#fff;border:1px solid #c6d8d4;border-radius:13px;cursor:pointer;padding:.6em .94em;font-weight:650}
+button:hover{border-color:#098673;background:#e7f6ef}button.active{background:#124859;color:white;border-color:#124859}
+button:focus-visible{outline:3px solid #e3a337}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,37px);letter-spacing:-.045em}h2{font-size:21px;letter-spacing:-.015em}
+a{color:#046b61}header,.row,nav,.bar,.pills{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.bar{justify-content:space-between}
+header{border-bottom:1px solid #d1ded8;padding-bottom:15px;margin-bottom:20px}.brand{font-weight:900;font-size:22px;letter-spacing:-.04em}
+small,.label{font-size:12px;font-weight:700;color:#56747b}.label{letter-spacing:.11em;text-transform:uppercase}
+nav button{font-size:14px}#list{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:15px 0 19px}#list button{padding:10px 3px;letter-spacing:.035em}
+#list button:nth-child(5),#list button:nth-child(10){border-bottom:4px solid #dca244}
+#topline{margin-bottom:14px}.pills span,.tag{background:#e2ece8;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:730;display:inline-block}
+.pills span:first-child,.gold{background:#ffebbd;color:#824905}.grid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(270px,1fr);gap:19px}
+.card{padding:18px 21px;border:1px solid #d6e2df;border-radius:22px;background:#fff;min-width:0}
+#map{min-height:280px;display:flex;align-items:center;margin-top:8px;position:relative;overflow:hidden}
+svg{width:100%;max-height:400px;overflow:hidden;border-radius:10px;display:block}svg g{transition:opacity .2s}svg .faint{opacity:.30}svg g[data-pin]{cursor:pointer}svg g[data-pin]:hover{filter:drop-shadow(0 0 19px #0f966c)}svg .spot{filter:drop-shadow(0 0 20px #17b998)}svg .gift{pointer-events:none}
+.labels{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;font-weight:600;color:#48636b;margin:7px auto 10px}
+.dot{color:#068864}.star{color:#ad6307}.alt{color:#76509a}.haz{color:#c44428}
+#phase{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#phase button{font-size:14px;padding:9px 2px}
+#explain{font-size:15px;margin-top:10px;min-height:65px}#explain p{color:#43636b;margin-top:3px}
+.side{display:flex;flex-direction:column;gap:14px}.side .card p{font-size:15px;margin-top:7px}
+#gift{background:#144654;color:white;border:none}#gift .label{color:#98e1ce}#gift h2{margin:6px 0}
+#gift .seg{margin-top:12px;display:flex;gap:6px}#gift button{background:#275866;color:#fafefe;border-color:transparent;font-size:14px;flex:1;padding:9px 3px}#gift button.active{background:#96edc9;color:#163f43}
+#route{margin:9px 0 0;font-size:14px}#fork{margin-top:10px;font-size:14px}.sub{color:#446773;font-size:15px}
+[hidden]{display:none!important}footer{font-size:13px;color:#56747b;padding:20px 0}
+summary{cursor:pointer;font-weight:650}details{margin-top:14px}#spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px;margin-top:15px}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 11px;border-bottom:1px solid #d9e5df}td:first-child,th:first-child{text-align:left}
+th{font-size:13px;background:#eaf2ed}tbody tr:nth-child(5n){background:#fdf3df}
+#payout{font-size:30px;letter-spacing:-.03em;font-weight:800;margin:12px 0 0;color:#75ebcf}#xp .side{position:sticky;top:20px;align-self:start}
+#xp .card p,#intro p{margin:8px 0 10px}select{padding:6px 10px}#xp .row{font-size:14px}
+#intro .grid{grid-template-columns:repeat(3,1fr);margin-top:20px}#intro .card h2{margin:10px 0}#intro .card{border-top:5px solid #168875}
+#intro .card:last-child{border-color:#eda544}#intro em{font-size:15px;color:#40666b}
+@media(max-width:860px){main{padding:18px}#list{grid-template-columns:repeat(5,1fr);gap:6px}.grid,#intro .grid{grid-template-columns:1fr}#xp .side{position:static;grid-row:1}#map{min-height:150px}#spec{grid-template-columns:1fr}}
+@media(max-width:540px){main{padding:13px}.card{padding:14px}nav{gap:4px}nav button,#list button{font-size:13px;padding:9px 8px}th,td{padding:8px 5px;font-size:13px}.pills span{font-size:12px}#phase button{font-size:12px}#xp .scroll{padding:9px}.labels{font-size:12px}}
+</style>
+<main>
+<header><div class="row"><span class="brand">COghe</span><span class="label">Pet Life • Campaign</span></div>
+<nav><button id="bintro" onclick="location.hash='intro'">Làm quen</button><button id="bmap" onclick="openRoom(cur)">C21 – 30</button><button id="bxp" onclick="location.hash='xp'">Thưởng XP</button></nav></header>
+<section id="intro" hidden>
+<div class="label">C01 – C20 · Dạy bằng chuyển động</div><h1>Để người chơi tự tìm đến booster</h1>
+<p>Cho xem lợi ích ở một cú bật thật, rồi để người chơi chủ động chọn đường. Tất cả các viên đều có tác dụng cơ bản miễn phí, kể cả khi chơi lại.</p>
+<div class="grid" id="teach"></div>
+</section>
+<section id="rooms">
+<div id="list"></div>
+<div class="bar" id="topline"><div><div class="label" id="meta"></div><h1 id="title"></h1></div><div class="pills" id="numbers"></div></div>
+<div class="grid">
+<div class="card">
+<div class="bar"><span class="label" id="scale"></span><button id="all" onclick="showStep(-1)" style="font-size:13px">Toàn cảnh</button></div>
+<div id="map"></div>
+<div class="labels"><span>→ Cung tham chiếu</span><span class="alt" id="other">┄ Nhánh phụ</span><span class="star">★ Sao</span><span class="dot">✚ Booster</span><span class="haz">◉ Nguy cơ</span><span class="dot">◌ Nghỉ</span><span>◉ Cửa ra</span></div>
+<div id="focus" class="sub" style="margin:8px auto 14px;text-align:center;font-size:14px" aria-live="polite"></div><div id="phase"></div><div id="explain" aria-live="polite"></div>
+</div>
+<div class="side">
+<div class="card"><div class="label">Điểm mới</div><p id="goal"></p><button id="fork" onclick="branch=!branch;showStep(-1)"></button><div id="route" class="sub"></div></div>
+<div class="card" id="gift"><div class="label">Cơ hội nhặt miễn phí</div><h2 id="gname"></h2><div class="seg"><button id="on" onclick="support(true)">Nhặt viên</button><button id="off" onclick="support(false)">Đi tay không</button></div><p id="how" aria-live="polite"></p></div>
+<div class="card"><div class="label">Nếu hụt</div><p id="rescue"></p></div>
+</div></div>
+<details class="card" id="more"><summary>Vị trí cơ quan, điểm hồi và biến thể chơi lại</summary><div id="spec"></div></details>
+</section>
+<section id="xp" hidden><div class="label">Dự toán • 30 phòng</div><h1>Lần đầu tăng ít nhất 15% mỗi màn</h1>
+<p style="margin:6px 0 20px">Thắng lại luôn được đúng ⅓ XP của phòng. Mỗi lượt đủ 3 sao và thoát nhận thêm 3 Drops.</p>
+<div class="grid"><div class="card scroll"><table><thead><tr><th>Màn</th><th>Lần đầu</th><th>Thắng lại</th><th>Tăng</th><th>Cộng dồn</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="side"><div class="card"><h2>Thử tính thưởng</h2><div class="row" style="margin:15px 0"><select id="pick" aria-label="Phòng" onchange="calc()"></select><select id="mode" aria-label="Lần thắng" onchange="calc()"><option>Lần đầu</option><option>Chơi lại</option></select></div>
+<label><input type="checkbox" id="three" checked onchange="calc()"> Ăn đủ ba sao</label>
+<div id="payout" style="background:#144654;border-radius:13px;padding:12px 16px"></div>
+<p class="sub">Thua hoặc thử lại chưa được XP. Thắng sau khi bấm Retry chỉ chốt một lần theo vé đang chơi. Booster không nhân thưởng.</p></div>
+<div class="card"><h2>9.267 XP → Lv46</h2><p>Giữ 24 XP sau C03. Ba bước chăm sóc đưa bé tới 30 XP. Qua C04 đạt 51 XP, vẫn phải tập đủ để lên E2.</p>
+<p>Giá mỗi cấp từ Lv3 tăng dần từ 40 đến 240 XP. Các mốc lột xác còn cần số ngày nuôi, điểm tập, Drops và tinh thạch.</p>
+<p class="sub">Mô phỏng 4 lượt mỗi ngày, luân phiên vượt phòng và tập. Xong C30 khoảng ngày 13–14. Đạt E10 khoảng ngày 90–91. Đây là dự toán, chưa phải kết quả người chơi.</p></div></div></div>
+</section>
+<footer>PF1 · Bản thiết kế tương tác ngoại tuyến. Các đường nối biểu thị thứ tự điểm đáp. Quỹ đạo, va chạm và độ khó thực tế cần thử trong Unity.</footer>
+</main>
+<script>
+const data=__PAYLOAD__;
+const el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('vi-VN'),put=(id,s)=>el(id).textContent=s;
+let cur=21,room,branch=false,aid=true;
+const choose=(id,yes)=>el(id).classList.toggle('active',yes);
+function openRoom(n){location.hash='C'+n}
+function draw(){
+ let key=location.hash.slice(1),tab=['intro','xp'].includes(key)?key:'rooms';
+ for(const k of ['rooms','intro','xp']){el(k).hidden=k!==tab;choose('b'+(k==='rooms'?'map':k),k===tab)}
+ if(tab!=='rooms'){if(tab==='xp'){el('pick').value=cur;calc()}return}
+ cur=/^C(2[1-9]|30)$/.test(key)?Number(key.slice(1)):21;
+ room=data.rooms[cur-21];branch=false;aid=true;step=-1;
+ let r=room;
+ el('list').innerHTML=data.rooms.map(x=>'<button class="'+(cur===x.n?'active':'')+'" onclick="openRoom('+x.n+')">'+x.code+'</button>').join('');
+ put('meta','Kho hình dạng  •  E'+r.stage+'  •  '+r.role);put('title',r.code+' · '+r.title);
+ el('numbers').innerHTML=['+'+fmt(r.xp)+' XP lần đầu','+'+fmt(r.again)+' XP chơi lại','★ 3  →  +3 Drops'].map(t=>'<span>'+t+'</span>').join('');
+ put('goal',r.goal);put('rescue',r.miss);put('gname',r.aid[1]);el('fork').hidden=!r.fork;
+ el('map').innerHTML=data.maps[cur-21];
+ el('map').querySelectorAll('g[data-pin]').forEach(g=>g.onclick=()=>{
+ let k=g.dataset.pin,kind=r.marks[k],info=kind?data.legend[kind]:[k===r.paths[0][0][0]?'Xuất phát':'Mốc đường đi',''];
+ put('focus',k+' · '+info[0]+' · '+r.nodes[k].join(', ')+' mm. '+info[1])});
+ el('other').hidden=!r.fork;
+ el('phase').innerHTML=r.phases.map((p,i)=>'<button id="p'+i+'" onclick="showStep('+i+')">Pha '+(i+1)+'</button>').join('');
+ el('more').open=false;
+ el('spec').innerHTML=['<div><b>Điểm nghỉ</b> · '+r.checkpoints.join(' → ')+'<br><b>Sao</b> · '+r.stars+'<br><b>Nhặt gần</b> · '+r.aid[0]+'</div>','<div><b>Thử lại</b> · '+r.remix.join(' ')+'</div>',...Object.entries(r.marks).map(([k,t])=>'<div><b>'+k+' · '+data.legend[t][0]+' · '+r.nodes[k].join(', ')+' mm</b><br>'+data.legend[t][1]+'</div>')].join('');
+ showStep(-1)
+}
+function support(b){
+ aid=b;choose('on',b);choose('off',!b);let v=room.aid[b?2:3];
+ if(room.n===30)v=b?(branch?'Thước hiển thị góc chèn nêm vào rãnh chặn toa.':'Mồi kéo cá chậm 0,6 giây. Dừng ở túi khí trước khi lặn tiếp.'):v;
+ if(branch&&room.n===22)v=b?'Thước chỉ hướng đẩy thùng ở ray trên. Không cần dùng nêm.':'Quan sát vạch đế ở ray trên và đẩy thùng vào giữa.';
+ if(branch&&room.n===21)v=b?'Thước cho xem hướng nảy ở răng lược trước khi rẽ xuống.':'Đáp vào cả hai đĩa thấp, tránh góc hẹp của ổ khóa.';
+ put('how',v);document.querySelector('.gift').style.visibility=b?'visible':'hidden'
+}
+function showStep(i){
+ const r=room,parts=r.paths[branch?1:0],a=parts.flat(),active=new Set(i<0?a:parts[i]),pins=new Set(active);
+ if(i>0)pins.add(parts[i-1].at(-1));
+ const svg=el('map').querySelector('svg');
+ let xy=[...pins].map(p=>r.nodes[p]);
+ if(i===3)xy.push(r.exitPoint);
+ let xx=xy.map(v=>v[0]),yy=xy.map(v=>r.height-v[1]);
+ const w=Math.max(...xx)-Math.min(...xx)+550,h=Math.max(...yy)-Math.min(...yy)+550;
+ svg.setAttribute('viewBox',i===-1?[-150,-150,r.width+300,r.height+300].join(' '):[Math.min(...xx)-275,Math.min(...yy)-275,w,h].join(' '));
+ put('focus',i===-1?'Chọn pha để phóng to. Chạm một hình trên sơ đồ để xem cơ quan.':'Chạm cơ quan để xem tác dụng. Mã điểm trên tuyến '+parts[i].join(' → '));
+ for(let j=0;j<4;j++)choose('p'+j,i===j);
+ choose('all',i<0);put('scale',fmt(r.width)+' × '+fmt(r.height)+' mm  •  '+(a.length-1)+' chặng');
+ if(r.fork){put('fork',branch?'Xem tuyến chính':'Thử lối khác · '+r.fork[3]);put('route',branch?r.fork[4]:'')}else put('route','');
+ document.querySelectorAll('[data-land]').forEach(g=>g.classList.toggle('faint',!active.has(g.dataset.land)));
+ document.querySelectorAll('[data-pin]').forEach(g=>g.classList.toggle('faint',!pins.has(g.dataset.pin)));
+ let ph=r.phases[i];el('explain').innerHTML=i<0?'<b>'+r.phases.map(p=>p[0]).join(' → ')+'</b><p>Chọn từng pha để xem điểm đáp và thứ tự mở cơ quan.</p>':'<b>'+ph[0]+'</b> · '+(branch&&parts[i].join(' ')!==r.paths[0][i].join(' ')?r.fork[4]:ph[1])+'<p>'+ph[2]+'</p>';
+ support(aid)
+}
+function calc(){let n=Number(el('pick').value)-1;put('payout','+'+fmt(data[el('mode').selectedIndex?'replay':'first'][n])+' XP'+(el('three').checked?'  +3 Drops':''))}
+let total=0;
+data.first.forEach((v,i)=>{
+ const c='C'+String(i+1).padStart(2,'0');total+=v;el('pick').add(new Option(c,i+1));
+ el('tb').insertAdjacentHTML('beforeend','<tr>'+[c,fmt(v),fmt(data.replay[i]),i?'+'+((v/data.first[i-1]-1)*100).toFixed(1).replace('.',',')+'%':'—',fmt(total)].map(x=>'<td>'+x+'</td>').join('')+'</tr>')
+});
+el('teach').innerHTML=data.teach.map(t=>'<div class="card"><span class="tag">'+t[0]+'</span><h2>'+t[1]+'</h2><p>'+t[2]+'</p><em>'+t[3]+'</em></div>').join('');
+addEventListener('hashchange',draw);draw()
+</script></html>

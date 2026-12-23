@@ -173,7 +173,7 @@ namespace AlienPet.Abyss
                 }
                 bool repeat=d.Stage==1;
                 Check(repeat?lesson==3&&d.Opening==8:lesson==d.Opening-1,"order");
-                Check(d.CampaignWins==lesson && d.XP==(repeat?30:lesson*8),"campaign XP before room "+(lesson+1));
+                Check(d.CampaignWins==lesson && d.XP==(repeat?30:lesson==0?0:lesson==1?3:9),"campaign XP before room "+(lesson+1));
                 if(skip && lesson==0){
                     yield return Press(37,47);yield return Release(37,47);
                     Check(page==Page.Pause,"pause");
@@ -195,7 +195,7 @@ namespace AlienPet.Abyss
                 int count=0;
                 for(int f=0;f<60*48;f++){
                     if(!repeat && finishAt>0 && clock>finishAt+.15f){
-                        Check(openingWon && d.BestStars[lesson]==trail.Collected && m.LastStars==trail.Collected && d.CampaignWins==lesson+1 && d.XP==8*(lesson+1),"one opening award");
+                        Check(openingWon && d.BestStars[lesson]==trail.Collected && m.LastStars==trail.Collected && d.CampaignWins==lesson+1 && d.XP==(lesson==0?3:lesson==1?9:24),"one opening award");
                         Shot("through-"+lesson);
                         yield return null;
                         yield return Press(195,703);
@@ -284,7 +284,7 @@ namespace AlienPet.Abyss
             string campaignId=d.Run.Id;
             yield return null;
             Check(page==Page.Win && d.Run==null && !m.Reward(id:campaignId) && d.CampaignWins==4,"C4 paid automatically once");
-            Check(d.XP==50 && m.LastCampaignXP==20 && d.Wins==0 && d.Drops==2+OpeningDrops && d.Crystals==0 && m.Total==5,"C4 XP and earned stars");
+            Check(d.XP==51 && m.LastCampaignXP==21 && d.Wins==0 && d.Drops==2+OpeningDrops && d.Crystals==0 && m.Total==5,"C4 XP and earned stars");
             for(int i=0;i<67;i++)yield return null;
             Shot("paid-0");yield return null;
             yield return Press(195,717);yield return Release(195,717);
@@ -299,7 +299,7 @@ namespace AlienPet.Abyss
             Check(page==Page.Bonus&&d.Run.Arcade&&d.Run.Won,"Smash Lab win");
             for(int j=0;j<86;j++)yield return Press(195,690,j==0);
             yield return Release(195,690);
-            Check(page==Page.Win && d.Run==null && d.Wins==2 && d.TrainingWins==1 && d.XP==50,"one drill, two units");
+            Check(page==Page.Win && d.Run==null && d.Wins==2 && d.TrainingWins==1 && d.XP==51,"one drill, two units");
             Check(m.Total==15 && d.Drops==12+OpeningDrops && d.Crystals==2 && d.Stats[0]==9,"training stats and resources");
             Shot("paid-1");yield return null;
             yield return Press(195,717);yield return Release(195,717);
@@ -310,7 +310,7 @@ namespace AlienPet.Abyss
                 Check(page==Page.Bonus && d.Run.Won,"next drill "+extra);
                 for(int j=0;j<86;j++)yield return Press(195,690,j==0);
                 yield return Release(195,690);
-                Check(page==Page.Win && d.Run==null && d.Wins==3+extra && d.XP==50 && m.Ready==(extra==1),"training milestone "+extra);
+                Check(page==Page.Win && d.Run==null && d.Wins==3+extra && d.XP==51 && m.Ready==(extra==1),"training milestone "+extra);
                 Shot("paid-"+(2+extra));yield return null;
                 yield return Press(195,717);yield return Release(195,717);
             }

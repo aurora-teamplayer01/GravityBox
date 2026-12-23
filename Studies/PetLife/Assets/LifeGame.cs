@@ -23,7 +23,7 @@ namespace AlienPet.Abyss
         Incubator incubator;
         TasteRibbon tongue;
         public VenomCampaign campaign;
-        public static readonly int[] Rooms={1,5,6,13,4,11,18,16,17,20,111,112,113,114,115,116,117,118,119,120};
+        public static readonly int[] Rooms={1,5,6,13,4,11,18,16,17,20,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140};
         enum Page { Age,Hatch,Home,Settings,Kitchen,Bath,Sleep,Sun,Toys,Shop,Purchase,Wake,
             Train,Map,Exercise,Slime,Pause,Bonus,Win,Evolve,Reveal,Album,Dye,Rest,Understand,Portrait,Records,Arcade,GamePath,Agility }
         static PetLifeModel m;
@@ -81,6 +81,7 @@ namespace AlienPet.Abyss
 #if UNITY_STANDALONE
             qa=Environment.GetEnvironmentVariable("PET_QA");
 #endif
+            InitAdLab();
             AbyssBudget.Init(true,false);
         }
         static bool LaunchTrainingLab(){
@@ -94,7 +95,8 @@ namespace AlienPet.Abyss
         }
         void Start(){
             if(m==null){
-                if(qa!=null)InitProof();
+                if(AdLab)StartAdLab();
+                else if(qa!=null)InitProof();
 #if UNITY_IOS && PET_EVOLUTION_LAB
                 else StartAtlas();
 #elif UNITY_IOS && PET_MINI_LAB
@@ -109,7 +111,7 @@ namespace AlienPet.Abyss
                     PreviewPet=true;
                     m=previewPet??(previewPet=PetCampaignTrial.Preview());
                     next=Page.Home;
-                    Debug.Log("COGHE_CAMPAIGN_READY 20 rooms, 5 Agility games, separate E4 session");
+                    Debug.Log("COGHE_CAMPAIGN_READY "+PetLifeModel.CampaignLength+" rooms, 5 Agility games, separate E4 session");
                 }
 #endif
                 else if(LaunchArcade()){
@@ -162,7 +164,7 @@ namespace AlienPet.Abyss
                 }
                 else if(Array.IndexOf(Environment.GetCommandLineArgs(),"-pet-care-preview")>=0){
                     m=new PetLifeModel();
-                    d.Age=4;d.Intro=true;d.XP=2500;d.Drops=500;
+                    d.Age=4;d.Intro=true;d.XP=PetLifeModel.FloorXP(64);d.Drops=500;
                     d.Need[0]=21;d.Need[1]=32;d.Need[3]=73;
                     for(int i=0;i<d.Toys.Length;i++)d.Toys[i]=1;
                     Debug.Log("PET_PREVIEW Care lab, temporary session");
@@ -200,7 +202,8 @@ namespace AlienPet.Abyss
                 if(hud)foreach(var r in hud.GetComponentsInChildren<Renderer>(true))r.forceRenderingOff=true;
                 circuit=campaign.Owner.Apparatus.GetComponentInChildren<GlassCircuit>();
                 if(circuit && circuit.Tank){
-                    circuit.Tank.Tune(d.Stats[0],d.Stats[3]);
+                    circuit.Tank.Tune(d.Stats[0],d.Stats[3],d.Stats[2]);
+                    if(circuit.Free)m.PrepareFreeChamber();
                     if(d.Run?.AirStop>0)circuit.ResumeAirStop(campaign,d.Run.AirStop);
                 }
                 if(glassShader){
@@ -225,14 +228,18 @@ namespace AlienPet.Abyss
                         }
                     }
                     trail=new StarTrail(lesson,PriorClears,d.Run?.Lights??0,landings,circuit?.Normals);
+                    if(circuit && circuit.Free)FreeStars();
+                    else if(lesson>=20)FoundryStars(landings);
                 }
                 PrepareTrainingAudio();
                 Go(Page.Slime);
                 StartReef();
             }else{
                 world=new PetWorld(transform,habitat);
+                if(AdAudience && d.Stage>=2)world.PrepareStudio();
                 tongue=new TasteRibbon(pet.Root,tasteShader);
-                if(d.Guided){
+                if(d.Incubating || d.HatchReveal)Go(Page.Evolve);
+                else if(d.Guided){
                     ResumeGlassStory();
                 }else if(d.Run!=null){
                     skill=d.Run.Skill;lesson=d.Run.Lesson;agilityGame=d.Run.AgilityGame;
@@ -249,6 +256,7 @@ namespace AlienPet.Abyss
             active=true;
         }
         void Go(Page target){
+            if(target==Page.Home && (d.Incubating || d.HatchReveal))target=Page.Evolve;
             showMoltDetails=false;
             if(target==Page.Pause||page==Page.Exercise)QuietTraining();
             if(page==Page.Bath)pet?.Polish(0,0,0);
@@ -262,26 +270,36 @@ namespace AlienPet.Abyss
             if(page==Page.Map && skill==1){chapterStart=MapStart();PrepareCampaign();}
             if(page==Page.Hatch)BeginSignal();
         }
+        // Control, simulation and UI are updated in different phases.
+        // A suspension or scene change may occur after landing and before
+        // the normal end-of-frame save reads the newly activated seal.
+        void SaveTransition(){
+            if(FreePickups && campaign && d.Run?.Lesson==lesson && d.Run.Campaign && page==Page.Slime)
+                StageFieldSave();
+            m.Save();
+        }
         void Travel(int index,Page destination){
             if(loading)return;
             loading=true;next=destination;
-            m.Save();
+            SaveTransition();
             SceneManager.LoadScene(index);
         }
         void OnApplicationPause(bool paused){
+            adBackground=paused;
             if(!active)return;
-            if(paused){CancelInput();QuietTraining();m.Save();}
+            if(paused){CancelInput();QuietTraining();SaveTransition();ads?.Flush();}
             else {m.Tick();ResumeGlassInput();}
         }
-        void OnApplicationFocus(bool focus){if(active&&!focus){CancelInput();QuietTraining();m.Save();}else if(active)ResumeGlassInput();}
+        void OnApplicationFocus(bool focus){adBackground=!focus;if(active&&!focus){CancelInput();QuietTraining();SaveTransition();ads?.Flush();}else if(active)ResumeGlassInput();}
         void CancelInput(){
+            CancelRecallHold();ForgetBoostSweep();
             ui?.ResetPointer();
             orbitDrag=false;
             drag=-1;hold=0;exercise?.Cancel();PauseArcade();if(page==Page.Toys&&span==0&&toy!=0)ClearToys();
             if(campaign)campaign.CancelPointer();
         }
-        void OnApplicationQuit(){if(active)m.Save();}
-        void OnDestroy(){active=false;ClosePortrait();signal?.Dispose();circuitArt?.Dispose();glass?.Dispose();incubator?.Dispose();tongue?.Dispose();pet?.Dispose();basin?.Dispose();world?.Dispose();ui?.Dispose();}
+        void OnApplicationQuit(){if(active){m.Save();ads?.Flush();}}
+        void OnDestroy(){EndAdOverlay();active=false;ClosePortrait();signal?.Dispose();circuitArt?.Dispose();glass?.Dispose();incubator?.Dispose();tongue?.Dispose();pet?.Dispose();basin?.Dispose();world?.Dispose();ui?.Dispose();}
         AudioClip Clip(string s){
             if(!clips.TryGetValue(s,out var clip))clips[s]=clip=Resources.Load<AudioClip>("COgheAudio/"+s);
             return clip;
@@ -317,18 +335,22 @@ namespace AlienPet.Abyss
         }
         void LateUpdate(){
             if(!active||loading)return;
-            ui.Begin();dt=qa==null?Min(.08f,Time.unscaledDeltaTime):DiveLost?1f/Max(1,Time.captureFramerate):Time.deltaTime;time+=dt;clock+=dt;petTurn=0;
+            bool dock=ShowBanner;
+            ui.Begin(dock);dt=qa==null?Min(.08f,Time.unscaledDeltaTime):(DiveLost||Recalling)?1f/Max(1,Time.captureFramerate):Time.deltaTime;petTurn=0;
             tick-=dt;if(tick<=0){m.Tick();tick=1;}
             p=ui.Input();if(ui.Interrupted)CancelInput();back=Keyboard.current?.escapeKey.wasPressedThisFrame==true;
+            if(AdLab && RunAdFrame())return;
+            time+=dt;clock+=dt;
+            if(campaign && page==Page.Slime)StepRecall(dt);
             if(campaign && d.Opening!=4)glass?.Follow(ui,dt,d.Reduced,page==Page.Pause,
-                DiveLost?campaign.Slime.Centre()+floatOffset:(Vector3?)null);
-            if(qa!=null){Drive();if(loading)return;}
+                (DiveLost||Recalling)?campaign.Slime.Centre()+floatOffset:(Vector3?)null,circuit);
+            if(qa!=null && !AdLab){Drive();if(loading)return;}
             if(p.Down){firstX=p.X;firstY=p.Y;travel=0;}
             if(p.Held)travel+=Sqrt(p.DX*p.DX+p.DY*p.DY);
             OrbitInput();
 
             room=0;px=195;py=516;turn=0;factor=stretch=1;visible=true;
-            int xp=d.XP;
+            long xp=d.XP;
             if(page is Page.Home or Page.Train or Page.Map or Page.Evolve or Page.Agility or Page.GamePath
                 or Page.Dye or Page.Settings or Page.Album or Page.Rest or Page.Understand or Page.Records
                 or Page.Kitchen or Page.Bath or Page.Sun or Page.Sleep or Page.Toys or Page.Shop)LabLight();
@@ -375,6 +397,7 @@ namespace AlienPet.Abyss
                 ((qa.EndsWith("-route-slime") || qa.EndsWith("campaign-slime"))&&page==Page.Slime))){ui.End();return;}
 #endif
             if(!loading)Paint();
+            if(!loading && InStudio && studioSet==2 && tideKiss)KissBubble();
             if(!loading && DiveLost && page==Page.Slime)DivePopup();
             if(!loading)OrbitDial();
 #if UNITY_STANDALONE
@@ -397,6 +420,7 @@ namespace AlienPet.Abyss
                 DrawCareGain();
             }
             ClickRing();
+            if(dock && !loading && adPanel==AdPanel.None)DrawAdBanner();
             ui.End();
 #if UNITY_STANDALONE
             if(qa!=null && qa.EndsWith("relay-reel-slime") && page==Page.Slime && lesson==2 && !loading){
@@ -415,18 +439,24 @@ namespace AlienPet.Abyss
             if(campaign){
                 float step=page==Page.Pause?0:dt;
                 cloud.Read(step,true);
+                if(Recalling)PoseRecall();
                 GlassSounds();
                 SlimeFace();
                 if(DiveLost)PoseDiveLoss();
                 pet.Paint(stage,lifeTime,step,dna);
                 pet.ApplyInk(mix);
-                if(page==Page.Slime && !DiveLost && finishAt==0 && !campaign.Owner.Completed && !campaign.Owner.Lost)
-                    if(d.Opening!=4 && !GlassLanding)guide?.Draw(ui,pet.Liquid,d.Reduced,!SeekingPad,!d.Guided && !SeekingPad);
+                if(page==Page.Slime && !DiveLost && !Recalling && finishAt==0 && !campaign.Owner.Completed && !campaign.Owner.Lost)
+                    if(d.Opening!=4 && !GlassLanding)guide?.Draw(ui,pet.Liquid,d.Reduced,!SeekingPad && !(circuit && circuit.Free),!d.Guided && !SeekingPad && !(circuit && circuit.Free));
                 if(!openingWon && page==Page.Slime){
-                    circuitArt?.Draw(ui,step,d.Reduced,d.Opening!=4 && !DiveLost,trail);
+                    circuitArt?.Draw(ui,step,d.Reduced,d.Opening!=4 && !DiveLost && !Recalling,trail);
                     if(d.Opening!=4 && !campaign.Owner.Completed && !campaign.Owner.Lost){
                         DrawReef();
+                        if(!DiveLost && !GlassLanding)DrawBoost();
                         if(!DiveLost && !GlassLanding)DrawStars();
+                        DrawLaserBurst();
+                        if(holdingFreeMap && p.Held && !DiveLost && !Recalling && circuit && circuit.Free)
+                            DrawFreeMap(true);
+                        if(!DiveLost && !GlassLanding && checkpointOn)DrawRecall();
                     }
                 }
                 if(circuit && indicated!=circuit.Pressed){
@@ -443,7 +473,7 @@ namespace AlienPet.Abyss
                 Page.Sleep or Page.Wake=>3,
                 _=>room
             };
-            world.Draw(room,d.Reduced?time*.2f:time,tilt,beam,Foam(),d.Sleeping,deck,Cocoon,OrbitRoom,page==Page.Arcade&&arcade!=null&&!ArcadeSummary);
+            world.Draw(room,d.Reduced?time*.2f:time,tilt,beam,Foam(),d.Sleeping,deck,Cocoon,OrbitRoom,page==Page.Arcade&&arcade!=null&&!ArcadeSummary,ui.Content);
             DrawBasin();
             signal?.Frame(clock);
             pet.Root.gameObject.SetActive(visible);
@@ -451,6 +481,10 @@ namespace AlienPet.Abyss
             incubator?.Draw(Performing?clock:0,album/(float)PetLifeModel.MaxStage,eggGlow);
             if(!visible)return;
             if(page==Page.Portrait && pairedPhoto)PaintEarlier();
+            if(InStudio && frozenStudio){
+                pet.Root.localRotation=Quaternion.AngleAxis(DeltaAngle(heldAngle,poseAngle),Vector3.up)*heldRotation;
+                return;
+            }
             AnimatePet(dna);
             pet.ApplyInk(mix);
             if(d.Parasites>0 && InCareRoom)DrawHitchhikers();
@@ -531,12 +565,12 @@ namespace AlienPet.Abyss
             Caption("Choose your age group",277,White);
             for(int i=0;i<4;i++)if(Button(AgeChoices[i],42,327+i*75,306,58,IvoryUI)){
                 d.Age=i+1;
-                if(m.Save()){Go(Page.Hatch);Sound("creature_pop");}
+                if(m.Save()){if(AdLab && d.Age==3)OpenAdPanel(AdPanel.Entry);else Go(Page.Hatch);Sound("creature_pop");}
                 return;
             }
             ui.Icon("shield",195,681,25,Mint);
             Caption("Saved only on this device",718);
-            Caption("Offline play  ·  No ads or tracking",748,Mint);
+            Caption(AdLab?"Offline demo   ·   No tracking":"Offline play  ·  No ads or tracking",748,Mint);
         }
         void Hatch(){
             if(signal!=null && clock>=TransferTime){
@@ -566,7 +600,7 @@ namespace AlienPet.Abyss
             if(page!=Page.Home)return;
             ToolShelf(aim);
             if(page!=Page.Home)return;
-            if(LabActions())return;
+            if(LabActions() || DailyGiftButton())return;
             if(d.Recovery==0 && Round("bond",348,225)){guess=aim;wrong=0;Go(Page.Understand);return;}
             // Test the last visible pose before advancing the walk. Only an
             // actual touch stops COghe; turning the lens preserves the gait.
@@ -586,7 +620,7 @@ namespace AlienPet.Abyss
             Card(18,171,354,476,29);
 #if PET_CAMPAIGN_LAB || UNITY_STANDALONE_OSX
             if(CampaignTrial){
-                if(Button(PreviewPet?"Return to my pet":"Try all 20 rooms",36,489,318,54,Mint)){
+                if(Button(PreviewPet?"Return to my pet":TrialRoomLabel,36,489,318,54,Mint)){
                     SwapCampaignPet();return;
                 }
             }
@@ -600,7 +634,11 @@ namespace AlienPet.Abyss
             }
             if(SettingSwitch("Reduced motion",412,d.Reduced)){d.Reduced=!d.Reduced;m.Save();}
             Caption("Age group  ·  "+AgeChoices[d.Age-1],565);
-            Caption("No ads, accounts or analytics",601,Mint);
+            if(AdLab && ads.Adult){
+                if(Button("Ad Lab",36,489,AdAudience?144:318,54,Mint))OpenAdPanel(AdPanel.Desk);
+                if(AdAudience && Button("Reward videos",190,489,164,54,Mint))OpenAdPanel(AdPanel.Rewards);
+                Caption("Mock ads only   ·   No real purchases",601,Mint);
+            }else Caption("No ads, accounts or analytics",601,Mint);
             if(Button("Back home",62,702,266,58,Mint))Go(Page.Home);
         }
     }

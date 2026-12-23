@@ -5,7 +5,13 @@ namespace GravityBox.Venom
     // Compiled alongside the pinned Slime controller by build-pet-life.py only.
     public sealed partial class COgheSlimeControl
     {
+        // A fixed window per chamber. Size the projection before camera
+        // smoothing and backdrop placement, never halfway through a drag.
+        public Vector3 PetViewWindow=FollowWindow;
         public System.Func<Vector3,Vector3,Vector3> PetWater;
+        public bool PetGuideOwnsPower { get; set; }
+        // Each pull tick writes the entire active prefix before reading it.
+        readonly Vector3[] petChargeForces=new Vector3[CohesiveOrganism.ParticleCount];
 
         // The motion solver sees the soft skin up to 34 mm from a surface.
         // The recovery probes work at the actual 9 mm particle radius.

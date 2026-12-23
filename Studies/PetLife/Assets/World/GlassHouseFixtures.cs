@@ -12,7 +12,7 @@ namespace AlienPet.Abyss
         const int SlipPanel=5, SpringPanel=6, WallFilm=7, Airway=8, Turbine=9;
         const int Violet=0x9288ee, Lime=0x95ec64;
         public void Fixtures(VenomCampaign game,COgheSlimeBounce[] springs,COgheSlimeFan fan,
-                             COgheSlimeDoor[] doors,Vector3 port)
+                             COgheSlimeDoor[] doors,Vector3 port,FreeGlass free)
         {
             var frame=game.Root;
             Vector3 Local(Vector3 p)=>1000f*frame.InverseTransformPoint(p);
@@ -26,6 +26,14 @@ namespace AlienPet.Abyss
                 // A permanent copy here would leave a ghost block or a wall
                 // across the doorway after the real shutter retracts.
                 if(face.MotionFrame || Moves(face))continue;
+                // Free units carry their own rotated profile, including the
+                // physical open/broken state. Never bake a second solid here.
+                if(free && face.Shape){
+                    bool printed=false;
+                    foreach(var unit in free.Units)
+                        if(unit.Box==face.Shape){printed=true;break;}
+                    if(printed)continue;
+                }
                 var n=frame.InverseTransformDirection(face.Normal);
                 var p=Local(face.transform.position);
                 var size=1000*face.Size;
@@ -118,13 +126,17 @@ namespace AlienPet.Abyss
             // Recessed propeller, aligned with the original moving hub.
             var hub=Local(fan.Blades.position);
             hub.z=72;hub.y-=7.5f;
+            TurbineHub(hub,55);
+        }
+
+        void TurbineHub(Vector3 hub,float radius){
             int k=positions.Count;
             const int steps=40;
             Add(hub,Vector3.back,0xffffff,Turbine,0);
             for(int i=0;i<=steps;i++){
                 float a=i*(2*PI/steps);
                 Vector3 v=new(Cos(a),Sin(a),0);
-                Add(hub+v*55,Vector3.back,0xffffff,Turbine,0,v.x,v.y);
+                Add(hub+v*radius,Vector3.back,0xffffff,Turbine,0,v.x,v.y);
                 if(i==0)continue;
                 indices.Add(k);indices.Add(k+i);indices.Add(k+i+1);
             }

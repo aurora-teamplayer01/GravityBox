@@ -41,7 +41,8 @@ namespace AlienPet.Abyss
                 foreach(var r in fan.AirGlow)if(r)r.forceRenderingOff=true;
             }
             var doors=game.GetComponentsInChildren<COgheSlimeDoor>(true);
-            shell.Fixtures(game,springs,fan,doors,exit);
+            var free=game.GetComponentInChildren<FreeGlass>(true);
+            shell.Fixtures(game,springs,fan,doors,exit,free);
             set=shell.Upload("Observation chamber • "+game.Definition.Id);
             enamel=new Material(shader);
             var extent=500*(room.RoomMax-room.RoomMin);
@@ -51,6 +52,7 @@ namespace AlienPet.Abyss
             root.SetParent(frame,false);
             root.localScale=.001f*Vector3.one;
             Paint(root,set,enamel);
+            if(free)InstallAir(shell,free);
             rails=new RailArt[doors.Length];
             for(int i=0;i<doors.Length;i++)rails[i]=new RailArt(doors[i],shell,enamel);
         }
@@ -117,6 +119,7 @@ namespace AlienPet.Abyss
 
         public void Draw(Cloud pet,float t,bool reduced,bool locked){
             foreach(var rail in rails)rail.Draw();
+            if(jets!=null)ShowAir(reduced);
             if(closed!=locked){
                 closed=locked;
                 enamel.SetVector(Bore,new Vector4(exit.x,exit.y,locked?0:1,1000*game.Owner.ApertureRadius));
@@ -146,6 +149,7 @@ namespace AlienPet.Abyss
         }
         public void Dispose(){
             foreach(var rail in rails)rail.Dispose();
+            if(jets!=null)foreach(var jet in jets)if(jet.Mesh)Object.Destroy(jet.Mesh);
             if(root)Object.Destroy(root.gameObject);
             if(set)Object.Destroy(set);
             if(enamel)Object.Destroy(enamel);
@@ -157,12 +161,12 @@ namespace AlienPet.Abyss
         // The same bevels, enamel fittings and paired amber lights as Home.
         // Far wall, chamber, footplate, hardware and open outlet share one batch.
         public void Observation(Vector3 low,Vector3 high,Vector3 port,float bore){
-            if(Abs(port.y-high.y)<.01f && Abs(port.x)<high.x-bore){
+            if((Abs(port.y-high.y)<.01f || Abs(port.y-low.y)<.01f) && Abs(port.x)<high.x-bore){
                 // Author in the side-port frame so the *whole* lip, pane
                 // and vent share the same cutout after the quarter turn.
                 float y=(high.y+low.y)*.5f,h=high.y-y;
                 int first=positions.Count;
-                Observation(new(-h,-high.x,low.z),new(h,high.x,high.z),new(h,-port.x,port.z),bore);
+                Observation(new(-h,-high.x,low.z),new(h,high.x,high.z),new(port.y>y?h:-h,-port.x,port.z),bore);
                 for(int i=first;i<positions.Count;i++){
                     var v=positions[i];var n=normals[i];
                     positions[i]=new(-v.y,v.x+y,v.z);
@@ -173,7 +177,7 @@ namespace AlienPet.Abyss
             const int ink=0x132738, steel=0x658197, pearl=0xe9f3ed, jade=0x74ffdf, amber=0xffb14c;
             float x=high.x, bot=low.y, top=high.y, mid=.5f*(bot+top), height=top-bot;
             int side=port.x<0?-1:1;
-            Sprite(new(0,mid,245),3500,3500,ink,-1);
+            Sprite(new(0,mid,245),Max(3500,x+1500),Max(3500,height*.5f+1500),ink,-1);
             Sprite(new(0,mid,high.z),x,height*.5f,jade,2);
             Housing(new(0,bot-19,0),2*x+42,38,200,steel,5,1);
             Housing(new(0,top+19,0),2*x+42,38,200,steel,5,1);

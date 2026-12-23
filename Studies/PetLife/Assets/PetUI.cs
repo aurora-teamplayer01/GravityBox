@@ -62,10 +62,17 @@ namespace AlienPet.Abyss
             normal=Resources.Load<Font>("COgheUI/Manrope");
             if(!normal)normal=bold;
         }
-        public void Begin(){
+        public Rect Content {get;private set;}
+        public float BannerY {get;private set;}
+        public void Begin(bool reserveBanner=false){
             var r=Screen.safeArea;
+            // Reserve space before laying out either the camera or the HUD.
+            // A 52-unit mock banner + a 16-unit non-interactive gutter.
+            if(reserveBanner)r.yMin+=68*Min(r.width/390f,r.height/912f);
+            Content=r;
             unit=Max(.05f,Min(r.width/390f,r.height/844f));
             ox=r.center.x-195*unit;oy=r.center.y+422*unit;
+            BannerY=(oy-Screen.safeArea.yMin)/unit-52;
             used=0; sheet.points.Clear();sheet.indices.Clear();
         }
         // Only transform the just-drawn snack. Coordinates used for input stay fixed.

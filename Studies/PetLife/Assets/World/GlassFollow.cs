@@ -52,7 +52,7 @@ namespace AlienPet.Abyss
 
         // Called after the legacy rig, before the controller maps any screen
         // points into the lane. Hold that projection through the release.
-        public void Follow(PetUI ui,float dt,bool reduced,bool paused,Vector3? arrival=null){
+        public void Follow(PetUI ui,float dt,bool reduced,bool paused,Vector3? arrival=null,GlassCircuit route=null){
             var lens=game.Owner.View;
             if(!framed)FrameRoom(lens);
             var safe=Screen.safeArea;
@@ -69,6 +69,25 @@ namespace AlienPet.Abyss
                     lead=Vector2.Lerp(lead,ahead,1-Exp(-step*22));
                 }else lead=default;
                 var desired=centre+lead;
+                // Long Foundry jumps can otherwise put the *centre* of the
+                // next switch just outside a portrait screen. Frame both
+                // ends, keeping COghe dominant and the pull projection fixed.
+                if(route && !route.Free && arrival==null && route.Tank && route.Tank.Number>=21){
+                    int k=route.Pressed;
+                    var t=route.Tank;
+                    Vector2 aim=route.Door;
+                    if(k<route.Points.Length){
+                        aim=route.Points[k];
+                        if(t.HasAlt(k)&&t.RouteOpen(k,true))
+                            aim=t.RouteOpen(k,false)?(aim+t.AltPoints[k])*.5f:t.AltPoints[k];
+                    }
+                    var delta=Project(game.Root.TransformPoint(aim))-centre;
+                    // Ease toward the midpoint on long throws so both the
+                    // pet and the receiving switch stay in a phone frame.
+                    float weight=Lerp(.35f,.49f,InverseLerp(.37f,.52f,Abs(delta.x)));
+                    desired.x+=Clamp(delta.x*weight,-view.x*.80f,view.x*.80f);
+                    desired.y+=Clamp(delta.y*.18f,-view.y*.2f,view.y*.2f);
+                }
                 float xWeight=extent.x<=view.x?.04f:.24f;
                 float yWeight=extent.y<=view.y?.15f:.32f;
                 var target=new Vector2(Pan(desired.x,extent.x,view.x,reduced?0:xWeight),

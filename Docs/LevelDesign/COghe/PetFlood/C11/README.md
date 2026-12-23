@@ -4,6 +4,8 @@
 
 ## Tuyến đang chơi
 
+**22/12/2026** · Đã giãn đoạn cuối. Tâm P12 và P13 cách nhau 390 mm theo chiều ngang. Xem [bố trí và phép thử mới](../../PetFoundry/TIDES.md). Các số đo cũ thuộc phiên bản trước. Xem [trợ lực đang dùng](../../PetFoundry/EARLY.md).
+
 **[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Ký sinh trùng bò trên kính. Chạm viên thuốc để hồi lực bật.
 
 Bám dải hổ phách hai lần ở chân vách, rơi có chủ đích xuống nút đáy rồi leo đổi phía qua hẻm đến cửa. Mỗi dải chỉ giữ 2,8–4,2 giây. Hãy chuyển hướng ở bệ nghỉ thay vì cố nhắm xuyên bệ.
@@ -25,8 +27,8 @@ Phòng rộng **3600 × 2000 mm**. Tọa độ (x, y) tính từ đáy trái nh�
 | 9 | 1498, 730 | Bệ | Đổi chốt |
 | 10 | 1850, 980 | Bệ | Đổi chốt |
 | 11 | 2260, 1210 | Bệ | Đổi chốt |
-| 12 | 2635, 952 | Bệ | Đổi chốt |
-| 13 | 3033, 672 | Bệ | Đổi chốt |
+| 12 | 2640, 952 | Bệ | Đổi chốt |
+| 13 | 3030, 672 | Bệ | Đổi chốt |
 | 14 | 3600, 875 | Vách phải · hẹn giờ | Đổi chốt |
 | 15 | 3156, 1140 | Bệ | Mở cửa |
 

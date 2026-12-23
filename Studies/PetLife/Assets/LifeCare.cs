@@ -26,6 +26,7 @@ namespace AlienPet.Abyss
         }
         void CareFor(int i){
             if(d.Recovery==1&&i!=0){Go(Page.Rest);return;}
+            if(i==2 && CanOfferReward(RewardSlot.Energy)){OpenRestChoice();return;}
             if(i==2 && NeedsNap){Go(Page.Sleep);return;}
             if(i==3)toy=d.Recovery==3?0:Max(0,d.Favorite);
             Go(i==0?Page.Kitchen:i==1?Page.Bath:i==2?Page.Sun:Page.Toys);
@@ -74,6 +75,9 @@ namespace AlienPet.Abyss
             RestOption(20,"bed","Sleep",nap?napLength:"Well rested","Full energy",nap);
             RestOption(202,"sun","Sunlight",lamp?"12 seconds":m.SunLeft<=0?"Used today":"Full energy",
                 lamp?RestDoseLabel:m.SunLeft<=0?"After sleep":"Save for later",lamp);
+            if(CanOfferReward(RewardSlot.Energy) && VideoButton("Video ad   ·   +30 energy",38,755,314,53)){
+                StartReward(RewardSlot.Energy);return;
+            }
             if(Hit(20,567,168,174)){
                 if(nap)Go(Page.Sleep);
                 else Say("Already rested!","creature_hm",false);
@@ -105,7 +109,8 @@ namespace AlienPet.Abyss
         // player stays in Care for a while to watch COghe.
         readonly int[] progressKeys=new int[4];
         readonly string[] careHints=new string[4];
-        int careXP=-1,careDay=-1;
+        long careXP=-1;
+        int careDay=-1;
         string careLevel;
         void CareHint(int need,float x,float y){
             var progress=m.CareProgress(need);
@@ -362,7 +367,10 @@ namespace AlienPet.Abyss
                 ui.Text(sleepClock,211,568,25,White,true);
                 Meter(87,594,216,1f-shownTimer/(float)Max(1,shownDuration),Lilac);
                 ui.Text("Sleep continues while you're away",195,624,14,White,true);
-                if(m.CanSkipSleep && TestSleepButton()){
+                if(CanOfferReward(RewardSlot.Sleep) && VideoButton("Video ad   ·   Finish sleep",45,655,300,62)){
+                    StartReward(RewardSlot.Sleep);return;
+                }
+                if(!AdLab && m.CanSkipSleep && TestSleepButton()){
                     if(m.SkipSleepForTest(d.SleepId)||!d.Sleeping)AfterNap();
                     return;
                 }

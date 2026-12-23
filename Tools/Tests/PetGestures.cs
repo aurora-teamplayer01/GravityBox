@@ -105,7 +105,7 @@ namespace AlienPet.Abyss
             d.Drops=25;
             ShopTap();
             Require(offered<0,"Horn before Lv7");
-            d.XP=1900;d.Drops=7;
+            d.XP=PetLifeModel.FloorXP(49);d.Drops=7;
             ShopTap();
             Require(offered<0,"Horn without enough Drops");
             d.Drops=8;

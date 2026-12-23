@@ -11,9 +11,9 @@ namespace AlienPet.Abyss
             bool sun=FirstSteps && m.Ready && m.CanSun && d.Need[2]<=75;
             if(FirstSteps && (m.Ready||Starter()>=0||d.Stage==1 && d.Wins>=m.Goal.Fresh && NextStep()!=Page.Train)){
                 Page step=sun?Page.Sun:NextStep();
-                if(Button(NextLabel(step),37,687,316,60,AquaUI)){FollowStep(step);return;}
+                if(Button(NextLabel(step),37,687,316,60,AquaUI)){LeaveReceipt(()=>FollowStep(step));return;}
                 if(sun){
-                    if(Button("Evolve to E2",37,757,316,53))Go(Page.Evolve);
+                    if(Button("Evolve to E2",37,757,316,53))LeaveReceipt(()=>Go(Page.Evolve));
                     return;
                 }
             }else{
@@ -48,15 +48,15 @@ namespace AlienPet.Abyss
                 }
                 if(!ready){next=lesson;label="Play again";}
                 if(Button(!m.CanTrain?RecoveryLabel():ready?"Next   ·   "+label:label,37,687,316,60,AquaUI)){
-                    agilityGame=variant;ChooseLesson(skill,next,sameGame);return;
+                    LeaveReceipt(()=>{agilityGame=variant;ChooseLesson(skill,next,sameGame);});return;
                 }
             }
-            if(Button("Mini games",37,757,154,53)||back){Go(Page.Train);return;}
+            if(Button("Mini games",37,757,154,53)||back){LeaveReceipt(()=>Go(Page.Train));return;}
             if(m.Ready){
-                if(Button("Evolve",199,757,154,53))Go(Page.Evolve);
+                if(Button("Evolve",199,757,154,53))LeaveReceipt(()=>Go(Page.Evolve));
             }else if(d.Stage==1){
-                if(Button("Ink Lab",199,757,154,53)){inkFromTraining=true;Go(Page.Dye);}
-            }else if(Button("Campaign",199,757,154,53))CampaignMap();
+                if(Button("Ink Lab",199,757,154,53)){LeaveReceipt(()=>{inkFromTraining=true;Go(Page.Dye);});}
+            }else if(Button("Campaign",199,757,154,53))LeaveReceipt(CampaignMap);
         }
 
         // Once a need has been addressed, offer the next actual deficit.

@@ -1,0 +1,4 @@
+group,rooms,trials,launches,seconds,intervals,fps,p50_ms,p95_ms,p99_ms,max_ms,over25_ms,over33_5_ms,over50_ms,delta_gc,thermal_min,thermal_max,footprint_min_mib,footprint_max_mib,low_power_max,economy_max,target_fps
+C31–40,10,10,446,466.781,28004,59.99,16.67,16.67,16.67,33.34,1,0,0,83,0,0,330.9,359.1,0,0,60
+C01–30,30,30,192,227.365,13640,59.99,16.67,16.67,16.67,33.34,1,0,0,64,0,0,323.5,360.3,0,0,60
+Tất cả,40,40,638,694.146,41644,59.99,16.67,16.67,16.67,33.34,2,0,0,147,0,0,323.5,360.3,0,0,60

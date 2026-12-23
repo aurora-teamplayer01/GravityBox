@@ -88,6 +88,8 @@ namespace AlienPet.Abyss
         }
 
         void Evolution(){
+            if(d.HatchReveal){album=d.Stage;BeginReveal(false);return;}
+            if(d.Incubating){Incubation();return;}
             if(showMoltDetails){
                 if(Round("back",39,48)||back){showMoltDetails=false;return;}
                 Title("Details");
@@ -159,7 +161,9 @@ namespace AlienPet.Abyss
             return false;
         }
 
+        bool hatchSaveFailed;
         void BeginReveal(bool again){
+            hatchSaveFailed=false;
             replay=again;
             Go(Page.Reveal);
             ceremonyTime=ceremonySmile=ceremonyLook=ceremonyLids=ceremonyLift=0;
@@ -191,6 +195,17 @@ namespace AlienPet.Abyss
                 ui.Text(note??("E"+album+"   ·   "+(crown?"Fully evolved":"A new form")),195,161+12*(1-panel),15,Alpha(tint,panel),true);
             }
             if(clock<RevealDone)return;
+            if(!replay && d.HatchReveal){
+                if(hatchSaveFailed && !Button("Retry save",39,722,312,58))return;
+                if(!m.AcknowledgeHatch()){hatchSaveFailed=true;return;}
+            }
+            if(replay && d.Incubating){
+                ui.Station(26,557,338,132);MemoryNote(a,601);
+                if(Button("Album",22,722,161,58)||back){
+                    int selected=album;Go(Page.Album);album=selected;
+                }else if(Button("Incubator",207,722,161,58,Mint))Go(Page.Evolve);
+                return;
+            }
             if(!d.Reduced && crown){
                 for(int i=0;i<12;i++){
                     float f=Repeat(clock*.45f+i*.31f,1);
@@ -236,7 +251,7 @@ namespace AlienPet.Abyss
         }
 
         void Album(){
-            if(Top("Our album",d.Sleeping?Page.Sleep:Page.Home))return;
+            if(Top("Our album",d.Incubating?Page.Evolve:d.Sleeping?Page.Sleep:Page.Home))return;
             if(Round("camera",350,48,Mint)){OpenPortrait();return;}
             py=462;
             if(album>0 && Round("back",45,316)){album--;React(Act.Peek);}
@@ -264,6 +279,11 @@ namespace AlienPet.Abyss
                 ui.Icon(marks[i],x,621,20,tones[i]);
                 ui.Text(skills[i],x,642,12,LabelUI,true);
                 ui.Text(albumStats[i],x,663,albumStats[i].Length>7?12:17,LabelUI,true);
+            }
+            if(d.Incubating){
+                if(album>0 && Button("Replay",22,722,161,60)){BeginReveal(true);return;}
+                if(Button(m.IncubationLeft==0?"Ready to hatch":"Incubator",album==0?22:207,722,album==0?346:161,60,HoneyUI))Go(Page.Evolve);
+                return;
             }
             if(Button(album==0?(d.Sleeping?"Back to sleep":"Back home"):"Replay",22,722,161,60,d.Sleeping&&album==0?Mint:default)){
                 if(album==0)Go(d.Sleeping?Page.Sleep:Page.Home);else BeginReveal(true);

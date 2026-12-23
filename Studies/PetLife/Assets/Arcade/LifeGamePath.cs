@@ -109,7 +109,8 @@ namespace AlienPet.Abyss
             OpenArcade(skill,GameClears(lesson)%32,lesson);
         }
         bool StartArcadeRun(){
-            if(m.BeginArcade(arcadeIndex,arcadeTier,Reflex?agilityGame:-1))return true;
+            bool first=d.Run==null;
+            if(m.BeginArcade(arcadeIndex,arcadeTier,Reflex?agilityGame:-1)){if(first)ads?.Action();return true;}
             Go(Page.GamePath);
             Say(GateText(),"creature_hm",false);
             return false;

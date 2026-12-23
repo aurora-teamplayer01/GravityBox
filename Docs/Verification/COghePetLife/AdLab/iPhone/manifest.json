@@ -1,0 +1,24 @@
+{
+  "commit": "a355856d89ffccfc89f73519dbb0aea8c7cf164d",
+  "project_version": "m_EditorVersion: 6000.3.19f1",
+  "build": "Release iOS IL2CPP arm64 Metal",
+  "runtime_changes": "Exclude pre-start, completed rounds and paused mini games from the interstitial active play timer. No changes to art, physics or ad limits.",
+  "iphone": {
+    "build": "2026122207",
+    "sha256": {
+      "COghe": "5330faa27299dc565e4462a9f99acee3cdbec3df277eea16cc5c6a8881753743",
+      "Frameworks/UnityFramework.framework/UnityFramework": "1e2b5ded7c2a245cf2ffffa5a539d48bb8ee17f64679b23a8dbca0ddbc57fb10",
+      "Data/Managed/Metadata/global-metadata.dat": "915d9b4ce1d2a23b47fe21ac0c35aec5e0ab762e338b02dbf842009070fb25b8"
+    }
+  },
+  "trace": {
+    "build": "2026122206",
+    "sha256": {
+      "COghe": "22bd1a60bfa5d56b73a2eb8f09ba5631a67c156417c9579059ea986624ca4727",
+      "Frameworks/UnityFramework.framework/UnityFramework": "fb94db7341d232b3e7bccbb41e8716b392e73a6d4c00722670122bc40e8e934f",
+      "Data/Managed/Metadata/global-metadata.dat": "a6a985d2be638e22ad69fde379e479eb650d004a3b72dc854b6b0764c00d1495"
+    }
+  },
+  "local_tree_sha256": "74cb91ab4632288ddd50d379ba38db493657cf97f3857057381608b8c87eed82",
+  "quality": "Default Pet Life profile, no captureFramerate, target 60 fps, no deep profiling"
+}

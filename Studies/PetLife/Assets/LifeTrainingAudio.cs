@@ -11,6 +11,7 @@ namespace AlienPet.Abyss
         AudioSource glide;
         int fxIndex;
         int heardJumps,heardPads,heardLandings;
+        float heardFixture=-1;
         float lastImpact=-10,lastGrip=-10,lastStretch=-10,lastChatter=-10;
         float glideGain,slideTime,slideTail;
         bool heldBody,stretchedBody,atOutlet;
@@ -70,7 +71,7 @@ namespace AlienPet.Abyss
 
         void ResetGlassAudio(){
             QuietTraining();
-            heardJumps=heardPads=heardLandings=0;
+            heardJumps=heardPads=heardLandings=0;heardFixture=-1;
             atOutlet=false;
             lastImpact=lastGrip=lastStretch=lastChatter=-10;
         }
@@ -134,6 +135,32 @@ namespace AlienPet.Abyss
             }
             if(heardJumps==0)return; // settle silently on the spawn shelf
 
+            // Contact sounds follow the physical impulse, independent of the
+            // number of touching particles or which seals have been lit.
+            if(circuit && circuit.Free){
+                foreach(var u in circuit.Free.Units){
+                    if(u.HitTime<=heardFixture || u.Hits==0)continue;
+                    heardFixture=u.HitTime;
+                    if(matter.SimulationTime-u.HitTime>.15f)continue;
+                    if(u.Kind==FreeKind.Spring){
+                        TrainingSound("creature_pop",.44f,1.18f);
+                        TrainingSound("xylo_4",.32f,1.36f);
+                    }else if(u.Kind==FreeKind.Rotor){
+                        TrainingSound("glass_tok",.32f,.89f);
+                        TrainingSound("xylo_4",.29f,.99f+.067f*Min(5,u.Chain));
+                    }else if(u.Kind==FreeKind.Bounce){
+                        TrainingSound("creature_pop",.43f,1.03f+.07f*Min(u.Chain,5));
+                        TrainingSound("xylo_4",.33f,.93f+.105f*Min(u.Chain,5));
+                    }else if(u.Kind==FreeKind.Brittle){
+                        TrainingSound("glass_tok",.6f,u.Hits==1?1.3f:.78f);
+                        if(u.Hits>1){
+                            TrainingSound("creature_splat",.42f,.8f);
+                            TrainingSound("xylo_4",.28f,1.6f);
+                        }
+                    }
+                    lastImpact=time;
+                }
+            }
             // Support includes nearby candidates. Match the physics controller's
             // contact tolerance and combine all 32 nodes into one surface cue.
             float reach=matter.Profile.ParticleRadius+.004f;

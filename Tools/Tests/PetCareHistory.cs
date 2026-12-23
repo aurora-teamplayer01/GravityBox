@@ -104,7 +104,7 @@ static class PetCareHistory
     }
     static void Prepare(PetLifeModel m,bool early){
         for(int room=0;room<3;room++)
-            Check(m.Begin(1,room) && m.Win() && m.Reward() && m.LastCampaignXP==8);
+            Check(m.Begin(1,room) && m.Win() && m.Reward() && m.LastCampaignXP==PetLifeModel.FirstCampaignXP(room));
         if(!early)now+=400;
         Check(m.Feed(0));Bath(m);Check(m.Play(0,true));
         if(early)now+=400;
@@ -179,10 +179,11 @@ static class PetCareHistory
         const int v9=sizeof(int)+sizeof(long)+sizeof(int); // day, sleep start, active run cost
         const int v10=5*sizeof(int)+2*sizeof(long)+sizeof(bool) // campaign counters, rotation and access
             +2*5*4*sizeof(int)+sizeof(bool)+sizeof(int); // agility records and active run
-        Check(BitConverter.ToInt32(store.Previous,4)==14 && p.Ink.Empty && p.Album.All(page=>page.Ink.Empty));
+        Check(BitConverter.ToInt32(store.Previous,4)==16 && p.Ink.Empty && p.Album.All(page=>page.Ink.Empty));
         int v11=1+p.Album.Count;
-        const int v12=1+5*PetLifeModel.CampaignLength;
-        var raw=store.Previous.Take(store.Previous.Length-v8-v9-v10-v11-v12-sizeof(byte)-11).ToArray();
+        const int v12=1+5*PetArchiveFixture.LegacyRooms;
+        var v14=PetArchiveFixture.OldXP(store.Previous,p,7);
+        var raw=v14.Take(v14.Length-v8-v9-v10-v11-v12-sizeof(byte)-11).ToArray();
         BitConverter.GetBytes(7).CopyTo(raw,4);
         using(var hash=System.Security.Cryptography.SHA256.Create())
             hash.ComputeHash(raw,0,raw.Length-32).CopyTo(raw,raw.Length-32);
@@ -192,7 +193,7 @@ static class PetCareHistory
         Check(m.Data.Run.EnergyCost==12 && m.Data.Run.Legacy && m.Data.CampaignWins==3);
         now+=60;
         Check(m.Win() && m.Reward() && m.LastTrainingUnits==1 && m.Begin(0) && m.Win() && m.Reward());
-        Check(m.NeedsCampaign && m.Begin(1,3) && m.Win() && m.Reward() && m.LastCampaignXP==20);
+        Check(m.NeedsCampaign && m.Begin(1,3) && m.Win() && m.Reward() && m.LastCampaignXP==21);
         Check(m.Feed(0) && m.Sunbathe(12));
         Check(m.Data.CareSeconds==60 && m.Evolve());
         m=Reload(dir);

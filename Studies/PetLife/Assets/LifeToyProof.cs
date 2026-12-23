@@ -18,7 +18,7 @@ namespace AlienPet.Abyss
                 d.Reduced=pass==2;
                 var grime=GrimeProof();
                 while(grime.MoveNext())yield return grime.Current;
-                d.XP=2700; // Make every toy playable, even on the newborn rig.
+                d.XP=PetLifeModel.FloorXP(70); // Make every toy playable, even on the newborn rig.
                 for(int i=0;i<ToyNames.Length;i++){
                     d.Toys[i]=1;d.Need[3]=37;
                     int before=d.ToyPlays[i];

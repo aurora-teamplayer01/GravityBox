@@ -17,7 +17,7 @@ namespace AlienPet.Abyss
             // Unlike the static atlas the home preview can sleep, rest and play.
             var lab=Make(Families,index,clock);
             var p=lab.Data;
-            p.XP=3350;p.Drops=260;p.Sound=true;
+            p.XP=PetLifeModel.FloorXP(86);p.Drops=260;p.Sound=true;
             p.Born=p.Now-87*86400;p.LastCare=p.Now;p.PetDay=88;
             int[] days={0,0,0,2,5,11,19,30,45,64,87};
             for(int j=0;j<days.Length;j++)p.Album[j].When=p.Born+days[j]*86400;

@@ -48,7 +48,7 @@ namespace AlienPet.Abyss
                 if(index<Points.GetLength(0))At[i]=Points[index,spot]*.001f;
                 else{
                     // Sample the rest position of the landing, *after* any prior switch.
-                    int pad=i==0?1:i==1?landings.Length/2:landings.Length-2;
+                    int pad=Clamp(i==0?1:i==1?landings.Length/2:landings.Length-2,0,landings.Length-1);
                     var n=normals[pad];
                     At[i]=landings[pad]+n*.057f;
                     // The first C16 jet carries the pet towards the left edge
@@ -58,6 +58,13 @@ namespace AlienPet.Abyss
                 }
                 HitTime[i]=-10;
             }
+        }
+
+        // Optional collectibles in C11–20 are authored in lane space.
+        // Their positions never depend on lock order or the last checkpoint.
+        internal void UseRoomStars(Vector2[] stars){
+            if(stars.Length!=Count)throw new System.ArgumentException("Expected three room stars");
+            System.Array.Copy(stars,At,Count);
         }
 
         internal void Disarm()=>armed=false;

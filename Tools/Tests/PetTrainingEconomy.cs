@@ -11,7 +11,7 @@ sealed class PetTrainingEconomy {
     readonly PetLifeModel m;
     PetState d=>m.Data;
     long now=1000000;
-    int wins=5,trainingXP,sun,naps,campaignXP=44,drills;
+    int wins=5,trainingXP,sun,naps,campaignXP=45,drills;
     static void Require(bool ok,string action){
         if(!ok)throw new InvalidOperationException(action);
     }
@@ -31,7 +31,7 @@ sealed class PetTrainingEconomy {
         Require(m.Ready&&m.Evolve(),"E2");
         // Both opening evolutions occur during the ten-minute decay grace.
         Advance(600);
-        Require(d.Stage==2&&d.XP==50&&d.Need[2]==60&&m.TrainingXPLeft==4&&m.SunLeft==30,
+        Require(d.Stage==2&&d.XP==51&&d.Need[2]==60&&m.TrainingXPLeft==4&&m.SunLeft==30,
                 "unexpected opening balance");
     }
     void Advance(int seconds){
@@ -63,13 +63,15 @@ sealed class PetTrainingEconomy {
             int next=m.NextCampaign;
             if(m.Unlocked(1,next)){
                 long old=m.Total;
-                int amount=m.CampaignXP(next),xp=d.XP,gems=d.Crystals,coins=d.Drops;
+                long xp=d.XP;
+                int amount=m.CampaignXP(next),gems=d.Crystals,coins=d.Drops;
                 Require(amount>0 && m.Begin(1,next) && m.Win() && m.Reward(),"room");
                 Require(d.XP-xp==amount && m.Total==old && d.Crystals==gems && d.Drops==coins,"campaign XP");
                 campaignXP+=amount;wins++;return;
             }
         }
-        int before=d.XP,expected=m.TrainingXPLeft>0?2:0;
+        long before=d.XP;
+        int expected=m.TrainingXPLeft>0?2:0;
         double energy=d.Need[2];
         Require(m.CanTrain&&m.BeginArcade(drills++%4,0)&&m.Win()&&m.Reward(),"training");
         Require(d.XP-before==expected&&m.LastTrainingXP==expected&&d.Need[2]==energy-6,"reward");

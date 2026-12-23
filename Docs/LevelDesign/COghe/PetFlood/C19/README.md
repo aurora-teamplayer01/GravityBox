@@ -4,9 +4,11 @@
 
 ## Tuyến đang chơi
 
+**22/12/2026** · Đã giãn đoạn cuối. Tâm P20 và P21 cách nhau 430 mm theo chiều ngang. Có dòng ngược từ P6 tới P7. Xem [bố trí và phép thử mới](../../PetFoundry/TIDES.md). Các số đo cũ thuộc phiên bản trước. Xem [trợ lực đang dùng](../../PetFoundry/EARLY.md).
+
 Nâng cửa phải và hạ nút 22. Hai mép cách nhau 71,5 mm. [Đối chiếu trước và sau](../../../../Verification/COghePetLife/Clearance/README.md).
 
-**[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Rời vùng cá sọc trước khi bị cắn. Hết hơi thì nổi lên mặt nước. Cả hai trường hợp thua đều chờ Retry và giữ vé. Mốc khí chỉ khôi phục khi mở lại một lượt còn sống.
+**[Luật sao và sinh vật](../../../../Verification/COghePetLife/Reef/README.md)** · Cả ba sao là mục tiêu phụ. Thưởng 3 Drops khi đủ sao và thoát. Khiên đỡ từng cú cắn của cá sọc. Hết hơi hoặc bị cắn khi hết khiên thì chờ Retry và giữ vé. Mốc khí chỉ khôi phục khi mở lại một lượt còn sống.
 
 Bật khỏi vách xuống xi phông, bám kiện hàng theo dòng xuôi, rồi vượt dòng ngược ở cửa hút trước khi gọi thang cuối. Hai dòng đối nhau. Ngắm qua khe 269 và 274 ở hai vách. Van đáy cuối gọi thang hạ tới sau cú lặn.
 
@@ -34,8 +36,8 @@ Phòng rộng **5010 × 2440 mm**. Độ sâu ban đầu 435 mm. Tọa độ (x,
 | 16 | 4600, 486 | Bệ trên ray 3 · khí | Ray 3 lên 250 |
 | 17 | 5010, 975 | Vách phải · hẹn giờ | Đổi chốt |
 | 18 | 4583, 1198 | Bệ | Đổi chốt |
-| 19 | 4205, 1416 | Bệ | Đổi chốt |
-| 20 | 3818, 1647 | Bệ | Đổi chốt |
+| 19 | 4173, 1416 | Bệ | Đổi chốt |
+| 20 | 3767, 1647 | Bệ | Đổi chốt |
 | 21 | 4197, 1852 | Bệ trên ray 4 | Ray 4 sang phải 351 |
 | 22 | 5010, 2055 | Vách phải · hẹn giờ | Đổi chốt |
 | 23 | 4570, 2230 | Bệ | Mở cửa |

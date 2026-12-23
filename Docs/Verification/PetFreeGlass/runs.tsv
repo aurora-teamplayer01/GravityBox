@@ -1,0 +1,74 @@
+group	case	result	particles
+edge	18/bare-slow-controls-slime	PET_CONTROLS_PASS C18 fps=30 launches=7 pads=2 retry=free	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+edge	19/bare-slow-controls-slime	PET_CONTROLS_PASS C19 fps=30 launches=10 pads=3 retry=free	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+edge	18/fast-controls-slime	PET_CONTROLS_PASS C18 fps=60 launches=7 pads=2 retry=free	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+edge	19/fast-controls-slime	PET_CONTROLS_PASS C19 fps=60 launches=10 pads=3 retry=free	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+edge	12/bare-slow-controls-slime	PET_CONTROLS_PASS C12 fps=30 launches=3 pads=2 retry=free	PET_SEALS_PASS C12 mask=3 escaped=32 combo=0
+edge	11/bare-slow-controls-slime	PET_CONTROLS_PASS C11 fps=30 launches=5 pads=1 retry=free	PET_SEALS_PASS C11 mask=1 escaped=32 combo=0
+edge	13/bare-slow-controls-slime	PET_CONTROLS_PASS C13 fps=30 launches=8 pads=2 retry=free	PET_SEALS_PASS C13 mask=3 escaped=32 combo=0
+edge	14/bare-slow-controls-slime	PET_CONTROLS_PASS C14 fps=30 launches=5 pads=2 retry=free	PET_SEALS_PASS C14 mask=3 escaped=32 combo=0
+edge	16/bare-slow-controls-slime	PET_CONTROLS_PASS C16 fps=30 launches=5 pads=2 retry=free	PET_SEALS_PASS C16 mask=3 escaped=32 combo=0
+edge	15/bare-slow-controls-slime	PET_CONTROLS_PASS C15 fps=30 launches=9 pads=2 retry=free	PET_SEALS_PASS C15 mask=3 escaped=32 combo=0
+edge	17/bare-slow-controls-slime	PET_CONTROLS_PASS C17 fps=30 launches=6 pads=2 retry=free	PET_SEALS_PASS C17 mask=3 escaped=32 combo=0
+edge	20/bare-slow-controls-slime	PET_CONTROLS_PASS C20 fps=30 launches=10 pads=3 retry=free	PET_SEALS_PASS C20 mask=7 escaped=32 combo=0
+edge	12/fast-controls-slime	PET_CONTROLS_PASS C12 fps=60 launches=3 pads=2 retry=free	PET_SEALS_PASS C12 mask=3 escaped=32 combo=0
+edge	11/fast-controls-slime	PET_CONTROLS_PASS C11 fps=60 launches=5 pads=1 retry=free	PET_SEALS_PASS C11 mask=1 escaped=32 combo=0
+edge	13/fast-controls-slime	PET_CONTROLS_PASS C13 fps=60 launches=8 pads=2 retry=free	PET_SEALS_PASS C13 mask=3 escaped=32 combo=0
+edge	14/fast-controls-slime	PET_CONTROLS_PASS C14 fps=60 launches=5 pads=2 retry=free	PET_SEALS_PASS C14 mask=3 escaped=32 combo=0
+edge	16/fast-controls-slime	PET_CONTROLS_PASS C16 fps=60 launches=5 pads=2 retry=free	PET_SEALS_PASS C16 mask=3 escaped=32 combo=0
+edge	15/fast-controls-slime	PET_CONTROLS_PASS C15 fps=60 launches=9 pads=2 retry=free	PET_SEALS_PASS C15 mask=3 escaped=32 combo=0
+edge	17/fast-controls-slime	PET_CONTROLS_PASS C17 fps=60 launches=6 pads=2 retry=free	PET_SEALS_PASS C17 mask=3 escaped=32 combo=0
+edge	16/water-controls-slime	PET_WATER_PASS same pull, shorter range, higher float, stable grips	-
+edge	20/fast-controls-slime	PET_CONTROLS_PASS C20 fps=60 launches=10 pads=3 retry=free	PET_SEALS_PASS C20 mask=7 escaped=32 combo=0
+edge	11/free-motion	PET_FREE_MOTION_PASS normal=2 boosted=1 banks=4 shutter=clear wind=oriented	-
+edge	20/resume-controls-slime	PET_RESUME_PASS C20 mask=1 flags=161	-
+edge	14/quick-bank-slow-controls-slime	PET_CONTROLS_PASS C14 fps=30 launches=7 pads=2 retry=skipped	PET_SEALS_PASS C14 mask=3 escaped=32 combo=2
+edge	13/reverse-bare-slow-controls-slime	PET_CONTROLS_PASS C13 fps=30 launches=10 pads=2 retry=free	PET_SEALS_PASS C13 mask=3 escaped=32 combo=0
+edge	11/wander-slime	PET_WANDER_PASS C11 launches=10 energy=94.00 escaped=0	-
+edge	12/wander-slime	PET_WANDER_PASS C12 launches=10 energy=94.00 escaped=0	-
+edge	13/wander-slime	PET_WANDER_PASS C13 launches=10 energy=94.00 escaped=0	-
+edge	14/wander-slime	PET_WANDER_PASS C14 launches=10 energy=94.00 escaped=0	-
+edge	15/wander-slime	PET_WANDER_PASS C15 launches=10 energy=94.00 escaped=0	-
+edge	16/wander-slime	PET_WANDER_PASS C16 launches=10 energy=94.00 escaped=0	-
+edge	18/wander-slime	PET_WANDER_PASS C18 launches=10 energy=94.00 escaped=0	-
+edge	17/wander-slime	PET_WANDER_PASS C17 launches=1 energy=94.00 escaped=0	-
+edge	19/wander-slime	PET_WANDER_PASS C19 launches=10 energy=94.00 escaped=0	-
+edge	20/wander-slime	PET_WANDER_PASS C20 launches=10 energy=94.00 escaped=0	-
+edge	10/slow-controls-slime	PET_CONTROLS_PASS C10 fps=30 launches=15 pads=6 retry=free	-
+edge	21/bare-slow-controls-slime	PET_CONTROLS_PASS C21 fps=30 launches=28 pads=27 retry=free	-
+repeat	18_rep1/bare-slow-controls-slime	PET_CONTROLS_PASS C18 fps=30 launches=7 pads=2 retry=free	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+repeat	19_rep1/fast-controls-slime	PET_CONTROLS_PASS C19 fps=60 launches=10 pads=3 retry=free	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+repeat	18_rep2/bare-slow-controls-slime	PET_CONTROLS_PASS C18 fps=30 launches=7 pads=2 retry=free	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+repeat	19_rep2/fast-controls-slime	PET_CONTROLS_PASS C19 fps=60 launches=10 pads=3 retry=free	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+repeat	18_rep3/bare-slow-controls-slime	PET_CONTROLS_PASS C18 fps=30 launches=7 pads=2 retry=free	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+repeat	19_rep3/fast-controls-slime	PET_CONTROLS_PASS C19 fps=60 launches=10 pads=3 retry=free	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+repeat	19_miss/bare-slow-controls-slime	PET_CONTROLS_PASS C19 fps=30 launches=10 pads=3 retry=free	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+perks	11_probe/quick-probe-fast-controls-slime	PET_BOOST_PASS C11 60Hz	-
+perks	12_burn/quick-probe-bare-slow-controls-slime	PET_BOOST_PASS C12 30Hz	-
+perks	12_probe/quick-plates-probe-fast-controls-slime	PET_BOOST_PASS C12 60Hz	-
+perks	16_probe/quick-probe-fast-controls-slime	PET_BOOST_PASS C16 60Hz	-
+perks	16_burn/quick-probe-bare-slow-controls-slime	PET_BOOST_PASS C16 30Hz	-
+perks	17_probe/quick-probe-slow-controls-slime	PET_BOOST_PASS C17 30Hz	-
+perks	18_probe/quick-probe-fast-controls-slime	PET_BOOST_PASS C18 60Hz	-
+perks	11_log/quick-reload-slow-controls-slime	PET_RELOAD_PASS C11 checkpoint=137 flags=33	-
+perks	11_drop/quick-drop-recall-fast-controls-slime	PET_RECALL_PASS C11 fps=60 pad=3 retained=1 flightFrames=36 ticket and boosters intact	-
+perks	11_ad/aim-booster-ads	PET_BOOST_AD_PASS C11 guide cancel, launch, retry 4/5	-
+perks	16_ad/oxygen-booster-ads	PET_BOOST_AD_PASS C16 tank 1/4 drain on retry	-
+perks	12_ad/booster-ads	PET_BOOST_AD_PASS C12 free and video, frozen world, three spare plates each, no retry refill	-
+perks	12_revive/bare-revive-ads	PET_REVIVE_PASS C12 ledge=2 retained=2 once per ticket	-
+perks	16_revive/beacon-air-revive-ads	PET_REVIVE_PASS C16 ledge=4 retained=2 once per ticket	-
+perks	17_revive/beacon-fish-revive-ads	PET_REVIVE_PASS C17 ledge=5 retained=2 once per ticket	-
+perks	16_reef/bare-reef-slime	PET_REEF_PASS C16 oxygen waits for Retry, 32 points retained, one charge	-
+perks	17_reef/bare-reef-slime	PET_REEF_PASS C17 bite waits for Retry, 32 points retained, one charge	-
+videos	14/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C14 fps=30 launches=7 pads=2 retry=skipped	PET_SEALS_PASS C14 mask=3 escaped=32 combo=2
+videos	15/quick-v2-film-bare-slow-controls-slime	PET_CONTROLS_PASS C15 fps=30 launches=9 pads=2 retry=skipped	PET_SEALS_PASS C15 mask=3 escaped=32 combo=0
+videos	18/quick-v2-film-bare-slow-controls-slime	PET_CONTROLS_PASS C18 fps=30 launches=7 pads=2 retry=skipped	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+videos	20/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C20 fps=30 launches=10 pads=3 retry=skipped	PET_SEALS_PASS C20 mask=7 escaped=32 combo=0
+videos	11/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C11 fps=30 launches=5 pads=1 retry=skipped	PET_SEALS_PASS C11 mask=1 escaped=32 combo=0
+videos	13/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C13 fps=30 launches=8 pads=2 retry=skipped	PET_SEALS_PASS C13 mask=3 escaped=32 combo=0
+videos	16/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C16 fps=30 launches=5 pads=2 retry=skipped	PET_SEALS_PASS C16 mask=3 escaped=32 combo=0
+videos	19/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C19 fps=30 launches=10 pads=3 retry=skipped	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+two	12/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C12 fps=30 launches=3 pads=2 retry=skipped	PET_SEALS_PASS C12 mask=3 escaped=32 combo=0
+two	17/quick-v2-film-slow-controls-slime	PET_CONTROLS_PASS C17 fps=30 launches=6 pads=2 retry=skipped	PET_SEALS_PASS C17 mask=3 escaped=32 combo=0
+focus	19_chain/quick-v3-film-slow-controls-slime	PET_CONTROLS_PASS C19 fps=30 launches=12 pads=3 retry=skipped	PET_SEALS_PASS C19 mask=7 escaped=32 combo=5
+focus	15_power/quick-v3-film-slow-controls-slime	PET_CONTROLS_PASS C15 fps=30 launches=10 pads=2 retry=skipped	PET_SEALS_PASS C15 mask=3 escaped=32 combo=0

@@ -17,6 +17,29 @@ run(){
   grep "$proof" "$dest.log" || return 1
 }
 case "${1:-all}" in
+  ad-lab)
+    # Entry verifies a cold save and a disk reload. Repeated runs need a new sandbox.
+    out=$(mktemp -d "$out/ad-lab.XXXXXX")
+    echo "Demo captures: $out"
+    run entry-ads 430 932 PET_AD_ENTRY_PASS
+    run journey-ads 430 932 PET_AD_PASS
+    run compact-journey-ads 375 667 PET_AD_PASS
+    run tablet-journey-ads 768 1024 PET_AD_PASS
+    run placements-ads 430 932 PET_PLACEMENTS_PASS
+    PET_THROW="120,.9 170,.53 -90,.22 0,.12" run bare-revive-ads 430 932 PET_REVIVE_PASS
+    PET_THROW="100,.88 -26,.93 -8,.06 97,.95 283,.45 0,.39" run beacon-air-revive-ads 430 932 PET_REVIVE_PASS
+    PET_THROW="175,.47 101,.93 193,.95 180,.4 110,1 65,.83 69,.19 7,.52 342,.012 289,.39" run beacon-fish-revive-ads 430 932 PET_REVIVE_PASS
+    run early-booster-ads 430 932 PET_BOOST_AD_PASS
+    run spring-booster-ads 430 932 PET_BOOST_AD_PASS
+    run reserve-booster-ads 430 932 PET_BOOST_AD_PASS
+    run cargo-booster-ads 430 932 PET_BOOST_AD_PASS
+    run reactor-booster-ads 430 932 PET_BOOST_AD_PASS
+    # The optional pads are deliberately off the normal free-room solve.
+    PET_THROW="191,.01 95,.95 178,.44" run booster-ads 430 932 PET_BOOST_AD_PASS
+    PET_THROW="75,.18" run aim-booster-ads 430 932 PET_BOOST_AD_PASS
+    PET_THROW="75,.18 0,.25" run oxygen-booster-ads 430 932 PET_BOOST_AD_PASS
+    run studio-ads 430 932 PET_STUDIO_PASS
+    ;;
   continuity) run continuity 430 932 PET_CONTINUITY_PASS; run tablet-continuity 768 1024 PET_CONTINUITY_PASS ;;
   ink) run ink-checks 430 932 PET_INK_PASS; run tablet-ink-checks 768 1024 PET_INK_PASS ;;
   ui) run lab-ui 430 932 PET_UI_PASS; run tablet-lab-ui 768 1024 PET_UI_PASS ;;
@@ -29,29 +52,113 @@ case "${1:-all}" in
   agility) run agility-games 430 932 PET_AGILITY_PASS ;;
   agility-tablet) run tablet-agility-games 768 1024 PET_AGILITY_PASS ;;
   campaign-controls)
-    for n in {8..20}; do
+    for n in {8..40}; do
       export PET_ROOM="$n"
       run "C$n-fast-controls-slime" 430 932 PET_CONTROLS_PASS
       run "C$n-slow-controls-slime" 768 1024 PET_CONTROLS_PASS
     done ;;
-  tanks)
+  foundry|storm|magnets|flux)
+    # Both chapters use free routing and persist independent seals.
+    # Keep the aliases for existing callers of the older catalog.
+    start=21
+    if [[ $1 == flux || $1 == magnets ]]; then start=31; fi
+    run free-motion 430 932 PET_FREE_MOTION_PASS
+    grep -q PET_FIELD_MOTION_PASS "$out/free-motion.log"
+    if [[ $start == 31 ]]; then grep -q PET_FLUX_MOTION_PASS "$out/free-motion.log"; fi
+    for ((n=start;n<start+10;n++)); do
+      export PET_ROOM="$n"
+      for mode in fast bare-slow; do
+        if [[ $mode == fast ]]; then width=430; height=932; else width=768; height=1024; fi
+        caseName="C$n-$mode-controls-slime"
+        run "$caseName" "$width" "$height" PET_CONTROLS_PASS
+        grep -q "PET_SEALS_PASS C$n mask=7 escaped=32" "$out/$caseName.log"
+      done
+      run "C$n-wander-slime" 430 932 PET_WANDER_PASS
+      if [[ $start == 31 ]]; then
+        # Stand on Power long enough for the optional video offer. In C39
+        # the spawn ledge offers Oxygen, so bank off the spring to reach Power.
+        case $n in
+          32|35|37) flicks='135,.14' ;;
+          39) flicks='85,.5 198,.68' ;;
+          *) flicks='45,.14' ;;
+        esac
+        PET_THROW="$flicks" run "C$n-flux-booster-ads" 430 932 "PET_BOOST_AD_PASS C$n Power"
+      fi
+    done
+    for n in "$start" "$((start+7))" "$((start+8))"; do
+      PET_ROOM="$n" run "C$n-resume-controls-slime" 430 932 PET_RESUME_PASS
+    done
+    n=$((start-1))
+    PET_ROOM="$n" run "C$n-bare-slow-controls-slime" 430 932 PET_CONTROLS_PASS
+    if [[ $start == 21 ]]; then
+      PET_ROOM=31 run C31-bare-slow-controls-slime 430 932 PET_CONTROLS_PASS
+    fi ;;
+  tanks|free-glass)
+    run free-motion 430 932 PET_FREE_MOTION_PASS
     for n in {11..20}; do
       export PET_ROOM="$n"
       run "C$n-gallery-controls-slime" 430 932 PET_CONTROLS_PASS
-      run "C$n-strong-slow-controls-slime" 768 1024 PET_CONTROLS_PASS
+      run "C$n-bare-slow-controls-slime" 768 1024 PET_CONTROLS_PASS
       run "C$n-wander-slime" 430 932 PET_WANDER_PASS
     done
-    PET_ROOM=11 run C11-fall-controls-slime 430 932 PET_CONTROLS_PASS
+    # Prove two independent orders on the same underside switches.
+    PET_ROOM=13 PET_THROW="76,1 68,.9 96,.94 180,.96 173,.49 -75,.15 54,.94 182,.94 100,.99 60,.97" \
+      run C13-reverse-bare-slow-controls-slime 430 932 PET_CONTROLS_PASS
+    grep -q 'mask=2 ' "$out/C13-reverse-bare-slow-controls-slime.log"
+    grep -q 'mask=1 ' "$out/C13-bare-slow-controls-slime.log"
+    PET_ROOM=14 PET_THROW="18,.15 35,1.5 192,.79 12,.15 0,1 0,.5 90,.76" \
+      run C14-quick-bank-slow-controls-slime 430 932 PET_CONTROLS_PASS
+    grep -Eq 'PET_SEALS_PASS C14 .*combo=[2-9]' "$out/C14-quick-bank-slow-controls-slime.log"
+    # First collect Power, then break intact glass in one hit and finish.
+    PET_ROOM=15 PET_THROW="18,.15 7,1.5 180,.51 95,.88 -17,.87 0,.99 36,.67 111,.96 210,.55 157,.85" \
+      run C15-quick-power-slow-controls-slime 430 932 PET_CONTROLS_PASS
+    grep -q 'FREE_AT n=1 .*cracks=0 ' "$out/C15-quick-power-slow-controls-slime.log"
+    grep -q 'FREE_AT n=2 .*cracks=2 ' "$out/C15-quick-power-slow-controls-slime.log"
+    # Bank through the narrow channel before taking the long route to all three seals.
+    PET_ROOM=19 PET_THROW="35,.93 0,.54 100,1 75,1 -92,1 10,.99 32,1 42,1 90,1 94,1 137,.18 115,1" \
+      run C19-quick-chain-slow-controls-slime 430 932 PET_CONTROLS_PASS
+    grep -q 'FREE_AT n=1 .*bank=3 ' "$out/C19-quick-chain-slow-controls-slime.log"
+    grep -q 'PET_SEALS_PASS C19 mask=7 escaped=32' "$out/C19-quick-chain-slow-controls-slime.log"
     PET_ROOM=16 run C16-water-controls-slime 430 932 PET_WATER_PASS
-    PET_ROOM=20 run C20-resume-controls-slime 430 932 PET_CONTROLS_PASS ;;
+    PET_ROOM=20 run C20-resume-controls-slime 430 932 PET_RESUME_PASS ;;
   recovery)
     for snag in one two four wall top corner pillar; do
       run "$snag-recovery-slime" 430 932 PET_RECOVERY_PASS
     done ;;
-  reef)
-    for n in 5 17 18; do
-      PET_ROOM="$n" run "C$n-reef-slime" 430 932 PET_REEF_PASS
+  boosters)
+    # Real gestures, independent fixture. The shield test re-enters the
+    # same laser four times; the last hit must create the defeat modal.
+    PET_ROOM=5 run C5-probe-fast-controls-slime 430 932 PET_BOOST_PASS
+    # Test optional supplies by steering onto their actual support. The
+    # free-room solve itself can bypass any or all of these pads.
+    for n in 11 18; do
+      PET_ROOM="$n" PET_THROW="75,.18" run "C$n-quick-probe-fast-controls-slime" 430 932 PET_BOOST_PASS
+    done
+    laser="191,.01 95,.95 178,.44"
+    PET_ROOM=12 PET_THROW="$laser" run C12-quick-probe-bare-slow-controls-slime 768 1024 PET_BOOST_PASS
+    PET_ROOM=12 PET_THROW="$laser" run C12-quick-plates-probe-fast-controls-slime 430 932 PET_PLATES_PASS
+    for speed in fast bare-slow; do
+      PET_ROOM=16 PET_THROW="75,.18 0,.25" run "C16-quick-probe-$speed-controls-slime" 430 932 PET_BOOST_PASS
+    done
+    PET_ROOM=17 PET_THROW="74,.16 183,.16 258,.48" run C17-quick-probe-slow-controls-slime 430 932 PET_BOOST_PASS
+    beacon="0,.92 0,.96 27,.58 102,.85 108,.18 175,.2"
+    PET_ROOM=11 PET_THROW="$beacon" run C11-quick-drop-recall-fast-controls-slime 430 932 PET_RECALL_PASS
+    PET_ROOM=11 PET_THROW="$beacon" run C11-quick-reload-slow-controls-slime 430 932 PET_RELOAD_PASS
+    # Reach beacons physically, leave them and fly back. Changing rooms
+    # in the reload proof must retain seals independently of the beacon.
+    for n in 24 25 26; do
+      case "$n" in
+        24) route="76,1 150,.91 230,.89" ;;
+        25) route="10,.91,1.25 0,1 86,.99 212,.8 63,1 100,.92 6,.88 139,1 175,1 178,.63 25.5,1 164,.96" ;;
+        26) route="105,.92 91,.84 9,1 10,1 88,1 88,1 180,.55 130,1" ;;
+      esac
+      PET_ROOM="$n" PET_THROW="$route" run "C$n-quick-reload-slow-controls-slime" 430 932 PET_RELOAD_PASS
+      PET_ROOM="$n" PET_THROW="$route" run "C$n-quick-recall-slow-controls-slime" 430 932 PET_RECALL_PASS
     done ;;
+  reef)
+    PET_ROOM=5 run C5-bare-reef-slime 430 932 PET_REEF_PASS
+    PET_ROOM=16 PET_THROW="75,.18 0,.25" run C16-bare-reef-slime 430 932 PET_REEF_PASS
+    PET_ROOM=17 PET_THROW="74,.16 183,.16 263,.48" run C17-bare-reef-slime 430 932 PET_REEF_PASS ;;
   weight)
     PET_ROOM=5 run C5-weight-reef-slime 430 932 PET_WEIGHT_PASS
     for n in {1..20}; do
@@ -154,5 +261,5 @@ case "${1:-all}" in
   lessons) run lessons 430 860 PET_LESSONS_PASS ;;
   slime) run slime 430 860 PET_SLIME_PASS ;;
   adult-slime) run adult-slime 520 844 PET_SLIME_PASS ;;
-  *) echo "Expected continuity, ink, campaign, campaign-controls, tanks, reef, weight, deck-film, crates, wander, recovery, agility, agility-tablet, mini-games, mini-sampler, mini-reel, arcade, ui, days, creature-film, rhythm, memories, evolution, evolution-film, orbit, relay-film, circuit-film, toys, roam, wash, care-film, cinema, intro, intro-tablet, intro-film, all, story, lessons, slime, adult-slime, ranks, first-steps, training-film, motion, glass, expressions, forms, growth or reel" >&2; exit 2 ;;
+  *) echo "Expected continuity, ink, campaign, campaign-controls, flux, magnets, storm, foundry, boosters, tanks, reef, weight, deck-film, crates, wander, recovery, agility, agility-tablet, mini-games, mini-sampler, mini-reel, arcade, ui, days, creature-film, rhythm, memories, evolution, evolution-film, orbit, relay-film, circuit-film, toys, roam, wash, care-film, cinema, intro, intro-tablet, intro-film, all, story, lessons, slime, adult-slime, ranks, first-steps, training-film, motion, glass, expressions, forms, growth or reel" >&2; exit 2 ;;
 esac
