@@ -8,7 +8,7 @@ namespace AlienPet.Abyss
 {
     // A camera, a distant plate, one solid set and one additive batch. No
     // GameObject per prop, colliders, reflection camera or dynamic lights.
-    internal sealed class PetWorld : IDisposable
+    internal sealed partial class PetWorld : IDisposable
     {
         const int Layer = 26;
         const float Pixels = 1600f, Pitch = 11f;
@@ -133,6 +133,7 @@ namespace AlienPet.Abyss
             // UI-only pages skip Place. Clear the previous footprint.
             paint.SetVector(Foot, new Vector4(-1000, 0, 0, 1));
             paint.SetVector(EarlierFoot, Vector4.zero);
+            paint.SetVector(WetAxis, Vector4.zero);
             // Distance to the HUD bounds in design units even on wide tablets.
             var layout=new Vector4(Screen.width/(2*zoom),Screen.height/(2*zoom),x,y-94);
             paint.SetVector(Layout,layout);

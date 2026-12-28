@@ -29,10 +29,11 @@ namespace AlienPet.Abyss
             freeParts=new FreeVisual[units.Length];
             for(int i=0;i<units.Length;i++){
                 var u=units[i];
-                if(u.Kind!=FreeKind.Gate && u.Kind!=FreeKind.Brittle)continue;
+                bool moving=u.Mobile;
+                if(!moving && u.Kind!=FreeKind.Gate && u.Kind!=FreeKind.Brittle)continue;
                 shell.Clear();
                 shell.FreePanel(u);
-                string label=u.Kind==FreeKind.Gate?"Shutter blade":"Frangible glass";
+                string label=moving?"Gliding bumper":u.Kind==FreeKind.Gate?"Shutter blade":"Frangible glass";
                 var mesh=shell.Upload(label);
                 var part=Mount(frame,mesh,label);
                 part.localRotation=Quaternion.Euler(0,0,u.Angle);
@@ -48,6 +49,10 @@ namespace AlienPet.Abyss
         }
 
         static void SyncPanel(FreeUnit u,Transform part){
+            if(u.Mobile){
+                part.localPosition=(Vector3)u.Position*1000;
+                return;
+            }
             bool visible=u.Kind==FreeKind.Gate?u.Open<.999f:u.Hits<2;
             if(visible!=part.gameObject.activeSelf)part.gameObject.SetActive(visible);
             if(!visible || u.Kind!=FreeKind.Gate)return;
@@ -99,12 +104,22 @@ namespace AlienPet.Abyss
                 float age=now-u.HitTime;
                 if((u.Kind is FreeKind.Bounce or FreeKind.Pin) && (reduced || u.Hits==0 || age>.32f))continue;
                 if(u.Kind==FreeKind.Brittle && u.Hits>=2 && (reduced || age>.68f))continue;
-                var at=At(u.Centre,-.042f);
+                if(u.Kind==FreeKind.Sweep){
+                    var source=At(u.Position+HabitatMesh.FanBase(u,out _)*.001f,0);
+                    if(Visible(source,30))SweepCue(ui,u,source);
+                    continue;
+                }
+                var at=At(u.Position,-.042f);
                 if(!Visible(at,u.Size.magnitude*.5f*scale+64))continue;
                 float rad=u.Angle*Deg2Rad;
                 Vector2 x=new(Cos(rad),-Sin(rad)),y=new(x.y,-x.x);
                 Vector2 span=u.Size*scale;
                 switch(u.Kind){
+                    case FreeKind.Shuttle:
+                    case FreeKind.Orbit:
+                        DriveCue(ui,u,at,span.x*.5f);
+                        if(!reduced && u.Hits>0 && age<.32f)Ricochet(ui,u,At(u.HitPoint,-.04f),age);
+                        break;
                     case FreeKind.Rotor:
                     case FreeKind.Spring:
                         bool spent=u.PoweredShot==game.Slime.Launches;

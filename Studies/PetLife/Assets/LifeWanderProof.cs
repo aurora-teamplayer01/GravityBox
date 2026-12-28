@@ -41,11 +41,12 @@ namespace AlienPet.Abyss
             int recoveries=0;
             for(int i=0;i<10;i++){
                 float start=Now(),stable=start,report=start+1;
-                // A passing brush with a spring is not a landing. For the
-                // original bounce rooms wait for sustained contact first.
+                // A brush with a spring or passing disc can last less than a
+                // press and release. Test a real landing before the next drag.
+                bool waitForLanding=lesson==2 || lesson>=TempoStart;
                 while(!DiveLost && Now()<start+3.5f){
                     if(!s.Anchored)stable=Now();
-                    else if(t || lesson!=2 || Now()-stable>=.15f)break;
+                    else if(!waitForLanding || Now()-stable>=.15f)break;
                     if(Now()>=report){
                         var at=campaign.Root.InverseTransformPoint(s.Centre());
                         int contacts=0;

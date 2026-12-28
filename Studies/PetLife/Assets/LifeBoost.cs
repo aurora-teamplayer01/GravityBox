@@ -14,6 +14,10 @@ namespace AlienPet.Abyss
             public int Gate,Bit;
         }
         readonly Pickup[] pickups=new Pickup[6];
+        // Lane metres. Only the catch strip grows. The drawn centre, the
+        // checkpoint destination, the seals and the laser contacts stay put.
+        const float PadReach=.055f, FlightReach=.070f, TankReach=.125f;
+        readonly Vector2[] boostMargins=new Vector2[64];
         int pickupCount,taken,shields,checkpointPad;
         bool powerOn,oxygenOn,checkpointOn;
         int BoostRoom=>lesson+1;
@@ -34,19 +38,42 @@ namespace AlienPet.Abyss
         void OnLedge(int number,Aid kind,int bit){
             if(number==0)return;
             int i=number-1;
-            Place(kind,(AdLab || FreePickups)?PadSpot(i):Pool.Landing(circuit,i)+circuit.Normals[i]*.091f,i,bit);
+            if(FreePickups)boostMargins[i]=CatchMargins(circuit,i);
+            Place(kind,(Offers || FreePickups)?PadSpot(i):Pool.Landing(circuit,i)+circuit.Normals[i]*.091f,i,bit);
+        }
+        // Free-room pads are fixed. Divide unused glass on each side once
+        // at setup, leaving a body margin between adjacent pads (C46, C50).
+        // Never shorten an authored strip even if two original edges touch.
+        static Vector2 CatchMargins(GlassCircuit c,int i){
+            Vector2 extra=new(PadReach,PadReach);
+            for(int j=0;j<c.Points.Length;j++){
+                if(i==j || c.Normals[j].y<.99f)continue;
+                var delta=c.Points[j]-c.Points[i];
+                if(Abs(delta.y)>.02f)continue;
+                float gap=Abs(delta.x)-.5f*(c.Widths[i]+c.Widths[j]);
+                float share=Max(0,(gap-.044f)*.5f);
+                if(delta.x<0)extra.x=Min(extra.x,share);
+                else extra.y=Min(extra.y,share);
+            }
+            return extra;
         }
         // Cargo's third switch is on a wall. The horizontal glass directly
         // beyond it is the landing and must have real upper-face contacts.
         static readonly Vector2 CargoRest=new(.61f,.29f);
         bool CargoLedge(int i)=>BoostRoom==9 && i==2;
         Vector2 PadSpot(int i)=>(CargoLedge(i)?CargoRest:circuit.Points[i])+Vector2.up*.081f;
-        bool OnBoostPad(int i)=>CargoLedge(i)
-            ?GlassCircuit.Supported(campaign,CargoRest,Vector2.up,.17f)
-            :circuit.Normals[i].y>.99f && OnSupport(i);
+        bool OnBoostPad(int i){
+            if(CargoLedge(i))return GlassCircuit.Supported(campaign,CargoRest,Vector2.up,.17f+PadReach);
+            if(circuit.Normals[i].y<.99f)return false;
+            var extra=FreePickups?boostMargins[i]:new Vector2(PadReach,PadReach);
+            var centre=circuit.Points[i];
+            centre.x+=(extra.y-extra.x)*.5f;
+            float half=(circuit.Widths[i]+extra.x+extra.y)*.5f;
+            return GlassCircuit.Supported(campaign,centre,circuit.Normals[i],half);
+        }
         Pickup CurrentPickup(int i){
             var item=pickups[i];
-            if(AdLab || FreePickups)item.Spot=PadSpot(item.Gate);
+            if(Offers || FreePickups)item.Spot=PadSpot(item.Gate);
             return item;
         }
         void SetupBoost(){
@@ -77,7 +104,7 @@ namespace AlienPet.Abyss
                 if(Pool.Flooded)OnLedge(field.OxygenPad+1,Aid.Oxygen,AirSlot);
                 checkpointPad=RecallPad();
                 if(checkpointPad>=0)OnLedge(checkpointPad+1,Aid.Checkpoint,BeaconSlot);
-            }else if(!Pool && AdLab){
+            }else if(!Pool && Offers){
                 var pads=EarlyPads[lesson];
                 OnLedge(pads.Power,Aid.Power,PowerSlot);
                 OnLedge(pads.Shield,Aid.Shield,ShieldSlot);
@@ -88,7 +115,7 @@ namespace AlienPet.Abyss
                 Place(aid,spot,BeforeBoost[lesson],aid==Aid.Power?PowerSlot:ShieldSlot);
             }else{
                 var sockets=BoostLayout[room-21];
-                if(Pool.Flooded && AdLab){
+                if(Pool.Flooded && Offers){
                     // Put oxygen on the first safe air stop. Keep the other
                     // tokens on distinct pads and in their original save bits.
                     OnLedge(1,Aid.Oxygen,AirSlot);
@@ -173,16 +200,15 @@ namespace AlienPet.Abyss
                 if(item.Kind==Aid.Checkpoint){
                     // Do not register a return target by skimming the space
                     // above it, or by flying across it on a different branch.
-                    if((FreePickups || circuit.Pressed>checkpointPad) && OnSupport(checkpointPad))Collect(item,0);
+                    if((FreePickups || circuit.Pressed>checkpointPad) && OnBoostPad(checkpointPad))Collect(item,0);
                     continue;
                 }
-                if(AdLab || FreePickups){
-                    // No mid-air skimming. Match the same support test that
-                    // closes the circuit, including moving glass and lifts.
+                if(Offers || FreePickups){
+                    // Two actual upper-face contacts are still necessary.
                     if((FreePickups || circuit.Pressed==item.Gate+1) && OnBoostPad(item.Gate))Collect(item,1);
                     continue;
                 }
-                float fraction=BoostTouch(from,here,item.Spot,Pool?.089f:.04f);
+                float fraction=BoostTouch(from,here,item.Spot,Pool?TankReach:FlightReach);
                 if(fraction<=1)Collect(item,fraction);
                 else if(BoostRoom==3 && d.Guided && circuit.Pressed>=1 && campaign.Slime.Anchored)Collect(item,1);
             }

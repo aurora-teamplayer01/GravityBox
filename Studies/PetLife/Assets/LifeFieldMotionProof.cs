@@ -102,7 +102,35 @@ namespace AlienPet.Abyss
                 Vector2 turnCW=Probe(rotor,12,3);
                 Check(rotor.Hits==1 && rotor.PoweredShot==1 && turnCW.y-turnCCW.y>1.5f,
                     $"opposite rotor speeds must split the departure arcs {turnCCW:F2}/{turnCW:F2}");
+                // Same initial centre and launch, opposite rim translations.
+                var shuttle=new FreeUnit{Kind=FreeKind.Shuttle,Drum=drum,Centre=pin.Centre,
+                    Size=pin.Size,Travel=Vector2.right*.30f,Period=2,Phase=.5f};
+                Vector2 approach=Probe(shuttle,16,3);
+                Check(shuttle.Hits==1 && shuttle.Velocity.x<-.7f && approach.x< -1 &&
+                    approach.magnitude<6.6f,"approaching shuttle must push back");
+                shuttle.Phase=1.5f;
+                Vector2 retreat=Probe(shuttle,16,3);
+                Check(shuttle.Hits==1 && shuttle.Velocity.x>.7f && retreat.x>approach.x+1 &&
+                    ((Vector2)drum.center-shuttle.Offset).sqrMagnitude<1e-10f,
+                    $"shuttle uses relative impact speed {approach:F2}/{retreat:F2}");
+                var orbit=new FreeUnit{Kind=FreeKind.Orbit,Drum=drum,Centre=pin.Centre,
+                    Size=pin.Size,Travel=new Vector2(.30f,-.24f),Period=2};
+                Probe(orbit,30);
+                float phase=matter.SimulationTime*Mathf.PI;
+                Check((orbit.Offset-new Vector2(.30f*Mathf.Cos(phase),-.24f*Mathf.Sin(phase))).magnitude<.0001f &&
+                    orbit.Velocity.x<-.45f && orbit.Velocity.y<-.35f,"ellipse position and signed drive");
+                solver.Reset(matter,new[]{orbit});
+                Check(orbit.Centre==pin.Centre && orbit.Offset==Vector2.right*.30f &&
+                      (Vector2)drum.center==orbit.Offset,"reset orbit and collider around authored centre");
                 drum.enabled=false;
+
+                var sweep=new FreeUnit{Kind=FreeKind.Sweep,Size=new Vector2(.32f,.75f),Force=Vector2.up*20,
+                    Travel=Vector2.right*.46f,Period=2,Phase=.5f};
+                float crossing=Probe(sweep,9).y;
+                sweep.Phase=1;
+                float missed=Probe(sweep,9).y;
+                Check(crossing>.25f && missed<-.35f && solver.Acceleration(sweep.Position,default).y>19.9f &&
+                    solver.Acceleration(sweep.Centre,default)==Vector2.zero,"wind follows moving sweep with fixed force");
 
                 var pad=new GameObject("Side spring").AddComponent<BoxCollider>();
                 pad.transform.SetPositionAndRotation(Vector3.right*.224f,Quaternion.Euler(0,0,90));
@@ -127,6 +155,24 @@ namespace AlienPet.Abyss
                 Check(spring.Hits==2 && coast<0 && coast> -2.3f,$"second strike should dissipate {coast:F2}");
                 solver.Reset(matter,new[]{spring,rotor});
                 Check(spring.PoweredShot<0 && rotor.PoweredShot<0,"retry re-arms all devices");
+                // The two real impacts above include the PhysX integration.
+                // Test the sweep separately at its worst case, immovable skin.
+                // Advance the clock without integrating queued impulses, so the
+                // nodes stay at the spawn lattice throughout the entire stroke.
+                pad.enabled=false;
+                matter.ResetMatter();
+                shuttle.Phase=.5f;
+                solver.Reset(matter,new[]{shuttle});
+                float skin=float.PositiveInfinity;
+                for(int i=0;i<36;i++){
+                    matter.Step(dt);
+                    solver.Step(matter,root,1,false,dt);
+                    foreach(var b in matter.Bodies)
+                        skin=Mathf.Min(skin,Vector2.Distance(b.position,shuttle.Position)-drum.radius-matter.Profile.ParticleRadius);
+                }
+                Check(shuttle.Hits==1 && skin>0 && skin<.003f && shuttle.Offset.x<-.08f && shuttle.Offset.x>-.21f,
+                    $"swept drum must yield at pinned skin {skin:F5} hits={shuttle.Hits} x={shuttle.Offset.x:F5}");
+                Debug.Log($"PET_TEMPO_MOTION_PASS shuttle={approach:F2}/{retreat:F2} orbit=ellipse sweep={crossing:F2}/{missed:F2} shutter=window,anti-pinch gap_mm={skin*1000:F2}");
                 Debug.Log($"PET_FLUX_MOTION_PASS rail={east:F2}/{west:F2}/{up:F2} gel={thick:F2} rotor={turnCCW:F2}/{turnCW:F2} spring={launched:F2}/{coast:F2}");
                 Debug.Log($"PET_FIELD_MOTION_PASS pole={outward:F2}/{inward:F2} vortex={ccw:F2}/{cw:F2} belt={right:F2}/{left:F2} pin={after:F2}");
             }finally{

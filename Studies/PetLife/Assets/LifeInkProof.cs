@@ -6,6 +6,42 @@ namespace AlienPet.Abyss
 {
     public sealed partial class LifeGame
     {
+        IEnumerator InkSampleProof(){
+            d.Age=4;d.Intro=true;m.Save();Go(Page.Home);
+            for(int i=0;i<25;i++)yield return null;
+            var original=ViewedForm();
+            yield return Press(229,56);yield return Release(229,56);
+            for(int j=0;j<15;j++)yield return null;
+            Check(page==Page.Dye && inkSpecimen==null,"open new ink lab");
+            Shot("try-e10");yield return null;
+            yield return Press(321,48);yield return Release(321,48);
+            for(int i=0;i<12;i++){
+                int species=(i+4)%12;
+                for(int j=0;j<25;j++)yield return null;
+                Check(inkSpecimen!=null && ViewedForm().Species==species && pet.Wet.Active,"C preview "+species);
+                Shot("sample-"+species);yield return null;
+                yield return Press(347,144);yield return Release(347,144);
+            }
+            Check(ViewedForm().Species==4,"cycle right");
+            yield return Press(43,144);yield return Release(43,144);
+            for(int j=0;j<20;j++)yield return null;
+            Check(ViewedForm().Species==3,"cycle left");
+            yield return Press(108,614);
+            for(int j=0;j<58;j++)yield return Press(195,414,false);
+            yield return Release(195,414);
+            for(int j=0;j<72;j++)yield return null;
+            Check(!inkDraft.Empty && d.Ink.Empty && pet.OpaqueInk,"preview ink");
+            Shot("preview-ocean");yield return null;
+            yield return Press(295,760);yield return Release(295,760);
+            for(int j=0;j<16;j++)yield return null;
+            Check(page==Page.Dye && ViewedForm()==original && !pet.Wet.Enabled && d.Ink.Empty && !inkDraft.Empty,"return to own pet without saving");
+            Shot("return");yield return null;
+            yield return Press(321,48);yield return Release(321,48);
+            yield return Press(39,48);yield return Release(39,48);
+            Check(page==Page.Home && d.Album.Count==1 && d.Ink.Empty && ViewedForm()==original,"cancel sample");
+            Debug.Log("PET_SAMPLE_INK_PASS 12 E10 bodies, both directions, opaque ink, return, cancel, original save");
+        }
+
         IEnumerator InkProof(){
             d.Age=4;d.Intro=true;m.Save();Go(Page.Home);
             for(int i=0;i<25;i++)yield return null;
@@ -17,19 +53,18 @@ namespace AlienPet.Abyss
             Shot("natural");yield return null;
             yield return Press(50,614);yield return Press(32,230,false);yield return Release(32,230);
             Check(inkDraft.Empty,"off-body drag");
-            // Test all release finishes on the same face. Include resetting
-            // clear inks to opaque before the next colour.
+            // Every saved and previewed finish must keep the same opaque pass.
             for(int vial=0;vial<PetInkMix.Bottles;vial++){
                 yield return Press(50+58*(vial%6),614+67*(vial/6));
                 for(int j=0;j<53;j++)yield return Press(195,417,false);
                 Check(inkDraft.Inks[0]==vial+1 && inkDraft.Valid,"vial "+vial);
-                Check(pet.ClearSurface==GravityBox.Venom.COgheInks.Catalog[vial].Clear,"surface "+vial);
+                Check(pet.OpaqueInk,"surface "+vial);
                 yield return Release(195,417);
                 for(int j=0;j<84;j++)yield return null;
                 for(int j=0;j<21 && pet.ClosedEyes>.1f;j++)yield return null;
                 Shot("vial-"+vial);yield return null;
                 yield return Press(164,772);yield return Release(164,772);
-                Check(!pet.ClearSurface && inkDraft.Empty,"opaque reset "+vial);
+                Check(pet.OpaqueInk && inkDraft.Empty,"opaque reset "+vial);
             }
             for(int i=0;i<4;i++){
                 int ink=new[]{0,2,6,4}[i];
@@ -40,7 +75,7 @@ namespace AlienPet.Abyss
                     yield return Press(x,418,false);
                 }
                 yield return Release(x,418);
-                Check(inkDraft.Inks[i]==ink+1 && inkDraft.Valid && d.Ink.Empty,"stroke "+i);
+                Check(pet.OpaqueInk && inkDraft.Inks[i]==ink+1 && inkDraft.Valid && d.Ink.Empty,"stroke "+i);
                 for(int j=0;j<24;j++)yield return null;
                 Shot("mix-"+(i+1));yield return null;
             }
@@ -68,7 +103,7 @@ namespace AlienPet.Abyss
             for(int i=1;i<=PetLifeModel.MaxStage;i++){
                 PrepareMolt();Check(m.Evolve() && d.Stage==i,"evolve "+i);
                 Check(!ViewedForm().Classic && ViewedForm().Stage==i-1,"growth grade "+i);
-                Check(d.Ink.SameAs(painted) && d.Album[i].Ink.SameAs(painted),"keep ink "+i);
+                Check(pet.OpaqueInk && d.Ink.SameAs(painted) && d.Album[i].Ink.SameAs(painted),"keep ink "+i);
                 Go(Page.Album);
                 for(int j=0;j<18;j++)yield return null;
                 Shot("E"+i+"-mix");yield return null;
@@ -97,7 +132,7 @@ namespace AlienPet.Abyss
             for(int j=0;j<68;j++)yield return Press(195,406,false);
             yield return Release(195,406);
             for(int j=0;j<92;j++)yield return null;
-            Check(inkDraft.Inks[0]==11 && pet.ClearSurface,"E10 galaxy hit");
+            Check(inkDraft.Inks[0]==11 && pet.OpaqueInk,"E10 galaxy hit");
             Shot("E10-galaxy");yield return null;
             yield return Press(39,48);yield return Release(39,48);
             Check(page==Page.Album && d.Ink.Empty,"album back");

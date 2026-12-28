@@ -9,8 +9,8 @@ internal static class RewardChecks
     static long now=1800000000;
     static string root,folder;
     static int checks;
-    static bool expanded;
-    static int Expected(int legacy)=>expanded?19:legacy;
+    static int rooms;
+    static int Expected(int legacy)=>rooms==50?20:rooms==40?19:legacy;
     static void Check(bool ok,[CallerLineNumber]int line=0){
         if(!ok)throw new Exception("PetRewards.cs line "+line);
         checks++;
@@ -24,7 +24,7 @@ internal static class RewardChecks
         folder=Path.Combine(root,name);
         var m=Load();
         PetCampaignTrial.Prepare(m,age);
-        if(!expanded)m.Data.CampaignAccess=(1L<<30)-1; // Pre-expansion Ad Lab profile.
+        m.Data.CampaignAccess=(1L<<rooms)-1; // Simulate each Ad Lab catalog.
         Check(m.Save() && Version(m)==Expected(16));
         return m;
     }
@@ -146,18 +146,19 @@ internal static class RewardChecks
     }
     static void Revive(){
         var m=Fresh("revive");
-        Check(m.Begin(1,expanded?39:15));
+        Check(m.Begin(1,rooms==30?15:rooms-1));
         var r=m.Data.Run;
-        r.Booster=1;r.Lights=5;r.AirStop=1;
+        byte stop=(byte)(rooms==50?129:1);
+        r.Booster=1;r.Lights=5;r.AirStop=stop;
         string id=r.Id;
         double energy=m.Data.Need[2];
         Check(!m.Revive(id) && m.FailDive(1) && !m.Revive("stale"));
         BlockWrite(m,()=>m.Revive(id));
-        Check(!m.Data.Run.Revived && m.Data.Run.Defeat==1 && m.Data.Run.AirStop==1);
+        Check(!m.Data.Run.Revived && m.Data.Run.Defeat==1 && m.Data.Run.AirStop==stop);
         Check(m.Revive(id) && !m.Revive(id));
         m=Load();
         r=m.Data.Run;
-        Check(Version(m)==Expected(18) && r.Revived && r.Defeat==0 && r.Id==id && r.AirStop==1 &&
+        Check(Version(m)==Expected(18) && r.Revived && r.Defeat==0 && r.Id==id && r.AirStop==stop &&
             r.Lights==5 && r.Booster==1 && m.Data.Need[2]==energy);
         Check(m.FailDive(2) && !m.Revive(id) && m.ResetChamber() && m.FailDive(2) && !m.Revive(id));
         Check(m.Abandon(id) && m.Begin(1,11) && m.FailDive(3));
@@ -217,9 +218,9 @@ internal static class RewardChecks
         Check(m.BonusCrystals==0 && m.BonusDrops==5 && m.DoubleWin(id) && Load().Data.Crystals==crystals);
     }
     public static void Main(string[] args){
-        foreach(bool useNewRooms in new[]{false,true}){
-            expanded=useNewRooms;
-            root=Path.Combine(args[0],expanded?"forty":"thirty");
+        foreach(int catalog in new[]{30,40,50}){
+            rooms=catalog;
+            root=Path.Combine(args[0],rooms.ToString());
             Wins();Daily();Sleep();Revive();Protection();Incubation();MaxStage();
         }
         Console.WriteLine("PET_REWARDS_PASS "+checks+" checks");

@@ -10,10 +10,11 @@ namespace AlienPet.Abyss
         bool albumCamera,studioOpen,studioConfirm,studioCoral;
         int studioSet,studioOwned,studioMock;
         float studioAt;
-        bool StudioAllowed=>albumCamera && AdAudience && d.Stage>=2 && !d.Incubating && !d.HatchReveal;
+        bool StudioAllowed=>albumCamera && StudioAudience && d.Stage>=2 && !d.Incubating && !d.HatchReveal;
         bool StudioUnlocked=>studioSet==0 || (studioOwned&studioSet)!=0;
         static readonly string[] Scenes={"Original","First Light","Tide"};
 
+#if !PET_PLAY
         // Two local demo flags only. There is no receipt, account or real purchase.
         // Separate files mean a failed second unlock cannot damage the first.
         bool ResetStudio()=>StudioFiles(false,true);
@@ -43,6 +44,7 @@ namespace AlienPet.Abyss
             }
         }
 
+#endif
         // Freeze the stage clock and the live mesh together. A frozen portrait
         // can still turn around its vertical axis for framing before export.
         bool frozenStudio,tideKiss;
@@ -53,7 +55,9 @@ namespace AlienPet.Abyss
         void OpenStudio(){
             studioSet=1;studioOpen=true;studioConfirm=studioCoral=tideKiss=false;
             StudioGreeting();
+#if !PET_PLAY
             if(!StudioFiles(false))Say("Could not load local demo sets.","creature_hm",false);
+#endif
         }
         void StudioGreeting(){
             studioAt=time;
@@ -70,6 +74,7 @@ namespace AlienPet.Abyss
             }else studioAt=time-studioAge;
         }
         void StudioControls(){
+#if !PET_PLAY
             if(studioConfirm){
                 Title(studioSet==1?"First Light   ·   $1.99":"Tide   ·   $3.99");
                 Caption("Demo only   ·   Keep locally   ·   No charge",725,LabelUI);
@@ -81,13 +86,18 @@ namespace AlienPet.Abyss
                 if(Button("Cancel",202,770,172,50))studioConfirm=false;
                 return;
             }
+#endif
             if(InStudio && !d.Reduced){
                 if(Button(frozenStudio?"Play":"Freeze",76,22,131,50,frozenStudio?Mint:default))FreezeStudio();
             }else ui.Text("Studio",145,46,23,LabelUI,true);
+#if PET_PLAY
+            if(InStudio)ui.Text("Preview",292,47,17,LabelUI,true);
+#else
             if(Button("Restore local",222,22,151,50)){
                 if(!StudioFiles(false))Say("Could not restore.","creature_hm",false);
                 else Say(studioOwned==0?"No demo sets on this device.":"Local demo sets restored.");
             }
+#endif
             ui.Text(InStudio&&!d.Reduced?"Tap to replay   ·   Drag to turn":"Drag to turn",195,84,13,White,true);
             for(int i=0;i<3;i++)
                 if(Button(Scenes[i],14+123*i,702,115,49,i==studioSet?Mint:default)){
@@ -108,8 +118,13 @@ namespace AlienPet.Abyss
                 if(Button("Save photo",167,770,208,50,HoneyUI)){
                     takingPhoto=true;StartCoroutine(PrintPhoto());
                 }
-            }else if(Button(studioSet==1?"Demo   ·   $1.99":"Demo   ·   $3.99",167,770,208,50))
+            }
+#if PET_PLAY
+            else if(Button("Original portrait",167,770,208,50,HoneyUI)){studioSet=0;StudioGreeting();}
+#else
+            else if(Button(studioSet==1?"Demo   ·   $1.99":"Demo   ·   $3.99",167,770,208,50))
                 studioConfirm=true;
+#endif
         }
         void StudioFrame(){
             bool tide=studioSet==2;

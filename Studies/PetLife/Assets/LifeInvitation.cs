@@ -32,7 +32,7 @@ namespace AlienPet.Abyss
                 if(d.Stats[i]<g.Min && (train<0||d.Stats[i]<d.Stats[train]))train=i;
             }
             if(train>=0)return SkillInvite[train];
-            if(d.XP<g.XP || m.NeedsCampaign)return "Let's train!";
+            if(d.XP<g.XP || m.NeedsCampaign)return m.GrowthRoom>=0?"Play Campaign":"Let's train!";
             if(d.PetDay<m.NextMoltDay && d.Drops>=g.Drops && d.Crystals>=g.Crystals){
                 care=needs.Length;
                 return "Sleep to grow";
@@ -47,10 +47,10 @@ namespace AlienPet.Abyss
             // Keep touch and speech above the antennae. The small badge
             // follows the suggested action even on a recovery day.
             bool hint=need>=0&&d.Recovery==0;
-            bool goal=!hint&&d.Recovery==0&&d.Stage>=2&&d.Stage<PetLifeModel.MaxStage;
+            bool goal=!hint&&d.Recovery==0&&(GrowAtE1||d.Stage>=2)&&d.Stage<PetLifeModel.MaxStage;
             string token=hint?(sleepy?"rest":need==2?"sun":ShelfArt[need]):
                 d.Recovery!=0?"heart":m.Ready||route==Page.Evolve?"evolve":
-                d.Stage==PetLifeModel.MaxStage||cue=="Play Campaign"?"star":"train";
+                d.Stage==PetLifeModel.MaxStage||route==Page.Map||cue=="Play Campaign"?"star":"train";
             if(hint&&need==0&&d.Need[0]<60)cue="I'm hungry!";
             float y=d.Stage>=3?210:225;
             float w=goal||cue.Length>17?238:cue.Length>12?220:186;
@@ -72,6 +72,7 @@ namespace AlienPet.Abyss
                 else if(d.Stage==PetLifeModel.MaxStage){album=d.Stage;OpenPortrait(true);}
                 else if(train>=0)ToSkill(train);
                 else if((m.NeedsCampaign||d.XP<m.Goal.XP)&&m.Unlocked(1,m.NextCampaign))CampaignMap();
+                else if(cue=="Play Campaign" && m.GrowthRoom>=0)CampaignAction(m.GrowthRoom);
                 else if(d.Level<2)Go(Page.Rest);
                 else Go(Page.Train);
                 return;
@@ -79,6 +80,11 @@ namespace AlienPet.Abyss
         }
 
         void StageLine(float y){
+            if(d.Paced){
+                GrowthLabels();
+                ui.Text(growthLabel,215,y,growthLabel.Length>21?12:14,SignalUI,true);
+                return;
+            }
             int wins=Min(d.Wins,m.Goal.Fresh);
             if(goalStage!=d.Stage||goalWins!=wins||goalCount!=m.Goal.Fresh){
                 goalStage=d.Stage;goalWins=wins;goalCount=m.Goal.Fresh;

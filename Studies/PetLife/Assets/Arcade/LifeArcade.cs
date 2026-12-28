@@ -102,7 +102,7 @@ namespace AlienPet.Abyss
             if(!arcade.Won){
                 if(Round("pause",41,43)||back){PauseArcade();return;}
                 ArcadeVolume();
-                if(p.Down&&p.In(109,783,172,53)){OpenArcade(arcadeIndex,arcadeSeed,arcadeTier);return;}
+                if(p.Down&&p.In(109,783,172,53)){MetricRetry();OpenArcade(arcadeIndex,arcadeSeed,arcadeTier);return;}
                 if(p.Down&&(p.Y<134||p.Y>724))p=default;
                 arcade.Step(dt,p);
                 if(page!=Page.Arcade)return;
@@ -164,6 +164,7 @@ namespace AlienPet.Abyss
                 return;
             }
             if(Button(won?"Next game":"Restart",44,598,302,59)){
+                if(!won)MetricRetry();
                 OpenArcade(won?(arcadeIndex+1)%4:arcadeIndex,won?0:arcadeSeed,arcadeTier);
                 return;
             }

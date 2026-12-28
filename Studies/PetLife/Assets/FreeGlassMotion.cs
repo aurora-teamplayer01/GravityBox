@@ -6,7 +6,7 @@ using static UnityEngine.Mathf;
 namespace AlienPet.Abyss
 {
     public enum FreeKind { Glass, Slick, Belly, Wind, Bounce, Gate, Brittle, Belt, Pin, Pole, Vortex,
-                           Spring, Rotor, Rail, Gel }
+                           Spring, Rotor, Rail, Gel, Shuttle, Orbit, Sweep }
 
     // Position and force vectors are in the chamber frame. Size is measured
     // before turning the unit by Angle. Period and Phase use simulation seconds.
@@ -14,28 +14,36 @@ namespace AlienPet.Abyss
     public sealed class FreeUnit
     {
         public FreeKind Kind;
-        public Vector2 Centre,Size,Force;
-        public float Angle,Period,Phase;
+        public Vector2 Centre,Size,Force,Travel;
+        public float Angle,Period,Phase,Window;
         public BoxCollider Box;
         public CapsuleCollider Drum;
 
         [NonSerialized] public int Hits,Chain;
         [NonSerialized] public float HitTime,Open,WindScale;
         [NonSerialized] public Vector2 HitPoint,HitVelocity,HitNormal;
+        [NonSerialized] public Vector2 Offset,Velocity;
+        [NonSerialized] internal float MotionTime;
+        public Vector2 Position=>Centre+Offset;
+        public float Cycle=>Period>0?Max(.8f,Period):2.4f;
+        // Fully open interval in turns, shared with the shutter dial.
+        public float OpenStart=>Window>0?.65f-Min(.37f,.5f*Window/Cycle):.5f;
+        public float OpenEnd=>Window>0?.65f+Min(.37f,.5f*Window/Cycle):.84f;
         [NonSerialized] public bool Shutting;
         [NonSerialized] internal Vector2 X,Y,Half;
         [NonSerialized] internal Vector3 BoxOrigin,BoxSize;
         [NonSerialized] internal bool Contact;
         [NonSerialized] internal float AirSpeed;
         [NonSerialized] internal int PoweredShot;
-        internal bool Round=>Kind is FreeKind.Pin or FreeKind.Rotor;
+        internal bool Mobile=>Kind is FreeKind.Shuttle or FreeKind.Orbit;
+        internal bool Round=>Kind is FreeKind.Pin or FreeKind.Rotor || Mobile;
         internal bool Rebound=>Round || Kind is FreeKind.Bounce or FreeKind.Spring;
         internal bool Field=>Kind is FreeKind.Wind or FreeKind.Pole or FreeKind.Vortex or FreeKind.Belt
-                                   or FreeKind.Rail or FreeKind.Gel;
+                                   or FreeKind.Rail or FreeKind.Gel or FreeKind.Sweep;
         internal bool Fixture=>Rebound || Kind is FreeKind.Brittle or FreeKind.Gate or FreeKind.Belt;
 
         internal Vector2 Local(Vector2 p){
-            p-=Centre;
+            p-=Position;
             return new Vector2(Vector2.Dot(p,X),Vector2.Dot(p,Y));
         }
     }
@@ -71,10 +79,14 @@ namespace AlienPet.Abyss
                 u.PoweredShot=-1;
                 u.HitTime=-10;
                 u.HitPoint=u.HitVelocity=u.HitNormal=default;
+                u.Offset=u.Velocity=default;
+                u.MotionTime=0;
                 u.Contact=u.Shutting=false;
                 u.X=new Vector2(Cos(u.Angle*Deg2Rad),Sin(u.Angle*Deg2Rad));
                 u.Y=new Vector2(-u.X.y,u.X.x);
                 u.Half=.5f*u.Size;
+                if(u.Mobile || u.Kind==FreeKind.Sweep)
+                    u.Offset=Track(u,0,out u.Velocity);
                 if(u.Field){
                     u.AirSpeed=u.Force.magnitude;
                     u.WindScale=WindAt(u,0);
@@ -84,6 +96,7 @@ namespace AlienPet.Abyss
                 fixtures[solid++]=u;
                 if(u.Round){
                     if(!u.Drum)throw new InvalidOperationException("Missing pin drum");
+                    if(u.Mobile)SetDrum(u);
                     u.Drum.enabled=true;
                     continue;
                 }
@@ -101,9 +114,64 @@ namespace AlienPet.Abyss
         }
 
         static float WindAt(FreeUnit u,float t){
-            if(u.Period<=0)return 1;
+            if(u.Period<=0 || u.Kind==FreeKind.Sweep)return 1;
             float wave=Cos((t+u.Phase)*(2*PI/u.Period));
             return u.Kind==FreeKind.Wind?.55f+.45f*wave:wave;
+        }
+
+        // Travel is the signed half excursion in room axes. Both pose and
+        // derivative use the simulation clock, including on a fresh retry.
+        static Vector2 Track(FreeUnit u,float t,out Vector2 speed){
+            float w=u.Period>0?2*PI/u.Period:0;
+            float a=(t+u.Phase)*w,c=Cos(a),s=Sin(a);
+            if(u.Kind==FreeKind.Orbit){
+                speed=new Vector2(-s*u.Travel.x,c*u.Travel.y)*w;
+                return new Vector2(c*u.Travel.x,s*u.Travel.y);
+            }
+            speed=-s*w*u.Travel;
+            return c*u.Travel;
+        }
+
+        static void SetDrum(FreeUnit u){
+            u.Drum.center=new Vector3(Vector2.Dot(u.Offset,u.X),Vector2.Dot(u.Offset,u.Y),0);
+        }
+
+        // Static PhysX shapes have no continuous motion of their own. Sweep
+        // the disc against the 32 nodes before moving its collider, stopping
+        // at the first skin contact. A trapped tail can back out, and after
+        // a stall we catch up along the track rather than jumping ahead.
+        void MoveDrum(FreeUnit u,float now,float dt){
+            float t=Min(now,u.MotionTime+dt*1.5f);
+            var next=Track(u,t,out var speed);
+            var delta=next-u.Offset;
+            float length2=delta.sqrMagnitude;
+            if(length2>1e-12f){
+                // Stop one quarter of a particle radius before contact.
+                // The compressed skin can still move during the following
+                // PhysX step, even where the strand itself is restrained.
+                // This stays inside Touch's 3 mm impulse band.
+                float extent=u.Half.x+radius+Min(.0024f,.25f*radius);
+                float limit=1;
+                var centre=u.Position;
+                foreach(var p in nodes){
+                    Vector2 d=p-centre;
+                    float along=Vector2.Dot(d,delta);
+                    if(along<=0)continue;
+                    float gap=d.sqrMagnitude-extent*extent;
+                    if(gap<=0){limit=0;break;}
+                    float disc=along*along-length2*gap;
+                    if(disc>=0)limit=Min(limit,gap/(along+Sqrt(disc)));
+                }
+                if(limit<1){
+                    t=Lerp(u.MotionTime,t,limit);
+                    next=Track(u,t,out speed);
+                }
+            }
+            u.MotionTime=t;
+            u.Velocity=speed;
+            if(u.Offset.Equals(next))return;
+            u.Offset=next;
+            SetDrum(u);
         }
 
         // Force.x is signed acceleration. A pole acts along the radius,
@@ -188,13 +256,18 @@ namespace AlienPet.Abyss
             return flow;
         }
 
-        public void Step(VenomCampaign game,float dt)=>Step(game.Matter,game.Root,
-            game.Slime.Launches,game.Slime.PetExtraSpeed>.1f && game.Slime.History.Count>0 &&
-            game.Slime.History[^1].Speed>COgheSlimeControl.MaxSpeed*1.055f,dt);
+        public void Step(VenomCampaign game,float dt)=>Step(game,dt,default);
+        internal void Step(VenomCampaign game,float dt,PetCampaignTrial.Training training)=>Step(game.Matter,game.Root,
+            game.Slime.Launches,game.Slime.PetExtraSpeed>PetCampaignTrial.MaxTrainedBonus && game.Slime.History.Count>0 &&
+            game.Slime.History[^1].Speed>COgheSlimeControl.MaxSpeed*1.055f,dt,training);
 
-        internal void Step(CohesiveOrganism matter,Transform root,int launches,bool boosted,float dt){
+        internal void Step(CohesiveOrganism matter,Transform root,int launches,bool boosted,float dt,
+                           PetCampaignTrial.Training training=default){
             float now=matter.SimulationTime;
-            foreach(var u in air)u.WindScale=WindAt(u,now);
+            foreach(var u in air){
+                u.WindScale=WindAt(u,now);
+                if(u.Kind==FreeKind.Sweep)u.Offset=Track(u,now,out u.Velocity);
+            }
             if(fixtures.Length==0 || matter.EscapedCount!=0)return;
             var bodies=matter.Bodies;
             var into=root.worldToLocalMatrix;
@@ -217,10 +290,11 @@ namespace AlienPet.Abyss
                     continue;
                 }
                 if(u.Kind==FreeKind.Gate){
-                    Slide(u,now,dt);
+                    Slide(u,now,dt,velocity,training);
                     continue;
                 }
                 if(u.Kind==FreeKind.Brittle && u.Hits>=2)continue;
+                if(u.Mobile)MoveDrum(u,now,dt);
                 if(!Touch(u,prior,out var point,out var n)){
                     u.Contact=false;
                     continue;
@@ -229,7 +303,7 @@ namespace AlienPet.Abyss
                 // often reach a panel over several consecutive fixed ticks.
                 if(u.Contact || now-u.HitTime<.075f)continue;
                 var incoming=Vector2.Dot(velocity,n)<Vector2.Dot(prior,n)?velocity:prior;
-                float closing=-Vector2.Dot(incoming,n);
+                float closing=-Vector2.Dot(incoming-u.Velocity,n);
                 bool powered=u.Kind is FreeKind.Spring or FreeKind.Rotor;
                 bool rebound=u.Rebound;
                 if(closing<(powered?.55f:rebound?.34f:.60f))continue;
@@ -245,10 +319,17 @@ namespace AlienPet.Abyss
                 }
                 // The panel absorbs energy on fracture. A boosted shot
                 // punches straight through, preserving most of its speed.
-                bool broken=!rebound && (u.Hits>=2 || boosted);
+                bool broken=!rebound && (u.Hits>=2 || boosted || (launches>0 && training.CanShatter(closing)));
                 if(broken){u.Hits=2;u.Box.enabled=false;}
                 float outgoing=closing*(rebound?.97f:broken?-.82f:.33f);
                 if(u.Kind==FreeKind.Pin)outgoing=Min(5.5f,closing*1.12f);
+                if(u.Mobile){
+                    // Reflect the relative normal velocity in the moving
+                    // surface frame. Leave glancing motion untouched.
+                    float slide=Vector2.Dot(velocity,new Vector2(-n.y,n.x));
+                    float capacity=Sqrt(Max(0,36-slide*slide));
+                    outgoing=Clamp(outgoing+Vector2.Dot(u.Velocity,n),-capacity,capacity);
+                }
                 // Each launcher can supply work once per player flick. A
                 // return to that same unit is passive and loses energy,
                 // so a pair of opposing devices cannot sustain a loop.
@@ -310,7 +391,7 @@ namespace AlienPet.Abyss
             if(u.Round){
                 float range=u.Half.x+reach;
                 foreach(var p in nodes){
-                    Vector2 d=p-u.Centre;
+                    Vector2 d=p-u.Position;
                     float d2=d.sqrMagnitude;
                     if(d2>range*range || d2>=best || d2<1e-10f)continue;
                     if(u.Contact)return true;
@@ -319,7 +400,7 @@ namespace AlienPet.Abyss
                 }
                 if(best==float.PositiveInfinity)return false;
                 normal/=Sqrt(best);
-                point=u.Centre+normal*u.Half.x;
+                point=u.Position+normal*u.Half.x;
                 return true;
             }
             foreach(var p in nodes){
@@ -339,17 +420,21 @@ namespace AlienPet.Abyss
             return best<float.PositiveInfinity;
         }
 
-        static float Cycle(FreeUnit u)=>u.Period>0?Max(.8f,u.Period):2.4f;
-
         static float GateTarget(FreeUnit u,float now){
-            float t=Repeat((now+u.Phase)/Cycle(u),1);
+            float t=Repeat((now+u.Phase)/u.Cycle,1);
+            if(u.Window>0){
+                if(t<.15f)t+=1;
+                float begin=u.OpenStart,end=u.OpenEnd;
+                u.Shutting=t>=Lerp(begin,end,.56f);
+                return SmoothStep(1,0,Max(begin-t,t-end)/.13f);
+            }
             u.Shutting=t>=.69f;
             return t<.5f?SmoothStep(0,1,(t-.34f)/.16f):SmoothStep(1,0,(t-.84f)/.16f);
         }
 
-        void Slide(FreeUnit u,float now,float dt){
+        void Slide(FreeUnit u,float now,float dt,Vector2 velocity,PetCampaignTrial.Training training){
             float target=GateTarget(u,now);
-            float next=MoveTowards(u.Open,target,dt*9.375f/Cycle(u));
+            float next=MoveTowards(u.Open,target,dt*(u.Window>0?1.5f/.13f:9.375f)/u.Cycle);
             if(next<u.Open){
                 // Hold at the last clear pose until even the tail passes.
                 // A body resting against a gate can always retreat, and
@@ -358,6 +443,11 @@ namespace AlienPet.Abyss
                 Vector2 half=u.Half;
                 Vector2 shift=vertical?new Vector2(0,half.y*next):new Vector2(half.x*next,0);
                 half=half-shift+Vector2.one*(radius+.007f);
+                // Extend the original safety box on the incoming side only.
+                // No phase shift, no change to an empty chamber or a resting pet.
+                float lead=.5f*training.GateLead(Vector2.Dot(velocity,vertical?u.X:u.Y));
+                if(vertical){shift.x-=lead;half.x+=Abs(lead);}
+                else {shift.y-=lead;half.y+=Abs(lead);}
                 foreach(var p in nodes){
                     var q=u.Local(p)-shift;
                     if(Abs(q.x)<half.x && Abs(q.y)<half.y)return;

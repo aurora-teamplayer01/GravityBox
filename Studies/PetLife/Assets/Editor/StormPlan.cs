@@ -18,19 +18,20 @@ namespace AlienPet.Abyss
         void DrawStorm(int room){
             switch(room){
                 case 21: // Slipstream. The express lane ducks two fins, then drops into the far bowl.
-                    Room(2070,1340,142,342,0,1080,view:1150);
+                    Room(2070,1550,142,342,0,1080,view:1150);
                     Deck(201,342,402);Roll(800,342,796,3.2f);
                     Unit(Slick,610,585,50,368);Unit(Slick,1030,541,54,286);
                     Deck(1476,582,444,Belly);Deck(751,914,360);
                     Jet(1845,652,278,1080,0,17);
                     Jet(1290,1045,758,226,-13,3);
+                    Deck(1030,1324,300,Belly);Deck(238,770,316);
                     Seal(2070,211,207,Vector2.left);Seal(1478,540,205,Vector2.down);Seal(760,914,199);
                     Power=Pad(320,342,132);Beacon=Pad(1470,582);
                     Shield=Pad(242,0);Lasers=new[]{Pad(953,0,307)};
                     Gems(831,380,1772,476,1370,1057);
                     break;
                 case 22: // Pinwheel. Climb a pinball chute or bank in from the side.
-                    Room(1880,1690,1720,0,838,1690,view:1140);
+                    Room(1880,1730,1720,0,838,1730,view:1140);
                     Drum(1186,242,246);Drum(719,561,230);Drum(1131,934,205);
                     Unit(Bounce,535,338,54,527,-9);
                     Jet(934,735,440,1306,1,16);
@@ -158,7 +159,7 @@ namespace AlienPet.Abyss
                     Unit(Bounce,2020,1111,57,429,-14);
                     Well(1622,1615,780,-28,3.4f);
                     Deck(1022,1536,328);Deck(2680,1543,300);
-                    Deck(349,1075,353);Jet(683,1350,222,1049,-2,18);
+                    Deck(349,1075,353);Jet(671,1350,278,1049,-2,18);
                     Unit(Gate,939,1788,54,504,0,2.5f,-.16f);
                     Seal(1304,748,184,Vector2.down);Seal(1831,0,153);Seal(2830,1792,156,Vector2.left);
                     Power=Pad(314,555,129);Air=Pad(68,555,114);Shield=Pad(344,1075);Beacon=Pad(2672,1543);

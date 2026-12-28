@@ -8,6 +8,10 @@ namespace AlienPet.Abyss
         // Baked into the sensor rail mesh. Each profile is drawn around its
         // own pivot, then turned just once to match the authored box.
         public void FreeFitting(FreeUnit u){
+            if(u.Kind is FreeKind.Shuttle or FreeKind.Orbit or FreeKind.Sweep){
+                TravelPrint(u);
+                return;
+            }
             if(u.Kind is FreeKind.Brittle or FreeKind.Wind or FreeKind.Vortex or FreeKind.Pole or FreeKind.Gel or FreeKind.Rail)return;
             int first=positions.Count;
             float w=u.Size.x*1000,h=u.Size.y*1000;
@@ -73,6 +77,10 @@ namespace AlienPet.Abyss
         public void FreePanel(FreeUnit u){
             float w=u.Size.x*1000,h=u.Size.y*1000;
             bool tall=h>=w;
+            if(u.Kind is FreeKind.Shuttle or FreeKind.Orbit){
+                Glider(w*.5f,u.Kind==FreeKind.Orbit);
+                return;
+            }
             if(u.Kind==FreeKind.Brittle){
                 Housing(default,w,h,74,0x87e7ef,4);
                 Housing(new(0,0,-37),w-6,h-6,4,0x327997,2);

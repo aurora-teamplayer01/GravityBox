@@ -4,6 +4,12 @@ using static AlienPet.Abyss.PetUI;
 
 namespace AlienPet.Abyss
 {
+    internal sealed partial class HybridSkin
+    {
+        internal float BasinFit(Vector3 scale,float roll)=>
+            field.FootFit(scale,roll*Deg2Rad,WarmBasin.InsideRadius-5,74);
+    }
+
     public sealed partial class LifeGame
     {
         WarmBasin basin;
@@ -11,10 +17,22 @@ namespace AlienPet.Abyss
         const float Dip=1.16f;
         bool Warming=>soakClock<Dip;
         float WarmWater=>fill*(1-Ramp(soakClock,.62f,Dip));
+        float RimLift=>Warming?1-Ramp(soakClock,.53f,Dip):0;
+
+        // Fluid gathers inward while the rim is raised. Preserve the height
+        // and gaze, then spread out again as the rim retracts for soaping.
+        float gathered=1;
+        float BathGather(Lineage dna,Vector3 scale){
+            if(!Warming||dna.Stage<2||!dna.PlayCoat)return 1;
+            float limit=pet.BasinFit(scale/world.Deck.localScale.x,turn);
+            gathered=Min(limit,gathered+.17f*dt);
+            return Lerp(1,gathered,Ramp(RimLift,0,.42f));
+        }
         void StartSoak(){
             // A resumed coat or rinse already passed the tap. Partial water
             // carries no rewards and never invalidates existing saves.
             bool resume=d.Bath>0||d.BathMask!=0;
+            gathered=1;
             fill=resume?1:0;
             soakClock=resume?Dip:0;
         }
@@ -44,7 +62,7 @@ namespace AlienPet.Abyss
         void DrawBasin(){
             bool bath=page==Page.Bath;
             if(bath)basin??=new WarmBasin(world.Deck);
-            basin?.Draw(bath,Warming?1-Ramp(soakClock,.53f,Dip):0,WarmWater);
+            basin?.Draw(bath,RimLift,WarmWater);
         }
         void Steam(){
             float water=WarmWater;

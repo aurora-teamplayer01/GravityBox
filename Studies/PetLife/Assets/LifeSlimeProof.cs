@@ -39,11 +39,34 @@ namespace AlienPet.Abyss
             panX=Mathf.Max(panX,Mathf.Abs(pan.x));
             panY=Mathf.Max(panY,Mathf.Abs(pan.y));
             if(campaign.Slime.Pulling){
-                if(!wasPulling)aimLens=lens.position;
-                else if((aimLens-lens.position).sqrMagnitude>1e-8f){
-                    Debug.LogError($"Aim moved by {lens.position-aimLens}");
+                bool wide=lesson>=29 && circuit && circuit.Free;
+                // Reconstruct the pet's screen position in the previous
+                // frame independently. Only a breach may translate the
+                // camera, and only by the exact overshoot.
+                var shift=lens.position-aimLens;
+                var expected=Vector3.zero;
+                if(wide && wasPulling){
+                    var target=ui.Pixel(195,413);
+                    var at=view.WorldToScreenPoint(campaign.Slime.Centre()+shift);
+                    float x=Screen.safeArea.width*.40f;
+                    float y=(ui.Pixel(195,98).y-ui.Pixel(195,728).y)*.39f;
+                    float dx=at.x-Mathf.Clamp(at.x,target.x-x,target.x+x);
+                    float dy=at.y-Mathf.Clamp(at.y,target.y-y,target.y+y);
+                    expected=(lens.right*dx+lens.up*dy)*(2*view.orthographicSize/Screen.height);
+                }
+                if(wasPulling && (shift-expected).sqrMagnitude>1e-8f){
+                    Debug.LogError($"Aim moved by {shift}, expected {expected}");
                     return false;
                 }
+                if(wide && !campaign.Slime.PetAimMatchesTouch()){
+                    Debug.LogError("Pull drifted from the screen gesture");
+                    return false;
+                }
+                if(expected.sqrMagnitude>1e-8f)
+                    Debug.Log($"PET_AIM_PAN C{lesson+1} translation={shift:F4} gesture=stable");
+                // Keep the original anchor across stationary frames so even
+                // slow accumulated drift is caught by the same tolerance.
+                if(!wasPulling || expected.sqrMagnitude>0)aimLens=lens.position;
                 heldFrames++;
             }
             wasPulling=campaign.Slime.Pulling;
@@ -122,6 +145,16 @@ namespace AlienPet.Abyss
                     if(!m.Evolve()){StopSlimeProof("campaign fixture evolution");return;}
                 }
                 if(m.Total<m.CampaignMin(index))d.Stats[0]+=m.CampaignMin(index)-m.Total;
+                // The recorded jumps assume normal launch power. Restoring
+                // cleanliness alone leaves passengers from the previous room.
+                // Use the actual care action between lessons, never mid-flight.
+                if(d.Parasites>0){
+                    Debug.Log($"PET_ROUTE_BATH before C{index+1}, passengers={d.Parasites}");
+                    for(int step=0;step<3;step++)
+                        for(int region=0;region<(step==2?2:3);region++)
+                            if(!m.Wash(step,region)){StopSlimeProof("between-room bath");return;}
+                    if(d.Parasites!=0){StopSlimeProof("passengers after bath");return;}
+                }
                 for(int i=0;i<d.Need.Length;i++) d.Need[i]=100;
                 if(fullRoute && page==Page.Home){
                     if(!RouteShot(0,"campaign-home"))return;

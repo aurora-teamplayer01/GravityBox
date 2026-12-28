@@ -45,6 +45,22 @@ namespace AlienPet.Abyss
         public float Cell { get; set; } = .044f;
         public float Threshold => Iso;
         public int VertexCount => vertices.Length;
+        // Uniform XZ fit inside a circular support. Query the live CPU field,
+        // never the renderer's bounds (which include high antlers and eyes).
+        // Yaw preserves the radius. Reserve room for the animated torso roll.
+        internal float FootFit(Vector3 scale,float roll,float radius,float height){
+            float c=math.cos(roll),s=math.abs(math.sin(roll));
+            float ratioSq=1;
+            var live=vertices.AsArray();
+            for(int i=0;i<live.Length;i++){
+                float3 p=live[i].p*(float3)scale;
+                if(p.y*c-math.abs(p.x)*s>height)continue;
+                float room=math.max(.5f*radius,radius-math.abs(p.y)*s);
+                float horizontal=p.x*p.x*c*c+p.z*p.z;
+                ratioSq=math.max(ratioSq,horizontal/(room*room));
+            }
+            return math.rsqrt(ratioSq);
+        }
         public int SourceCount => sources.Length;
         public Vector3 Low { get; private set; }
         public Vector3 High { get; private set; }

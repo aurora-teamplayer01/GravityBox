@@ -57,6 +57,7 @@ namespace AlienPet.Abyss
 
         void RetryRoom(){
             if(!m.ResetChamber())return;
+            MetricRetry();
             if(campaign.Owner.Paused)campaign.Owner.TogglePause();
             trail?.Retry();seenRescues=0;
             ResetGlassAudio();campaign.ResetLevel();glass?.ResetFollow();

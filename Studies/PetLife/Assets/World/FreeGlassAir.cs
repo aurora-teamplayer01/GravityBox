@@ -14,13 +14,14 @@ namespace AlienPet.Abyss
             public MeshRenderer Paint;
             public float Travel;
         }
+        static readonly int AirDrift=Shader.PropertyToID("_AirDrift");
         AirPrint[] jets;
         MaterialPropertyBlock airMode;
         float lastGust;
 
         void InstallAir(HabitatMesh mesh,FreeGlass room){
             int count=0;
-            foreach(var u in room.Units)if(u.Kind is FreeKind.Wind or FreeKind.Vortex or FreeKind.Pole or FreeKind.Rail or FreeKind.Gel)count++;
+            foreach(var u in room.Units)if(u.Kind is FreeKind.Wind or FreeKind.Sweep or FreeKind.Vortex or FreeKind.Pole or FreeKind.Rail or FreeKind.Gel)count++;
             if(count==0)return;
             jets=new AirPrint[count];
             airMode=new MaterialPropertyBlock();
@@ -28,7 +29,7 @@ namespace AlienPet.Abyss
             foreach(var u in room.Units){
                 bool field=u.Kind is FreeKind.Pole or FreeKind.Vortex;
                 bool flux=u.Kind is FreeKind.Rail or FreeKind.Gel;
-                if(!field && !flux && u.Kind!=FreeKind.Wind)continue;
+                if(!field && !flux && u.Kind!=FreeKind.Wind && u.Kind!=FreeKind.Sweep)continue;
                 mesh.Clear();
                 if(flux)mesh.FluxPrint(u,k);
                 else if(field)mesh.FieldPrint(u);else mesh.AirPrint(u,k);
@@ -48,6 +49,11 @@ namespace AlienPet.Abyss
             for(int i=0;i<jets.Length;i++){
                 ref var jet=ref jets[i];
                 float speed=jet.Unit.WindScale;
+                if(jet.Unit.Kind==FreeKind.Sweep){
+                    var offset=(Vector3)jet.Unit.Offset*1000;
+                    jet.Paint.transform.localPosition=offset;
+                    airMode.SetVector(AirDrift,offset);
+                }
                 if(jet.Unit.Kind is FreeKind.Rail or FreeKind.Gel){
                     var u=jet.Unit;
                     float drive=speed*Sign(u.Force.x);
@@ -74,6 +80,7 @@ namespace AlienPet.Abyss
                 float turn=jet.Travel*PI*3;
                 airMode.SetVector(Wind,new Vector4(Cos(turn),Sin(turn),jet.Travel,speed));
                 jet.Paint.SetPropertyBlock(airMode);
+                if(jet.Unit.Kind==FreeKind.Sweep)airMode.SetVector(AirDrift,Vector4.zero);
             }
             lastGust=now;
         }
@@ -107,17 +114,31 @@ namespace AlienPet.Abyss
             int first=positions.Count;
             Corner(-1,-1);Corner(-1,1);Corner(1,1);Corner(1,-1);
             Quad(first,first+1,first+2,first+3);
+            var hub=centre+(Vector3)FanBase(u,out float radius);
+            if(u.Kind==FreeKind.Sweep){
+                // The turbine travels over its guide, behind solid devices.
+                hub.z=38;
+                hub.y+=(centre.z-hub.z)*.1f;
+            }else hub.z-=8;
+            TurbineHub(hub,radius);
+        }
+
+        // Fan hub, rail and motion cue use the same local origin (mm).
+        internal static Vector2 FanBase(FreeUnit u,out float radius){
+            var dir=u.Force.normalized;
+            float angle=u.Angle*Deg2Rad;
+            var x=new Vector2(Cos(angle),Sin(angle));
+            var y=new Vector2(-x.y,x.x);
+            var h=u.Size*500;
             float dx=Max(.001f,Abs(Vector2.Dot(dir,x)));
             float dy=Max(.001f,Abs(Vector2.Dot(dir,y)));
             float extent=Min(h.x/dx,h.y/dy);
-            float radius=Min(43,Min(h.x,h.y)*.62f);
+            radius=Min(43,Min(h.x,h.y)*.62f);
             // A diagonal jet may meet the floor before it reaches the end
             // of its long axis. Keep the whole fan inside the printable area.
             float inset=radius+24;
             float clear=Min((h.x-inset)/dx,(h.y-inset)/dy);
-            var hub=centre-(Vector3)dir*Clamp(extent-radius*2.25f,0,Max(0,clear));
-            hub.z-=8;
-            TurbineHub(hub,radius);
+            return -dir*Clamp(extent-radius*2.25f,0,Max(0,clear));
         }
     }
 }

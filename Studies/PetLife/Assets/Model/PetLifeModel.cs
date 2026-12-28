@@ -26,7 +26,7 @@ namespace AlienPet.Abyss
         public static readonly int[] ToyCost={0,0,8,0,10,0,14,0,20};
         static readonly int[] OrdinaryLevels={2,6,11,17,25,34,44};
         static readonly int[] LegacyAgilityLevels={2,6,9,11,14,17,25,25,34,44};
-        public const int MaxStage=Lineage.LastPetStage, FirstCampaignLength=10, CampaignLength=40, AgilityGames=5;
+        public const int MaxStage=Lineage.LastPetStage, FirstCampaignLength=10, CampaignLength=50, AgilityGames=5;
         // Layout selection only. All live force, seal and recovery checks
         // dispatch through the components installed on the chamber.
         public static bool FreeLayout(int lesson)=>lesson>=FirstCampaignLength && lesson<CampaignLength;
@@ -35,7 +35,8 @@ namespace AlienPet.Abyss
             3,6,15,21,27,33,39,45,54,66,
             78,90,105,123,144,168,195,225,261,303,
             351,405,468,540,624,720,831,957,1101,1269,
-            1461,1683,1938,2229,2565,2952,3396,3906,4494,5169
+            1461,1683,1938,2229,2565,2952,3396,3906,4494,5169,
+            5946,6840,7866,9048,10407,11970,13767,15834,18210,20943
         };
         public static int FirstCampaignXP(int lesson)=>(uint)lesson<CampaignLength?RoomAwards[lesson]:0;
         static readonly int[] Partners={2,3,1,0};
@@ -45,6 +46,19 @@ namespace AlienPet.Abyss
             new PetGate(11,24,12),new PetGate(17,46,24),new PetGate(25,78,46),
             new PetGate(34,122,78),new PetGate(49,181,122),new PetGate(70,260,181),
             new PetGate(86,358,260)
+        };
+        // Lifetime XP is visible and is never spent. E2 is exactly reachable
+        // with the starter 30, C04–06 (81) and seven training wins (14).
+        // Before each campaign lock the accessible first clears suffice.
+        // E9/E10 extend the path with replays, still at one third XP.
+        internal const int FirstDrills=7;
+        static PetGate GrowthGate(int xp,int units,int previous)=>
+            new PetGate(LevelForXP(xp),units,previous,xp);
+        static readonly PetGate[] GrowthGates={
+            GrowthGate(30,1,0),GrowthGate(125,9,1),GrowthGate(700,20,9),
+            GrowthGate(1900,38,20),GrowthGate(4100,66,38),GrowthGate(16000,108,66),
+            GrowthGate(65000,168,108),GrowthGate(140000,248,168),GrowthGate(285000,350,248),
+            GrowthGate(365000,480,350)
         };
         static readonly PetGate[] LegacyGates={
             new PetGate(3,2,0),new PetGate(6,10,2),new PetGate(11,25,10),
@@ -58,7 +72,10 @@ namespace AlienPet.Abyss
         // neglect use elapsed time, never the player's in-game day counter.
         static readonly int[] GrowthDays={1,1,1,2,3,5,8,12,17,23,30};
         internal static int DayForStage(int stage)=>GrowthDays[stage];
-        internal int NextMoltDay=>DayForStage(Math.Min(MaxStage,Data.Stage+1));
+        static readonly int[] BondDays={1,1,2,4,7,11,16,23,32,43,56};
+        internal int NextMoltDay=>(Data.Paced?BondDays:GrowthDays)[Math.Min(MaxStage,Data.Stage+1)];
+        internal int FirstDrillsLeft=>Data.Paced && Data.Stage==1 && !PracticeOnly?
+            Math.Max(0,FirstDrills-Data.TrainingWins):0;
         const double CareEpsilon=1e-8;
         readonly Func<long> clock;
         readonly PetArchive store;
@@ -86,6 +103,7 @@ namespace AlienPet.Abyss
         public PetGate Goal{
             get{
                 if(Data.Stage>=MaxStage)return default(PetGate);
+                if(Data.Paced)return GrowthGates[Data.Stage];
                 // Old C4 was a drill. A migrated player who already cleared
                 // or paid for it keeps E2's old 30 XP threshold.
                 if(Data.Stage==1 && (Data.CampaignAccess&(1L<<3))!=0 && !Data.CampaignThisStage && Cleared(1,3))
@@ -99,14 +117,16 @@ namespace AlienPet.Abyss
                 return (Data.LegacyLadder?LegacyGates:Gates)[Data.Stage];
             }
         }
-        public bool NeedsCampaign=>Data.Stage==1 ? !Cleared(1,3) :
+        internal int OpeningTarget=>Data.Paced?5:3;
+        public bool NeedsCampaign=>Data.Stage==1 ? !Cleared(1,OpeningTarget) :
             Data.Stage>=2 && Data.Stage<MaxStage && !Data.CampaignThisStage;
         bool Home=>Data.Intro && Data.Age>=1 && Data.Age<=4 && !protectedSave;
         bool Awake=>Home && !Data.Sleeping && Data.Run==null && !Data.Incubating && !Data.HatchReveal;
         bool Healthy=>Data.Need[0]>=60 && Data.Need[1]>=60 && Data.Need[2]>=60 && Data.Need[3]>=60;
         public bool Ready {
             get {
-                if(Data.Guided || !Awake || Data.Stage>=MaxStage || NeedsCampaign || Data.Recovery!=0 || !Healthy || Data.PetDay<NextMoltDay)return false;
+                if(Data.Guided || !Awake || Data.Stage>=MaxStage || NeedsCampaign || Data.Recovery!=0 ||
+                   !Healthy || Data.PetDay<NextMoltDay)return false;
                 var g=Goal;
                 if(Data.XP<g.XP || Total<g.Total || Data.Wins<g.Fresh ||
                    Data.Drops<g.Drops || Data.Crystals<g.Crystals)return false;
@@ -145,6 +165,7 @@ namespace AlienPet.Abyss
             if(p.Intro || p.Age<1 || p.Age>4 || p.Opening!=0 || p.Run!=null || protectedSave)return false;
             p.Intro=true;
             p.Opening=1;
+            p.Paced=true;
             return Save();
         }
         public bool CompleteGlassRoom(int lesson,int stars=0){
@@ -269,7 +290,7 @@ namespace AlienPet.Abyss
         void Decay(long t){
             var p=Data;
             if(t<=p.Now)return;
-            // Four active E1 wins spend the starter reserve down to exactly 60.
+            // Keep the introductory care buffer while learning the controls.
             int grace=p.Opening==8?900:600;
             long duration=t-p.Now, elapsed=Math.Max(0,t-Math.Max(p.Now,p.Born+grace));
             p.CareSeconds+=duration;
@@ -379,9 +400,10 @@ namespace AlienPet.Abyss
             return actual;
         }
 
-        void UnlockFreeToys(){
+        void UnlockFreeToys()=>UnlockFreeToys(Data);
+        internal static void UnlockFreeToys(PetState pet){
             for(int toy=0;toy<ToyLevel.Length;toy++)
-                if(ToyCost[toy]==0 && Data.Level>=ToyLevel[toy])Data.Toys[toy]=1;
+                if(ToyCost[toy]==0 && pet.Level>=ToyLevel[toy])pet.Toys[toy]=1;
         }
         void CheckRecovery(){
             var p=Data;
@@ -605,10 +627,13 @@ namespace AlienPet.Abyss
         // requiring the former training ladder's level 11.
         internal static int RequiredLevel(int skill,int lesson,int stage,int opening=0)=>
             skill!=1 && stage>=2 && lesson==1 && (uint)skill<4 ? 3 : LessonLevel(skill,lesson);
-        // C31 continues immediately after C30. From C21 onward use the
+        // C31 and C41 continue immediately after a chapter. From C21 onward use the
         // standard molt totals so the campaign never adds another stat grind.
         public static int CampaignStage(int lesson)=>lesson<3?0:lesson==3?1:lesson<15?2:
-            lesson<20?3:lesson<25?4:lesson<35?5:6;
+            lesson<20?3:lesson<25?4:lesson<35?5:lesson<45?6:7;
+        // E1 alternates C04, training, C05, training and C06. The training
+        // floors still apply. Old households retain their existing unlocks.
+        internal int RoomStage(int lesson)=>Data.Paced && lesson>=4 && lesson<=OpeningTarget?1:CampaignStage(lesson);
         public int CampaignMin(int lesson)=>lesson<4?0:lesson==4?15:lesson<7?25:
             lesson<15?30:lesson<20?50:Gates[CampaignStage(lesson)-1].Total;
         public bool Unlocked(int skill,int lesson){
@@ -616,7 +641,7 @@ namespace AlienPet.Abyss
             if(p.Guided || LessonLevel(skill,lesson)==int.MaxValue || MissingLesson(skill,lesson)>=0)return false;
             if(skill==1){
                 if(PracticeOnly || Cleared(1,lesson) || (p.CampaignAccess&(1L<<lesson))!=0)return true;
-                if(p.Stage<CampaignStage(lesson) || Total<CampaignMin(lesson))return false;
+                if(p.Stage<RoomStage(lesson) || Total<CampaignMin(lesson))return false;
             }
             return p.Level>=RequiredLevel(skill,lesson,p.Stage,p.Opening);
         }
@@ -657,11 +682,22 @@ namespace AlienPet.Abyss
                 return next>=0?next:Data.Rotation;
             }
         }
-        // A suggestion only. Seven visits every room in a 10, 20, 30 or 40 room loop.
+        // A suggestion only. Seven visits every room in a 10, 20, 30, 40 or 50 room loop.
         int CompletedRoomsInChapters{
             get{
                 int next=FirstUncleared;
                 return next<0?CampaignLength:next/FirstCampaignLength*FirstCampaignLength;
+            }
+        }
+        // Always suggest a payable room when the next chapter is locked
+        // for growth, even before the first 10-room rotation is available.
+        internal int GrowthRoom {
+            get {
+                int next=FirstUncleared;
+                if(next>=0 && Unlocked(1,next))return next;
+                for(int i=(next<0?CampaignLength:next)-1;i>=0;i--)
+                    if(Cleared(1,i) && Unlocked(1,i) && CampaignXP(i)>0)return i;
+                return -1;
             }
         }
         public int CampaignReplay{
@@ -890,6 +926,9 @@ namespace AlienPet.Abyss
             }
             int units=TrainingUnits;
             if(units==3)p.LastTriple=p.Now+1;
+            // Count one XP payout per claimed win, independent of training
+            // units or doubled loot. Leave the E2+ daily XP pool untouched.
+            bool firstDrill=FirstDrillsLeft>0;
             if(!PracticeOnly && p.TrainingWins<int.MaxValue)p.TrainingWins++;
             p.LastSkill=run.Skill;
             for(int i=0;i<units;i++){
@@ -898,16 +937,18 @@ namespace AlienPet.Abyss
             }
             p.Wins+=units;
             p.Drops+=5*units;
-            int earned=0;
+            int earned=firstDrill?TrainingXP:0;
             if(p.Stage>=2 && !PracticeOnly){
                 for(int slot=0;slot<p.TrainingXPTime.Length;slot++){
                     if(SecondsLeft(p.TrainingXPTime[slot])!=0)continue;
                     p.TrainingXPTime[slot]=p.Now+1;
                     earned=TrainingXP;
-                    p.XP+=earned;
-                    UnlockFreeToys();
                     break;
                 }
+            }
+            if(earned>0){
+                p.XP+=earned;
+                UnlockFreeToys();
             }
             if(p.Stage<MaxStage){
                 p.Crystals+=units;

@@ -1,0 +1,11 @@
+final-front B contacts 108, initially off deck 40, unchanged E0/E1 24, mean vertex delta +15.3%, mean contact area delta +1.955
+final-front C contacts 108, initially off deck 40, unchanged E0/E1 24, mean vertex delta +28.0%, mean contact area delta +3.583
+final-side B contacts 108, initially off deck 40, unchanged E0/E1 24, mean vertex delta +15.3%, mean contact area delta +1.960
+final-side C contacts 108, initially off deck 40, unchanged E0/E1 24, mean vertex delta +28.0%, mean contact area delta +3.588
+final-100 B contacts 100, initially off deck 36, unchanged E0/E1 0, mean vertex delta +16.0%, mean contact area delta +3.055
+final-100 C contacts 100, initially off deck 36, unchanged E0/E1 0, mean vertex delta +27.2%, mean contact area delta +5.350
+Motion 13176 frames / 9504 fully grounded / 864 fully lifted / 2808 transitions
+Home 1824 synchronised triples
+Paint A p50 1.627 ms p95 2.233 ms max allocated 0 B
+Paint B p50 1.879 ms p95 2.614 ms max allocated 0 B
+Paint C p50 2.164 ms p95 2.799 ms max allocated 0 B

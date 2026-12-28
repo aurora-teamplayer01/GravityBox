@@ -205,6 +205,7 @@ namespace AlienPet.Abyss
             fan.w=tuck;
             pet.PetGesture=fan;
             BodyPhysics(dna,torso,asleep,breath);
+            PrepareSole(dna,torso);
             pet.Paint(stage,lifeTime,dt,dna,true);
             if(!reveal){
                 turn+=torso.x-pet.Tissue.GroundRoll;petTurn+=torso.z;
@@ -233,7 +234,7 @@ namespace AlienPet.Abyss
                 world.Place(pet.Root,px,py+volleyLift,factor*(1-volleyLift*.005f),HomeDepth);
                 pet.Root.position+=Vector3.up*(volleyLift/(1600*Cos(11*Deg2Rad)));
             }
-            else world.Place(pet.Root,px,py-jump,factor,HomeDepth);
+            else if(!GroundShadow(jump)) world.Place(pet.Root,px,py-jump,factor,HomeDepth);
             // Use the same gradual framing for every album page. A changed
             // training family must not reset the perceived size of the pet.
             float size=stage==0?.99f:1.019f+.027f*stage;
@@ -241,8 +242,15 @@ namespace AlienPet.Abyss
             // Volume compensation on both transverse axes for the animated
             // squash. Keep deliberate changes of size in the game or ceremony.
             float depth=pet.Tissue.Active?1/Sqrt(1+torso.y):1;
-            pet.Root.localScale=Cloud.Unit*Lerp(size,1.33f,tuck)*factor*new Vector3(1/Sqrt(stretch),stretch,depth);
+            var dimensions=Cloud.Unit*Lerp(size,1.33f,tuck)*factor*new Vector3(1/Sqrt(stretch),stretch,depth);
+            if(page==Page.Bath){
+                float gather=BathGather(dna,dimensions);
+                dimensions.x*=gather;
+                dimensions.z*=gather;
+            }
+            pet.Root.localScale=dimensions;
             pet.Root.localRotation*=Quaternion.Euler(0,petTurn,turn);
+            world.WetShadow(pet);
             if(volleyRoom){
                 var brow=pet.MantlePoint(Vector3.up);
                 VolleyContact(ui.Local(world.View.WorldToScreenPoint(pet.Root.TransformPoint(brow))));

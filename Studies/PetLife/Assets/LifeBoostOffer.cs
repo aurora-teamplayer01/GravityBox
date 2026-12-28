@@ -32,7 +32,7 @@ namespace AlienPet.Abyss
             if(Pool)Pool.DeepTank=false;
         }
 
-        bool UpgradeRun=>AdLab && ads!=null && !d.Guided && !m.PracticeOnly &&
+        bool UpgradeRun=>Offers && ads!=null && !d.Guided && !m.PracticeOnly &&
             d.Run?.Campaign==true && d.Run.Lesson==lesson && !d.Run.Won && BoostRoom>=4;
 
         void RestoreBoostUpgrade(){

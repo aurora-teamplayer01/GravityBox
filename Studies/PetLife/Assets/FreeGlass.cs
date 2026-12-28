@@ -28,11 +28,33 @@ namespace AlienPet.Abyss
             var bodies=game.Matter.Bodies;
             float decay=Mathf.Exp(-27*dt);
             for(int i=0;i<bodies.Length;i++){
-                if(!game.Matter.Escaped[i] && !game.ExitAssisting(i))continue;
                 var b=bodies[i];
-                var velocity=b.linearVelocity;
-                if(velocity.sqrMagnitude>.49f)
-                    b.linearVelocity=Vector3.Lerp(Vector3.ClampMagnitude(velocity,.7f),velocity,decay);
+                if(game.Matter.Escaped[i]){
+                    var velocity=b.linearVelocity;
+                    if(velocity.sqrMagnitude>.49f)
+                        b.linearVelocity=Vector3.Lerp(Vector3.ClampMagnitude(velocity,.7f),velocity,decay);
+                    continue;
+                }
+                // Only a real crossing starts capture. A glancing hit can
+                // leave a captured node outside the 25 cm assist radius.
+                bool pulling=game.ExitAssisting(i);
+                // Keep the complete connected tail under tension, including
+                // nodes still outside capture. Those retain all collisions
+                // until the normal outlet solver accepts them.
+                // Centre the tail on the inside first. The ordinary outlet
+                // alone draws it through the bore and validates every crossing.
+                var mouth=game.Owner.Outlet;
+                var local=mouth.InverseTransformPoint(b.position);
+                float depth=local.x*local.x+local.y*local.y>.0004f?-.022f:.040f;
+                var target=mouth.TransformDirection(Vector3.ClampMagnitude(
+                    (Vector3.forward*depth-local)*10f,.52f));
+                // Step runs before the queued forces are integrated. Bound
+                // both velocity and spring impulse, otherwise a stretched
+                // bond can launch a disabled particle through the floor.
+                b.linearVelocity=Vector3.MoveTowards(Vector3.ClampMagnitude(b.linearVelocity,.7f),target,dt*32);
+                var impulse=b.GetAccumulatedForce(dt)*(dt/b.mass);
+                if(pulling)impulse+=Vector3.up*(9.81f*dt); // EvaluateExit cancels gravity.
+                b.AddForce(Vector3.ClampMagnitude(impulse,.08f)-impulse,ForceMode.VelocityChange);
             }
         }
         internal void Scan(VenomCampaign game,GlassCircuit circuit){

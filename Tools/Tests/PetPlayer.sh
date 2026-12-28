@@ -41,7 +41,11 @@ case "${1:-all}" in
     run studio-ads 430 932 PET_STUDIO_PASS
     ;;
   continuity) run continuity 430 932 PET_CONTINUITY_PASS; run tablet-continuity 768 1024 PET_CONTINUITY_PASS ;;
-  ink) run ink-checks 430 932 PET_INK_PASS; run tablet-ink-checks 768 1024 PET_INK_PASS ;;
+  ink)
+    run ink-checks 430 932 PET_INK_PASS
+    run tablet-ink-checks 768 1024 PET_INK_PASS
+    run sample-ink-checks 430 932 PET_SAMPLE_INK_PASS
+    run gaze-checks 430 932 PET_GAZE_PASS ;;
   ui) run lab-ui 430 932 PET_UI_PASS; run tablet-lab-ui 768 1024 PET_UI_PASS ;;
   days) run pet-days 430 932 PET_DAYS_PASS; run tablet-pet-days 768 1024 PET_DAYS_PASS ;;
   care-forms) run care-forms 720 1440 PET_IMPRINT_PASS ;;
@@ -57,14 +61,16 @@ case "${1:-all}" in
       run "C$n-fast-controls-slime" 430 932 PET_CONTROLS_PASS
       run "C$n-slow-controls-slime" 768 1024 PET_CONTROLS_PASS
     done ;;
-  foundry|storm|magnets|flux)
-    # Both chapters use free routing and persist independent seals.
+  foundry|storm|magnets|flux|tempo)
+    # The later chapters use free routing and persist independent seals.
     # Keep the aliases for existing callers of the older catalog.
     start=21
     if [[ $1 == flux || $1 == magnets ]]; then start=31; fi
+    if [[ $1 == tempo ]]; then start=41; fi
     run free-motion 430 932 PET_FREE_MOTION_PASS
     grep -q PET_FIELD_MOTION_PASS "$out/free-motion.log"
-    if [[ $start == 31 ]]; then grep -q PET_FLUX_MOTION_PASS "$out/free-motion.log"; fi
+    if [[ $start -ge 31 ]]; then grep -q PET_FLUX_MOTION_PASS "$out/free-motion.log"; fi
+    if [[ $start == 41 ]]; then grep -q PET_TEMPO_MOTION_PASS "$out/free-motion.log"; fi
     for ((n=start;n<start+10;n++)); do
       export PET_ROOM="$n"
       for mode in fast bare-slow; do
@@ -73,18 +79,39 @@ case "${1:-all}" in
         run "$caseName" "$width" "$height" PET_CONTROLS_PASS
         grep -q "PET_SEALS_PASS C$n mask=7 escaped=32" "$out/$caseName.log"
       done
+      if [[ $n == 37 ]]; then
+        # Clip the lip on purpose, then bounce off the spring to contact
+        # seal C from below. Neither a near miss nor a retry should light C.
+        miss='79,1 91,1 91,1 188,1 145,1 144,1 14,.67 -75,1 207,.42 138,1 180,1 145,1,1.85,2.16 89,1 89,1'
+        caseName=C37-recover-bare-controls-slime
+        PET_THROW="$miss" run "$caseName" 430 932 "PET_CONTROLS_PASS C37 .*pads=3 retry=free"
+        grep -q '^FREE_AT n=7 .*mask=3 bank=0 ' "$out/$caseName.log"
+        grep -q '^FREE_AT n=8 .*mask=7 bank=1 ' "$out/$caseName.log"
+        grep -q 'PET_SEALS_PASS C37 mask=7 escaped=32' "$out/$caseName.log"
+      fi
       run "C$n-wander-slime" 430 932 PET_WANDER_PASS
-      if [[ $start == 31 ]]; then
+      if [[ $start -ge 31 ]]; then
         # Stand on Power long enough for the optional video offer. In C39
         # the spawn ledge offers Oxygen, so bank off the spring to reach Power.
+        # C47 has a vertical jet over the pad. Skim below it along the deck.
         case $n in
-          32|35|37) flicks='135,.14' ;;
+          32|35|37|42|45|49) flicks='135,.14' ;;
           39) flicks='85,.5 198,.68' ;;
+          47) flicks='-30,.18' ;;
           *) flicks='45,.14' ;;
         esac
-        PET_THROW="$flicks" run "C$n-flux-booster-ads" 430 932 "PET_BOOST_AD_PASS C$n Power"
+        offer=flux
+        if [[ $start == 41 ]]; then offer=tempo; fi
+        PET_THROW="$flicks" run "C$n-$offer-booster-ads" 430 932 "PET_BOOST_AD_PASS C$n Power"
       fi
     done
+    if [[ $start == 41 ]]; then
+      # The old ceiling now opens into the upper tank. Monitor time
+      # from the first escaped particle at the new outlet on the left.
+      for mode in bare-slow fast; do
+        PET_ROOM=46 run "C46-quick-rim-$mode-controls-slime" 430 932 "PET_SEALS_PASS C46 mask=7 escaped=32"
+      done
+    fi
     for n in "$start" "$((start+7))" "$((start+8))"; do
       PET_ROOM="$n" run "C$n-resume-controls-slime" 430 932 PET_RESUME_PASS
     done
@@ -126,6 +153,12 @@ case "${1:-all}" in
       run "$snag-recovery-slime" 430 932 PET_RECOVERY_PASS
     done ;;
   boosters)
+    # Land on either side of the original strip, then miss it on
+    # purpose by jumping in place and by flying clear of the pad.
+    PET_ROOM=41 PET_THROW="80,.1" run C41-quick-edge-probe-slow-controls-slime 430 932 PET_BOOST_EDGE_PASS
+    PET_ROOM=41 PET_THROW="45,.3" run C41-quick-edge-right-probe-slow-controls-slime 430 932 PET_BOOST_EDGE_PASS
+    PET_ROOM=41 PET_THROW="90,.25" run C41-quick-edge-miss-probe-slow-controls-slime 430 932 PET_BOOST_EDGE_PASS
+    PET_ROOM=41 PET_THROW="45,.35" run C41-quick-edge-miss-high-probe-slow-controls-slime 430 932 PET_BOOST_EDGE_PASS
     # Real gestures, independent fixture. The shield test re-enters the
     # same laser four times; the last hit must create the defeat modal.
     PET_ROOM=5 run C5-probe-fast-controls-slime 430 932 PET_BOOST_PASS
@@ -185,9 +218,15 @@ case "${1:-all}" in
   rhythm) run rhythm 430 932 PET_RHYTHM_PASS; run tablet-rhythm 768 1024 PET_RHYTHM_PASS ;;
   memories) run memories 480 1040 PET_MEMORIES_PASS; run tablet-memories 768 1024 PET_MEMORIES_PASS ;;
   toys) run toy-checks 430 932 PET_TOY_PASS ;;
-  orbit) run orbit-checks 430 932 PET_ORBIT_PASS; run tablet-orbit-checks 768 1024 PET_ORBIT_PASS ;;
+  orbit)
+    run orbit-checks 430 932 PET_ORBIT_PASS
+    run tablet-orbit-checks 768 1024 PET_ORBIT_PASS
+    run families-orbit-checks 430 932 PET_ORBIT_FAMILIES_PASS ;;
   roam) run roam-checks 430 932 PET_ROAM_PASS ;;
-  wash) run wash-checks 430 932 PET_WASH_PASS; run slow-wash-checks 768 1024 PET_WASH_PASS ;;
+  wash)
+    run wash-checks 430 932 PET_WASH_PASS
+    run slow-wash-checks 768 1024 PET_WASH_PASS
+    run basin-orbit-checks 430 932 PET_BASIN_PASS ;;
   relay-film)
     run relay-reel-slime 540 1080 PET_SLIME_PASS
     python3 Tools/Tests/PetMotion.py relay-reel-slime ;;
@@ -201,6 +240,10 @@ case "${1:-all}" in
     run care-reel 540 1080 PET_WASH_PASS
     python3 Tools/Tests/PetMotion.py care-reel ;;
   intro) run glass-story 430 860 PET_CONTACT_PASS ;;
+  growth-xp)
+    run growth-ads 430 860 PET_GROWTH_UI_PASS
+    run tablet-growth-ads 768 1024 PET_GROWTH_UI_PASS ;;
+  intro-legacy) run glass-story-legacy 430 860 PET_CONTACT_PASS ;;
   intro-tablet) run glass-story-skip 768 1024 PET_CONTACT_PASS ;;
   cinema)
     run glass-story-cuts 430 932 PET_CUT_PASS
@@ -261,5 +304,5 @@ case "${1:-all}" in
   lessons) run lessons 430 860 PET_LESSONS_PASS ;;
   slime) run slime 430 860 PET_SLIME_PASS ;;
   adult-slime) run adult-slime 520 844 PET_SLIME_PASS ;;
-  *) echo "Expected continuity, ink, campaign, campaign-controls, flux, magnets, storm, foundry, boosters, tanks, reef, weight, deck-film, crates, wander, recovery, agility, agility-tablet, mini-games, mini-sampler, mini-reel, arcade, ui, days, creature-film, rhythm, memories, evolution, evolution-film, orbit, relay-film, circuit-film, toys, roam, wash, care-film, cinema, intro, intro-tablet, intro-film, all, story, lessons, slime, adult-slime, ranks, first-steps, training-film, motion, glass, expressions, forms, growth or reel" >&2; exit 2 ;;
+  *) echo "Expected continuity, ink, campaign, campaign-controls, tempo, flux, magnets, storm, foundry, boosters, tanks, reef, weight, deck-film, crates, wander, recovery, agility, agility-tablet, mini-games, mini-sampler, mini-reel, arcade, ui, days, creature-film, rhythm, memories, evolution, evolution-film, orbit, relay-film, circuit-film, toys, roam, wash, care-film, cinema, intro, intro-tablet, intro-film, all, story, lessons, slime, adult-slime, ranks, first-steps, training-film, motion, glass, expressions, forms, growth, growth-xp or reel" >&2; exit 2 ;;
 esac

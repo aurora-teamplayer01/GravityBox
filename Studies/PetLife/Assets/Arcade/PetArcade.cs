@@ -7,6 +7,9 @@ namespace AlienPet.Abyss
     internal abstract partial class PetArcade
     {
         public float X=195,Y=440,Size=.52f,Stretch=1,Tilt,Look,LookUp;
+        // Height above the supporting surface in HUD units. Free swimmers
+        // and airborne pets have no puddle attached to their bodies.
+        internal virtual float FootLift=>0;
         public int Score,Progress,Goal;
         public bool Won;
         public string Hint;

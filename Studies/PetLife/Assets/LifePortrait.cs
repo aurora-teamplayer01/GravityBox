@@ -108,6 +108,7 @@ namespace AlienPet.Abyss
                 earlierPet.PetGesture=new Vector4(.3f,0,.18f,0);
                 var memory=d.Album[earlier];
                 earlierPet.Dye=earlierPet.InkTint(memory.Ink,Pigment(memory.Dye));
+                earlierPet.Wet=form.Stage>0 ? WetContact.Rest:default;
                 earlierPet.Paint(form.Stage,.8f,1f/60f,form,true);
                 earlierPet.ApplyInk(memory.Ink);
                 earlierForm=form;
@@ -119,13 +120,17 @@ namespace AlienPet.Abyss
             earlierPet.Root.localRotation*=Quaternion.Euler(0,petTurn-8,0);
         }
 
-        float PhotoScale(int stage,bool pair){
-            var form=d.Album[stage].Body;
+        float PhotoScale(int stage,bool pair)=>PhotoScale(d.Album[stage].Body,pair);
+        float PhotoScale(Lineage form,bool pair){
             float scale=form.Stage==0?1.72f:Lerp(1.62f,.98f,form.Stage/9f);
+            // Titan's forearms fan out on contact. Its widest view is on the
+            // diagonal. Frame the full turn once, including the studio push-in.
+            if(form.PlayCoat && form.Species==0)
+                scale*=Lerp(1,.92f,InverseLerp(4,9,form.Stage));
             if(pair)return Min(.84f,scale*(.48f+.16f*growthSpan));
             // Leave clearance above the tallest fins even at a three-quarter
             // turn. Use the same framing for all care profiles of a species.
-            if(form.CareKind>=0 && stage>1 && form.Species is 4 or 6 or 10)
+            if(form.CareKind>=0 && form.Stage>0 && form.Species is 4 or 6 or 10)
                 scale*=.88f;
             return scale*.91f;
         }

@@ -209,6 +209,8 @@ namespace AlienPet.Abyss
         }
         void Eat(int i,bool reserve){
             if(!m.Feed(i,far,reserve)){Say(m.FullRefusal?"I'm full!":"Try the free apple","creature_hmph",false);return;}
+            MetricCare("feed");
+            MetricSpend("food",i,PetLifeModel.FoodCost[i]);
             taste=i;
             snackStart=p.Up?new Vector2(p.X,p.Y):new Vector2(195,471);
             Say(d.ExtraMeals>0?"So full!":i==2?"Hot!":i==3?"Brrr!":i==4?"So sour!":"Yum!",FoodSound[i]);
@@ -219,7 +221,7 @@ namespace AlienPet.Abyss
             if(d.Drops<cost){Say("Win more Drops in training","creature_hm",false);return;}
             buyingToy=isToy;purchase=i;
             if(cost>d.Drops-d.Reserved){Go(Page.Purchase);return;}
-            if(isToy){if(m.BuyToy(i)){toy=i;Go(Page.Toys);Say("New toy!","creature_tada");}}
+            if(isToy){if(m.BuyToy(i)){MetricSpend("toy",i,PetLifeModel.ToyCost[i]);toy=i;Go(Page.Toys);Say("New toy!","creature_tada");}}
             else Eat(i,false);
         }
         void Purchase(){
@@ -236,7 +238,7 @@ namespace AlienPet.Abyss
             ui.Text("Win more in training.",195,435,15,LabelUI);
             if(Button("Keep saving",45,493,300,60,Mint)||back){Go(buyingToy?Page.Shop:Page.Kitchen);return;}
             if(Button("Use Drops",45,568,300,56)){
-                if(buyingToy&&m.BuyToy(purchase,true)){toy=purchase;Go(Page.Toys);Say("New toy!","creature_tada");}
+                if(buyingToy&&m.BuyToy(purchase,true)){MetricSpend("toy",purchase,cost);toy=purchase;Go(Page.Toys);Say("New toy!","creature_tada");}
                 else{Go(Page.Kitchen);if(!buyingToy)Eat(purchase,true);}
             }
         }
@@ -300,7 +302,7 @@ namespace AlienPet.Abyss
             px=sunX;factor=.79f-.16f*adult+.22f*(1-Ramp(d.Stage,1,5));
             bool inside=Abs(sunX-195-109*beam)<54*rail;
             bool soaking=inside && drag==1 && p.Held;
-            if(soaking && m.CanSun && m.Sunbathe(dt))Say("So warm!","creature_curious_1");
+            if(soaking && m.CanSun && m.Sunbathe(dt)){MetricCare("sun");Say("So warm!","creature_curious_1");}
             bool empty=m.SunLeft<=0,full=d.Need[2]>=PetLifeModel.SunLimit;
             Color light=m.CanSun?Gold:Dim;
             CareCue(empty?"I've caught today's rays!":full?"My energy is full!":"Keep me in the sunlight");
@@ -327,6 +329,7 @@ namespace AlienPet.Abyss
             Go(d.Recovery!=0?Page.Rest:Page.Home);
             if(d.Recovery==0)Say("Good morning!   ·   Day "+d.PetDay,"creature_hi");
         }
+#if !PET_PLAY
         // Local gameplay preview only. Tapping never loads an SDK or an ad.
         bool TestSleepButton(){
             ui.Station(45,655,300,62,17,true);
@@ -336,6 +339,7 @@ namespace AlienPet.Abyss
             ui.Text("Test only   ·   No real ad",209,697,13,Navy);
             return Hit(45,655,300,62);
         }
+#endif
         void Sleep(){
             if(!d.Sleeping && (asleepOnEntry || d.Recovery==3 && d.Need[2]>=60)){AfterNap();return;}
             room=3;DayLabels();
@@ -370,10 +374,12 @@ namespace AlienPet.Abyss
                 if(CanOfferReward(RewardSlot.Sleep) && VideoButton("Video ad   ·   Finish sleep",45,655,300,62)){
                     StartReward(RewardSlot.Sleep);return;
                 }
-                if(!AdLab && m.CanSkipSleep && TestSleepButton()){
+#if !PET_PLAY
+                if(!Offers && m.CanSkipSleep && TestSleepButton()){
                     if(m.SkipSleepForTest(d.SleepId)||!d.Sleeping)AfterNap();
                     return;
                 }
+#endif
                 if(d.Recovery==0&&Button("Wake early",50,737,290,53))Go(Page.Wake);
             }else{
                 ui.Station(33,661,324,52);
@@ -382,6 +388,7 @@ namespace AlienPet.Abyss
                 bool tapBed=drag==1 && p.Up && travel<14 && p.Distance(firstX,firstY)<14 && p.In(26,398,338,258);
                 if(!Button(lightsOut,44,721,302,59,Mint)&&!tapBed)return;
                 if(m.Sleep()){
+                    MetricCare("sleep");
                     float from=d.Reduced?1:bed;
                     Sound("creature_snore");Go(Page.Sleep);tuckFrom=from;
                 }

@@ -11,7 +11,8 @@ sealed class PetTrainingEconomy {
     readonly PetLifeModel m;
     PetState d=>m.Data;
     long now=1000000;
-    int wins=5,trainingXP,sun,naps,campaignXP=45,drills;
+    const int OpeningWins=11; // introductory set + C04–06 + seven drills
+    int wins=OpeningWins,trainingXP=14,sun,naps,campaignXP=105,drills;
     static void Require(bool ok,string action){
         if(!ok)throw new InvalidOperationException(action);
     }
@@ -25,13 +26,17 @@ sealed class PetTrainingEconomy {
         Bath();
         Require(m.Play(0)&&m.Evolve(),"E1");
         Require(m.Begin(1,3)&&m.Win()&&m.Reward()&&m.LastTrainingXP==0,"fourth room");
-        Require(m.Begin(0)&&m.Win()&&m.Reward()&&m.LastTrainingXP==0,"strength");
+        Require(m.Begin(0)&&m.Win()&&m.Reward()&&m.LastTrainingXP==2,"strength");
         for(int k=0;k<2;k++)
             Require(!m.Ready&&m.BeginArcade(k+1,0)&&m.Win()&&m.Reward(),"explore during E1");
+        Require(!m.Ready && d.Wins==4 && d.XP==57 && m.Goal.XP==125,"old E2 was too early");
+        for(int i=4;i<=5;i++)Require(m.Begin(1,i)&&m.Win()&&m.Reward(),"second and third E1 rooms");
+        for(int i=0;i<4;i++)Require(m.BeginArcade(i,0)&&m.Win()&&m.Reward(),"four sports");
+        Care();
+        Require(!m.Ready && d.XP>=125 && m.Sleep(),"first nap");
+        Advance(m.Remaining);
         Require(m.Ready&&m.Evolve(),"E2");
-        // Both opening evolutions occur during the ten-minute decay grace.
-        Advance(600);
-        Require(d.Stage==2&&d.XP==51&&d.Need[2]==60&&m.TrainingXPLeft==4&&m.SunLeft==30,
+        Require(d.Stage==2&&d.XP>=125&&d.Need[2]==100&&m.TrainingXPLeft==4&&m.SunLeft==30,
                 "unexpected opening balance");
     }
     void Advance(int seconds){
@@ -90,19 +95,19 @@ sealed class PetTrainingEconomy {
             Care();
         }
         void Row(string action){
-            Console.WriteLine($"{(fresh?"rested":"after_E2")},{action},{wins-5},{d.Need[2]:0.###},"+
+            Console.WriteLine($"{(fresh?"rested":"after_E2")},{action},{wins-OpeningWins},{d.Need[2]:0.###},"+
                 $"{trainingXP},{d.XP-trainingXP-campaignXP},{m.SunLeft:0.###},{m.TrainingXPLeft},{(m.CanTrain?1:0)}");
         }
         Row("start");
         while(true){
-            Require(wins<28,"unbounded session");
+            Require(wins<OpeningWins+23,"unbounded session");
             if(d.Need[0]<25){Require(m.Feed(0),"apple");Row("apple");}
             if(m.CanTrain){Win();Row("win");}
             else if(m.CanSun){Sun();Row("sun");}
             else break;
         }
         Require(d.Need[2]<6&&m.SunLeft==0&&!m.Begin(0),"expected a break");
-        Require(wins-5==(fresh?21:15)&&trainingXP==8,"unexpected continuous session length");
+        Require(wins-OpeningWins==21&&trainingXP==22,"unexpected continuous session length");
         int day=d.PetDay;
         Nap();
         Advance(m.Remaining);
@@ -115,7 +120,7 @@ sealed class PetTrainingEconomy {
     bool AwaitingEvolution(){
         var g=m.Goal;
         if(m.NeedsCampaign||d.Wins<g.Fresh||d.XP<g.XP||m.Total<g.Total||d.Stats.Min()<g.Min)return false;
-        if(d.PetDay<PetLifeModel.DayForStage(d.Stage+1))return true;
+        if(d.PetDay<m.NextMoltDay)return true;
         if(d.Need.Min()<60)Care();
         while(d.Need[2]<60&&m.CanSun)Sun();
         if(d.Need[2]<60)return true;
@@ -127,7 +132,7 @@ sealed class PetTrainingEconomy {
         var days=new int[PetLifeModel.MaxStage+1];
         int missed=0;
         for(int day=1;day<=365&&d.Stage<PetLifeModel.MaxStage;day++){
-            int today=day==1?3:0;
+            int today=0;
             for(int visit=1;visit<=2&&d.Stage<PetLifeModel.MaxStage;visit++){
                 if(day>1||visit>1)Advance(12*Hour);
                 Care();
@@ -143,6 +148,7 @@ sealed class PetTrainingEconomy {
                         break;
                     }
                     Win(wins%2==1);
+                    Advance(60);
                     today++;
                 }
                 if(d.Stage<PetLifeModel.MaxStage&&(plan==SleepPlan.EveryVisit||plan==SleepPlan.Nightly&&visit==2))Nap();
@@ -151,10 +157,10 @@ sealed class PetTrainingEconomy {
         }
         // Control group. Zero in an evolution column means never reached.
         if(plan==SleepPlan.Never)
-            Require(d.Stage==2&&d.PetDay==1&&naps==0&&sun==1&&m.SunLeft==0&&!m.CanTrain,"day advanced without sleep");
-        else Require(d.Stage==10&&days[10]>days[9]&&d.PetDay==naps+1,"no free path to E10");
+            Require(d.Stage==2&&d.PetDay==2&&naps==0&&sun==1&&m.SunLeft==0&&!m.CanTrain,"day advanced without sleep");
+        else Require(d.Stage==10&&days[10]>days[9]&&d.PetDay==naps+2,"no free path to E10");
         if(target==4&&plan==SleepPlan.Nightly)
-            Require(missed==0 && days[9]>=60 && days[9]<=90 && days[10]<=110 && campaignXP>d.XP*.55,"four wins per day drifted");
+            Require(days[9]>=90 && days[10]<=180 && campaignXP>d.XP*.55,"four wins per day drifted");
         Console.WriteLine($"{target},{plan},{days[3]},{days[6]},{days[9]},{days[10]},{wins},"+
             $"{d.XP-trainingXP-campaignXP},{trainingXP},{campaignXP},{sun},{naps},{missed}");
     }

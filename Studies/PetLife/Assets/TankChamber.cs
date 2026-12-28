@@ -104,9 +104,11 @@ namespace AlienPet.Abyss
         public string Notice=>noticeTime>0?notice:null;
         string notice;
         float elapsed,stranded,gripTime,diveTime,gripLimit=2.8f,airLimit=5;
+        PetCampaignTrial.Training training;
         public void Tune(long strength,long endurance,long creativity=0){
+            training=new PetCampaignTrial.Training(Number-1,strength,endurance,creativity);
             gripLimit=Lerp(2.8f,4.2f,Clamp01((strength-2)/24f));
-            airLimit=Lerp(5,7,Clamp01((endurance-2)/24f));
+            airLimit=Lerp(5,7,Clamp01((endurance-2)/24f))+training.ExtraAir;
             floatReady=creativity>=12;
         }
         public Vector2 Landing(GlassCircuit c,int i){
@@ -268,7 +270,7 @@ namespace AlienPet.Abyss
                 return;
             }
             Vector2 p=game.Root.InverseTransformPoint(game.Slime.Centre());
-            if(c.Free)c.Free.Motion.Step(game,dt);
+            if(c.Free)c.Free.Motion.Step(game,dt,training);
             else GripClock(game,c,p,dt);
             if(!c.Free && Number>=21 && StepFoundry(game,c,p,dt))return;
             // A long drop below the shaft can leave no ledge in reach.

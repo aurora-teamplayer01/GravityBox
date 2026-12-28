@@ -6,6 +6,7 @@ namespace AlienPet.Abyss
 {
     public sealed partial class LifeGame
     {
+#if !PET_PLAY
         // A fictional creative. All art is drawn locally by the game's normal
         // UI mesh. There is no ad click target, deep link or native purchase.
         void OrbitBloom(float x,float y,float size,float t){
@@ -132,7 +133,6 @@ namespace AlienPet.Abyss
             if(Button("Done",33,734,323,52,AquaUI)||back)CloseAdPanel();
         }
 
-        bool MoltVideoButton(int y)=>Button("Watch video ad   ·   −5 min",39,y,312,66,Mint);
 
         // The right column counts real offers opened / earned since launch.
         // Previews never change the ledger, remaining quota or pet save.
@@ -165,7 +165,13 @@ namespace AlienPet.Abyss
             ui.Text(value,355,y,14,White,true,TextAnchor.MiddleRight);
         }
 
+#endif
+        bool MoltVideoButton(int y)=>Button("Watch video ad   ·   −5 min",39,y,312,66,Mint);
+
         void BoostDialog(){
+#if PET_PLAY
+            Card(16,147,358,554);
+#endif
             bool resume=adPanel==AdPanel.Resume;
             bool preview=adPanel==AdPanel.PreviewBoost;
             bool free=!preview && FreeBoostAvailable;
@@ -198,6 +204,7 @@ namespace AlienPet.Abyss
         }
 
         int adSecond=-1;
+#if !PET_PLAY
         string adCountdown;
         void AdCreative(){
             bool preview=adPanel==AdPanel.PreviewVideo;
@@ -239,5 +246,6 @@ namespace AlienPet.Abyss
                 }
             }
         }
+#endif
     }
 }

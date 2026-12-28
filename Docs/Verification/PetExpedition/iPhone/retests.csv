@@ -1,0 +1,4 @@
+room,name,launches,finished,lost,attempt_seconds,seconds,fps,p99_ms,max_ms,over25_ms,change
+35,Double Take,19,True,False,21.409,20.451,60.0,16.67,16.67,0,Đổi cú cuối sang bật thẳng đứng dọc tường phải.
+37,Switchback,18,False,False,23.096,22.301,60.0,16.67,16.67,0,Hướng cú thứ bảy chếch xuống mép đệm.
+43,Flywheel,17,True,False,21.417,20.451,60.0,16.67,16.67,0,Giảm lực cú thứ năm từ 100% xuống 97%.

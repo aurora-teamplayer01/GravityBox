@@ -8,6 +8,7 @@ namespace AlienPet.Abyss
     // must be able to roll the sweet downhill all the way back to COghe.
     internal sealed class LivingBridge : PetArcade
     {
+        internal override float FootLift=>694-Y;
         const float Clearance=39; // 20 px spike + 18 px candy and 1 px air
         static readonly Vector2 Root=new Vector2(195,621);
         static readonly Vector2 Treat=new Vector2(195,183);

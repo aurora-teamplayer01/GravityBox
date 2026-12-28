@@ -17,7 +17,9 @@ namespace AlienPet.Abyss
                 "Twin slits","Pinball chute","Pull and push","Rising spiral","Opposing belts",
                 "Underwater gate","Shifting poles","Pinball tower","Twin vortices","The final surge",
                 "Springboard","Spinning drum","Accelerator","Gel pocket","Twin springs",
-                "Tidal jets","Reversing rail","Spiral tower","Ice and gel","Final chamber"},
+                "Tidal jets","Reversing rail","Spiral tower","Ice and gel","Final chamber",
+                "Rotating gate","Crossing lanes","Spin and release","Moving gap","Twin cycles",
+                "Underwater timing","Shifting balance","Speed and timing","Cross currents","Last cycle"},
             new[]{"Match the silhouettes","Fill the pattern","Find matching pairs","Repeat the code","Turn the pipes","Light both stars","Mix the puzzles"},
             new[]{"Tap on the beat","Swap feet","Vary your pace","Jump the gate","Duck under bars","Keep your stride","Finish the race"}
         };
@@ -113,7 +115,7 @@ namespace AlienPet.Abyss
                 if(campaign.Owner.Paused)campaign.Owner.TogglePause();
                 RetryRoom();
                 Go(Page.Slime);
-            }else SetupExercise();
+            }else {MetricRetry("original");SetupExercise();}
         }
 
         // The records shortcut can skip the map. Quote the price until the

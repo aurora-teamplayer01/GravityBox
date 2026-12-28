@@ -54,6 +54,9 @@ namespace AlienPet.Abyss
             if(ready){
                 EvolutionSeal("Hatch now",39,659,312,66);
                 if(Hit(39,659,312,66) && m.Hatch()){
+#if PET_PLAY
+                    PetLive.Metrics.Event("pet_evolution","stage",d.Stage,"pet_level",d.Level);
+#endif
                     album=d.Stage;
                     BeginReveal(false);
                     return;

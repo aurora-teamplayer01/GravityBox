@@ -170,7 +170,11 @@ namespace AlienPet.Abyss
         Color lastTint;
         bool classic,yearling;
         static readonly int ClassicId=Shader.PropertyToID("_Classic"), CoatId=Shader.PropertyToID("_PlayCoat");
+        partial void SetMatureEyes(Lineage lineage);
         partial void InkSite(int index,Vector3 point);
+        partial void SettleBody(SpeciesBody form,ref float lift);
+        partial void GlassContact(float dt);
+        partial void DrawSole();
         public void Paint(int stage,float t,float dt,Lineage lineage=null,bool portrait=false){
             bool lab=PetFace.x>.5f;
             if(lab)ink.SetFloat(FoldId,PetGesture.w);
@@ -183,6 +187,7 @@ namespace AlienPet.Abyss
                 yearling=lineage?.PlayCoat==true && lineage.Stage==0 && !classic;
                 ink.SetFloat(ClassicId,yearling?2:classic?1:0);
                 ink.SetFloat(CoatId,lineage?.PlayCoat==true?1:0);
+                SetMatureEyes(lineage);
                 // Cache one pigment and one growth curve per viewed portrait.
                 // The fourth component also drives the attachment of the tongue.
                 maturity=1;
@@ -251,18 +256,21 @@ namespace AlienPet.Abyss
                 float savedFit=fit, savedFan=fanSpace, savedLean=lean;
                 fit=fanSpace=1;lean=0;
                 BuildMonster(t,dt,0,0);
+                DrawSole();
                 fit=savedFit;fanSpace=savedFan;lean=savedLean;
                 field.Build();
                 ink.SetFloat("_Liquefy",PetGesture.w);
                 return;
             }
             Animate(dt);
+            GlassContact(dt);
             root.SetPositionAndRotation(c.Base+ExitOffset,c.Rotation);
             float flow=Liquid;
             float film=flow;
             Detail(flow);
             field.Begin();
             if(flow<1)BuildMonster(t,dt,flow,film);
+            DrawSole();
             if(film>0)BuildInk(film);
             field.Build();
             ink.SetFloat("_Liquefy",flow);
@@ -366,7 +374,9 @@ namespace AlienPet.Abyss
             float lift=plan?.lift??Anatomy.Lift(age);
             float fold=PetGesture.w;
             var form=plan?.monster;
-            float height=lift+.022f*breath-.108f*pull+PetSkull.y+(form?.Hover(t)??0)+soft.Head.y;
+            float levelLift=lift;
+            SettleBody(form,ref levelLift);
+            float height=levelLift+.022f*breath-.108f*pull+PetSkull.y+(form?.Hover(t)??0)+soft.Head.y;
             float sway=Sin(1.28f*t);
             float headX=(plan?.offset??0)+(age==2?.068f:.102f)+.043f*sway+.052f*look+lean+PetSkull.x+soft.Head.x;
             float bend=Sin(soft.GroundRoll*Deg2Rad)*Min(lift,1.42f);

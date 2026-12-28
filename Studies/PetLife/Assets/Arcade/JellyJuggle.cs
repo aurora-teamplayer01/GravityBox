@@ -8,6 +8,7 @@ namespace AlienPet.Abyss
     // Strike the ball off-centre to steer its rebound into the bell.
     internal sealed class JellyJuggle : ReflexGame
     {
+        internal override float FootLift=>Feet-Y;
         const float Contact=518,Feet=614,Floor=667,Gravity=650,Left=32,Right=358;
         enum Phase { Ready, Drop, Rebound, Rolled }
         Phase phase;

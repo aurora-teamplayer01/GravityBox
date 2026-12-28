@@ -19,7 +19,8 @@ sealed class PetCampaign {
     const int Day=86400;
     static readonly int[] First={3,6,15,21,27,33,39,45,54,66,
         78,90,105,123,144,168,195,225,261,303,351,405,468,540,624,720,831,957,1101,1269,
-        1461,1683,1938,2229,2565,2952,3396,3906,4494,5169};
+        1461,1683,1938,2229,2565,2952,3396,3906,4494,5169,
+        5946,6840,7866,9048,10407,11970,13767,15834,18210,20943};
     static int Replay(int lesson)=>First[lesson]/3;
     static void Check(bool condition,[CallerLineNumber]int line=0){
         if(!condition)throw new Exception("PetCampaign.cs line "+line);
@@ -29,7 +30,7 @@ sealed class PetCampaign {
         dir=key==null?null:Path.Combine(temp,key);
         Reload();
         d.Age=4;
-        Check(m.StartGlassStory());
+        Check(PetArchiveFixture.StartPriorHousehold(m));
     }
     void Reload(){
         m=new PetLifeModel(dir,()=>now,Seed);
@@ -421,7 +422,7 @@ sealed class PetCampaign {
         Check(d.Run.SpentBugs==2 && d.Parasites==1 && d.BestStars[19]==3);
         Check(d.Rotation==19 && d.LastRevisit==17 && m.Clears(1,19)==3);
         Check(m.NextCampaign==20 && !m.Unlocked(1,20));
-        for(int i=20;i<40;i++)Check(d.BestStars[i]==0 && m.Clears(1,i)==0);
+        for(int i=20;i<PetLifeModel.CampaignLength;i++)Check(d.BestStars[i]==0 && m.Clears(1,i)==0);
         Check((won || m.Win(id)) && m.Reward(-1,id) && m.LastCampaignXP==101);
         Reload();
         Check(d.XP==19071 && !m.Reward(-1,id) && d.Need[2]==energy && m.Clears(1,19)==4);
@@ -445,7 +446,7 @@ sealed class PetCampaign {
         var id=d.Run.Id;
         double energy=d.Need[2];
         // Exercise the handoff of old station saves to open-layout runs.
-        if(index>=30){
+        if(index>=30 && index<40){
             long xp=d.XP;
             d.Run.AirStop=64;d.Run.Lights=3;d.Run.SpentBugs=1;d.Run.Booster=32;
             Check(m.Save());Reload();
@@ -505,7 +506,7 @@ sealed class PetCampaign {
             Check(m.Evolve());
         }
         Check(m.CampaignMin(20)==120 && m.Total==120 && m.NextCampaign==20);
-        for(int i=20;i<40;i++){
+        for(int i=20;i<PetLifeModel.CampaignLength;i++){
             if(i==30){
                 Check(d.Stage==5 && m.CampaignMin(i)==230 && m.CampaignXP(i)==First[i] && m.NextCampaign==i);
                 VerifyReplayLoop(30);
@@ -515,9 +516,14 @@ sealed class PetCampaign {
                 Reload();
                 Check(m.Clears(1,29)==3 && d.BestStars[29]==3 && d.BestStars[20]==3);
             }
-            if(i==25 || i==35){
-                int stage=i==25?5:6;
-                Check(!m.Begin(1,i) && m.CampaignMin(i)==(i==25?230:390) && PetLifeModel.CampaignStage(i)==stage);
+            if(i==40){
+                Check(d.Stage==6 && m.CampaignMin(i)==390 && m.Unlocked(1,i));
+                VerifyReplayLoop(40);
+                Check(m.Sleep());Advance(m.Remaining);Care();
+            }
+            if(i==25 || i==35 || i==45){
+                int stage=i==25?5:i==35?6:7;
+                Check(!m.Begin(1,i) && m.CampaignMin(i)==(i==25?230:i==35?390:610) && PetLifeModel.CampaignStage(i)==stage);
                 var g=m.Goal;
                 d.Wins=g.Fresh;d.Drops=g.Drops;d.Crystals=g.Crystals;d.PetDay=m.NextMoltDay;
                 for(int j=0;j<4;j++){d.Stats[j]=g.Total/4;d.Need[j]=100;}
@@ -529,7 +535,7 @@ sealed class PetCampaign {
             Check(m.Begin(1,i));
             string id=d.Run.Id;
             double energy=d.Need[2];
-            byte stop=(byte)(i<30?42:64);
+            byte stop=(byte)(i<30?42:i<40?64:143);
             d.Run.Booster=255;d.Run.AirStop=stop;
             Check(!m.BlockParasite(-1) && m.BlockParasite(0) && !m.SetParasites(0) && !m.BlockParasite(0));
             Reload();
@@ -546,10 +552,10 @@ sealed class PetCampaign {
             Reload();
             Check(!m.Reward(-1,id) && d.BestStars[i]==3 && d.Drops==drops+3 && d.Need[2]==energy);
         }
-        Check(m.CampaignXP(40)==0 && m.CampaignXP(-1)==0 && !m.Begin(1,40));
+        Check(m.CampaignXP(50)==0 && m.CampaignXP(-1)==0 && !m.Begin(1,50));
         Check(d.BestStars.Take(8).All(n=>n==0) && d.BestStars.Skip(20).All(n=>n==3));
-        VerifyReplayLoop(40);
-        Console.WriteLine("C21–C40 gates, checkpoints, boosters, retries, XP, stars and 30/40-room rotations passed.");
+        VerifyReplayLoop(50);
+        Console.WriteLine("C21–C50 gates, checkpoints, boosters, retries, XP, stars and 30/40/50-room rotations passed.");
     }
     void VerifyReplayLoop(int count){
         long seen=0;
@@ -558,7 +564,7 @@ sealed class PetCampaign {
             if(d.Need[2]<6){Check(m.Sleep());Advance(m.Remaining);}
             Care();
             int room=m.CampaignReplay;
-            Check((uint)room<count && m.NextCampaign==(count==40?room:count) && (seen&(1L<<room))==0);
+            Check((uint)room<count && m.NextCampaign==(count==PetLifeModel.CampaignLength?room:count) && (seen&(1L<<room))==0);
             seen|=1L<<room;
             Room(room,Replay(room));
             if(room>=30)Reload();
@@ -618,8 +624,37 @@ sealed class PetCampaign {
         }
         d.Run.AirStop=65;
         Check(!m.Save() && d.Run.AirStop==64);
-        d.CampaignAccess|=1L<<40;
+        d.CampaignAccess|=1L<<50;
         Check(!m.Save() && d.CampaignAccess==((1L<<31)|(1L<<39)));
+
+        // Moving v19 into v20 must not charge again for the open C40 ticket.
+        d.CampaignAccess|=1L<<49;
+        Check(m.Save());Reload();
+        Check(d.Run.Id==id && d.Run.Lesson==39 && d.Run.AirStop==64 && d.Need[2]==energy-6);
+        Check(d.CampaignClears(32)==5 && d.BestStars[32]==3 && d.BestStars.Skip(40).All(n=>n==0));
+        Check(d.GiftDay==day && d.XP==xp && d.Drops==drops && !m.CanClaimGift);
+        Check(m.Abandon(id) && m.Begin(1,49));
+        id=d.Run.Id;
+        d.Run.AirStop=142;d.Run.Lights=3;d.Run.Booster=32;
+        d.LastRevisit=40;d.Rotation=49;d.SetCampaignClears(40,7);d.BestStars[40]=2;
+        Check(m.Save());Reload();
+        Check(d.Run.Id==id && d.Run.Lesson==49 && d.Run.AirStop==142 && d.Need[2]==energy-12);
+        raw=File.ReadAllBytes(Path.Combine(dir,"coghe-life-"+(d.Revision&1)+".sav"));
+        roster=raw.Length-32-1-19-50*6;
+        Check(BitConverter.ToInt32(raw,4)==20 && raw[roster-1]==50);
+        raw[roster+40*6]=50;
+        raw[roster+49*6]=41;
+        using(var hash=SHA256.Create())hash.ComputeHash(raw,0,raw.Length-32).CopyTo(raw,raw.Length-32);
+        swapped=PetArchive.Decode(raw);
+        Check(swapped.Rotation==40 && swapped.LastRevisit==49 && swapped.Run.Lesson==40 && swapped.Run.Id==id);
+        Check(swapped.CampaignAccess==((1L<<31)|(1L<<39)|(1L<<40)));
+        Check(swapped.BestStars[49]==2 && swapped.CampaignClears(49)==7 && swapped.CampaignClears(40)==0);
+        Check(swapped.BestStars[0]==2 && swapped.BestStars[7]==1 && swapped.BestStars[32]==3);
+        d.Run.AirStop=64;
+        Check(!m.Save() && d.Run.AirStop==142);
+        Check(m.Win(id) && m.Reward(-1,id) && m.LastCampaignXP==First[49]);
+        Reload();
+        Check(!m.Reward(-1,id) && d.CampaignClears(49)==1 && d.XP==xp+First[49]);
     }
     void OldOpening(int step){
         if(step>1 && step<8)Opening(step);
@@ -725,7 +760,7 @@ sealed class PetCampaign {
     }
     void Schedule(bool specialist){
         Start();
-        int turn=0,xp=45,drills=0,lessons=0,forty=0;
+        int turn=0,xp=45,drills=0,lessons=0,forty=0,fifty=0;
         var days=new int[PetLifeModel.MaxStage+1];
         for(int day=1;day<=110 && d.Stage<PetLifeModel.MaxStage;day++){
             if(day>1)Advance(Day);
@@ -756,6 +791,7 @@ sealed class PetCampaign {
                     Check(award==(m.Cleared(1,target)?Replay(target):First[target]));
                     Room(target,award);
                     if(target==39 && forty==0)forty=day;
+                    if(target==49 && fifty==0)fifty=day;
                     xp+=award;
                     lessons++;
                 }else{
@@ -769,6 +805,7 @@ sealed class PetCampaign {
         }
         Check(d.Stage==10 && d.Level>=86 && d.Stats.Min()>=89 && m.Total>=1790 && d.Album.Count==11);
         Check(days[9]>=60 && days[9]<=90 && xp>d.XP/2 && forty>=days[6] && forty<days[9]);
+        Check(fifty>=days[7] && fifty<days[9]);
         Check(days[10]>days[9] && days[10]<=110);
         Check(d.TrainingWins==drills+3 && d.CampaignWins==lessons+4);
         Check(d.Drops==m.Total-1074 && d.Crystals==m.Total/5-358);
@@ -784,14 +821,14 @@ sealed class PetCampaign {
         Reload();
         Check(d.AgilityClears.All(n=>n>0));
         Console.WriteLine("Days E0 to E10: "+string.Join(", ",days));
-        Console.WriteLine($"2C+2T {(specialist?"Strength":"rotating")}: E3 day {days[3]}, E6 day {days[6]}, C40 day {forty}, E9 day {days[9]}, E10 day {days[10]}, {xp} campaign XP");
+        Console.WriteLine($"2C+2T {(specialist?"Strength":"rotating")}: E3 day {days[3]}, E6 day {days[6]}, C40 day {forty}, C50 day {fifty}, E9 day {days[9]}, E10 day {days[10]}, {xp} campaign XP");
     }
     public static void Main(string[] args){
         CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
         temp=args[0];
         var preview=PetCampaignTrial.Preview();
         Check(preview.CanCampaign && preview.Data.Stage==4 && preview.Data.Album.Count==5);
-        Check(PetLifeModel.FirstCampaignLength==10 && PetLifeModel.CampaignLength==40);
+        Check(PetLifeModel.FirstCampaignLength==10 && PetLifeModel.CampaignLength==50);
         for(int level=1;level<=110;level++){
             long xp=PetLifeModel.FloorXP(level);
             Check(PetLifeModel.LevelForXP(xp)==level && (level==1 || PetLifeModel.LevelForXP(xp-1)==level-1));
@@ -803,7 +840,23 @@ sealed class PetCampaign {
             Check(First[i]%3==0 && (i==0 || 100*First[i]>=115*First[i-1]));
             Check(PetCampaignTrial.ExtraSpeed(i,2)==0);
             Check(PetCampaignTrial.ExtraSpeed(i,14)==(i>=3?.025f:0));
-            Check(PetCampaignTrial.ExtraSpeed(i,long.MaxValue)==(i>=3?.05f:0));
+            Check(PetCampaignTrial.ExtraSpeed(i,26)==(i>=3?.05f:0));
+            Check(PetCampaignTrial.ExtraSpeed(i,long.MaxValue)==(i>=29?.18f:i>=3?.05f:0));
+            var novice=new PetCampaignTrial.Training(i,26,26,26);
+            Check(novice.ExtraAir==0 && novice.GateLead(5)==0 && !novice.CanShatter(10));
+            var expert=new PetCampaignTrial.Training(i,long.MaxValue,long.MaxValue,long.MaxValue);
+            if(i<29){
+                Check(expert.ExtraAir==0 && expert.GateLead(5)==0 && !expert.CanShatter(10));
+            }else{
+                var mid=new PetCampaignTrial.Training(i,93,93,93);
+                Check(PetCampaignTrial.ExtraSpeed(i,93)>.11f && PetCampaignTrial.ExtraSpeed(i,93)<.12f);
+                Check(PetCampaignTrial.ExtraSpeed(i,160)==PetCampaignTrial.ExtraSpeed(i,long.MaxValue));
+                Check(mid.ExtraAir==1.5f && expert.ExtraAir==3);
+                Check(!mid.CanShatter(2.6f) && mid.CanShatter(3.1f));
+                Check(expert.CanShatter(2.6f) && !expert.CanShatter(2));
+                Check(mid.GateLead(1)==.03f && expert.GateLead(-1)==-.06f && expert.GateLead(0)==0);
+                Check(expert.GateLead(10)==.14f && expert.GateLead(-10)==-.14f);
+            }
         }
         for(int i=0;i<5;i++)Check(preview.AgilityUnlocked(i,0));
         Check(PetCampaignTrial.ExtraSpeed(-1,long.MaxValue)==0);

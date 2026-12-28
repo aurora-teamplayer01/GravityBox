@@ -51,8 +51,9 @@ namespace AlienPet.Abyss
         }
 
         // Called after the legacy rig, before the controller maps any screen
-        // points into the lane. Hold that projection through the release.
+        // points into the lane. Keep the view still during normal aiming.
         public void Follow(PetUI ui,float dt,bool reduced,bool paused,Vector3? arrival=null,GlassCircuit route=null){
+            bool reproject=false;
             var lens=game.Owner.View;
             if(!framed)FrameRoom(lens);
             var safe=Screen.safeArea;
@@ -106,13 +107,31 @@ namespace AlienPet.Abyss
                 // A fast fall must not outrun the frame even on a slow
                 // device. Allow headroom on the first frame after retry too.
                 focus.x=Clamp(focus.x,centre.x-.80f*view.x,centre.x+.80f*view.x);
-                focus.y=Clamp(focus.y,centre.y-.78f*view.y,centre.y+.78f*view.y);
-            }else velocity=lead=default;
+                // In long shafts leave headroom before the next pull freezes
+                // the aim. Reserve it progressively, only on rapid climbs/falls.
+                float lag=.78f;
+                if(route && route.Free && route.Tank && route.Tank.Number>=30 && step>0)
+                    lag=Lerp(lag,.35f,InverseLerp(1.35f,3.15f,Abs(centre.y-previous.y)/step));
+                focus.y=Clamp(focus.y,centre.y-lag*view.y,centre.y+lag*view.y);
+            }else{
+                velocity=lead=default;
+                // A glancing grip on a moving surface can disappear while
+                // the finger is down. Move only the overshoot beyond the
+                // usual safe bounds. No prediction, zoom or recentering.
+                if(!paused && !game.Owner.Lost && game.Slime.Pulling && arrival==null &&
+                   route && route.Free && route.Tank && route.Tank.Number>=30){
+                    var old=focus;
+                    focus.x=Clamp(old.x,centre.x-.80f*view.x,centre.x+.80f*view.x);
+                    focus.y=Clamp(old.y,centre.y-.78f*view.y,centre.y+.78f*view.y);
+                    reproject=old.x!=focus.x || old.y!=focus.y;
+                }
+            }
             previous=centre;
             var pixel=ui.Pixel(195,413);
             var offset=(pixel-new Vector2(Screen.width*.5f,Screen.height*.5f))*metres;
             var correction=focus-offset-Project(lens.transform.position);
             lens.transform.position+=right*correction.x+up*correction.y;
+            if(reproject)game.Slime.ReprojectPetPull();
         }
     }
 }

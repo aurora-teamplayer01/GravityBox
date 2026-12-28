@@ -75,6 +75,7 @@ namespace AlienPet.Abyss
             CancelInput();
             Pool.ReturnToLedge(campaign,revivePad);
             revivePending=false;
+            MetricRetry("revive");
             revivePad=laserIndex=-1;
             loss=0;defeatAge=ascent=depth=laserGap=laserSeconds=0;
             floatOffset=default;

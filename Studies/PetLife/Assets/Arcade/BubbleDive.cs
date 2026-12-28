@@ -7,6 +7,7 @@ namespace AlienPet.Abyss
     // follows the middle of the swimmer and the course passes beneath it.
     internal sealed partial class BubbleDive : PetArcade
     {
+        internal override float FootLift=>20;
         const float Mouth = 478, Pitch = 231, Left = 50, Right = 340, ReturnTime=.48f;
         const string Ready = "Drag left or right to catch bubbles";
         readonly float[] trail = new float[10];

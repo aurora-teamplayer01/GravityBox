@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-75 -130 2880 2510" role="img"><title>C47 · Counterweight</title>
+<rect x="-75" y="-130" width="2880" height="2510" rx="45" fill="#102333"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-size="48" font-weight="700" fill="#f6f7e8">
+<text x="0.0" y="-70.0" text-anchor="start" dominant-baseline="central" font-size="58.2" fill="#f6f7e8">C47  /  Counterweight</text>
+<text x="2730.0" y="-70.0" text-anchor="end" dominant-baseline="central" font-size="46.1" fill="#9ec5d6">2730 × 2170 mm</text>
+<rect x="-1365.0" y="-1085.0" width="2730.0" height="2170.0" rx="10.0" fill="#18384b" stroke="none" stroke-width="5" opacity="1" transform="translate(1365.0 1085.0) rotate(0.0)"/>
+<rect x="-148.5" y="-492.5" width="297.0" height="985.0" rx="10.0" fill="#235674" stroke="#80d8ff" stroke-width="5" opacity="0.65" transform="translate(276.0 774.0) rotate(0.0)"/>
+<path d="M-24 -13 0 0 -24 13 M2 -13 26 0 2 13" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linejoin="round" transform="translate(276.0 1089.2) rotate(-90.0) scale(1)"/>
+<path d="M-24 -13 0 0 -24 13 M2 -13 26 0 2 13" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linejoin="round" transform="translate(276.0 774.0) rotate(-90.0) scale(1)"/>
+<path d="M-24 -13 0 0 -24 13 M2 -13 26 0 2 13" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linejoin="round" transform="translate(276.0 458.8) rotate(-90.0) scale(1)"/>
+<rect x="-163.5" y="-507.5" width="327.0" height="1015.0" rx="10.0" fill="#235674" stroke="#80d8ff" stroke-width="5" opacity="0.65" transform="translate(2472.0 763.0) rotate(0.0)"/>
+<path d="M-24 -13 0 0 -24 13 M2 -13 26 0 2 13" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linejoin="round" transform="translate(2472.0 1087.8) rotate(-90.0) scale(1)"/>
+<path d="M-24 -13 0 0 -24 13 M2 -13 26 0 2 13" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linejoin="round" transform="translate(2472.0 763.0) rotate(-90.0) scale(1)"/>
+<path d="M-24 -13 0 0 -24 13 M2 -13 26 0 2 13" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linejoin="round" transform="translate(2472.0 438.2) rotate(-90.0) scale(1)"/>
+<rect x="-193.5" y="-27.0" width="387.0" height="54.0" rx="10.0" fill="#415f39" stroke="#c6ff68" stroke-width="5" opacity="1" transform="translate(819.0 2143.0) rotate(-0.0)"/>
+<polyline points="-181.0,-14 -160.9,14 -140.8,-14 -120.7,14 -100.6,-14 -80.4,14 -60.3,-14 -40.2,14 -20.1,-14 0.0,14 20.1,-14 40.2,14 60.3,-14 80.4,14 100.6,-14 120.7,14 140.8,-14 160.9,14 181.0,-14" fill="none" stroke="#d9ff96" stroke-width="6" transform="translate(819 2143) rotate(-0.0)"/>
+<rect x="-193.5" y="-27.0" width="387.0" height="54.0" rx="10.0" fill="#415f39" stroke="#c6ff68" stroke-width="5" opacity="1" transform="translate(2033.0 2143.0) rotate(-0.0)"/>
+<polyline points="-181.0,-14 -160.9,14 -140.8,-14 -120.7,14 -100.6,-14 -80.4,14 -60.3,-14 -40.2,14 -20.1,-14 0.0,14 20.1,-14 40.2,14 60.3,-14 80.4,14 100.6,-14 120.7,14 140.8,-14 160.9,14 181.0,-14" fill="none" stroke="#d9ff96" stroke-width="6" transform="translate(2033 2143) rotate(-0.0)"/>
+<path d="M815 1791 L815 557" stroke="#aac7c8" stroke-width="9" stroke-dasharray="26 20" fill="none"/>
+<circle cx="815.0" cy="1791.0" r="17.0" fill="#102333" stroke="#67deed" stroke-width="5"/>
+<circle cx="815.0" cy="557.0" r="17.0" fill="#102333" stroke="#67deed" stroke-width="5"/>
+<circle cx="815.0" cy="557.0" r="123.0" fill="#173645" stroke="#b1f472" stroke-width="7"/>
+<circle cx="815.0" cy="557.0" r="98.4" fill="#67deed" stroke="none" stroke-width="7"/>
+<circle cx="815.0" cy="557.0" r="51.7" fill="#102333" stroke="none" stroke-width="7"/>
+<text x="815.0" y="557.0" text-anchor="middle" dominant-baseline="central" font-size="51.0" fill="#67deed">↕</text>
+<path d="M1915 557 L1915 1791" stroke="#aac7c8" stroke-width="9" stroke-dasharray="26 20" fill="none"/>
+<circle cx="1915.0" cy="557.0" r="17.0" fill="#102333" stroke="#67deed" stroke-width="5"/>
+<circle cx="1915.0" cy="1791.0" r="17.0" fill="#102333" stroke="#67deed" stroke-width="5"/>
+<circle cx="1915.0" cy="1791.0" r="123.0" fill="#173645" stroke="#b1f472" stroke-width="7"/>
+<circle cx="1915.0" cy="1791.0" r="98.4" fill="#67deed" stroke="none" stroke-width="7"/>
+<circle cx="1915.0" cy="1791.0" r="51.7" fill="#102333" stroke="none" stroke-width="7"/>
+<text x="1915.0" y="1791.0" text-anchor="middle" dominant-baseline="central" font-size="51.0" fill="#67deed">↕</text>
+<rect x="-244.0" y="-21.0" width="488.0" height="42.0" rx="10.0" fill="#a3bdc9" stroke="none" stroke-width="5" opacity="1" transform="translate(244.0 1318.0) rotate(-0.0)"/>
+<rect x="-243.0" y="-21.0" width="486.0" height="42.0" rx="10.0" fill="#a3bdc9" stroke="none" stroke-width="5" opacity="1" transform="translate(2487.0 1318.0) rotate(-0.0)"/>
+<rect x="-243.0" y="-21.0" width="486.0" height="42.0" rx="10.0" fill="#a3bdc9" stroke="none" stroke-width="5" opacity="1" transform="translate(1365.0 673.0) rotate(-0.0)"/>
+<rect x="-28.0" y="-316.0" width="56.0" height="632.0" rx="10.0" fill="#e56474" stroke="none" stroke-width="5" opacity="1" transform="translate(1365.0 1520.0) rotate(-0.0)"/>
+<text x="1365.0" y="1520.0" text-anchor="middle" dominant-baseline="central" font-size="60.7" fill="#501437">↕</text>
+<rect x="-28.0" y="-255.0" width="56.0" height="510.0" rx="10.0" fill="#bd9bff" stroke="none" stroke-width="5" opacity="1" transform="translate(1365.0 949.0) rotate(-0.0)"/>
+<rect x="-28.0" y="-167.0" width="56.0" height="334.0" rx="10.0" fill="#a3bdc9" stroke="none" stroke-width="5" opacity="1" transform="translate(1365.0 2003.0) rotate(-0.0)"/>
+<rect x="-71.5" y="-6.5" width="143.0" height="13.0" rx="4.3" fill="#ff9691" stroke="none" stroke-width="5" opacity="1" transform="translate(327.0 1291.0) rotate(0.0)"/>
+<circle cx="327.0" cy="1250.0" r="34.0" fill="#152332" stroke="#ff9691" stroke-width="4"/>
+<text x="327.0" y="1250.0" text-anchor="middle" dominant-baseline="central" font-size="52.2" fill="#ff9691">P</text>
+<rect x="-78.0" y="-6.5" width="156.0" height="13.0" rx="4.3" fill="#8898ff" stroke="none" stroke-width="5" opacity="1" transform="translate(263.0 2164.0) rotate(0.0)"/>
+<circle cx="263.0" cy="2123.0" r="34.0" fill="#152332" stroke="#8898ff" stroke-width="4"/>
+<text x="263.0" y="2123.0" text-anchor="middle" dominant-baseline="central" font-size="52.2" fill="#8898ff">H</text>
+<rect x="-78.0" y="-6.5" width="156.0" height="13.0" rx="4.3" fill="#bc8ff8" stroke="none" stroke-width="5" opacity="1" transform="translate(2454.0 1291.0) rotate(0.0)"/>
+<circle cx="2454.0" cy="1250.0" r="34.0" fill="#152332" stroke="#bc8ff8" stroke-width="4"/>
+<text x="2454.0" y="1250.0" text-anchor="middle" dominant-baseline="central" font-size="52.2" fill="#bc8ff8">R</text>
+<rect x="-74.5" y="-9.0" width="149.0" height="18.0" rx="6.0" fill="#ff5863" stroke="none" stroke-width="5" opacity="1" transform="translate(1119.0 2161.0) rotate(0.0)"/>
+<rect x="-72.0" y="-9.0" width="144.0" height="18.0" rx="6.0" fill="#ff5863" stroke="none" stroke-width="5" opacity="1" transform="translate(2410.0 2161.0) rotate(0.0)"/>
+<rect x="-1365.0" y="-1085.0" width="2730.0" height="2170.0" rx="10.0" fill="none" stroke="#d2e9f6" stroke-width="5" opacity="1" transform="translate(1365.0 1085.0) rotate(0.0)"/>
+<text x="857.0" y="1297.0" text-anchor="middle" dominant-baseline="central" font-size="67.9" fill="#ffe785">★</text>
+<text x="1364.0" y="1512.0" text-anchor="middle" dominant-baseline="central" font-size="67.9" fill="#ffe785">★</text>
+<text x="2018.0" y="750.0" text-anchor="middle" dominant-baseline="central" font-size="67.9" fill="#ffe785">★</text>
+<rect x="-10.0" y="-98.0" width="20.0" height="196.0" rx="6.7" fill="#ffba42" stroke="none" stroke-width="5" opacity="1" transform="translate(0.0 1737.0) rotate(0.0)"/>
+<circle cx="55.0" cy="1737.0" r="40.0" fill="#ffba42" stroke="#102333" stroke-width="5"/>
+<text x="55.0" y="1737.0" text-anchor="middle" dominant-baseline="central" font-size="58.2" fill="#102333">A</text>
+<rect x="-86.0" y="-10.0" width="172.0" height="20.0" rx="6.7" fill="#79d4ff" stroke="none" stroke-width="5" opacity="1" transform="translate(1233.0 694.0) rotate(0.0)"/>
+<circle cx="1233.0" cy="749.0" r="40.0" fill="#79d4ff" stroke="#102333" stroke-width="5"/>
+<text x="1233.0" y="749.0" text-anchor="middle" dominant-baseline="central" font-size="58.2" fill="#102333">B</text>
+<rect x="-10.0" y="-88.5" width="20.0" height="177.0" rx="6.7" fill="#ffa4ce" stroke="none" stroke-width="5" opacity="1" transform="translate(2730.0 436.0) rotate(0.0)"/>
+<circle cx="2675.0" cy="436.0" r="40.0" fill="#ffa4ce" stroke="#102333" stroke-width="5"/>
+<text x="2675.0" y="436.0" text-anchor="middle" dominant-baseline="central" font-size="58.2" fill="#102333">C</text>
+<circle cx="155.0" cy="1249.0" r="45.0" fill="#102333" stroke="#f3f5fc" stroke-width="6"/>
+<text x="155.0" y="1249.0" text-anchor="middle" dominant-baseline="central" font-size="58.2" fill="#f3f5fc">S</text>
+<circle cx="1684.0" cy="2170.0" r="45.0" fill="#102333" stroke="#79eeb2" stroke-width="6"/>
+<text x="1684.0" y="2170.0" text-anchor="middle" dominant-baseline="central" font-size="58.2" fill="#79eeb2">E</text>
+<text x="1365.0" y="2245.0" text-anchor="middle" dominant-baseline="central" font-size="46.1" fill="#dbecf1">S · Vào　 E · Thoát　 A B C · Chốt　 P · Lực　 H · Khiên　 R · Hồi　 O · Oxy</text>
+<text x="1365.0" y="2316.0" text-anchor="middle" dominant-baseline="central" font-size="43.7" fill="#aac7c8">Nét đứt · Quỹ đạo　 Xanh ngọc · Đĩa trượt　 Hồng · Đĩa quay　 Xanh lam · Gió</text>
+</g></svg>

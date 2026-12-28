@@ -109,6 +109,7 @@ namespace AlienPet.Abyss
                 if(d.Bath==step){Sound("balloon_pop",.23f);continue;}
                 System.Array.Clear(coverage,0,Spots);
                 drag=-1;washAge=0;bathDone=step==2;
+                if(bathDone)MetricCare("bath");
                 Say(step==0?"Now rinse!":step==1?"Time to dry!":"Sparkling clean!",step==2?"creature_happy":step==1?"creature_ack_2":"creature_curious_1");
                 React(step==0?Act.Soap:step==1?Act.Rinse:Act.Dry);
                 break;

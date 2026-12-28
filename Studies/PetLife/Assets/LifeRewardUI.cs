@@ -15,7 +15,7 @@ namespace AlienPet.Abyss
         }
 
         bool DailyGiftButton(){
-            if(!AdLab || tilt!=0 || orbitDrag || ResumeVisible ||
+            if(!Offers || tilt!=0 || orbitDrag || ResumeVisible ||
                !(m.CanClaimGift || CanOfferReward(RewardSlot.Gift)))return false;
             ui.Station(16,194,52,61,16);
             float y=218+(d.Reduced?0:1.6f*Sin(time*3));
@@ -42,6 +42,7 @@ namespace AlienPet.Abyss
             Caption(free?"Yours for free":bonus?"Claimed! Add 10 more with a video":"Collected   ·   See you tomorrow",452,Mint);
             if(free){
                 if(Button("Collect 10 Drops",41,515,308,60,Mint) && m.ClaimGift()){
+                    MetricDrops("daily_gift",gift);
                     Sound("mbox_7",.42f);
                     OpenAdPanel(AdPanel.Gift);
                     return;

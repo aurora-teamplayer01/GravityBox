@@ -9,7 +9,7 @@ namespace AlienPet.Abyss
         public static bool CampaignFree(int index)=>PetLifeModel.FreeLayout(index);
         public static string CampaignTitle(int index)=>PetExercise.Title(1,index);
         const int RoomsPerChapter=PetLifeModel.FirstCampaignLength;
-        const int StormStart=20, FluxStart=30;
+        const int StormStart=20, FluxStart=30, TempoStart=40;
         static readonly string TrialRoomLabel="Try all "+PetLifeModel.CampaignLength+" rooms";
         static readonly string AdRoomLabel="Try "+PetLifeModel.CampaignLength+" rooms   ·   E4";
         bool campaignWon;
@@ -59,7 +59,7 @@ namespace AlienPet.Abyss
                 Say("Finish "+PetExercise.Title(1,missed)+" first","creature_hm",false);
                 return;
             }
-            if(d.Stage<(PetLifeModel.CampaignStage(index))){Go(Page.Evolve);return;}
+            if(d.Stage<m.RoomStage(index)){Go(Page.Evolve);return;}
             if(m.Total<m.CampaignMin(index)){Go(Page.Train);return;}
             Say("Finish the previous room first","creature_hm",false);
         }
@@ -84,7 +84,7 @@ namespace AlienPet.Abyss
                 (!open?"Locked":heroXP>0?"+"+heroXP+" XP":n>0?"Replay":"Play");
             heroObjective=open?(n==0?Actions[1][pick]:"Best "+d.BestStars[pick]+"/3   ·   3 stars +3 Drops")
                 :m.MissingLesson(1,pick)>=0?"Clear room "+ChapterNumbers[m.MissingLesson(1,pick)]+" first"
-                :d.Stage<PetLifeModel.CampaignStage(pick)?"Evolve to E"+PetLifeModel.CampaignStage(pick)
+                :d.Stage<m.RoomStage(pick)?"Evolve to E"+m.RoomStage(pick)
                 :"Train   ·   "+m.Total+" / "+m.CampaignMin(pick)+" points";
             completedRooms=0;roomLock=null;
             for(int i=chapterStart;i<end;i++){
@@ -99,7 +99,7 @@ namespace AlienPet.Abyss
         }
         void Journey(){
             visible=false;
-            if(Top(chapterStart==FluxStart?"Flux Lab":chapterStart==StormStart?"Storm Lab":"Campaign",m.PracticeOnly?Page.Train:Page.Home))return;
+            if(Top(chapterStart==TempoStart?"Tempo Lab":chapterStart==FluxStart?"Flux Lab":chapterStart==StormStart?"Storm Lab":"Campaign",m.PracticeOnly?Page.Train:Page.Home))return;
             ui.Plate(291,24,84,48,15,EdgeUI,C(0x143342));
             ui.Text(NextChapter[chapterStart/RoomsPerChapter],333,48,16,SignalUI,true);
             if(Hit(291,24,84,48)){chapterStart=(chapterStart+RoomsPerChapter)%Rooms.Length;PrepareCampaign();return;}
@@ -115,7 +115,8 @@ namespace AlienPet.Abyss
             ui.Station(16,161,358,110,19,true);
             ui.Badge("star",62,216,57);
             ui.Text(heroRoom,102,188,14,InkUI,true,TextAnchor.MiddleLeft);
-            ui.Text(PetExercise.Title(1,pick),102,215,23,InkUI,true,TextAnchor.MiddleLeft);
+            var featuredTitle=PetExercise.Title(1,pick);
+            ui.Text(featuredTitle,102,215,featuredTitle.Length>14?20:23,InkUI,true,TextAnchor.MiddleLeft);
             ui.Text(heroObjective,102,244,15,InkUI,true,TextAnchor.MiddleLeft);
             ui.Arc(338,216,18,3,0,2*PI,InkUI);
             ui.Icon(open?"play":"lock",338,216,19,InkUI);
@@ -143,7 +144,8 @@ namespace AlienPet.Abyss
                     if(usable)ui.Box(x,y,w,53,15,C(0x19404c));
                     else ui.Plate(x,y,w,53,15,EdgeUI,C(0x112838));
                     ui.Text(ChapterNumbers[i],x+18,y+26,14,usable?SignalUI:SubUI,true);
-                    ui.Text(PetExercise.Title(1,i),x+35,y+(done?16:26),compact?(i==1 || i>=10?13:14):17,
+                    var roomTitle=PetExercise.Title(1,i);
+                    ui.Text(roomTitle,x+35,y+(done?16:26),compact?(roomTitle.Length>14?11:i==1 || i>=10?13:14):17,
                         usable?LabelUI:SubUI,true,TextAnchor.MiddleLeft);
                     if(done){
                         for(int j=0;j<3;j++)ui.Icon("star",x+41+j*14,y+37,13,d.BestStars[i]>j?HoneyUI:Dim);
@@ -160,6 +162,7 @@ namespace AlienPet.Abyss
 
         void CollectCampaign(PetRun run){
             if(!m.Reward(id:run.Id))return;
+            MetricDrops("campaign",m.LastStarDrops);
             RecordAdWin(run);
             campaignWon=true;gameWon=false;
             PrepareAward();
@@ -167,7 +170,8 @@ namespace AlienPet.Abyss
         }
         void CampaignVictory(){
             Title(PetExercise.Title(1,lesson),63);
-            TrainingNote(lesson==FluxStart+RoomsPerChapter-1?"Flux Lab   ·   Chapter complete":
+            TrainingNote(lesson==TempoStart+RoomsPerChapter-1?"Tempo Lab   ·   Chapter complete":
+                lesson==FluxStart+RoomsPerChapter-1?"Flux Lab   ·   Chapter complete":
                 lesson==StormStart+RoomsPerChapter-1?"Storm Lab   ·   Chapter complete":lesson==19?"Flood Lab   ·   Chapter complete":
                 "Campaign    ·    Room "+ChapterNumbers[lesson]+" cleared",113,HoneyUI,282);
             bool bonus=receiptDoubled || CanOfferReward(RewardSlot.Campaign);

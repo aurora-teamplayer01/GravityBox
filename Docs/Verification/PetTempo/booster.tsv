@@ -1,0 +1,216 @@
+test	evidence
+C41-quick-edge-probe-slow-controls-slime	PET_BOOST_EDGE_PASS C41 offset=-0.111 power=True
+C41-quick-edge-probe-slow-controls-slime	PET_BOOST_PASS C41 30Hz
+C41-quick-edge-right-probe-slow-controls-slime	PET_BOOST_EDGE_PASS C41 offset=0.158 power=True
+C41-quick-edge-right-probe-slow-controls-slime	PET_BOOST_PASS C41 30Hz
+C41-quick-edge-miss-probe-slow-controls-slime	PET_BOOST_EDGE_PASS C41 offset=-0.168 power=False
+C41-quick-edge-miss-probe-slow-controls-slime	PET_BOOST_PASS C41 30Hz
+C41-quick-edge-miss-high-probe-slow-controls-slime	PET_BOOST_EDGE_PASS C41 offset=0.203 power=False
+C41-quick-edge-miss-high-probe-slow-controls-slime	PET_BOOST_PASS C41 30Hz
+C18-quick-probe-fast-controls-slime	PET_POWER normal=3.4 peak=5.1
+C18-quick-probe-fast-controls-slime	PET_BOOST_PASS C18 60Hz
+C11-quick-probe-fast-controls-slime	PET_POWER normal=3.4 peak=5.1
+C11-quick-probe-fast-controls-slime	PET_BOOST_PASS C11 60Hz
+C5-probe-fast-controls-slime	PET_BUG_BLOCK crawler cleared, two plates intact
+C5-probe-fast-controls-slime	PET_BOOST_PASS C5 60Hz
+C12-quick-probe-bare-slow-controls-slime	PET_LASER elapsed=3.033 bare=True shield=0
+C12-quick-probe-bare-slow-controls-slime	PET_BOOST_PASS C12 30Hz
+C16-quick-probe-fast-controls-slime	PET_OXYGEN bare=False rate=0.1000/s
+C16-quick-probe-fast-controls-slime	PET_BOOST_PASS C16 60Hz
+C16-quick-probe-bare-slow-controls-slime	PET_OXYGEN bare=True rate=0.2000/s
+C16-quick-probe-bare-slow-controls-slime	PET_BOOST_PASS C16 30Hz
+C17-quick-probe-slow-controls-slime	PET_FISH_BLOCK air=0.78 charges=2
+C17-quick-probe-slow-controls-slime	PET_BOOST_PASS C17 30Hz
+C12-quick-plates-probe-fast-controls-slime	PET_LASER elapsed=3.033 bare=False shield=2
+C12-quick-plates-probe-fast-controls-slime	PET_PLATES_PASS 3 defended, fourth ended run
+C12-quick-plates-probe-fast-controls-slime	PET_BOOST_PASS C12 60Hz
+C11-quick-reload-slow-controls-slime	PET_RELOAD_PASS C11 checkpoint=137 flags=33
+C24-quick-reload-slow-controls-slime	PET_RELOAD_PASS C24 checkpoint=140 flags=32
+C11-quick-drop-recall-fast-controls-slime	PET_RECALL_PASS C11 fps=60 pad=3 retained=1 flightFrames=36 ticket and boosters intact
+C24-quick-recall-slow-controls-slime	PET_RECALL_PASS C24 fps=30 pad=7 retained=1 flightFrames=24 ticket and boosters intact
+C25-quick-reload-slow-controls-slime	PET_RELOAD_PASS C25 checkpoint=157 flags=227
+C26-quick-reload-slow-controls-slime	PET_RELOAD_PASS C26 checkpoint=142 flags=32
+C25-quick-recall-slow-controls-slime	PET_RECALL_PASS C25 fps=30 pad=6 retained=2 flightFrames=18 ticket and boosters intact
+C26-quick-recall-slow-controls-slime	PET_RECALL_PASS C26 fps=30 pad=7 retained=2 flightFrames=16 ticket and boosters intact
+C4-early-booster-ads	PET_BOOST_AD_PASS C4 safe ledge, guide x5, videos=0
+C8-reserve-booster-ads	PET_BOOST_AD_PASS C8 safe ledge, guide x5, videos=1
+C6-spring-booster-ads	PET_BOOST_AD_PASS C6 safe ledge, guide x5, videos=1
+C9-cargo-booster-ads	PET_BOOST_AD_PASS C9 safe ledge, guide x5, videos=0
+C10-reactor-booster-ads	PET_BOOST_AD_PASS C10 safe ledge, guide x5, videos=1
+C11-aim-booster-ads	PET_BOOST_AD_PASS C11 guide cancel, launch, retry 4/5
+C12-booster-ads	PET_BOOST_AD_PASS C12 free and video, frozen world, three spare plates each, no retry refill
+C16-oxygen-booster-ads	PET_BOOST_AD_PASS C16 tank 1/4 drain on retry
+C41-tempo-booster-ads	PET_BOOST_AD_PASS C41 Power stop=4 frames=91 no autoplay
+C42-tempo-booster-ads	PET_BOOST_AD_PASS C42 Power stop=4 frames=91 no autoplay
+C43-tempo-booster-ads	PET_BOOST_AD_PASS C43 Power stop=4 frames=91 no autoplay
+C44-tempo-booster-ads	PET_BOOST_AD_PASS C44 Power stop=4 frames=91 no autoplay
+C45-tempo-booster-ads	PET_BOOST_AD_PASS C45 Power stop=4 frames=91 no autoplay
+C46-tempo-booster-ads	PET_BOOST_AD_PASS C46 Power stop=5 frames=91 no autoplay
+C47-tempo-booster-ads	PET_BOOST_AD_PASS C47 Power stop=4 frames=91 no autoplay
+C48-tempo-booster-ads	PET_BOOST_AD_PASS C48 Power stop=4 frames=91 no autoplay
+C50-tempo-booster-ads	PET_BOOST_AD_PASS C50 Power stop=4 frames=91 no autoplay
+C49-tempo-booster-ads	PET_BOOST_AD_PASS C49 Power stop=4 frames=91 no autoplay
+C41_solve-fast-controls-slime	PET_BOOST_PICKUP C41 Power launch=2 pad=4 shield=0 at=(-0.854, -0.219)
+C41_solve-fast-controls-slime	PET_SEALS_PASS C41 mask=7 escaped=32 combo=0
+C41_solve-fast-controls-slime	PET_CONTROLS_PASS C41 fps=60 launches=9 pads=3 retry=free
+C42_solve-fast-controls-slime	PET_BOOST_PICKUP C42 Shield launch=5 pad=5 shield=3 at=(-0.418, -0.219)
+C42_solve-fast-controls-slime	PET_SEALS_PASS C42 mask=7 escaped=32 combo=1
+C42_solve-fast-controls-slime	PET_CONTROLS_PASS C42 fps=60 launches=10 pads=3 retry=free
+C43_solve-fast-controls-slime	PET_BOOST_PICKUP C43 Power launch=1 pad=4 shield=0 at=(-0.917, 0.279)
+C43_solve-fast-controls-slime	PET_BOOST_PICKUP C43 Power launch=1 pad=4 shield=0 at=(-0.917, 0.279)
+C43_solve-fast-controls-slime	PET_BOOST_PICKUP C43 Checkpoint launch=4 pad=6 shield=0 at=(0.357, -0.219)
+C43_solve-fast-controls-slime	PET_SEALS_PASS C43 mask=7 escaped=32 combo=1
+C43_solve-fast-controls-slime	PET_CONTROLS_PASS C43 fps=60 launches=10 pads=3 retry=free
+C44_solve-fast-controls-slime	PET_BOOST_PICKUP C44 Power launch=3 pad=4 shield=0 at=(-0.914, -0.219)
+C44_solve-fast-controls-slime	PET_BOOST_PICKUP C44 Shield launch=4 pad=5 shield=3 at=(0.581, -0.219)
+C44_solve-fast-controls-slime	PET_BOOST_PICKUP C44 Checkpoint launch=9 pad=6 shield=3 at=(0.277, 0.913)
+C44_solve-fast-controls-slime	PET_SEALS_PASS C44 mask=7 escaped=32 combo=1
+C44_solve-fast-controls-slime	PET_CONTROLS_PASS C44 fps=60 launches=11 pads=3 retry=free
+C45_solve-fast-controls-slime	PET_BOOST_PICKUP C45 Checkpoint launch=8 pad=6 shield=0 at=(-1.172, 0.664)
+C45_solve-fast-controls-slime	PET_SEALS_PASS C45 mask=7 escaped=32 combo=1
+C45_solve-fast-controls-slime	PET_CONTROLS_PASS C45 fps=60 launches=10 pads=3 retry=free
+C46_solve-fast-controls-slime	PET_BOOST_PICKUP C46 Oxygen launch=1 pad=4 shield=0 at=(-1.287, 0.359)
+C46_solve-fast-controls-slime	PET_BOOST_PICKUP C46 Power launch=1 pad=5 shield=0 at=(-1.006, 0.359)
+C46_solve-fast-controls-slime	PET_BOOST_PICKUP C46 Oxygen launch=1 pad=4 shield=0 at=(-1.287, 0.359)
+C46_solve-fast-controls-slime	PET_BOOST_PICKUP C46 Power launch=1 pad=5 shield=0 at=(-1.006, 0.359)
+C46_solve-fast-controls-slime	PET_BOOST_PICKUP C46 Checkpoint launch=8 pad=7 shield=0 at=(1.177, 0.537)
+C46_solve-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_solve-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=11 pads=3 retry=free
+C47_solve-fast-controls-slime	PET_BOOST_PICKUP C47 Shield launch=2 pad=5 shield=3 at=(-1.102, -0.219)
+C47_solve-fast-controls-slime	PET_SEALS_PASS C47 mask=7 escaped=32 combo=1
+C47_solve-fast-controls-slime	PET_CONTROLS_PASS C47 fps=60 launches=8 pads=3 retry=free
+C48_solve-fast-controls-slime	PET_BOOST_PICKUP C48 Power launch=3 pad=4 shield=0 at=(-1.178, 0.205)
+C48_solve-fast-controls-slime	PET_BOOST_PICKUP C48 Shield launch=12 pad=5 shield=3 at=(-1.373, 0.963)
+C48_solve-fast-controls-slime	PET_SEALS_PASS C48 mask=7 escaped=32 combo=1
+C48_solve-fast-controls-slime	PET_CONTROLS_PASS C48 fps=60 launches=13 pads=3 retry=free
+C49_solve-fast-controls-slime	PET_BOOST_PICKUP C49 Power launch=1 pad=4 shield=0 at=(1.164, 0.403)
+C49_solve-fast-controls-slime	PET_BOOST_PICKUP C49 Power launch=1 pad=4 shield=0 at=(1.164, 0.403)
+C49_solve-fast-controls-slime	PET_SEALS_PASS C49 mask=7 escaped=32 combo=0
+C49_solve-fast-controls-slime	PET_CONTROLS_PASS C49 fps=60 launches=11 pads=3 retry=free
+C50_solve-fast-controls-slime	PET_BOOST_PICKUP C50 Power launch=2 pad=4 shield=0 at=(-1.304, 0.487)
+C50_solve-fast-controls-slime	PET_BOOST_PICKUP C50 Oxygen launch=3 pad=5 shield=0 at=(-1.182, 0.487)
+C50_solve-fast-controls-slime	PET_SEALS_PASS C50 mask=7 escaped=32 combo=0
+C50_solve-fast-controls-slime	PET_CONTROLS_PASS C50 fps=60 launches=10 pads=3 retry=free
+C3_solve-slow-controls-slime	PET_BOOST_PICKUP C03 Power launch=1 pad=1 shield=0 at=(0.120, 0.715)
+C3_solve-slow-controls-slime	PET_BOOST_PICKUP C03 Power launch=1 pad=1 shield=0 at=(0.120, 0.715)
+C3_solve-slow-controls-slime	PET_CONTROLS_PASS C3 fps=30 launches=6 pads=5 retry=free
+C4_solve-slow-controls-slime	PET_BOOST_PICKUP C04 Power launch=6 pad=6 shield=0 at=(0.575, -0.245)
+C4_solve-slow-controls-slime	PET_CONTROLS_PASS C4 fps=30 launches=7 pads=5 retry=free
+C5_solve-slow-controls-slime	PET_BOOST_PICKUP C05 Shield launch=1 pad=1 shield=3 at=(-0.064, -0.226)
+C5_solve-slow-controls-slime	PET_BOOST_PICKUP C05 Shield launch=1 pad=1 shield=3 at=(-0.064, -0.226)
+C5_solve-slow-controls-slime	PET_CONTROLS_PASS C5 fps=30 launches=8 pads=7 retry=free
+C6_solve-slow-controls-slime	PET_BOOST_PICKUP C06 Shield launch=1 pad=1 shield=3 at=(-0.944, -0.146)
+C6_solve-slow-controls-slime	PET_BOOST_PICKUP C06 Shield launch=1 pad=1 shield=3 at=(-0.944, -0.146)
+C6_solve-slow-controls-slime	PET_CONTROLS_PASS C6 fps=30 launches=9 pads=8 retry=free
+C7_solve-slow-controls-slime	PET_BOOST_PICKUP C07 Shield launch=1 pad=1 shield=3 at=(0.032, -0.165)
+C7_solve-slow-controls-slime	PET_BOOST_PICKUP C07 Shield launch=1 pad=1 shield=3 at=(0.032, -0.165)
+C7_solve-slow-controls-slime	PET_CONTROLS_PASS C7 fps=30 launches=10 pads=7 retry=free
+C8_solve-slow-controls-slime	PET_BOOST_PICKUP C08 Shield launch=1 pad=1 shield=3 at=(0.050, -0.042)
+C8_solve-slow-controls-slime	PET_BOOST_PICKUP C08 Shield launch=1 pad=1 shield=3 at=(0.050, -0.042)
+C8_solve-slow-controls-slime	PET_CONTROLS_PASS C8 fps=30 launches=11 pads=9 retry=free
+C9_solve-slow-controls-slime	PET_BOOST_PICKUP C09 Power launch=4 pad=3 shield=0 at=(0.800, -0.065)
+C9_solve-slow-controls-slime	PET_CONTROLS_PASS C9 fps=30 launches=12 pads=4 retry=free
+C11_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C11 Power launch=1 pad=2 shield=0 at=(-0.534, -0.219)
+C11_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C11 Checkpoint launch=3 pad=3 shield=0 at=(0.510, 0.106)
+C11_solve-quick-slow-controls-slime	PET_SEALS_PASS C11 mask=1 escaped=32 combo=0
+C11_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C11 fps=30 launches=5 pads=1 retry=skipped
+C10_solve-slow-controls-slime	PET_BOOST_PICKUP C10 Power launch=6 pad=5 shield=0 at=(-1.340, -0.620)
+C10_solve-slow-controls-slime	PET_CONTROLS_PASS C10 fps=30 launches=15 pads=6 retry=free
+C12_solve-quick-slow-controls-slime	PET_SEALS_PASS C12 mask=3 escaped=32 combo=0
+C12_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C12 fps=30 launches=3 pads=2 retry=skipped
+C13_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C13 Checkpoint launch=6 pad=3 shield=0 at=(-0.186, 0.235)
+C13_solve-quick-slow-controls-slime	PET_SEALS_PASS C13 mask=3 escaped=32 combo=0
+C13_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C13 fps=30 launches=8 pads=2 retry=skipped
+C14_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C14 Checkpoint launch=3 pad=4 shield=0 at=(0.417, 0.495)
+C14_solve-quick-slow-controls-slime	PET_SEALS_PASS C14 mask=3 escaped=32 combo=0
+C14_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C14 fps=30 launches=5 pads=2 retry=skipped
+C15_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C15 Power launch=1 pad=3 shield=0 at=(-0.597, -0.219)
+C15_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C15 Checkpoint launch=8 pad=4 shield=0 at=(-0.016, 0.639)
+C15_solve-quick-slow-controls-slime	PET_SEALS_PASS C15 mask=3 escaped=32 combo=0
+C15_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C15 fps=30 launches=9 pads=2 retry=skipped
+C16_solve-quick-slow-controls-slime	PET_SEALS_PASS C16 mask=3 escaped=32 combo=0
+C16_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C16 fps=30 launches=5 pads=2 retry=skipped
+C17_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C17 Oxygen launch=1 pad=3 shield=0 at=(0.654, 0.202)
+C17_solve-quick-slow-controls-slime	PET_SEALS_PASS C17 mask=3 escaped=32 combo=0
+C17_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C17 fps=30 launches=6 pads=2 retry=skipped
+C18_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C18 Power launch=1 pad=3 shield=0 at=(-0.690, -0.219)
+C18_solve-quick-slow-controls-slime	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+C18_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C18 fps=30 launches=7 pads=2 retry=skipped
+C19_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C19 Power launch=4 pad=4 shield=0 at=(-0.594, -0.219)
+C19_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C19 Shield launch=4 pad=6 shield=3 at=(0.102, -0.219)
+C19_solve-quick-slow-controls-slime	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+C19_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C19 fps=30 launches=10 pads=3 retry=skipped
+C20_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C20 Power launch=1 pad=5 shield=0 at=(-0.805, 0.156)
+C20_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C20 Shield launch=8 pad=7 shield=3 at=(-0.055, 0.425)
+C20_solve-quick-slow-controls-slime	PET_SEALS_PASS C20 mask=7 escaped=32 combo=0
+C20_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C20 fps=30 launches=10 pads=3 retry=skipped
+C21_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C21 Power launch=1 pad=4 shield=0 at=(-0.715, 0.123)
+C21_solve-quick-slow-controls-slime	PET_SEALS_PASS C21 mask=7 escaped=32 combo=0
+C21_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C21 fps=30 launches=6 pads=3 retry=skipped
+C22_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C22 Checkpoint launch=8 pad=6 shield=0 at=(-0.512, 0.934)
+C22_solve-quick-slow-controls-slime	PET_SEALS_PASS C22 mask=7 escaped=32 combo=0
+C22_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C22 fps=30 launches=9 pads=3 retry=skipped
+C23_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C23 Shield launch=5 pad=5 shield=3 at=(0.700, 0.296)
+C23_solve-quick-slow-controls-slime	PET_SEALS_PASS C23 mask=7 escaped=32 combo=0
+C23_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C23 fps=30 launches=8 pads=3 retry=skipped
+C24_solve-quick-slow-controls-slime	PET_SEALS_PASS C24 mask=7 escaped=32 combo=0
+C24_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C24 fps=30 launches=8 pads=3 retry=skipped
+C25_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C25 Power launch=1 pad=4 shield=0 at=(-0.857, 0.184)
+C25_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C25 Checkpoint launch=9 pad=6 shield=0 at=(-0.528, 0.848)
+C25_solve-quick-slow-controls-slime	PET_SEALS_PASS C25 mask=7 escaped=32 combo=1
+C25_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C25 fps=30 launches=14 pads=3 retry=skipped
+C26_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C26 Power launch=2 pad=5 shield=0 at=(-0.923, 0.375)
+C26_solve-quick-slow-controls-slime	PET_SEALS_PASS C26 mask=7 escaped=32 combo=0
+C26_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C26 fps=30 launches=10 pads=3 retry=skipped
+C27_solve-quick-slow-controls-slime	PET_SEALS_PASS C27 mask=7 escaped=32 combo=0
+C27_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C27 fps=30 launches=12 pads=3 retry=skipped
+C28_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C28 Power launch=8 pad=4 shield=0 at=(-0.981, 0.073)
+C28_solve-quick-slow-controls-slime	PET_SEALS_PASS C28 mask=7 escaped=32 combo=0
+C28_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C28 fps=30 launches=13 pads=3 retry=skipped
+C29_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C29 Oxygen launch=8 pad=4 shield=0 at=(1.034, 0.487)
+C29_solve-quick-slow-controls-slime	PET_SEALS_PASS C29 mask=7 escaped=32 combo=0
+C29_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C29 fps=30 launches=11 pads=3 retry=skipped
+C30_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C30 Power launch=1 pad=4 shield=0 at=(-1.101, 0.336)
+C30_solve-quick-slow-controls-slime	PET_SEALS_PASS C30 mask=7 escaped=32 combo=0
+C30_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C30 fps=30 launches=10 pads=3 retry=skipped
+C31_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C31 Power launch=1 pad=4 shield=0 at=(-0.830, 0.211)
+C31_solve-quick-slow-controls-slime	PET_SEALS_PASS C31 mask=7 escaped=32 combo=2
+C31_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C31 fps=30 launches=9 pads=3 retry=skipped
+C32_solve-quick-slow-controls-slime	PET_SEALS_PASS C32 mask=7 escaped=32 combo=1
+C32_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C32 fps=30 launches=12 pads=3 retry=skipped
+C33_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C33 Power launch=1 pad=4 shield=0 at=(-0.997, -0.219)
+C33_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C33 Shield launch=9 pad=5 shield=3 at=(-1.088, 0.365)
+C33_solve-quick-slow-controls-slime	PET_SEALS_PASS C33 mask=7 escaped=32 combo=1
+C33_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C33 fps=30 launches=13 pads=3 retry=skipped
+C34_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C34 Power launch=1 pad=4 shield=0 at=(-0.947, 1.036)
+C34_solve-quick-slow-controls-slime	PET_SEALS_PASS C34 mask=7 escaped=32 combo=1
+C34_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C34 fps=30 launches=10 pads=3 retry=skipped
+C35_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C35 Power launch=2 pad=4 shield=0 at=(0.942, 0.486)
+C35_solve-quick-slow-controls-slime	PET_SEALS_PASS C35 mask=7 escaped=32 combo=5
+C35_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C35 fps=30 launches=13 pads=3 retry=skipped
+C36_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C36 Shield launch=3 pad=6 shield=3 at=(-0.238, 0.482)
+C36_solve-quick-slow-controls-slime	PET_SEALS_PASS C36 mask=7 escaped=32 combo=0
+C36_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C36 fps=30 launches=11 pads=3 retry=skipped
+C37_solve-quick-slow-controls-slime	PET_SEALS_PASS C37 mask=7 escaped=32 combo=0
+C37_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C37 fps=30 launches=8 pads=3 retry=skipped
+C38_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C38 Power launch=3 pad=4 shield=0 at=(-0.831, -0.219)
+C38_solve-quick-slow-controls-slime	PET_SEALS_PASS C38 mask=7 escaped=32 combo=1
+C38_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C38 fps=30 launches=15 pads=3 retry=skipped
+C39_solve-quick-slow-controls-slime	PET_SEALS_PASS C39 mask=7 escaped=32 combo=1
+C39_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C39 fps=30 launches=11 pads=3 retry=skipped
+C40_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C40 Oxygen launch=1 pad=4 shield=0 at=(-1.484, 0.432)
+C40_solve-quick-slow-controls-slime	PET_BOOST_PICKUP C40 Checkpoint launch=4 pad=7 shield=0 at=(-1.242, 0.888)
+C40_solve-quick-slow-controls-slime	PET_SEALS_PASS C40 mask=7 escaped=32 combo=1
+C40_solve-quick-slow-controls-slime	PET_CONTROLS_PASS C40 fps=30 launches=13 pads=3 retry=skipped
+C41 shot comparison	(0.73, 0.73, 0.00) m/s   x=323 mm   before=1 after=1
+C41 shot comparison	(0.85, 0.85, 0.00) m/s   x=355 mm   before=1 after=1
+C41 shot comparison	(0.88, 0.88, 0.00) m/s   x=364 mm   before=1 after=1
+C41 shot comparison	(0.92, 0.92, 0.00) m/s   x=374 mm   before=1 after=1
+C41 shot comparison	(0.95, 0.95, 0.00) m/s   x=386 mm   before=1 after=1
+C41 shot comparison	(1.22, 1.22, 0.00) m/s   x=474 mm   before=0 after=1
+C41 shot comparison	(1.30, 1.30, 0.00) m/s   x=519 mm   before=0 after=0
+C41 shot comparison	(0.74, 1.29, 0.00) m/s   x=357 mm   before=1 after=1
+C41 shot comparison	(0.32, 1.20, 0.00) m/s   x=230 mm   before=1 after=1
+C41 shot comparison	(0.22, 1.23, 0.00) m/s   x=205 mm   before=0 after=1
+C41 shot comparison	(0.00, 1.61, 0.00) m/s   x=148 mm   before=0 after=0
+C41 shot comparison	(0.00, 2.85, 0.00) m/s   x=148 mm   before=0 after=0

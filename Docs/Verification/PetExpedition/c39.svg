@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 5250 2260" role="img"><title>C39 · Deep Freeze · 5090 × 2100 mm</title>
+<defs>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#0e1e31"/><stop offset="1" stop-color="#163347"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#114977"/><stop offset="1" stop-color="#227e9a"/></linearGradient>
+<pattern id="cells" width="250" height="250" patternUnits="userSpaceOnUse"><path d="M0 250V0H250" stroke="#82d1e3" stroke-width="3" opacity=".125" fill="none"/><circle cx="0" cy="0" r="4" fill="#507088"/></pattern>
+<pattern id="stripe" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V28" stroke="#f0dfff" stroke-width="10" opacity=".4"/></pattern>
+<pattern id="water" width="140" height="60" patternUnits="userSpaceOnUse"><path d="M0 30 Q17 42 35 30 T70 30 T105 30 T140 30" stroke="#a7fdfb" stroke-width="3" opacity=".16" fill="none"/></pattern>
+<clipPath id="area"><rect width="5090" height="2100"/></clipPath>
+</defs><g stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2100) scale(1,-1)">
+<g clip-path="url(#area)">
+<rect width="5090" height="2100" fill="url(#floor)"/><rect width="5090" height="2100" fill="url(#cells)"/>
+<rect x="0" y="0" width="5090" height="584" rx="0" fill="url(#lake)" stroke="none" stroke-width="4" /><rect x="0" y="0" width="5090" height="584" rx="0" fill="url(#water)" stroke="none" stroke-width="4" />
+<path d="M0 584H5090" fill="none" stroke="#71e8ff" stroke-width="6" />
+<g transform="translate(4540 148)"><title>Dòng nước</title>
+<rect x="-512" y="-135" width="1024" height="270" rx="15" fill="#227fad" stroke="#8ff8eb" stroke-width="5" fill-opacity=".36" stroke-opacity=".72" stroke-dasharray="22 12"/>
+<g transform="translate(-426.7 0) rotate(161.6)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(-256 0) rotate(161.6)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(-85.3 0) rotate(161.6)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(85.3 0) rotate(161.6)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(256 0) rotate(161.6)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(426.7 0) rotate(161.6)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+</g>
+<g transform="translate(1276 144)"><title>Dòng nước</title>
+<rect x="-450" y="-135" width="900" height="270" rx="15" fill="#227fad" stroke="#8ff8eb" stroke-width="5" fill-opacity=".36" stroke-opacity=".72" stroke-dasharray="22 12"/>
+<g transform="translate(-375 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(-225 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(-75 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(75 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(225 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(375 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+</g>
+<g transform="translate(233 292)"><title>Dòng nước</title>
+<rect x="-123" y="-292" width="246" height="584" rx="15" fill="#227fad" stroke="#8ff8eb" stroke-width="5" fill-opacity=".36" stroke-opacity=".72" stroke-dasharray="22 12"/>
+<g transform="translate(0 -194.7) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 0) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 194.7) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#8ff8eb" stroke-width="9" transform="scale(1.2)"/></g>
+</g>
+<g transform="translate(3997 505)"><title>Xoáy</title>
+<circle cx="0" cy="0" r="361" fill="#a2efe4" stroke="#a2efe4" stroke-width="6" stroke-dasharray="20 14" fill-opacity=".10"/>
+<g transform="translate(259.9 0) rotate(270)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#a2efe4" stroke-width="9" transform="scale(1.4)"/></g>
+<g transform="translate(130 225.1) rotate(330)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#a2efe4" stroke-width="9" transform="scale(1.4)"/></g>
+<g transform="translate(-130 225.1) rotate(390)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#a2efe4" stroke-width="9" transform="scale(1.4)"/></g>
+<g transform="translate(-259.9 0) rotate(450)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#a2efe4" stroke-width="9" transform="scale(1.4)"/></g>
+<g transform="translate(-130 -225.1) rotate(510)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#a2efe4" stroke-width="9" transform="scale(1.4)"/></g>
+<g transform="translate(130 -225.1) rotate(570)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#a2efe4" stroke-width="9" transform="scale(1.4)"/></g>
+<circle cx="0" cy="0" r="83" fill="none" stroke="#a2efe4" stroke-width="7" stroke-dasharray="39 21"/>
+</g>
+<g transform="translate(2963 188) rotate(180)"><title>Ray tăng tốc</title>
+<rect x="-261" y="-120" width="522" height="240" rx="15" fill="#205d93" stroke="#61abfd" stroke-width="5" fill-opacity=".58"/>
+<path d="M-255.8 -93.6h511.6" fill="none" stroke="#61abfd" stroke-width="4" />
+<path d="M-255.8 93.6h511.6" fill="none" stroke="#61abfd" stroke-width="4" />
+<g transform="translate(-174 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(174 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+</g>
+<g transform="translate(2562 1127)"><title>Luồng gió</title>
+<rect x="-175" y="-597" width="350" height="1194" rx="15" fill="#227fad" stroke="#80daff" stroke-width="5" fill-opacity=".36" stroke-opacity=".72" stroke-dasharray="22 12"/>
+<g transform="translate(0 -511.7) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 -341.1) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 -170.6) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 0) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 170.6) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 341.1) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 511.7) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+</g>
+<g transform="translate(2737 1539)"><title>Gel hãm</title>
+<rect x="-269" y="-226.5" width="538" height="453" rx="23" fill="#c98048" stroke="#fdbc6b" stroke-width="5" fill-opacity=".36"/>
+<circle cx="-177.5" cy="-149.5" r="9" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-177.5" cy="-49.8" r="20" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-177.5" cy="49.8" r="14" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-177.5" cy="149.5" r="25" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-59.2" cy="-149.5" r="22" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-59.2" cy="-49.8" r="16" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-59.2" cy="49.8" r="10" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-59.2" cy="149.5" r="21" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="59.2" cy="-149.5" r="18" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="59.2" cy="-49.8" r="12" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="59.2" cy="49.8" r="23" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="59.2" cy="149.5" r="17" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="177.5" cy="-149.5" r="14" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="177.5" cy="-49.8" r="25" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="177.5" cy="49.8" r="19" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="177.5" cy="149.5" r="13" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+</g>
+<g transform="translate(3297 1453)"><title>Trống xoay</title>
+<circle cx="0" cy="0" r="104.5" fill="#112232" stroke="#ffc275" stroke-width="8" /><circle cx="0" cy="0" r="82.6" fill="#ffc275" stroke="none" stroke-width="5" opacity=".80"/><circle cx="0" cy="0" r="50.2" fill="#122937" stroke="none" stroke-width="5" />
+<g transform="translate(67.9 0) rotate(-90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#192132" stroke-width="9" transform="scale(0.627)"/></g>
+<g transform="translate(0 67.9)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#192132" stroke-width="9" transform="scale(0.627)"/></g>
+<g transform="translate(-67.9 0) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#192132" stroke-width="9" transform="scale(0.627)"/></g>
+<g transform="translate(-0 -67.9) rotate(180)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#192132" stroke-width="9" transform="scale(0.627)"/></g>
+</g>
+<g transform="translate(3898 1724) rotate(169)"><title>Ray tăng tốc</title>
+<rect x="-406" y="-107.5" width="812" height="215" rx="15" fill="#205d93" stroke="#61abfd" stroke-width="5" fill-opacity=".58"/>
+<path d="M-397.9 -83.9h795.8" fill="none" stroke="#61abfd" stroke-width="4" />
+<path d="M-397.9 83.9h795.8" fill="none" stroke="#61abfd" stroke-width="4" />
+<g transform="translate(-324.8 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(-162.4 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(162.4 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(324.8 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#61abfd" stroke-width="9" transform="scale(1.2)"/></g>
+</g>
+<g transform="translate(1589 1020)"><title>Gel hãm</title>
+<rect x="-170" y="-222.5" width="340" height="445" rx="23" fill="#c98048" stroke="#fdbc6b" stroke-width="5" fill-opacity=".36"/>
+<circle cx="-112.2" cy="-146.8" r="9" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-112.2" cy="-49" r="20" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-112.2" cy="49" r="14" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-112.2" cy="146.8" r="25" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-37.4" cy="-146.8" r="22" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-37.4" cy="-49" r="16" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-37.4" cy="49" r="10" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="-37.4" cy="146.8" r="21" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="37.4" cy="-146.8" r="18" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="37.4" cy="-49" r="12" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="37.4" cy="49" r="23" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="37.4" cy="146.8" r="17" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="112.2" cy="-146.8" r="14" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="112.2" cy="-49" r="25" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="112.2" cy="49" r="19" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+<circle cx="112.2" cy="146.8" r="13" fill="none" stroke="#fac27a" stroke-width="4" opacity=".76"/>
+</g>
+<g transform="translate(233 1315)"><title>Luồng gió</title>
+<rect x="-114" y="-731" width="228" height="1462" rx="15" fill="#227fad" stroke="#80daff" stroke-width="5" fill-opacity=".36" stroke-opacity=".72" stroke-dasharray="22 12"/>
+<g transform="translate(0 -626.6) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 -417.7) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 -208.9) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 0) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 208.9) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 417.7) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+<g transform="translate(0 626.6) rotate(90)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#80daff" stroke-width="9" transform="scale(1.2)"/></g>
+</g>
+<g transform="translate(4853 721)"><title>Kính</title>
+<rect x="-237" y="-21" width="474" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-232 16h464" fill="none" stroke="#d0eced" stroke-width="7" />
+</g>
+<g transform="translate(3780 906)"><title>Bệ bám</title>
+<rect x="-190" y="-21" width="380" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-185 16h370" fill="none" stroke="#d0eced" stroke-width="7" />
+<path d="M-183 -15h366" fill="none" stroke="#88f4da" stroke-width="7" stroke-dasharray="16 11"/>
+</g>
+<g transform="translate(4456 476)"><title>Lớp trơn</title>
+<rect x="-32.5" y="-403" width="65" height="806" rx="8" fill="#9063d2" stroke="#be9af3" stroke-width="4" /><rect x="-32.5" y="-403" width="65" height="806" rx="8" fill="url(#stripe)" stroke="none" stroke-width="4" />
+</g>
+<g transform="translate(3420 215)"><title>Cửa chớp</title>
+<rect x="-27" y="-215" width="54" height="430" rx="8" fill="#b94156" stroke="#ff8693" stroke-width="5" />
+<g transform="rotate(90)"><path d="M-187.9 0H187.9" fill="none" stroke="#fc8197" stroke-width="9" stroke-dasharray="12 16"/><g transform="translate(134.5 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#fff2d4" stroke-width="9" transform="scale(0.86)"/></g></g>
+</g>
+<g transform="translate(3420 725)"><title>Kính</title>
+<rect x="-27" y="-295" width="54" height="590" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+</g>
+<g transform="translate(2984 1089)"><title>Kính</title>
+<rect x="-176" y="-21" width="352" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-171 16h342" fill="none" stroke="#d0eced" stroke-width="7" />
+</g>
+<g transform="translate(4498 1212) rotate(16)"><title>Vách nảy</title>
+<rect x="-27.5" y="-236.5" width="55" height="473" rx="8" fill="#87b865" stroke="#c6fe92" stroke-width="6" />
+</g>
+<g transform="translate(4981 769)"><title>Lò xo</title>
+<rect x="-98.5" y="-27" width="197" height="54" rx="8" fill="#50763e" stroke="#c2fd88" stroke-width="4" />
+<path d="M-88.5 15.7 -70.8 -15.7 -53.1 15.7 -35.4 -15.7 -17.7 15.7 0 -15.7 17.7 15.7 35.4 -15.7 53.1 15.7 70.8 -15.7 88.5 15.7" fill="none" stroke="#d3ff91" stroke-width="6" />
+</g>
+<g transform="translate(2139 646)"><title>Kính</title>
+<rect x="-21" y="-646" width="42" height="1292" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+</g>
+<g transform="translate(2139 1960)"><title>Kính</title>
+<rect x="-21" y="-140" width="42" height="280" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+</g>
+<g transform="translate(1924 1271)"><title>Kính</title>
+<rect x="-193" y="-21" width="386" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-188 16h376" fill="none" stroke="#d0eced" stroke-width="7" />
+</g>
+<g transform="translate(1748 685)"><title>Bệ bám</title>
+<rect x="-147" y="-21" width="294" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-142 16h284" fill="none" stroke="#d0eced" stroke-width="7" />
+<path d="M-140 -15h280" fill="none" stroke="#88f4da" stroke-width="7" stroke-dasharray="16 11"/>
+</g>
+<g transform="translate(1215 1494)"><title>Kính</title>
+<rect x="-147" y="-21" width="294" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-142 16h284" fill="none" stroke="#d0eced" stroke-width="7" />
+</g>
+<g transform="translate(1094 421)"><title>Lớp trơn</title>
+<rect x="-24" y="-361.5" width="48" height="723" rx="8" fill="#9063d2" stroke="#be9af3" stroke-width="4" /><rect x="-24" y="-361.5" width="48" height="723" rx="8" fill="url(#stripe)" stroke="none" stroke-width="4" />
+</g>
+<g transform="translate(1094 1043)"><title>Kính vỡ</title>
+<rect x="-24" y="-260" width="48" height="520" rx="8" fill="#b68d56" stroke="#ffd6aa" stroke-width="5" />
+<g transform="rotate(0)"><path d="M14 66 -10 13 14 18 -16 -57" fill="none" stroke="#ffebce" stroke-width="8" /></g>
+</g>
+<g transform="translate(755 708)"><title>Bệ bám</title>
+<rect x="-172" y="-21" width="344" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-167 16h334" fill="none" stroke="#d0eced" stroke-width="7" />
+<path d="M-165 -15h330" fill="none" stroke="#88f4da" stroke-width="7" stroke-dasharray="16 11"/>
+</g>
+<g transform="translate(809 1859)"><title>Kính</title>
+<rect x="-160" y="-21" width="320" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-155 16h310" fill="none" stroke="#d0eced" stroke-width="7" />
+</g>
+<g transform="translate(541 1227)"><title>Bệ bám</title>
+<rect x="-172" y="-21" width="344" height="42" rx="6" fill="#6892a6" stroke="#aacddc" stroke-width="4" />
+<path d="M-167 16h334" fill="none" stroke="#d0eced" stroke-width="7" />
+<path d="M-165 -15h330" fill="none" stroke="#88f4da" stroke-width="7" stroke-dasharray="16 11"/>
+</g>
+<g transform="translate(241 1596)"><title>Cửa chớp</title>
+<rect x="-191.5" y="-21" width="383" height="42" rx="8" fill="#b94156" stroke="#ff8693" stroke-width="5" />
+<g transform="rotate(0)"><path d="M-167.4 0H167.4" fill="none" stroke="#fc8197" stroke-width="9" stroke-dasharray="12 16"/><g transform="translate(119.8 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#fff2d4" stroke-width="9" transform="scale(0.86)"/></g></g>
+</g>
+</g><rect x="0" y="0" width="5090" height="2100" rx="6" fill="none" stroke="#a0c8d7" stroke-width="7" />
+<path d="M3758.5 0 a 81.5 81.5 0 0 0 163 0Z" fill="#144666" stroke="#aeffff" stroke-width="6" />
+<circle cx="3811.5" cy="24.4" r="9.8" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="3844.1" cy="47.3" r="12.2" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="3872.6" cy="21.2" r="7.3" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<path d="M2610 0 a 109 109 0 0 0 218 0Z" fill="#144666" stroke="#aeffff" stroke-width="6" />
+<circle cx="2680.8" cy="32.7" r="13.1" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="2724.4" cy="63.2" r="16.3" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="2762.6" cy="28.3" r="9.8" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<path d="M1365 0 a 107 107 0 0 0 214 0Z" fill="#144666" stroke="#aeffff" stroke-width="6" />
+<circle cx="1434.5" cy="32.1" r="12.8" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="1477.3" cy="62.1" r="16.1" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="1514.8" cy="27.8" r="9.6" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<path d="M708 0 a 107 107 0 0 0 214 0Z" fill="#144666" stroke="#aeffff" stroke-width="6" />
+<circle cx="777.5" cy="32.1" r="12.8" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="820.4" cy="62.1" r="16.1" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<circle cx="857.8" cy="27.8" r="9.6" fill="none" stroke="#a1f0ff" stroke-width="4" />
+<rect x="3613" y="927" width="204" height="16" rx="8" fill="#ff4f5e" stroke="#ffbdb4" stroke-width="4" />
+<circle cx="3625.2" cy="938" r="15" fill="#e13c55" stroke="#ffd4c5" stroke-width="4" />
+<circle cx="3804.8" cy="938" r="15" fill="#e13c55" stroke="#ffd4c5" stroke-width="4" />
+<rect x="1125" y="1515" width="180" height="16" rx="8" fill="#ff4f5e" stroke="#ffbdb4" stroke-width="4" />
+<circle cx="1135.8" cy="1526" r="15" fill="#e13c55" stroke="#ffd4c5" stroke-width="4" />
+<circle cx="1294.2" cy="1526" r="15" fill="#e13c55" stroke="#ffd4c5" stroke-width="4" />
+<g transform="translate(5060 1074)"><path d="M0 0L28 0" fill="none" stroke="#ff8592" stroke-width="6" /><circle cx="28" cy="0" r="6" fill="#ff8592" stroke="none" stroke-width="5" /><path d="M0 0L17.5 21.9" fill="none" stroke="#ff8592" stroke-width="6" /><circle cx="17.5" cy="21.9" r="6" fill="#ff8592" stroke="none" stroke-width="5" /><path d="M0 0L-6.2 27.3" fill="none" stroke="#ff8592" stroke-width="6" /><circle cx="-6.2" cy="27.3" r="6" fill="#ff8592" stroke="none" stroke-width="5" /><path d="M0 0L-25.2 12.1" fill="none" stroke="#ff8592" stroke-width="6" /><circle cx="-25.2" cy="12.1" r="6" fill="#ff8592" stroke="none" stroke-width="5" /><path d="M0 0L-25.2 -12.1" fill="none" stroke="#ff8592" stroke-width="6" /><circle cx="-25.2" cy="-12.1" r="6" fill="#ff8592" stroke="none" stroke-width="5" /><path d="M0 0L-6.2 -27.3" fill="none" stroke="#ff8592" stroke-width="6" /><circle cx="-6.2" cy="-27.3" r="6" fill="#ff8592" stroke="none" stroke-width="5" /><path d="M0 0L17.5 -21.9" fill="none" stroke="#ff8592" stroke-width="6" /><circle cx="17.5" cy="-21.9" r="6" fill="#ff8592" stroke="none" stroke-width="5" /><circle cx="0" cy="0" r="19" fill="#7f2b54" stroke="#ff8592" stroke-width="5" /><circle cx="-6" cy="2" r="4" fill="#fff" stroke="none" stroke-width="5" /><circle cx="6" cy="2" r="4" fill="#fff" stroke="none" stroke-width="5" /></g>
+<g transform="translate(3210 295)"><path d="M-39 -2Q-14 41 20 7L41 21V-21L20 -6Q-12 -34 -39 -2Z" fill="#ff9f94" stroke="#8a3952" stroke-width="4" /><path d="M-3 17 Q6 0 -3 -15" fill="none" stroke="#783251" stroke-width="7" /><circle cx="-19" cy="4" r="5" fill="#302541" stroke="none" stroke-width="5" /></g>
+<g transform="translate(4608 143)"><path d="M-39 -2Q-14 41 20 7L41 21V-21L20 -6Q-12 -34 -39 -2Z" fill="#ff9f94" stroke="#8a3952" stroke-width="4" /><path d="M-3 17 Q6 0 -3 -15" fill="none" stroke="#783251" stroke-width="7" /><circle cx="-19" cy="4" r="5" fill="#302541" stroke="none" stroke-width="5" /></g>
+<g transform="translate(4484 53)"><path d="M0 37 -10 13.8 -35.2 11.4 -16.2 -5.3 -21.7 -29.9 -0 -17 21.7 -29.9 16.2 -5.3 35.2 11.4 10 13.8Z" fill="#ffdc6b" stroke="#513b22" stroke-width="4" /></g>
+<g transform="translate(3033 187)"><path d="M0 37 -10 13.8 -35.2 11.4 -16.2 -5.3 -21.7 -29.9 -0 -17 21.7 -29.9 16.2 -5.3 35.2 11.4 10 13.8Z" fill="#ffdc6b" stroke="#513b22" stroke-width="4" /></g>
+<g transform="translate(790 1322)"><path d="M0 37 -10 13.8 -35.2 11.4 -16.2 -5.3 -21.7 -29.9 -0 -17 21.7 -29.9 16.2 -5.3 35.2 11.4 10 13.8Z" fill="#ffdc6b" stroke="#513b22" stroke-width="4" /></g>
+<g transform="translate(2854 1819) rotate(-48)"><rect x="-16.5" y="-32.5" width="33" height="65" rx="16.5" fill="#8dffb2" stroke="#18483b" stroke-width="4" /><rect x="-13.5" y="-0.5" width="27" height="29" rx="13" fill="#f9fff0" stroke="none" stroke-width="4" /></g>
+<g transform="translate(4276 1240) rotate(-48)"><rect x="-16.5" y="-32.5" width="33" height="65" rx="16.5" fill="#8dffb2" stroke="#18483b" stroke-width="4" /><rect x="-13.5" y="-0.5" width="27" height="29" rx="13" fill="#f9fff0" stroke="none" stroke-width="4" /></g>
+<rect x="3836.5" y="926.5" width="117" height="11" rx="4" fill="#ff9478" stroke="none" stroke-width="4" />
+<g transform="translate(3895 984)"><circle cx="0" cy="0" r="37" fill="#142638" stroke="#ff9478" stroke-width="6" /><path d="M-5 23 -20 -4 -3 -4 -9 -24 19 7 3 7 10 23Z" fill="#ff9478" stroke="#ff9478" stroke-width="2" /></g>
+<rect x="4618" y="741.5" width="116" height="11" rx="4" fill="#a9ebff" stroke="none" stroke-width="4" />
+<g transform="translate(4676 799)"><circle cx="0" cy="0" r="37" fill="#142638" stroke="#a9ebff" stroke-width="6" /><text transform="translate(0 0) scale(1,-1)" y="15.4" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#a9ebff" font-size="44">O</text></g>
+<rect x="2930" y="-0.5" width="152" height="11" rx="4" fill="#8599ff" stroke="none" stroke-width="4" />
+<g transform="translate(3006 57)"><circle cx="0" cy="0" r="37" fill="#142638" stroke="#8599ff" stroke-width="6" /><path d="M0 22 -19 15 -17 -6 Q-14 -17 0 -24 Q14 -17 17 -6 L19 15Z" fill="#8599ff" stroke="#8599ff" stroke-width="4" /><path d="M0 16 12 11 11 -6 Q10 -12 0 -17Z" fill="#102939" stroke="#102939" stroke-width="1" /></g>
+<rect x="676" y="728.5" width="158" height="11" rx="4" fill="#dfafff" stroke="none" stroke-width="4" />
+<g transform="translate(755 786)"><circle cx="0" cy="0" r="37" fill="#142638" stroke="#dfafff" stroke-width="6" /><path d="M-13 -22V21M-12 19H18L10 7 18 -4H-12" fill="#dfafff" stroke="#dfafff" stroke-width="5" /></g>
+<rect x="3758.5" y="-9" width="163" height="18" rx="8" fill="#ffbf5a" stroke="#e4e8d7" stroke-width="3" />
+<circle cx="3840" cy="145" r="43" fill="#ffbf5a" stroke="#0d2334" stroke-width="5" /><text transform="translate(3840 145) scale(1,-1)" y="18.55" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#081c2d" font-size="53">A</text>
+<rect x="3609" y="876" width="202" height="18" rx="8" fill="#6fceff" stroke="#e4e8d7" stroke-width="3" />
+<circle cx="3710" cy="820" r="43" fill="#6fceff" stroke="#0d2334" stroke-width="5" /><text transform="translate(3710 820) scale(1,-1)" y="18.55" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#081c2d" font-size="53">B</text>
+<rect x="5081" y="1564" width="18" height="164" rx="8" fill="#ff9bcb" stroke="#e4e8d7" stroke-width="3" />
+<circle cx="5025" cy="1646" r="43" fill="#ff9bcb" stroke="#0d2334" stroke-width="5" /><text transform="translate(5025 1646) scale(1,-1)" y="18.55" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#081c2d" font-size="53">C</text>
+<g transform="translate(2139 1556) rotate(180)"><title>Lối sang khoang mới</title>
+<path d="M0 62V258.7" fill="none" stroke="#ffde94" stroke-width="7" stroke-dasharray="13 17" transform="scale(1 -1)"/>
+<path d="M0 62V258.7" fill="none" stroke="#ffde94" stroke-width="7" stroke-dasharray="13 17" transform="scale(1 1)"/>
+<circle cx="0" cy="0" r="51" fill="#352d25" stroke="#ffd590" stroke-width="5" /><g transform="translate(1 0)"><path d="M-19 -17 -1 0 -19 17 M4 -17 22 0 4 17" fill="none" stroke="#ffd590" stroke-width="9" transform="scale(1.45)"/></g></g>
+<g transform="translate(4823 787)"><path d="M-46 -17Q-63 2 -41 11Q-34 26 -35 41Q-20 41 -14 31Q-4 35 12 31Q26 33 34 42Q40 28 37 19Q56 3 47 -18Q42 -33 7 -29Q-35 -33 -46 -17Z" fill="#081019" stroke="#c9fff2" stroke-width="5" /><path d="M-25 10Q-22 -8 -8 -1M25 10Q22 -8 8 -1" fill="none" stroke="#fffef3" stroke-width="10" /><path d="M-7 -11Q0 -18 7 -11" fill="none" stroke="#75e0c4" stroke-width="4" /></g>
+<g transform="translate(0 1906) rotate(180)"><circle cx="0" cy="0" r="66" fill="#102a36" stroke="#2de7b4" stroke-width="6" /><circle cx="0" cy="0" r="51" fill="#227c6f" stroke="#9effdf" stroke-width="4" /><path d="M-31 0H27M9 19L29 0 9 -19" fill="none" stroke="#d3ffeb" stroke-width="10" /></g>
+</g></svg>

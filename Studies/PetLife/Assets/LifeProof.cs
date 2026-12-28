@@ -37,6 +37,8 @@ namespace AlienPet.Abyss
                     atlas!=null?AtlasProof():
                     qa.EndsWith("continuity")?ContinuityProof():
                     qa.EndsWith("free-motion")?FreeMotionProof():
+                    qa.EndsWith("gaze-checks")?GazeProof():
+                    qa.EndsWith("sample-ink-checks")?InkSampleProof():
                     qa.EndsWith("ink-checks")?InkProof():
                     qa.EndsWith("care-forms")||qa.EndsWith("care-welcome-reel")?CareProof():
                     qa.EndsWith("arcade")?ArcadeProof():
@@ -51,6 +53,7 @@ namespace AlienPet.Abyss
                     qa.EndsWith("memories")?MemoryProof():
                     qa.EndsWith("creature-reel")?CreatureReel():
                     qa.EndsWith("circuit-reel")?CircuitReel():
+                    qa.EndsWith("basin-orbit-checks")?BasinProof():
                     qa.EndsWith("orbit-checks")?OrbitProof():
                     qa.EndsWith("roam-checks")?RoamProof():
                     qa.EndsWith("toy-checks")?ToyProof():

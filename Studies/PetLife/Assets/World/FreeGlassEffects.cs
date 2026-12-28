@@ -22,8 +22,20 @@ namespace AlienPet.Abyss
             var axis=span.y>=span.x?y:x;
             float len=Max(span.x,span.y);
             var drive=at+axis*(.5f*len);
-            if(drive.y<94 || drive.y>730)return;
             Color state=u.Shutting?C(0xff7958):u.Open>=.99f?Mint:Gold;
+            if(u.Window>0){
+                // Keep the warning attached to the blade even if only its
+                // approaching end is inside the follow camera.
+                float remaining=len*(1-u.Open);
+                if(remaining>5){
+                    var tip=drive-axis*(remaining-2);
+                    var half=new Vector2(-axis.y,axis.x)*(Min(span.x,span.y)*.46f);
+                    Hairline(ui,tip-half,tip+half,2.7f,state);
+                }
+                TempoDial(ui,u,drive,now,state,reduced);
+                return;
+            }
+            if(drive.y<94 || drive.y>730)return;
             float cycle=u.Period>0?Max(.8f,u.Period):2.4f;
             float phase=Repeat((now+u.Phase)/cycle,1);
             float pulse=u.Shutting&&!reduced?.62f+.3f*Sin(now*16):.34f;

@@ -12,13 +12,86 @@ namespace AlienPet.Abyss
             try{
                 Check(++adFrames<3200,"Ad lab timed out "+adPanel);
                 if(Application.isBatchMode)Application.targetFrameRate=-1;
-                script??=qa.EndsWith("placements-ads")?CheckPlacements():qa.EndsWith("studio-ads")?CheckStudio():qa.EndsWith("entry-ads")?CheckAdEntry():CheckAdJourney();
+                script??=qa.EndsWith("growth-ads")?CheckGrowthJourney():
+                    qa.EndsWith("placements-ads")?CheckPlacements():qa.EndsWith("studio-ads")?CheckStudio():qa.EndsWith("entry-ads")?CheckAdEntry():CheckAdJourney();
                 if(!script.MoveNext()){Application.Quit(0);return;}
                 if(script.Current is PetTouch touch)p=touch;
             }catch(System.Exception e){
                 Debug.LogError("PET_AD_FAIL "+e);
                 Application.Quit(1);
             }
+        }
+
+        // Use the same offline egg, release buttons and chamber scene as a
+        // protected profile. No ads, purchases or live saves are involved.
+        IEnumerator CheckGrowthJourney(){
+            if(campaign){
+                Check(page==Page.Slime && lesson==6 && d.Stage==2 && m.Unlocked(1,6) && d.Run==null,"room 7 entry");
+                for(int i=0;i<30;i++)yield return null;
+                Shot("room-07");yield return null;
+                Debug.Log("PET_GROWTH_UI_PASS seventh win, XP receipt, E2 incubation, Room 07");
+                yield break;
+            }
+            m=new PetLifeModel(null,()=>fake,"0123456789abcdef0123456789abcdef");
+            d.Age=4;
+            ads=new PetAdPolicy(null,d.Seed);
+            Check(m.StartGlassStory(),"opening");
+            for(int i=0;i<3;i++)Check(m.CompleteGlassRoom(i),"room "+i);
+            Check(m.NoticeHunger() && m.Feed(0),"first meal");
+            for(int s=0;s<3;s++)for(int j=0;j<(s==2?2:3);j++)Check(m.Wash(s,j),"bath");
+            Check(m.Play(0) && m.Evolve(),"first form");
+            for(int i=0;i<6;i++){
+                if(i==0 || i==1 || i==3){
+                    int room=m.NextCampaign;
+                    Check(m.Begin(1,room) && m.Win() && m.Reward(),"campaign win "+room);
+                }
+                Check(m.BeginArcade(i%4,0) && m.Win() && m.Reward(),"practice "+i);
+            }
+            Check(m.Feed(0) && m.Sleep(),"recover");
+            fake+=m.Remaining;m.Tick();
+            Check(d.PetDay==2 && d.TrainingWins==6 && !m.Ready && m.FirstDrillsLeft==1 && !m.Unlocked(1,6),"seventh win needed");
+            CampaignMap();yield return null;
+            yield return Press(195,211);yield return Release(195,211);
+            Check(page==Page.Evolve && moltWinGoal=="One more win!","room 7 names the outstanding win");
+            Shot("last-win-needed");yield return null;
+            yield return Press(195,718);yield return Release(195,718);
+            Check(page==Page.Train && !AdAudience,"free training path");
+            yield return Press(100,286);yield return Release(100,286);
+            Check(page==Page.GamePath && skill==0,"Smash Lab");
+            yield return Press(195,282);yield return Release(195,282);
+            Check(page==Page.Arcade && lesson==0,"first tier");
+            // The standalone player can lose focus while a second build opens.
+            // Exercise the real pause/continue controls without granting a win.
+            int resumes=0;
+            for(int f=0;f<1800 && page==Page.Arcade;f++){
+                if(arcadePaused){
+                    Check(++resumes<=3,"repeated focus loss");
+                    Debug.Log("PET_GROWTH_RESUME arcade");
+                    yield return Press(190,544);yield return Release(190,544);
+                    Check(!arcadePaused,"resume last drill");
+                }else yield return arcade.Demo(dt);
+            }
+            Check(page==Page.Bonus && d.Run!=null && d.Run.Won,"seventh win");
+            long xp=d.XP;
+            for(int i=0;i<46 && page==Page.Bonus;i++)yield return Press(195,690,i==0);
+            yield return Release(195,690);
+            Check(page==Page.Win && d.XP==xp+2 && trainingReceipt=="+2 XP" && m.Ready,"receipt unlocks E2");
+            for(int i=0;i<36;i++)yield return null;
+            Shot("paid-drill");yield return null;
+            yield return Press(195,717);yield return Release(195,717);
+            Check(page==Page.Evolve && m.Ready && !m.Unlocked(1,6),"evolution before room 7");
+            Shot("ready");yield return null;
+            for(int i=0;i<34;i++)yield return Press(195,718,i==0);
+            yield return Release(195,718);
+            Check(d.Incubating && m.IncubationLeft==30 && !CanWatchMolt,"incubate without video");
+            fake+=30;m.Tick();yield return null;
+            Check(m.IncubationLeft==0 && d.Stage==1,"hatch on tap only");
+            yield return Press(195,692);yield return Release(195,692);
+            Check(page==Page.Reveal && d.Stage==2 && d.XP==xp+2 && m.Unlocked(1,6),"E2 unlocks room 7");
+            while(clock<RevealDone+.2f)yield return null;
+            Shot("e2");yield return null;
+            yield return Press(195,750);
+            Check(false,"enter room 7 from reveal");
         }
 
         IEnumerator CheckAdEntry(){
@@ -92,6 +165,10 @@ namespace AlienPet.Abyss
                 yield return Press(333,48);yield return Release(333,48);yield return null;
                 int start=i*RoomsPerChapter%PetLifeModel.CampaignLength;
                 Check(chapterStart==start && featuredRoom==start && heroObjective==Actions[1][start],"chapter "+(start+1));
+                if(start==TempoStart){
+                    Check(CampaignTitle(start)=="Turnstile" && CampaignTitle(start+9)=="Midnight Run","Tempo Lab titles");
+                    Shot("tempo-map");yield return null;
+                }
                 if(start==FluxStart){
                     Check(CampaignTitle(start)=="Moon Bounce" && CampaignTitle(start+9)=="Supernova","Flux Lab titles");
                     Shot("flux-map");yield return null;

@@ -1,0 +1,514 @@
+test	evidence
+C41_pack-bare-slow-controls-slime	TANK_PAN x=1.158 y=1.134 aimFrames=40
+C41_pack-bare-slow-controls-slime	PET_ROUTE C41 stars=5 deepest=0.00 recoveries=0
+C41_pack-bare-slow-controls-slime	PET_SEALS_PASS C41 mask=7 escaped=32 combo=0
+C41_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C41 fps=30 launches=9 pads=3 retry=free
+C41_pack-fast-controls-slime	TANK_PAN x=1.159 y=1.134 aimFrames=80
+C41_pack-fast-controls-slime	PET_ROUTE C41 stars=5 deepest=0.00 recoveries=0
+C41_pack-fast-controls-slime	PET_SEALS_PASS C41 mask=7 escaped=32 combo=0
+C41_pack-fast-controls-slime	PET_CONTROLS_PASS C41 fps=60 launches=9 pads=3 retry=free
+C41_tab-framed-bare-slow-controls-slime	TANK_PAN x=1.492 y=0.985 aimFrames=40
+C41_tab-framed-bare-slow-controls-slime	PET_ROUTE C41 stars=5 deepest=0.00 recoveries=0
+C41_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C41 mask=7 escaped=32 combo=0
+C41_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C41 fps=30 launches=9 pads=3 retry=free
+C41-quick-film-slow-controls-slime	TANK_PAN x=1.480 y=0.295 aimFrames=36
+C41-quick-film-slow-controls-slime	PET_ROUTE C41 stars=5 deepest=0.00 recoveries=0
+C41-quick-film-slow-controls-slime	PET_SEALS_PASS C41 mask=7 escaped=32 combo=0
+C41-quick-film-slow-controls-slime	PET_CONTROLS_PASS C41 fps=30 launches=9 pads=3 retry=skipped
+C41-wander-slime	PET_WANDER_PASS C41 launches=10 energy=94.00 escaped=0
+C41_v6-wander-slime	PET_WANDER_PASS C41 launches=10 energy=94.00 escaped=0
+C41_offer-tempo-booster-ads	PET_BOOST_AD_PASS C41 Power stop=4 frames=91 no autoplay
+C42_pack-bare-slow-controls-slime	TANK_PAN x=1.245 y=1.403 aimFrames=44
+C42_pack-bare-slow-controls-slime	PET_CONTACT C42 kind=Spring hits=1
+C42_pack-bare-slow-controls-slime	PET_ROUTE C42 stars=0 deepest=0.00 recoveries=0
+C42_pack-bare-slow-controls-slime	PET_SEALS_PASS C42 mask=7 escaped=32 combo=1
+C42_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C42 fps=30 launches=10 pads=3 retry=free
+C42_pack-fast-controls-slime	TANK_PAN x=1.246 y=1.404 aimFrames=88
+C42_pack-fast-controls-slime	PET_CONTACT C42 kind=Spring hits=1
+C42_pack-fast-controls-slime	PET_ROUTE C42 stars=0 deepest=0.00 recoveries=0
+C42_pack-fast-controls-slime	PET_SEALS_PASS C42 mask=7 escaped=32 combo=1
+C42_pack-fast-controls-slime	PET_CONTROLS_PASS C42 fps=60 launches=10 pads=3 retry=free
+C42_tab-framed-bare-slow-controls-slime	TANK_PAN x=1.572 y=1.249 aimFrames=44
+C42_tab-framed-bare-slow-controls-slime	PET_CONTACT C42 kind=Spring hits=1
+C42_tab-framed-bare-slow-controls-slime	PET_ROUTE C42 stars=0 deepest=0.00 recoveries=0
+C42_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C42 mask=7 escaped=32 combo=1
+C42_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C42 fps=30 launches=10 pads=3 retry=free
+C42_equal-quick-film-bare-slow-controls-slime	TANK_PAN x=1.561 y=0.780 aimFrames=40
+C42_equal-quick-film-bare-slow-controls-slime	PET_CONTACT C42 kind=Spring hits=1
+C42_equal-quick-film-bare-slow-controls-slime	PET_ROUTE C42 stars=0 deepest=0.00 recoveries=0
+C42_equal-quick-film-bare-slow-controls-slime	PET_SEALS_PASS C42 mask=7 escaped=32 combo=1
+C42_equal-quick-film-bare-slow-controls-slime	PET_CONTROLS_PASS C42 fps=30 launches=10 pads=3 retry=skipped
+C42-wander-slime	PET_WANDER_PASS C42 launches=10 energy=94.00 escaped=0
+C42_v6-wander-slime	PET_WANDER_PASS C42 launches=10 energy=94.00 escaped=0
+C42_offer-tempo-booster-ads	PET_BOOST_AD_PASS C42 Power stop=4 frames=91 no autoplay
+C43_pack-bare-slow-controls-slime	TANK_PAN x=1.313 y=1.028 aimFrames=48
+C43_pack-bare-slow-controls-slime	PET_CONTACT C43 kind=Belt hits=1
+C43_pack-bare-slow-controls-slime	PET_CONTACT C43 kind=Spring hits=2
+C43_pack-bare-slow-controls-slime	PET_ROUTE C43 stars=5 deepest=0.00 recoveries=0
+C43_pack-bare-slow-controls-slime	PET_SEALS_PASS C43 mask=7 escaped=32 combo=1
+C43_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C43 fps=30 launches=10 pads=3 retry=free
+C43_pack-fast-controls-slime	TANK_PAN x=1.313 y=1.028 aimFrames=96
+C43_pack-fast-controls-slime	PET_CONTACT C43 kind=Belt hits=1
+C43_pack-fast-controls-slime	PET_CONTACT C43 kind=Spring hits=2
+C43_pack-fast-controls-slime	PET_ROUTE C43 stars=5 deepest=0.00 recoveries=0
+C43_pack-fast-controls-slime	PET_SEALS_PASS C43 mask=7 escaped=32 combo=1
+C43_pack-fast-controls-slime	PET_CONTROLS_PASS C43 fps=60 launches=10 pads=3 retry=free
+C43_wide-framed-bare-slow-controls-slime	TANK_PAN x=1.646 y=0.954 aimFrames=48
+C43_wide-framed-bare-slow-controls-slime	PET_CONTACT C43 kind=Belt hits=1
+C43_wide-framed-bare-slow-controls-slime	PET_CONTACT C43 kind=Spring hits=2
+C43_wide-framed-bare-slow-controls-slime	PET_ROUTE C43 stars=5 deepest=0.00 recoveries=0
+C43_wide-framed-bare-slow-controls-slime	PET_SEALS_PASS C43 mask=7 escaped=32 combo=1
+C43_wide-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C43 fps=30 launches=10 pads=3 retry=free
+C43_v3-quick-film-slow-controls-slime	TANK_PAN x=1.635 y=0.503 aimFrames=40
+C43_v3-quick-film-slow-controls-slime	PET_CONTACT C43 kind=Belt hits=1
+C43_v3-quick-film-slow-controls-slime	PET_CONTACT C43 kind=Spring hits=2
+C43_v3-quick-film-slow-controls-slime	PET_ROUTE C43 stars=5 deepest=0.00 recoveries=0
+C43_v3-quick-film-slow-controls-slime	PET_SEALS_PASS C43 mask=7 escaped=32 combo=1
+C43_v3-quick-film-slow-controls-slime	PET_CONTROLS_PASS C43 fps=30 launches=10 pads=3 retry=skipped
+C43-wander-slime	PET_WANDER_PASS C43 launches=10 energy=94.00 escaped=0
+C43_v6-wander-slime	PET_WANDER_PASS C43 launches=10 energy=94.00 escaped=0
+C43_offer-tempo-booster-ads	PET_BOOST_AD_PASS C43 Power stop=4 frames=91 no autoplay
+C44_pack-bare-slow-controls-slime	TANK_PAN x=1.321 y=1.490 aimFrames=48
+C44_pack-bare-slow-controls-slime	PET_CONTACT C44 kind=Spring hits=1
+C44_pack-bare-slow-controls-slime	PET_ROUTE C44 stars=1 deepest=0.00 recoveries=0
+C44_pack-bare-slow-controls-slime	PET_SEALS_PASS C44 mask=7 escaped=32 combo=1
+C44_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C44 fps=30 launches=11 pads=3 retry=free
+C44_pack-fast-controls-slime	TANK_PAN x=1.321 y=1.476 aimFrames=96
+C44_pack-fast-controls-slime	PET_CONTACT C44 kind=Spring hits=1
+C44_pack-fast-controls-slime	PET_ROUTE C44 stars=1 deepest=0.00 recoveries=0
+C44_pack-fast-controls-slime	PET_SEALS_PASS C44 mask=7 escaped=32 combo=1
+C44_pack-fast-controls-slime	PET_CONTROLS_PASS C44 fps=60 launches=11 pads=3 retry=free
+C44_tab-framed-bare-slow-controls-slime	TANK_PAN x=1.648 y=1.339 aimFrames=48
+C44_tab-framed-bare-slow-controls-slime	PET_CONTACT C44 kind=Spring hits=1
+C44_tab-framed-bare-slow-controls-slime	PET_ROUTE C44 stars=1 deepest=0.00 recoveries=0
+C44_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C44 mask=7 escaped=32 combo=1
+C44_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C44 fps=30 launches=11 pads=3 retry=free
+C44_tp0-quick-film-slow-controls-slime	TANK_PAN x=1.636 y=0.868 aimFrames=46
+C44_tp0-quick-film-slow-controls-slime	PET_CONTACT C44 kind=Spring hits=1
+C44_tp0-quick-film-slow-controls-slime	PET_ROUTE C44 stars=1 deepest=0.00 recoveries=0
+C44_tp0-quick-film-slow-controls-slime	PET_SEALS_PASS C44 mask=7 escaped=32 combo=1
+C44_tp0-quick-film-slow-controls-slime	PET_CONTROLS_PASS C44 fps=30 launches=11 pads=3 retry=skipped
+C44-wander-slime	PET_WANDER_PASS C44 launches=10 energy=94.00 escaped=0
+C44_v6-wander-slime	PET_WANDER_PASS C44 launches=10 energy=94.00 escaped=0
+C44_offer-tempo-booster-ads	PET_BOOST_AD_PASS C44 Power stop=4 frames=91 no autoplay
+C45_pack-bare-slow-controls-slime	TANK_PAN x=1.589 y=1.171 aimFrames=44
+C45_pack-bare-slow-controls-slime	PET_CONTACT C45 kind=Spring hits=1
+C45_pack-bare-slow-controls-slime	PET_ROUTE C45 stars=0 deepest=0.00 recoveries=0
+C45_pack-bare-slow-controls-slime	PET_SEALS_PASS C45 mask=7 escaped=32 combo=1
+C45_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C45 fps=30 launches=10 pads=3 retry=free
+C45_pack-fast-controls-slime	TANK_PAN x=1.590 y=1.152 aimFrames=96
+C45_pack-fast-controls-slime	PET_CONTACT C45 kind=Spring hits=1
+C45_pack-fast-controls-slime	PET_ROUTE C45 stars=0 deepest=0.00 recoveries=0
+C45_pack-fast-controls-slime	PET_SEALS_PASS C45 mask=7 escaped=32 combo=1
+C45_pack-fast-controls-slime	PET_CONTROLS_PASS C45 fps=60 launches=11 pads=3 retry=free
+C45_tab-framed-bare-slow-controls-slime	TANK_PAN x=1.909 y=1.013 aimFrames=44
+C45_tab-framed-bare-slow-controls-slime	PET_CONTACT C45 kind=Spring hits=1
+C45_tab-framed-bare-slow-controls-slime	PET_ROUTE C45 stars=0 deepest=0.00 recoveries=0
+C45_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C45 mask=7 escaped=32 combo=1
+C45_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C45 fps=30 launches=10 pads=3 retry=free
+C45-quick-film-slow-controls-slime	TANK_PAN x=1.898 y=0.542 aimFrames=40
+C45-quick-film-slow-controls-slime	PET_CONTACT C45 kind=Spring hits=1
+C45-quick-film-slow-controls-slime	PET_ROUTE C45 stars=0 deepest=0.00 recoveries=0
+C45-quick-film-slow-controls-slime	PET_SEALS_PASS C45 mask=7 escaped=32 combo=1
+C45-quick-film-slow-controls-slime	PET_CONTROLS_PASS C45 fps=30 launches=10 pads=3 retry=skipped
+C45-wander-slime	PET_WANDER_PASS C45 launches=10 energy=94.00 escaped=0
+C45_v6-wander-slime	PET_WANDER_PASS C45 launches=10 energy=94.00 escaped=0
+C45_offer-tempo-booster-ads	PET_BOOST_AD_PASS C45 Power stop=4 frames=91 no autoplay
+C46_pack-bare-slow-controls-slime	TANK_PAN x=1.520 y=0.991 aimFrames=60
+C46_pack-bare-slow-controls-slime	PET_ROUTE C46 stars=1 deepest=1.03 recoveries=0
+C46_pack-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=11 pads=3 retry=free
+C46_pack-fast-controls-slime	TANK_PAN x=1.520 y=0.995 aimFrames=120
+C46_pack-fast-controls-slime	PET_ROUTE C46 stars=1 deepest=1.10 recoveries=0
+C46_pack-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_pack-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=11 pads=3 retry=free
+C46_tab-framed-bare-slow-controls-slime	TANK_PAN x=1.841 y=0.911 aimFrames=60
+C46_tab-framed-bare-slow-controls-slime	PET_ROUTE C46 stars=1 deepest=1.03 recoveries=0
+C46_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=11 pads=3 retry=free
+C46_v3-quick-film-slow-controls-slime	TANK_PAN x=1.829 y=0.499 aimFrames=44
+C46_v3-quick-film-slow-controls-slime	PET_ROUTE C46 stars=1 deepest=1.03 recoveries=0
+C46_v3-quick-film-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_v3-quick-film-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=11 pads=3 retry=skipped
+C46-wander-slime	PET_WANDER_PASS C46 launches=4 energy=94.00 escaped=0
+C46_v6-wander-slime	PET_WANDER_PASS C46 launches=4 energy=94.00 escaped=0
+C46_offer-tempo-booster-ads	PET_BOOST_AD_PASS C46 Power stop=5 frames=91 no autoplay
+C47_pack-bare-slow-controls-slime	TANK_PAN x=1.547 y=0.870 aimFrames=36
+C47_pack-bare-slow-controls-slime	PET_CONTACT C47 kind=Shuttle hits=1
+C47_pack-bare-slow-controls-slime	PET_CONTACT C47 kind=Spring hits=1
+C47_pack-bare-slow-controls-slime	PET_ROUTE C47 stars=6 deepest=0.00 recoveries=0
+C47_pack-bare-slow-controls-slime	PET_SEALS_PASS C47 mask=7 escaped=32 combo=1
+C47_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C47 fps=30 launches=8 pads=3 retry=free
+C47_pack-fast-controls-slime	TANK_PAN x=1.547 y=0.867 aimFrames=72
+C47_pack-fast-controls-slime	PET_CONTACT C47 kind=Shuttle hits=1
+C47_pack-fast-controls-slime	PET_CONTACT C47 kind=Spring hits=1
+C47_pack-fast-controls-slime	PET_ROUTE C47 stars=6 deepest=0.00 recoveries=0
+C47_pack-fast-controls-slime	PET_SEALS_PASS C47 mask=7 escaped=32 combo=1
+C47_pack-fast-controls-slime	PET_CONTROLS_PASS C47 fps=60 launches=8 pads=3 retry=free
+C47_tab-framed-bare-slow-controls-slime	TANK_PAN x=1.861 y=0.784 aimFrames=36
+C47_tab-framed-bare-slow-controls-slime	PET_CONTACT C47 kind=Shuttle hits=1
+C47_tab-framed-bare-slow-controls-slime	PET_CONTACT C47 kind=Spring hits=1
+C47_tab-framed-bare-slow-controls-slime	PET_ROUTE C47 stars=6 deepest=0.00 recoveries=0
+C47_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C47 mask=7 escaped=32 combo=1
+C47_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C47 fps=30 launches=8 pads=3 retry=free
+C47_rev-quick-film-slow-controls-slime	TANK_PAN x=1.849 y=0.549 aimFrames=32
+C47_rev-quick-film-slow-controls-slime	PET_CONTACT C47 kind=Shuttle hits=1
+C47_rev-quick-film-slow-controls-slime	PET_CONTACT C47 kind=Spring hits=1
+C47_rev-quick-film-slow-controls-slime	PET_ROUTE C47 stars=6 deepest=0.00 recoveries=0
+C47_rev-quick-film-slow-controls-slime	PET_SEALS_PASS C47 mask=7 escaped=32 combo=1
+C47_rev-quick-film-slow-controls-slime	PET_CONTROLS_PASS C47 fps=30 launches=8 pads=3 retry=skipped
+C47-wander-slime	PET_WANDER_PASS C47 launches=10 energy=94.00 escaped=0
+C47_v6-wander-slime	PET_WANDER_PASS C47 launches=10 energy=94.00 escaped=0
+C47_offer-tempo-booster-ads	PET_BOOST_AD_PASS C47 Power stop=4 frames=91 no autoplay
+C48_pack-bare-slow-controls-slime	TANK_PAN x=1.848 y=1.233 aimFrames=56
+C48_pack-bare-slow-controls-slime	PET_CONTACT C48 kind=Belt hits=1
+C48_pack-bare-slow-controls-slime	PET_CONTACT C48 kind=Brittle hits=2
+C48_pack-bare-slow-controls-slime	PET_CONTACT C48 kind=Orbit hits=1
+C48_pack-bare-slow-controls-slime	PET_ROUTE C48 stars=1 deepest=0.00 recoveries=0
+C48_pack-bare-slow-controls-slime	PET_SEALS_PASS C48 mask=7 escaped=32 combo=1
+C48_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C48 fps=30 launches=13 pads=3 retry=free
+C48_pack-fast-controls-slime	TANK_PAN x=1.849 y=1.232 aimFrames=112
+C48_pack-fast-controls-slime	PET_CONTACT C48 kind=Belt hits=1
+C48_pack-fast-controls-slime	PET_CONTACT C48 kind=Brittle hits=2
+C48_pack-fast-controls-slime	PET_CONTACT C48 kind=Orbit hits=1
+C48_pack-fast-controls-slime	PET_ROUTE C48 stars=1 deepest=0.00 recoveries=0
+C48_pack-fast-controls-slime	PET_SEALS_PASS C48 mask=7 escaped=32 combo=1
+C48_pack-fast-controls-slime	PET_CONTROLS_PASS C48 fps=60 launches=13 pads=3 retry=free
+C48_tab-framed-bare-slow-controls-slime	TANK_PAN x=2.151 y=1.097 aimFrames=56
+C48_tab-framed-bare-slow-controls-slime	PET_CONTACT C48 kind=Belt hits=1
+C48_tab-framed-bare-slow-controls-slime	PET_CONTACT C48 kind=Brittle hits=2
+C48_tab-framed-bare-slow-controls-slime	PET_CONTACT C48 kind=Orbit hits=1
+C48_tab-framed-bare-slow-controls-slime	PET_ROUTE C48 stars=1 deepest=0.00 recoveries=0
+C48_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C48 mask=7 escaped=32 combo=1
+C48_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C48 fps=30 launches=13 pads=3 retry=free
+C48_equal-quick-film-bare-slow-controls-slime	TANK_PAN x=2.139 y=0.614 aimFrames=52
+C48_equal-quick-film-bare-slow-controls-slime	PET_CONTACT C48 kind=Belt hits=1
+C48_equal-quick-film-bare-slow-controls-slime	PET_CONTACT C48 kind=Brittle hits=2
+C48_equal-quick-film-bare-slow-controls-slime	PET_CONTACT C48 kind=Orbit hits=1
+C48_equal-quick-film-bare-slow-controls-slime	PET_ROUTE C48 stars=1 deepest=0.00 recoveries=0
+C48_equal-quick-film-bare-slow-controls-slime	PET_SEALS_PASS C48 mask=7 escaped=32 combo=1
+C48_equal-quick-film-bare-slow-controls-slime	PET_CONTROLS_PASS C48 fps=30 launches=13 pads=3 retry=skipped
+C48-wander-slime	PET_WANDER_PASS C48 launches=10 energy=94.00 escaped=0
+C48_v6-wander-slime	PET_WANDER_PASS C48 launches=10 energy=94.00 escaped=0
+C48_offer-tempo-booster-ads	PET_BOOST_AD_PASS C48 Power stop=4 frames=91 no autoplay
+C49_pack-bare-slow-controls-slime	TANK_PAN x=1.849 y=1.211 aimFrames=52
+C49_pack-bare-slow-controls-slime	PET_ROUTE C49 stars=2 deepest=2.79 recoveries=0
+C49_pack-bare-slow-controls-slime	PET_SEALS_PASS C49 mask=7 escaped=32 combo=0
+C49_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C49 fps=30 launches=11 pads=3 retry=free
+C49_pack-fast-controls-slime	TANK_PAN x=1.848 y=1.212 aimFrames=104
+C49_pack-fast-controls-slime	PET_ROUTE C49 stars=2 deepest=2.77 recoveries=0
+C49_pack-fast-controls-slime	PET_SEALS_PASS C49 mask=7 escaped=32 combo=0
+C49_pack-fast-controls-slime	PET_CONTROLS_PASS C49 fps=60 launches=11 pads=3 retry=free
+C49_tab-framed-bare-slow-controls-slime	TANK_PAN x=2.149 y=1.124 aimFrames=52
+C49_tab-framed-bare-slow-controls-slime	PET_ROUTE C49 stars=2 deepest=2.78 recoveries=0
+C49_tab-framed-bare-slow-controls-slime	PET_SEALS_PASS C49 mask=7 escaped=32 combo=0
+C49_tab-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C49 fps=30 launches=11 pads=3 retry=free
+C49-quick-film-slow-controls-slime	TANK_PAN x=2.139 y=0.661 aimFrames=44
+C49-quick-film-slow-controls-slime	PET_CONTACT C49 kind=Orbit hits=1
+C49-quick-film-slow-controls-slime	PET_ROUTE C49 stars=2 deepest=2.78 recoveries=0
+C49-quick-film-slow-controls-slime	PET_SEALS_PASS C49 mask=7 escaped=32 combo=1
+C49-quick-film-slow-controls-slime	PET_CONTROLS_PASS C49 fps=30 launches=11 pads=3 retry=skipped
+C49-wander-slime	PET_WANDER_PASS C49 launches=10 energy=94.00 escaped=0
+C49_v6-wander-slime	PET_WANDER_PASS C49 launches=10 energy=94.00 escaped=0
+C49_offer-tempo-booster-ads	PET_BOOST_AD_PASS C49 Power stop=4 frames=91 no autoplay
+C50_pack-bare-slow-controls-slime	TANK_PAN x=2.090 y=1.212 aimFrames=44
+C50_pack-bare-slow-controls-slime	PET_CONTACT C50 kind=Belt hits=1
+C50_pack-bare-slow-controls-slime	PET_ROUTE C50 stars=1 deepest=3.88 recoveries=0
+C50_pack-bare-slow-controls-slime	PET_SEALS_PASS C50 mask=7 escaped=32 combo=0
+C50_pack-bare-slow-controls-slime	PET_CONTROLS_PASS C50 fps=30 launches=10 pads=3 retry=free
+C50_pack-fast-controls-slime	TANK_PAN x=2.091 y=1.213 aimFrames=88
+C50_pack-fast-controls-slime	PET_CONTACT C50 kind=Belt hits=1
+C50_pack-fast-controls-slime	PET_ROUTE C50 stars=1 deepest=1.04 recoveries=0
+C50_pack-fast-controls-slime	PET_SEALS_PASS C50 mask=7 escaped=32 combo=0
+C50_pack-fast-controls-slime	PET_CONTROLS_PASS C50 fps=60 launches=10 pads=3 retry=free
+C50_wide-framed-bare-slow-controls-slime	TANK_PAN x=2.372 y=1.127 aimFrames=48
+C50_wide-framed-bare-slow-controls-slime	PET_CONTACT C50 kind=Belt hits=1
+C50_wide-framed-bare-slow-controls-slime	PET_ROUTE C50 stars=1 deepest=3.88 recoveries=0
+C50_wide-framed-bare-slow-controls-slime	PET_SEALS_PASS C50 mask=7 escaped=32 combo=0
+C50_wide-framed-bare-slow-controls-slime	PET_CONTROLS_PASS C50 fps=30 launches=10 pads=3 retry=free
+C50_rev-quick-film-bare-slow-controls-slime	TANK_PAN x=2.359 y=0.770 aimFrames=40
+C50_rev-quick-film-bare-slow-controls-slime	PET_CONTACT C50 kind=Belt hits=1
+C50_rev-quick-film-bare-slow-controls-slime	PET_ROUTE C50 stars=1 deepest=2.02 recoveries=0
+C50_rev-quick-film-bare-slow-controls-slime	PET_SEALS_PASS C50 mask=7 escaped=32 combo=0
+C50_rev-quick-film-bare-slow-controls-slime	PET_CONTROLS_PASS C50 fps=30 launches=10 pads=3 retry=skipped
+C50-wander-slime	PET_WANDER_PASS C50 launches=10 energy=94.00 escaped=0
+C50_v6-wander-slime	PET_WANDER_PASS C50 launches=10 energy=94.00 escaped=0
+C50_offer-tempo-booster-ads	PET_BOOST_AD_PASS C50 Power stop=4 frames=91 no autoplay
+C11-free-motion	PET_TEMPO_MOTION_PASS shuttle=(-3.27, 2.03)/(-1.10, -0.06) orbit=ellipse sweep=0.76/-0.73 shutter=window,anti-pinch gap_mm=2.25
+C11-free-motion	PET_FLUX_MOTION_PASS rail=4.31/-4.31/4.00 gel=(1.06, -0.50) rotor=(-3.64, -1.35)/(-0.82, 3.63) spring=-4.91/-1.42
+C11-free-motion	PET_FIELD_MOTION_PASS pole=1.73/-1.71 vortex=0.75/-2.36 belt=2.61/-2.56 pin=(-2.24, 1.98)
+C11-free-motion	PET_FREE_MOTION_PASS normal=2 boosted=1 banks=4 shutter=clear wind=oriented
+C41-resume-controls-slime	PET_RESUME_PASS C41 mask=1 flags=129
+C44-resume-controls-slime	PET_RESUME_PASS C44 mask=1 flags=129
+C47-resume-controls-slime	PET_RESUME_PASS C47 mask=2 flags=130
+C49-resume-controls-slime	PET_RESUME_PASS C49 mask=1 flags=129
+C50-resume-controls-slime	PET_RESUME_PASS C50 mask=1 flags=129
+C10-slow-controls-slime	PET_CONTROLS_PASS C10 fps=30 launches=14 pads=6 retry=free
+C11_prev-bare-slow-controls-slime	TANK_PAN x=0.462 y=0.346 aimFrames=32
+C11_prev-bare-slow-controls-slime	PET_ROUTE C11 stars=5 deepest=0.00 recoveries=0
+C11_prev-bare-slow-controls-slime	PET_SEALS_PASS C11 mask=1 escaped=32 combo=0
+C11_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C11 fps=30 launches=5 pads=1 retry=free
+C12_prev-bare-slow-controls-slime	TANK_PAN x=0.134 y=0.675 aimFrames=16
+C12_prev-bare-slow-controls-slime	PET_ROUTE C12 stars=0 deepest=0.00 recoveries=0
+C12_prev-bare-slow-controls-slime	PET_SEALS_PASS C12 mask=3 escaped=32 combo=0
+C12_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C12 fps=30 launches=3 pads=2 retry=free
+C13_prev-bare-slow-controls-slime	TANK_PAN x=0.284 y=0.494 aimFrames=36
+C13_prev-bare-slow-controls-slime	PET_ROUTE C13 stars=0 deepest=0.00 recoveries=0
+C13_prev-bare-slow-controls-slime	PET_SEALS_PASS C13 mask=3 escaped=32 combo=0
+C13_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C13 fps=30 launches=8 pads=2 retry=free
+C14_prev-bare-slow-controls-slime	TANK_PAN x=0.577 y=0.662 aimFrames=32
+C14_prev-bare-slow-controls-slime	PET_ROUTE C14 stars=0 deepest=0.00 recoveries=0
+C14_prev-bare-slow-controls-slime	PET_SEALS_PASS C14 mask=3 escaped=32 combo=0
+C14_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C14 fps=30 launches=5 pads=2 retry=free
+C15_prev-bare-slow-controls-slime	TANK_PAN x=0.620 y=0.619 aimFrames=48
+C15_prev-bare-slow-controls-slime	PET_CONTACT C15 kind=Brittle hits=2
+C15_prev-bare-slow-controls-slime	PET_ROUTE C15 stars=3 deepest=0.00 recoveries=0
+C15_prev-bare-slow-controls-slime	PET_SEALS_PASS C15 mask=3 escaped=32 combo=0
+C15_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C15 fps=30 launches=9 pads=2 retry=free
+C16_prev-bare-slow-controls-slime	TANK_PAN x=0.437 y=0.428 aimFrames=24
+C16_prev-bare-slow-controls-slime	PET_ROUTE C16 stars=1 deepest=1.93 recoveries=0
+C16_prev-bare-slow-controls-slime	PET_SEALS_PASS C16 mask=3 escaped=32 combo=0
+C16_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C16 fps=30 launches=5 pads=2 retry=free
+C17_prev-bare-slow-controls-slime	TANK_PAN x=0.657 y=0.215 aimFrames=32
+C17_prev-bare-slow-controls-slime	PET_ROUTE C17 stars=0 deepest=2.05 recoveries=0
+C17_prev-bare-slow-controls-slime	PET_SEALS_PASS C17 mask=3 escaped=32 combo=0
+C17_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C17 fps=30 launches=6 pads=2 retry=free
+C18_prev-bare-slow-controls-slime	TANK_PAN x=0.790 y=0.567 aimFrames=36
+C18_prev-bare-slow-controls-slime	PET_ROUTE C18 stars=0 deepest=0.00 recoveries=0
+C18_prev-bare-slow-controls-slime	PET_SEALS_PASS C18 mask=3 escaped=32 combo=0
+C18_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C18 fps=30 launches=7 pads=2 retry=free
+C19_prev-bare-slow-controls-slime	TANK_PAN x=0.683 y=0.907 aimFrames=48
+C19_prev-bare-slow-controls-slime	PET_CONTACT C19 kind=Brittle hits=2
+C19_prev-bare-slow-controls-slime	PET_ROUTE C19 stars=2 deepest=0.00 recoveries=0
+C19_prev-bare-slow-controls-slime	PET_SEALS_PASS C19 mask=7 escaped=32 combo=0
+C19_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C19 fps=30 launches=10 pads=3 retry=free
+C20_prev-bare-slow-controls-slime	TANK_PAN x=0.946 y=0.765 aimFrames=44
+C20_prev-bare-slow-controls-slime	PET_CONTACT C20 kind=Brittle hits=2
+C20_prev-bare-slow-controls-slime	PET_ROUTE C20 stars=4 deepest=1.99 recoveries=0
+C20_prev-bare-slow-controls-slime	PET_SEALS_PASS C20 mask=7 escaped=32 combo=0
+C20_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C20 fps=30 launches=10 pads=3 retry=free
+C21_prev-bare-slow-controls-slime	TANK_PAN x=0.891 y=0.647 aimFrames=28
+C21_prev-bare-slow-controls-slime	PET_CONTACT C21 kind=Belt hits=1
+C21_prev-bare-slow-controls-slime	PET_ROUTE C21 stars=3 deepest=0.00 recoveries=0
+C21_prev-bare-slow-controls-slime	PET_SEALS_PASS C21 mask=7 escaped=32 combo=0
+C21_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C21 fps=30 launches=6 pads=3 retry=free
+C22_prev-bare-slow-controls-slime	TANK_PAN x=0.695 y=1.100 aimFrames=48
+C22_prev-bare-slow-controls-slime	PET_ROUTE C22 stars=0 deepest=0.00 recoveries=0
+C22_prev-bare-slow-controls-slime	PET_SEALS_PASS C22 mask=7 escaped=32 combo=0
+C22_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C22 fps=30 launches=9 pads=3 retry=free
+C23_prev-bare-slow-controls-slime	TANK_PAN x=1.036 y=0.816 aimFrames=40
+C23_prev-bare-slow-controls-slime	PET_ROUTE C23 stars=0 deepest=0.00 recoveries=0
+C23_prev-bare-slow-controls-slime	PET_SEALS_PASS C23 mask=7 escaped=32 combo=0
+C23_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C23 fps=30 launches=8 pads=3 retry=free
+C24_prev-bare-slow-controls-slime	TANK_PAN x=1.012 y=0.463 aimFrames=40
+C24_prev-bare-slow-controls-slime	PET_ROUTE C24 stars=1 deepest=3.91 recoveries=0
+C24_prev-bare-slow-controls-slime	PET_SEALS_PASS C24 mask=7 escaped=32 combo=0
+C24_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C24 fps=30 launches=9 pads=3 retry=free
+C25_prev-bare-slow-controls-slime	TANK_PAN x=1.166 y=0.853 aimFrames=68
+C25_prev-bare-slow-controls-slime	PET_CONTACT C25 kind=Belt hits=1
+C25_prev-bare-slow-controls-slime	PET_CONTACT C25 kind=Brittle hits=2
+C25_prev-bare-slow-controls-slime	PET_CONTACT C25 kind=Bounce hits=1
+C25_prev-bare-slow-controls-slime	PET_ROUTE C25 stars=1 deepest=0.00 recoveries=0
+C25_prev-bare-slow-controls-slime	PET_SEALS_PASS C25 mask=7 escaped=32 combo=1
+C25_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C25 fps=30 launches=14 pads=3 retry=free
+C26_prev-bare-slow-controls-slime	TANK_PAN x=1.241 y=0.673 aimFrames=48
+C26_prev-bare-slow-controls-slime	PET_ROUTE C26 stars=3 deepest=3.09 recoveries=0
+C26_prev-bare-slow-controls-slime	PET_SEALS_PASS C26 mask=7 escaped=32 combo=0
+C26_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C26 fps=30 launches=10 pads=3 retry=free
+C27_prev-bare-slow-controls-slime	TANK_PAN x=1.288 y=1.171 aimFrames=64
+C27_prev-bare-slow-controls-slime	PET_ROUTE C27 stars=4 deepest=0.00 recoveries=0
+C27_prev-bare-slow-controls-slime	PET_SEALS_PASS C27 mask=7 escaped=32 combo=0
+C27_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C27 fps=30 launches=13 pads=3 retry=free
+C28_prev-bare-slow-controls-slime	TANK_PAN x=1.326 y=1.118 aimFrames=68
+C28_prev-bare-slow-controls-slime	PET_CONTACT C28 kind=Belt hits=1
+C28_prev-bare-slow-controls-slime	PET_CONTACT C28 kind=Brittle hits=2
+C28_prev-bare-slow-controls-slime	PET_ROUTE C28 stars=1 deepest=0.00 recoveries=0
+C28_prev-bare-slow-controls-slime	PET_SEALS_PASS C28 mask=7 escaped=32 combo=0
+C28_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C28 fps=30 launches=13 pads=3 retry=free
+C29_prev-bare-slow-controls-slime	TANK_PAN x=1.507 y=0.735 aimFrames=52
+C29_prev-bare-slow-controls-slime	PET_ROUTE C29 stars=1 deepest=1.17 recoveries=0
+C29_prev-bare-slow-controls-slime	PET_SEALS_PASS C29 mask=7 escaped=32 combo=0
+C29_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C29 fps=30 launches=11 pads=3 retry=free
+C30_prev-bare-slow-controls-slime	TANK_PAN x=1.645 y=1.149 aimFrames=48
+C30_prev-bare-slow-controls-slime	PET_CONTACT C30 kind=Belt hits=1
+C30_prev-bare-slow-controls-slime	PET_ROUTE C30 stars=2 deepest=2.00 recoveries=0
+C30_prev-bare-slow-controls-slime	PET_SEALS_PASS C30 mask=7 escaped=32 combo=0
+C30_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C30 fps=30 launches=10 pads=3 retry=free
+C31_prev-bare-slow-controls-slime	TANK_PAN x=1.119 y=0.960 aimFrames=48
+C31_prev-bare-slow-controls-slime	PET_CONTACT C31 kind=Belt hits=1
+C31_prev-bare-slow-controls-slime	PET_CONTACT C31 kind=Spring hits=2
+C31_prev-bare-slow-controls-slime	PET_CONTACT C31 kind=Bounce hits=3
+C31_prev-bare-slow-controls-slime	PET_ROUTE C31 stars=3 deepest=0.00 recoveries=0
+C31_prev-bare-slow-controls-slime	PET_SEALS_PASS C31 mask=7 escaped=32 combo=2
+C31_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C31 fps=30 launches=9 pads=3 retry=free
+C32_prev-bare-slow-controls-slime	TANK_PAN x=1.102 y=1.255 aimFrames=56
+C32_prev-bare-slow-controls-slime	PET_CONTACT C32 kind=Spring hits=1
+C32_prev-bare-slow-controls-slime	PET_ROUTE C32 stars=0 deepest=0.00 recoveries=0
+C32_prev-bare-slow-controls-slime	PET_SEALS_PASS C32 mask=7 escaped=32 combo=1
+C32_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C32 fps=30 launches=12 pads=3 retry=free
+C33_prev-bare-slow-controls-slime	TANK_PAN x=1.446 y=1.154 aimFrames=80
+C33_prev-bare-slow-controls-slime	PET_CONTACT C33 kind=Brittle hits=2
+C33_prev-bare-slow-controls-slime	PET_CONTACT C33 kind=Spring hits=2
+C33_prev-bare-slow-controls-slime	PET_ROUTE C33 stars=7 deepest=0.00 recoveries=0
+C33_prev-bare-slow-controls-slime	PET_SEALS_PASS C33 mask=7 escaped=32 combo=1
+C33_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C33 fps=30 launches=17 pads=3 retry=free
+C34_prev-bare-slow-controls-slime	TANK_PAN x=1.358 y=1.012 aimFrames=48
+C34_prev-bare-slow-controls-slime	PET_CONTACT C34 kind=Spring hits=1
+C34_prev-bare-slow-controls-slime	PET_ROUTE C34 stars=3 deepest=0.00 recoveries=0
+C34_prev-bare-slow-controls-slime	PET_SEALS_PASS C34 mask=7 escaped=32 combo=1
+C34_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C34 fps=30 launches=10 pads=3 retry=free
+C35_prev-bare-slow-controls-slime	TANK_PAN x=1.434 y=0.939 aimFrames=56
+C35_prev-bare-slow-controls-slime	PET_CONTACT C35 kind=Belt hits=1
+C35_prev-bare-slow-controls-slime	PET_CONTACT C35 kind=Spring hits=4
+C35_prev-bare-slow-controls-slime	PET_CONTACT C35 kind=Spring hits=1
+C35_prev-bare-slow-controls-slime	PET_CONTACT C35 kind=Bounce hits=1
+C35_prev-bare-slow-controls-slime	PET_ROUTE C35 stars=3 deepest=0.00 recoveries=0
+C35_prev-bare-slow-controls-slime	PET_SEALS_PASS C35 mask=7 escaped=32 combo=5
+C35_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C35 fps=30 launches=13 pads=3 retry=free
+C36_prev-bare-slow-controls-slime	TANK_PAN x=1.524 y=0.759 aimFrames=52
+C36_prev-bare-slow-controls-slime	PET_ROUTE C36 stars=2 deepest=1.01 recoveries=0
+C36_prev-bare-slow-controls-slime	PET_SEALS_PASS C36 mask=7 escaped=32 combo=0
+C36_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C36 fps=30 launches=11 pads=3 retry=free
+C37_prev-bare-slow-controls-slime	TANK_PAN x=1.523 y=1.272 aimFrames=44
+C37_prev-bare-slow-controls-slime	PET_CONTACT C37 kind=Brittle hits=2
+C37_prev-bare-slow-controls-slime	PET_ROUTE C37 stars=0 deepest=0.00 recoveries=0
+C37_prev-bare-slow-controls-slime	PET_SEALS_PASS C37 mask=7 escaped=32 combo=0
+C37_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C37 fps=30 launches=8 pads=3 retry=free
+C38_prev-bare-slow-controls-slime	TANK_PAN x=1.173 y=1.719 aimFrames=68
+C38_prev-bare-slow-controls-slime	PET_CONTACT C38 kind=Spring hits=2
+C38_prev-bare-slow-controls-slime	PET_ROUTE C38 stars=3 deepest=0.00 recoveries=0
+C38_prev-bare-slow-controls-slime	PET_SEALS_PASS C38 mask=7 escaped=32 combo=1
+C38_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C38 fps=30 launches=15 pads=3 retry=free
+C39_prev-bare-slow-controls-slime	TANK_PAN x=1.720 y=1.023 aimFrames=52
+C39_prev-bare-slow-controls-slime	PET_CONTACT C39 kind=Spring hits=1
+C39_prev-bare-slow-controls-slime	PET_ROUTE C39 stars=2 deepest=1.73 recoveries=0
+C39_prev-bare-slow-controls-slime	PET_SEALS_PASS C39 mask=7 escaped=32 combo=1
+C39_prev-bare-slow-controls-slime	PET_CONTROLS_PASS C39 fps=30 launches=11 pads=3 retry=free
+C40-bare-slow-controls-slime	TANK_PAN x=1.920 y=1.161 aimFrames=55
+C40-bare-slow-controls-slime	PET_CONTACT C40 kind=Rotor hits=1
+C40-bare-slow-controls-slime	PET_ROUTE C40 stars=0 deepest=1.17 recoveries=0
+C40-bare-slow-controls-slime	PET_SEALS_PASS C40 mask=7 escaped=32 combo=1
+C40-bare-slow-controls-slime	PET_CONTROLS_PASS C40 fps=30 launches=11 pads=3 retry=free
+C46_glance121v6-quick-rim-bare-slow-controls-slime	TANK_PAN x=1.520 y=0.997 aimFrames=48
+C46_glance121v6-quick-rim-bare-slow-controls-slime	PET_ROUTE C46 stars=5 deepest=1.03 recoveries=0
+C46_glance121v6-quick-rim-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance121v6-quick-rim-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=12 pads=3 retry=skipped
+C46_glance121v6-quick-rim-fast-controls-slime	TANK_PAN x=1.519 y=0.999 aimFrames=88
+C46_glance121v6-quick-rim-fast-controls-slime	PET_ROUTE C46 stars=1 deepest=1.10 recoveries=0
+C46_glance121v6-quick-rim-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance121v6-quick-rim-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=11 pads=3 retry=skipped
+C46_glance123v6-quick-rim-bare-slow-controls-slime	TANK_PAN x=1.520 y=0.997 aimFrames=48
+C46_glance123v6-quick-rim-bare-slow-controls-slime	PET_ROUTE C46 stars=5 deepest=1.03 recoveries=0
+C46_glance123v6-quick-rim-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance123v6-quick-rim-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=12 pads=3 retry=skipped
+C46_glance123v6-quick-rim-fast-controls-slime	TANK_PAN x=1.519 y=0.999 aimFrames=88
+C46_glance123v6-quick-rim-fast-controls-slime	PET_ROUTE C46 stars=1 deepest=1.10 recoveries=0
+C46_glance123v6-quick-rim-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance123v6-quick-rim-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=11 pads=3 retry=skipped
+C46_glance124v6-quick-rim-bare-slow-controls-slime	TANK_PAN x=1.520 y=0.995 aimFrames=48
+C46_glance124v6-quick-rim-bare-slow-controls-slime	PET_ROUTE C46 stars=1 deepest=1.03 recoveries=0
+C46_glance124v6-quick-rim-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance124v6-quick-rim-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=12 pads=3 retry=skipped
+C46_glance124v6-quick-rim-fast-controls-slime	TANK_PAN x=1.519 y=0.998 aimFrames=88
+C46_glance124v6-quick-rim-fast-controls-slime	PET_ROUTE C46 stars=1 deepest=1.10 recoveries=0
+C46_glance124v6-quick-rim-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance124v6-quick-rim-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=11 pads=3 retry=skipped
+C46_glance125v6-quick-rim-bare-slow-controls-slime	TANK_PAN x=1.520 y=0.996 aimFrames=48
+C46_glance125v6-quick-rim-bare-slow-controls-slime	PET_ROUTE C46 stars=1 deepest=1.03 recoveries=0
+C46_glance125v6-quick-rim-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance125v6-quick-rim-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=12 pads=3 retry=skipped
+C46_glance125v6-quick-rim-fast-controls-slime	TANK_PAN x=1.519 y=0.995 aimFrames=88
+C46_glance125v6-quick-rim-fast-controls-slime	PET_ROUTE C46 stars=1 deepest=1.10 recoveries=0
+C46_glance125v6-quick-rim-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance125v6-quick-rim-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=11 pads=3 retry=skipped
+C46_glance126v6-quick-rim-bare-slow-controls-slime	TANK_PAN x=1.520 y=0.996 aimFrames=48
+C46_glance126v6-quick-rim-bare-slow-controls-slime	PET_ROUTE C46 stars=1 deepest=1.03 recoveries=0
+C46_glance126v6-quick-rim-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance126v6-quick-rim-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=12 pads=3 retry=skipped
+C46_glance126v6-quick-rim-fast-controls-slime	TANK_PAN x=1.520 y=0.997 aimFrames=96
+C46_glance126v6-quick-rim-fast-controls-slime	PET_ROUTE C46 stars=1 deepest=1.10 recoveries=0
+C46_glance126v6-quick-rim-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance126v6-quick-rim-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=12 pads=3 retry=skipped
+C46_glance132v6-quick-rim-bare-slow-controls-slime	TANK_PAN x=1.520 y=0.989 aimFrames=44
+C46_glance132v6-quick-rim-bare-slow-controls-slime	PET_ROUTE C46 stars=1 deepest=1.03 recoveries=0
+C46_glance132v6-quick-rim-bare-slow-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance132v6-quick-rim-bare-slow-controls-slime	PET_CONTROLS_PASS C46 fps=30 launches=11 pads=3 retry=skipped
+C46_glance132v6-quick-rim-fast-controls-slime	TANK_PAN x=1.520 y=0.995 aimFrames=88
+C46_glance132v6-quick-rim-fast-controls-slime	PET_ROUTE C46 stars=1 deepest=1.10 recoveries=0
+C46_glance132v6-quick-rim-fast-controls-slime	PET_SEALS_PASS C46 mask=7 escaped=32 combo=0
+C46_glance132v6-quick-rim-fast-controls-slime	PET_CONTROLS_PASS C46 fps=60 launches=11 pads=3 retry=skipped
+C42_equal-quick-film-bare-slow-controls-slime	SLIME LAUNCH coghe.pet.c42 #7 t=8.93s held=0.13s screen (215, 466)->(215, 387) power=100 % speed=2.72 m/s v=(0.00, 2.72, 0.00) from=(-0.015, -0.285, 0.000)
+C42_equal-quick-film-bare-slow-controls-slime	FREE_AT n=6 x=1200 y=15 mask=3 bank=1 cracks=0 air=1.00 t=8.80
+C42_equal-quick-film-bare-slow-controls-slime	PET_SLIME_QA lesson=41 shot=7 angle=90 power=1 t=8.80
+C42_equal-quick-film-bare-slow-controls-slime	FREE_AT n=7 x=1200 y=1975 mask=3 bank=1 cracks=0 air=1.00 t=9.83
+C42_equal-quick-film-bare-slow-controls-slime	PET_CONTROLS_PASS C42 fps=30 launches=10 pads=3 retry=skipped
+C42_off-quick-film-bare-slow-controls-slime	SLIME LAUNCH coghe.pet.c42 #7 t=7.67s held=0.13s screen (215, 466)->(215, 387) power=100 % speed=2.72 m/s v=(0.00, 2.72, 0.00) from=(-0.015, -0.285, 0.000)
+C42_off-quick-film-bare-slow-controls-slime	FREE_AT n=6 x=1200 y=14 mask=3 bank=1 cracks=0 air=1.00 t=7.53
+C42_off-quick-film-bare-slow-controls-slime	PET_SLIME_QA lesson=41 shot=7 angle=90 power=1 t=7.53
+C42_off-quick-film-bare-slow-controls-slime	FREE_AT n=7 x=840 y=9 mask=3 bank=1 cracks=0 air=1.00 t=9.53
+C42_off-quick-film-bare-slow-controls-slime	PET_CONTROLS_FAIL C42 replay ended before exit
+C48_equal-quick-film-bare-slow-controls-slime	SLIME LAUNCH coghe.pet.c48 #3 t=3.83s held=0.13s screen (215, 466)->(138, 466) power=100 % speed=3.40 m/s v=(3.40, 0.00, 0.00) from=(-1.368, 0.138, 0.000)
+C48_equal-quick-film-bare-slow-controls-slime	FREE_AT n=2 x=147 y=439 mask=1 bank=0 cracks=0 air=1.00 t=3.70
+C48_equal-quick-film-bare-slow-controls-slime	PET_SLIME_QA lesson=47 shot=3 angle=0 power=1 t=3.70
+C48_equal-quick-film-bare-slow-controls-slime	FREE_AT n=3 x=3013 y=137 mask=1 bank=0 cracks=0 air=1.00 t=4.73
+C48_equal-quick-film-bare-slow-controls-slime	PET_CONTROLS_PASS C48 fps=30 launches=13 pads=3 retry=skipped
+C48_off-quick-film-bare-slow-controls-slime	SLIME LAUNCH coghe.pet.c48 #3 t=5.37s held=0.13s screen (215, 466)->(138, 466) power=100 % speed=3.40 m/s v=(3.40, 0.00, 0.00) from=(-1.369, 0.138, 0.000)
+C48_off-quick-film-bare-slow-controls-slime	FREE_AT n=2 x=146 y=438 mask=1 bank=0 cracks=0 air=1.00 t=5.23
+C48_off-quick-film-bare-slow-controls-slime	PET_SLIME_QA lesson=47 shot=3 angle=0 power=1 t=5.23
+C48_off-quick-film-bare-slow-controls-slime	FREE_AT n=3 x=897 y=439 mask=1 bank=0 cracks=0 air=1.00 t=6.27
+C48_off-quick-film-bare-slow-controls-slime	PET_CONTROLS_FAIL C48 replay ended before exit
+C50_equal-quick-film-bare-slow-controls-slime	SLIME LAUNCH coghe.pet.c50 #10 t=13.30s held=0.13s screen (215, 466)->(225, 392) power=100 % speed=3.40 m/s v=(-0.47, 3.37, 0.00) from=(1.275, -0.281, 0.000)
+C50_equal-quick-film-bare-slow-controls-slime	FREE_AT n=9 x=2915 y=18 mask=7 bank=0 cracks=0 air=0.66 t=13.17
+C50_equal-quick-film-bare-slow-controls-slime	PET_SLIME_QA lesson=49 shot=10 angle=98 power=1 t=13.17
+C50_equal-quick-film-bare-slow-controls-slime	PET_CONTROLS_PASS C50 fps=30 launches=10 pads=3 retry=skipped
+C50_off-quick-film-bare-slow-controls-slime	SLIME LAUNCH coghe.pet.c50 #10 t=14.43s held=0.13s screen (215, 466)->(225, 392) power=100 % speed=3.40 m/s v=(-0.47, 3.37, 0.00) from=(1.271, -0.282, 0.000)
+C50_off-quick-film-bare-slow-controls-slime	FREE_AT n=9 x=2911 y=18 mask=7 bank=0 cracks=0 air=0.43 t=14.30
+C50_off-quick-film-bare-slow-controls-slime	PET_SLIME_QA lesson=49 shot=10 angle=98 power=1 t=14.30
+C50_off-quick-film-bare-slow-controls-slime	FREE_AT n=10 x=2614 y=9 mask=7 bank=0 cracks=0 air=0.97 t=15.40
+C50_off-quick-film-bare-slow-controls-slime	PET_CONTROLS_FAIL C50 replay ended before exit
+PetAdPolicy	PET_AD_POLICY_PASS 177 checks, demo only
+PetRewards-v20	PET_REWARDS_PASS 501 checks
+PetGlassIntro	PET_GLASS_INTRO_PASS 9258 checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs
+PetCampaign-v20	PetCampaign: 22693 checks passed
+PetLife	PASS 212792 Pet Life assertions
+gestures	21 non-Slime lessons, 1512 solves at 15/30/60/120 Hz including all ranks, wander, cancel and re-entry
+Unity Editor	PET_CLEARANCE C41 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C41 locks=3 pads=7 recall=6 sockets=ok
+Unity Editor	PET_EXIT C41 pads=7 minGapMM=486.0
+Unity Editor	PET_TEMPO C41 swept_gap_mm=145.0 rim_gap_mm=491.5
+Unity Editor	PET_CLEARANCE C42 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C42 locks=3 pads=7 recall=6 sockets=ok
+Unity Editor	PET_EXIT C42 pads=7 minGapMM=507.5
+Unity Editor	PET_TEMPO C42 swept_gap_mm=121.0 rim_gap_mm=360.0
+Unity Editor	PET_CLEARANCE C43 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C43 locks=3 pads=7 recall=6 sockets=ok
+Unity Editor	PET_EXIT C43 pads=7 minGapMM=108.0
+Unity Editor	PET_TEMPO C43 swept_gap_mm=132.0 rim_gap_mm=71.5
+Unity Editor	PET_CLEARANCE C44 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C44 locks=3 pads=8 recall=6 sockets=ok
+Unity Editor	PET_EXIT C44 pads=8 minGapMM=492.0
+Unity Editor	PET_TEMPO C44 swept_gap_mm=140.5 rim_gap_mm=467.5
+Unity Editor	PET_CLEARANCE C45 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C45 locks=3 pads=7 recall=6 sockets=ok
+Unity Editor	PET_EXIT C45 pads=7 minGapMM=537.0
+Unity Editor	PET_TEMPO C45 swept_gap_mm=274.0 rim_gap_mm=542.5
+Unity Editor	PET_CLEARANCE C46 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C46 locks=3 pads=9 recall=7 sockets=ok
+Unity Editor	PET_EXIT C46 pads=9 minGapMM=713.5
+Unity Editor	PET_TEMPO C46 swept_gap_mm=141.4 rim_gap_mm=400.2
+Unity Editor	PET_CLEARANCE C47 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C47 locks=3 pads=8 recall=6 sockets=ok
+Unity Editor	PET_EXIT C47 pads=8 minGapMM=422.5
+Unity Editor	PET_TEMPO C47 swept_gap_mm=184.0 rim_gap_mm=91.0
+Unity Editor	PET_CLEARANCE C48 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C48 locks=3 pads=8 recall=6 sockets=ok
+Unity Editor	PET_EXIT C48 pads=8 minGapMM=368.0
+Unity Editor	PET_TEMPO C48 swept_gap_mm=163.0 rim_gap_mm=373.5
+Unity Editor	PET_CLEARANCE C49 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C49 locks=3 pads=10 recall=7 sockets=ok
+Unity Editor	PET_EXIT C49 pads=10 minGapMM=688.0
+Unity Editor	PET_TEMPO C49 swept_gap_mm=124.5 rim_gap_mm=582.5
+Unity Editor	PET_CLEARANCE C50 nodes=32 mm=8.25
+Unity Editor	PET_FIELD C50 locks=3 pads=11 recall=7 sockets=ok
+Unity Editor	PET_EXIT C50 pads=11 minGapMM=743.5
+Unity Editor	PET_TEMPO C50 swept_gap_mm=143.5 rim_gap_mm=239.2

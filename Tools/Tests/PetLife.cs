@@ -20,7 +20,7 @@ static class PetLifeChecks
         var m=new PetLifeModel(dir,()=>clock,"0123456789abcdef0123456789abcdef");
         Check(!m.CanTrain && !m.Feed(0) && m.Data.Age==0 && !m.Data.Intro);
         m.Data.Age=4;
-        if(guided)Check(m.StartGlassStory());
+        if(guided)Check(PetArchiveFixture.StartPriorHousehold(m));
         else {m.Data.Intro=true;Check(m.Save());}
         return m;
     }
@@ -881,7 +881,7 @@ static class PetLifeChecks
                 PetLifeModel ReloadPet()=>new PetLifeModel(dir,()=>now,seed);
                 var m=ReloadPet();
                 m.Data.Age=1;
-                Check(m.StartGlassStory());
+                Check(PetArchiveFixture.StartPriorHousehold(m));
                 for(int room=0;room<3;room++)Check(m.CompleteGlassRoom(room));
                 Check(m.NoticeHunger() && m.Feed(0));
                 Bath(m);

@@ -18,6 +18,7 @@ Shader "AlienPet/PetLife/GlassHouse"
                 float4 _Bay;   // half extents, centre y, outlet side
                 float4 _Pulse; // rebound strips in mechanism order
                 float4 _Wind;  // fan rotor, time, motor
+                float4 _AirDrift; // keep the glass still under a travelling fan
                 float4 _Bore;  // outlet xy, open, radius
             CBUFFER_END
             struct In {
@@ -195,7 +196,7 @@ Shader "AlienPet/PetLife/GlassHouse"
                 float trace=band(frac((u+102.*v.y)/158.75)-.5,.21,.035);
                 float arrow=band(frac((u+lane*38.)/105.83333)-.5,.026,.016);
                 float vane=arrow*band(lane,.31,.055);
-                half3 c=Glass(i.p.xyz);
+                half3 c=Glass(i.p.xyz+_AirDrift.xyz);
                 return c+_Wind.w*(half3(.012,.073,.21)*(1.-lane)+half3(.17,.44,.63)*(rays*(.13+.57*trace)+vane));
             }
             half3 Rotor(Vary i){

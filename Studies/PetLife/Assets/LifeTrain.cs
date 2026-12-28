@@ -135,7 +135,7 @@ namespace AlienPet.Abyss
             }
             if(Round("rotate",352,47)){
                 CancelInput();Sound("game_retry",.32f);
-                if(campaign)RetryRoom();else SetupExercise();
+                if(campaign)RetryRoom();else {MetricRetry();SetupExercise();}
                 return true;
             }
             return false;
@@ -151,6 +151,7 @@ namespace AlienPet.Abyss
         void EndRun(int score=0){
             if(finishAt==0){
                 if(!m.Win(arcadeScore:score))return;
+                MetricEnd(true,"complete");
                 finishAt=clock+.72f;
                 if(!d.Run.Arcade)Sound("game_win");
             }
@@ -214,7 +215,7 @@ namespace AlienPet.Abyss
                 if(Pool.HoldingRecall)Meter(98,794,194,recallHeld/RecallSeconds,Lilac,5);
                 return;
             }
-            if(AdLab && ReadBoostOffer())return;
+            if(Offers && ReadBoostOffer())return;
             var pos=ui.Pixel(p.X,p.Y);
             if(p.Down&&p.Y>80&&p.Y<750){
                 s.PetExtraSpeed=MaxJumpBonus;
@@ -299,7 +300,9 @@ namespace AlienPet.Abyss
                     if(run.Arcade)gameRecord=run.ArcadeScore>GameBest(lesson);
                     System.Array.Copy(d.Stats,prePrizeStats,4);
                 }
+                int priorDrops=d.Drops;
                 if(a==1&&m.Reward(bonus,run.Id)){
+                    MetricDrops("training",d.Drops-priorDrops);
                     RecordAdWin(run);
                     campaignWon=false;PrepareReceipt();
                     trainingReceipt=m.LastTrainingXP>0?"+"+m.LastTrainingXP+" XP":null;
@@ -327,11 +330,15 @@ namespace AlienPet.Abyss
                 else if(Button("All mini games",37,696,316,56))Go(Page.Train);
                 return;
             }
-            ui.Station(22,494,346,159);
+            if(d.Paced && d.Stage<PetLifeModel.MaxStage){
+                GrowthLabels();
+                ui.Station(22,468,346,185);
+                ui.Text(growthLabel,195,490,16,SignalUI,true);
+            }else ui.Station(22,494,346,159);
             ui.Text(statReceipt,195,522,Min(18,535f/Max(1,statReceipt.Length)),LabelUI,true);
             // The quota can change while this screen is open. Use only the
             // committed payout, including a claim resumed after relaunch.
-            bool xp=HasRecords && trainingReceipt!=null;
+            bool xp=trainingReceipt!=null;
             int columns=1+(d.Stage<PetLifeModel.MaxStage?1:0)+(xp?1:0);
             int units=m.LastTrainingUnits*(receiptDoubled?2:1);
             float drop=195-(columns-1)*55;

@@ -7,6 +7,8 @@ namespace AlienPet.Abyss
 {
     public sealed partial class LifeGame
     {
+        int drillsShown=-1;
+        string firstDrillLabel;
         // Cards route to existing challenge paths. The three lesson packs keep
         // their ranks and save slots. Glass rooms belong only to Campaign.
         const int ShelfDrag=127;
@@ -154,6 +156,13 @@ namespace AlienPet.Abyss
             }
             ui.Box(49,693,292,39,19,C(0x0a3443));
             if(d.Need[3]<40)Caption("Low spirits   ·   Try a toy first",712,Gold);
+            else if(m.FirstDrillsLeft>0){
+                if(drillsShown!=m.FirstDrillsLeft){
+                    drillsShown=m.FirstDrillsLeft;
+                    firstDrillLabel="+"+PetLifeModel.TrainingXP+" XP per win   ·   "+drillsShown+" left";
+                }
+                Caption(firstDrillLabel,712,Mint);
+            }
             else if(HasRecords)TrainingBonusLine(712);
             else Caption("Swipe for more mini games",712,SubUI);
         }

@@ -22,17 +22,13 @@ namespace AlienPet.Abyss
         readonly float[] spreadNext=new float[Drops*Channels];
         PetInkMix spreading;
         float spreadLeft;
-        bool hasPigment, transparent;
+        bool hasPigment;
         Color oldInk;
-        static readonly int DstBlend=Shader.PropertyToID("_DstBlend"), TintInk=Shader.PropertyToID("_TintInk");
-        internal bool ClearSurface=>transparent;
-        void Transparency(bool clear){
-            if(transparent==clear)return;
-            transparent=clear;
-            ink.SetFloat(DstBlend,clear?(float)BlendMode.OneMinusSrcAlpha:0);
-            ink.renderQueue=clear?(int)RenderQueue.Transparent:(int)RenderQueue.Geometry;
-            ink.SetOverrideTag("RenderType",clear?"Transparent":"Opaque");
-        }
+        static readonly int TintInk=Shader.PropertyToID("_TintInk");
+#if UNITY_STANDALONE
+        internal bool OpaqueInk => ink.renderQueue==(int)RenderQueue.Geometry &&
+            ink.GetTag("RenderType",false)=="Opaque" && !ink.HasProperty("_DstBlend");
+#endif
 
         partial void InkSite(int index,Vector3 point)=>inkSites[index]=point;
 
@@ -150,7 +146,6 @@ namespace AlienPet.Abyss
                 oldInk=legacy;
             }
             if(mask==0){
-                Transparency(false);
                 if(hasPigment)ink.SetFloat(DyeOnId,0);
                 hasPigment=false;
                 return;
@@ -186,14 +181,7 @@ namespace AlienPet.Abyss
                 mass[i]=dose;
             }
             ink.SetVectorArray(SitesId,sites);
-            if(changed){
-                ink.SetVectorArray(MassId,mass);
-                Vector4 totals=Vector4.zero;
-                for(int i=0;i<Drops;i++)totals+=mass[i];
-                float clarity=0;
-                for(int k=0;k<Channels;k++)clarity+=totals[k]*finishes[k].w;
-                Transparency(clarity/Drops>.02f);
-            }
+            if(changed)ink.SetVectorArray(MassId,mass);
             if(!hasPigment)ink.SetFloat(DyeOnId,1);
             hasPigment=true;
         }

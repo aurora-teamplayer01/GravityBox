@@ -13,10 +13,14 @@ namespace AlienPet.Abyss
         readonly (PetInkMix Mix,bool Reset)[] inkHistory=new (PetInkMix,bool)[12];
         int inkSteps,inkChoice,inkReplace;
         bool inkReset,inkFromHome,inkFromTraining;
+        Lineage inkSpecimen;
+        // Leave room below the front edge of the broad adult footprint.
+        float InkDeck=>ViewedForm().Stage>0?473:488;
         const int InkDrag=1;
         const float InkDose=2.5f;
 
         void BeginInking(){
+            inkSpecimen=null;
             inkDraft=d.Ink.Copy();
             System.Array.Clear(inkHistory,0,inkHistory.Length);
             inkChoice=1;inkReplace=-1;inkSteps=0;inkReset=false;
@@ -50,9 +54,39 @@ namespace AlienPet.Abyss
             return pet.InkContact(world.View,ui,tip.x,tip.y,out local);
         }
 
+#if PET_AD_LAB || UNITY_STANDALONE
+        // Lab-only fitting room. Display a sample body, never replace the
+        // active model, its album or its save. Keep the same unsaved ink mix.
+        void InkSample(){
+            if(d.Guided)return;
+            bool enabled=AdLab;
+#if UNITY_STANDALONE
+            enabled|=qa!=null && qa.EndsWith("sample-ink-checks",System.StringComparison.Ordinal);
+#endif
+            if(!enabled)return;
+            int index;
+            if(inkSpecimen==null){
+                if(!Button("Try E10",275,24,100,48))return;
+                index=4;
+            }else{
+                int count=LifeAtlasSamples.Counts[LifeAtlasSamples.Families];
+                if(Round("back",43,144))index=(inkSpecimen.Species+count-1)%count;
+                else if(Round("arrow",347,144))index=(inkSpecimen.Species+1)%count;
+                else return;
+            }
+            var sample=LifeAtlasSamples.Make(LifeAtlasSamples.Families,index);
+            inkSpecimen=sample.Data.Album[PetLifeModel.MaxStage].Body;
+        }
+#endif
+
         void Dye(){
-            if(Top("Ink Lab",inkFromTraining?Page.Train:inkFromHome?Page.Home:Page.Album)){inkFromHome=inkFromTraining=false;return;}
-            py=488;factor=PhotoScale(d.Stage,false);
+            if(Top(inkSpecimen==null?"Ink Lab":"E10 preview",inkFromTraining?Page.Train:inkFromHome?Page.Home:Page.Album)){
+                inkSpecimen=null;inkFromHome=inkFromTraining=false;return;
+            }
+#if PET_AD_LAB || UNITY_STANDALONE
+            InkSample();
+#endif
+            py=InkDeck;factor=PhotoScale(ViewedForm(),false);
             if(p.Down){hold=0;drag=-1;}
             for(int i=0;i<COgheInks.Catalog.Length;i++){
                 if(!Hit(22+58*(i%6),583+67*(i/6),56,62))continue;
@@ -104,9 +138,17 @@ namespace AlienPet.Abyss
                 inkDraft.Clear();inkReplace=-1;inkReset=true;
                 Sound("wash_rinse",.22f);
             }
-            if(InkAction("Done",234,132,true)){
+            if(InkAction(inkSpecimen==null?"Done":"My pet",234,132,true)){
+                if(inkSpecimen!=null){
+                    inkSpecimen=null;
+                    py=InkDeck;factor=PhotoScale(d.Stage,false);
+                    return;
+                }
                 if(!inkReset && inkDraft.SameAs(d.Ink)){Go(inkFromTraining?Page.Train:Page.Home);inkFromHome=inkFromTraining=false;return;}
                 if(CommitInk(inkDraft)){
+#if PET_PLAY
+                    PetLive.Metrics.Event(inkDraft.Empty?"style_rinse":"style_inject","stage",d.Stage);
+#endif
                     Go(inkFromTraining?Page.Train:Page.Home);
                     inkFromHome=inkFromTraining=false;
                     React(Act.Joy);Sound("creature_happy",.45f);
@@ -116,18 +158,18 @@ namespace AlienPet.Abyss
             if(slot<0)return;
             bool carrying=drag==InkDrag && (touching||travel>9);
             if(carrying)DrawSyringe(tip,COgheInks.Catalog[inkChoice-1],hold/InkDose,injecting);
-            else if(inkDraft.Empty && !inkReset && clock>4)
+            else if(inkSpecimen==null && inkDraft.Empty && !inkReset && clock>4)
                 CareSwipe(50+58*((inkChoice-1)%6),614+67*((inkChoice-1)/6),195,405);
         }
 
         bool InkAction(string label,float left,float width,bool enabled){
-            bool done=label=="Done";
+            bool done=label=="Done"||label=="My pet";
             float y=738+(!d.Reduced&&enabled&&p.Held&&p.In(left,738,width,54)&&drag<0?2:0);
             Color tone=done?BaseUI:enabled?LabelUI:Alpha(SubUI,.65f);
             if(done)ui.Station(left,y,width,54,17,true);
             else ui.Box(left,y,width,54,17,enabled?EdgeUI:C(0x1a3644));
             float cx=left+width*.5f,cy=y+27;
-            if(done)ui.Icon("check",cx-29,cy,22,tone);
+            if(done)ui.Icon(label=="Done"?"check":"back",cx-29,cy,22,tone);
             else if(label=="Undo"){
                 ui.Line(cx-31,cy-4,cx-23,cy-4,2,tone);
                 ui.Line(cx-31,cy-4,cx-26,cy-9,2,tone);
@@ -147,23 +189,28 @@ namespace AlienPet.Abyss
                 inkReplace>=0?"Hold on COghe to swap":
                 inkDraft.Empty?"Pick a colour and hold on COghe":
                 "Hold on COghe to blend";
-            float w=cue.Length>26?328:275;
-            ui.Box(195-w*.5f,126,w,42,20,DeckUI);
-            ui.Text(cue,195,147,17,slot<0?HoneyUI:LabelUI,true);
-            // Four real 50-unit targets. The selected finish gets its own line
-            // so even the iridescent semi-clear ink fits at phone size.
+            if(inkSpecimen!=null){
+                ui.Box(76,122,238,44,18,DeckUI);
+                ui.Text(slot<0?cue:SpeciesName(inkSpecimen.Species),195,144,slot<0?15:19,slot<0?HoneyUI:LabelUI,true);
+            }else{
+                float w=cue.Length>26?328:275;
+                ui.Box(195-w*.5f,126,w,42,20,DeckUI);
+                ui.Text(cue,195,147,17,slot<0?HoneyUI:LabelUI,true);
+            }
             ui.Station(12,507,366,303,19);
-            bool split=ink.Material.Length>16;
-            float nameY=split?523:530;
-            ui.Orb(39,nameY,11,ink.Accent,ink.Color);
-            ui.Text(ink.Name,58,nameY,20,LabelUI,true,TextAnchor.MiddleLeft);
-            var finish=ink.Material switch{
-                "Glow · semi-clear"=>"Glow\nSemi-clear",
-                "Iridescent · semi-clear"=>"Iridescent\nSemi-clear",
-                "Rainbow · semi-clear"=>"Rainbow\nSemi-clear",
+            ui.Orb(39,530,11,ink.Accent,ink.Color);
+            ui.Text(ink.Name,58,530,20,LabelUI,true,TextAnchor.MiddleLeft);
+            // Pet Life uses the same bottles as the release game. Describe
+            // the opaque finish here without changing the shared catalogue.
+            string finish=ink.Id switch{
+                "INK_OCEAN"=>"Deep gloss",
+                "INK_FIREFLY"=>"Glow",
+                "INK_AURORA"=>"Iridescent",
+                "INK_GALAXY"=>"Nebula",
+                "INK_PRISM"=>"Rainbow",
                 _=>ink.Material
             };
-            ui.Text(finish,26,split?554:557,14,SubUI,true,TextAnchor.MiddleLeft);
+            ui.Text(finish,26,557,14,SubUI,true,TextAnchor.MiddleLeft);
             ui.Text(slot<0?"Replace":"My mix",259,523,15,slot<0?HoneyUI:SubUI,true);
             for(int i=0;i<PetInkMix.Slots;i++){
                 float x=181+i*52;
@@ -229,7 +276,7 @@ namespace AlienPet.Abyss
             }
             float piston=81-50*dose;
             if(dispensing){
-                ui.Glow(tip.x,tip.y,34,Alpha(ink.Accent,.65f));
+                ui.Glow(tip.x,tip.y,24,Alpha(ink.Accent,.32f));
                 ui.Arc(tip.x,tip.y,18,4,-PI*.5f,-PI*.5f+2*PI*dose,HoneyUI);
             }
             Stroke(0,24,0,4,InkUI);
@@ -239,14 +286,14 @@ namespace AlienPet.Abyss
             Stroke(25,89,0,26,InkUI);
             Stroke(27,87,0,22,C(0xc5e4f2));
             Stroke(29,piston,0,18,ink.Color);
-            Stroke(29,piston,4,6,Alpha(ink.Accent,.52f));
+            Stroke(29,piston,5,4,Color.Lerp(ink.Color,ink.Accent,.32f));
             Stroke(piston,89,0,16,White);
             float thumb=125-25*dose;
             Stroke(piston,thumb,0,10,InkUI);
             Stroke(piston+3,thumb,0,6,IvoryUI);
             Bar(piston,10,5,InkUI);
             for(int i=0;i<5;i++)Stroke(37+i*9,39+i*9,6,i%2==0?8:5,Alpha(InkUI,.76f));
-            Stroke(32,82,-7,3,Alpha(White,.84f));
+            Stroke(32,82,-8,2,Alpha(White,.7f));
             Bar(88,20,10,InkUI);Bar(88,18,6,IvoryUI);
             Bar(thumb,14,11,InkUI);Bar(thumb,12,7,HoneyUI);
             ui.Dot(tip.x,tip.y,5,ink.Color);ui.Dot(tip.x-1,tip.y-1,2,ink.Accent);

@@ -103,7 +103,7 @@ namespace AlienPet.Abyss
             float phase=d.Reduced?0:time*3;
             float pulse=Sin(phase);
             var tint=BoostColor(drop.Kind);
-            if(AdLab && drop.Kind!=Aid.Checkpoint){
+            if(Offers && drop.Kind!=Aid.Checkpoint){
                 var foot=ReefPoint(drop.Spot-Vector2.up*.081f);
                 ui.Box(foot.x-19,foot.y-5,38,6,3,Navy);
                 ui.Box(foot.x-17,foot.y-4,34,3,1.5f,tint);

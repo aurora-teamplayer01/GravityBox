@@ -9,7 +9,12 @@ namespace AlienPet.Abyss
         float refusedAt=-10, chamberScale;
         bool showGraduation;
         void BeginGlassStory(){
-            if(m.StartGlassStory())ResumeGlassStory();
+            if(m.StartGlassStory()){
+#if PET_PLAY
+                PetLive.Metrics.Event("tutorial_begin","campaign","pet_campaign");
+#endif
+                ResumeGlassStory();
+            }
         }
         void ResumeGlassStory(){
             // Each saved step owns its next destination. The fourth chamber
@@ -47,6 +52,8 @@ namespace AlienPet.Abyss
         void FinishGlassRoom(){
             if(!openingWon){
                 if(!m.CompleteGlassRoom(lesson,trail?.Collected??0))return;
+                MetricEnd(true,"complete");
+                MetricDrops("campaign",m.LastStarDrops);
                 openingWon=true;
                 PrepareAward();
                 finishAt=clock+.85f;

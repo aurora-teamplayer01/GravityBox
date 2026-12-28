@@ -1,4 +1,4 @@
-#if UNITY_STANDALONE || (UNITY_IOS && PET_EVOLUTION_LAB)
+#if UNITY_STANDALONE || PET_AD_LAB || PET_PLAY_QA || (UNITY_IOS && PET_EVOLUTION_LAB)
 using System;
 
 namespace AlienPet.Abyss
@@ -10,7 +10,7 @@ namespace AlienPet.Abyss
         internal const int Families=0,Population=1,Pair=2;
         internal static readonly int[] Counts={12,100,2};
         static readonly int[] First={0,1,2,2,0,0,3,1,2,1,3,3};
-#if UNITY_STANDALONE
+#if UNITY_STANDALONE || PET_PLAY_QA
         // Reuse a generated specimen only for the disposable adult preview.
         // It has no archive. Dates and lesson stamps are sample data.
         internal static PetLifeModel Grown(int index=7,Func<long> clock=null){

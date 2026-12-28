@@ -1,5 +1,7 @@
 # COghe Pet Life · Storm Lab · C21–C30
 
+> Xem [phụ lục phòng mở rộng](../PetExpedition/README.md) và [bản đồ hiện tại](../../../Verification/PetExpedition/review.html#c30) cho bố cục mới. Phần dưới lưu lại bản gốc.
+
 **Thiết kế ngày 23/12/2026.** Sau [mười phòng tự tìm đường](../PetFreeGlass/README.md), người chơi đã biết bám dưới bệ, lướt qua khe và dùng gió đổi hướng. Chương này tập trung vào một câu hỏi khó hơn. Nếu muốn đáp đúng chỗ sau hai hoặc ba lần đổi hướng, phải thả từ đâu và lúc nào?
 
 Giữ số phòng, vé, mức thưởng và tiến độ trong Pet Life. [Hồ sơ PetFoundry trước đây](../PetFoundry/README.md) lưu để so sánh. C01–C10 vẫn dạy thao tác cơ bản. [C31 · Pole Position](../PetMagnet/C31/README.md) mở đầu chương kế tiếp. Đây là nhánh Pet Life, độc lập với 65 màn Spatial của bản phát hành.

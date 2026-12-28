@@ -38,10 +38,10 @@ namespace AlienPet.Abyss
                 void Launch(float v){
                     foreach(var b in matter.Bodies)b.linearVelocity=new Vector3(v,0,0);
                 }
-                void Run(int ticks,int launch,bool boosted=false){
+                void Run(int ticks,int launch,bool boosted=false,PetCampaignTrial.Training training=default){
                     for(int i=0;i<ticks;i++){
                         matter.Step(step);
-                        solver.Step(matter,root,launch,boosted,step);
+                        solver.Step(matter,root,launch,boosted,step,training);
                         physics.Simulate(step);
                     }
                 }
@@ -59,6 +59,11 @@ namespace AlienPet.Abyss
                 Launch(4.5f);Run(13,1,true);
                 Check(glass.Hits==2 && !glass.Box.enabled && Mean(false)>.25f,"boost must shatter on first shot");
 
+                matter.ResetMatter();
+                solver.Reset(matter,walls);
+                Launch(3);Run(20,1,false,new PetCampaignTrial.Training(29,160,2,2));
+                Check(glass.Hits==2 && !glass.Box.enabled && Mean(false)>.25f,"trained normal impact must shatter");
+                Debug.Log("PET_STRENGTH_PASS speed=3 novice=2 trained=1 power=1");
                 var east=Wall(FreeKind.Bounce,.224f);
                 var west=Wall(FreeKind.Bounce,-.224f);
                 matter.ResetMatter();
@@ -86,6 +91,27 @@ namespace AlienPet.Abyss
                 foreach(var b in matter.Bodies)b.position+=Vector3.right*.3f;
                 for(int i=0;i<48;i++)solver.Step(matter,root,1,false,step);
                 Check(gate.Open==0 && gate.Box.size.y==3 && gate.Box.center==Vector3.zero,"gate must close once clear");
+                gate.Period=2;
+                gate.Window=.4f; // Full opening at 1.1–1.5 s, ramps of .26 s each.
+                var single=new[]{gate};
+                float Aperture(float phase){
+                    gate.Phase=phase;
+                    solver.Reset(matter,single);
+                    return gate.Open;
+                }
+                Check(Mathf.Abs(Aperture(.97f)-.5f)<.001f && !gate.Shutting &&
+                      Aperture(1.11f)==1 && Aperture(1.49f)==1 && gate.Shutting &&
+                      Mathf.Abs(Aperture(1.63f)-.5f)<.001f && Aperture(1.8f)==0,
+                      "timed shutter full window and symmetric ramps");
+                matter.ResetMatter();
+                Aperture(1.30f);
+                gate.Phase=1.82f;
+                for(int i=0;i<40;i++)solver.Step(matter,root,1,false,step);
+                Check(gate.Open>.5f && gate.Open<.7f && gate.Box.enabled,
+                    "short window must still protect the tail");
+                foreach(var b in matter.Bodies)b.position+=Vector3.right*.3f;
+                for(int i=0;i<40;i++)solver.Step(matter,root,1,false,step);
+                Check(gate.Open==0,"timed gate closes after clearance");
                 var wind=new FreeUnit{Kind=FreeKind.Wind,Angle=90,Size=new Vector2(.2f,.6f),Force=Vector2.right*12};
                 solver.Reset(matter,new[]{wind});
                 Check(solver.Acceleration(Vector2.right*.2f,default).x>11.9f &&

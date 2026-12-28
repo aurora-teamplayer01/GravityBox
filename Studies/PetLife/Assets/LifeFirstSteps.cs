@@ -9,6 +9,13 @@ namespace AlienPet.Abyss
         // A suggestion drawn from the live save. There is no tutorial state,
         // forced timer or requirement to care in this particular order.
         bool FirstSteps=>!m.PracticeOnly && d.Stage<2 && d.Recovery==0 && !d.Sleeping;
+        int WeakSport(){
+            int weak=0;
+            for(int i=1;i<4;i++)if(d.Stats[i]<d.Stats[weak])weak=i;
+            return d.Stats[weak]<m.Goal.Min?weak:-1;
+        }
+        bool GrowAtE1=>d.Paced && d.Stage==1;
+        bool E1RoomReady=>GrowAtE1 && m.NeedsCampaign && m.Unlocked(1,m.NextCampaign);
         Page NextStep(){
             if(d.Recovery!=0)return Page.Rest;
             if(m.Ready)return Page.Evolve;
@@ -16,6 +23,14 @@ namespace AlienPet.Abyss
             if(d.Need[1]<60)return Page.Bath;
             if(d.Need[3]<60)return Page.Toys;
             if(d.Need[2]<60)return NeedsNap?Page.Sleep:Page.Sun;
+            if(GrowAtE1){
+                if(E1RoomReady)return Page.Map;
+                var g=m.Goal;
+                if(m.NeedsCampaign || d.Wins<g.Fresh || m.Total<g.Total || WeakSport()>=0 ||
+                   d.Drops<g.Drops || d.Crystals<g.Crystals)return Page.Train;
+                if(d.PetDay<m.NextMoltDay)return Page.Sleep;
+                if(d.XP<g.XP && m.GrowthRoom>=0)return Page.Map;
+            }
             // A stroke can raise Joy to 65 before the first 30 points
             // of contact have earned XP. Finish that exchange with a toy.
             if(d.Stage==0 && d.XP<m.Goal.XP){
@@ -30,6 +45,7 @@ namespace AlienPet.Abyss
         // player. Older free-care saves keep their familiar suggestions.
         int Starter(){
             if(!FirstSteps || !m.CanTrain)return -1;
+            if(GrowAtE1)return E1RoomReady?1:-1;
             if(d.Stage==1)return m.NeedsCampaign?1:-1;
             if(d.Opening==8)return -1;
             int first=d.Care[2]>d.Care[3]?0:2;
@@ -39,20 +55,23 @@ namespace AlienPet.Abyss
         }
         string StarterLabel(){
             int pick=Starter();
-            if(pick==1)return "Try room 4";
+            if(pick==1)return GrowAtE1?"Room "+ChapterNumbers[m.NextCampaign]:"Try room 4";
+            if(GrowAtE1 && d.Wins>=m.Goal.Fresh && WeakSport()>=0)return SkillInvite[WeakSport()];
             return pick>=0?"Try "+PetExercise.Title(pick,0):"Choose a drill";
         }
         string NextLabel(Page action)=>action switch{
-            Page.Map=>"Next room",Page.Kitchen=>"Feed me",Page.Bath=>"Give me a bath",Page.Toys=>"Play together",
+            Page.Map=>E1RoomReady?"Room "+ChapterNumbers[m.NextCampaign]:"Next room",Page.Kitchen=>"Feed me",Page.Bath=>"Give me a bath",Page.Toys=>"Play together",
             Page.Sun=>"Catch sunlight",Page.Sleep=>"Time for a nap",Page.Train=>StarterLabel(),
             Page.Evolve=>"Evolve to E"+(d.Stage+1),_=>"Care"
         };
         void FollowStep(Page action){
             if(action==Page.Toys)toy=d.Stage==0?0:1;
             returnToLesson=false;
+            if(action==Page.Map){CampaignAction(GrowAtE1 && !m.NeedsCampaign?m.GrowthRoom:m.NextCampaign);return;}
             if(action==Page.Train){
+                if(GrowAtE1 && d.Wins>=m.Goal.Fresh && WeakSport()>=0){ToSkill(WeakSport());return;}
                 int pick=Starter();
-                int index=pick==1?3:0;
+                int index=pick==1?m.NextCampaign:0;
                 if(pick>=0 && m.Unlocked(pick,index)){
                     skill=pick;lesson=index;OpenLesson();return;
                 }

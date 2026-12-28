@@ -8,7 +8,7 @@ namespace AlienPet.Abyss
         // Never reserve energy here. ChooseLesson decides eligibility and the
         // first real gesture is still responsible for starting a paid attempt.
         void TrainingContinue(){
-            bool sun=FirstSteps && m.Ready && m.CanSun && d.Need[2]<=75;
+            bool sun=FirstSteps && !GrowAtE1 && m.Ready && m.CanSun && d.Need[2]<=75;
             if(FirstSteps && (m.Ready||Starter()>=0||d.Stage==1 && d.Wins>=m.Goal.Fresh && NextStep()!=Page.Train)){
                 Page step=sun?Page.Sun:NextStep();
                 if(Button(NextLabel(step),37,687,316,60,AquaUI)){LeaveReceipt(()=>FollowStep(step));return;}
@@ -52,7 +52,8 @@ namespace AlienPet.Abyss
                 }
             }
             if(Button("Mini games",37,757,154,53)||back){LeaveReceipt(()=>Go(Page.Train));return;}
-            if(m.Ready){
+            // The guided route already offers evolution as its primary action.
+            if(m.Ready && !FirstSteps){
                 if(Button("Evolve",199,757,154,53))LeaveReceipt(()=>Go(Page.Evolve));
             }else if(d.Stage==1){
                 if(Button("Ink Lab",199,757,154,53)){LeaveReceipt(()=>{inkFromTraining=true;Go(Page.Dye);});}

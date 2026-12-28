@@ -96,6 +96,20 @@ static class PetGlassIntro
     static void EvolveFirst(PetLifeModel m){
         Check(m.Evolve() && !m.Evolve() && m.Data.Toys[1]==1);
         Check(m.Data.Drops==2 && m.Data.Crystals==0 && m.Data.Wins==0);
+        Check(m.Data.Paced && m.Goal.XP==125 && m.NextMoltDay==2 && m.Goal.Fresh==8);
+    }
+    static void FinishSecond(PetLifeModel m){
+        var d=m.Data;
+        Check(!m.Ready && !m.Evolve() && d.Stage==1 && m.NeedsCampaign);
+        Check(m.Cleared(1,3) && m.Unlocked(1,4) && !m.Unlocked(1,5));
+        Check(m.Begin(1,4) && m.Win() && m.Reward() && m.NeedsCampaign);
+        Check(m.Begin(1,5) && m.Win() && m.Reward() && !m.NeedsCampaign && !m.Unlocked(1,6));
+        while(d.Wins<m.Goal.Fresh)Check(!m.Ready && m.Begin(0) && m.Win() && m.Reward());
+        if(d.Need[0]<65)Check(m.Feed(0));
+        Check(m.Sleep() && !m.Evolve());
+        now+=m.Remaining;m.Tick();
+        Check(d.PetDay==2 && d.XP>=125 && m.Ready && m.Evolve() && m.Unlocked(1,6));
+        Check(d.Stage==2 && d.Toys[3]==1 && d.Crystals==0 && d.Drops==18 && m.Goal.XP==700);
     }
     static void Main(string[] args){
         for(int age=1;age<=4;age++){
@@ -137,10 +151,11 @@ static class PetGlassIntro
                 Check(!m.Evolve() && m.Begin(0) && m.Win() && m.Reward());
             }
             if(m.Data.Need[2]<60)Check(m.Sunbathe(12) && m.Feed(0));
-            Check(m.Ready && m.Evolve() && m.SunLeft==(first==1 && second==1?0:30) && m.Data.PetDay==1);
-            // Choosing C04 twice pays seven replay XP plus four from food/sun.
-            Check(m.Data.Toys[3]==1 && m.Data.Stage==2 && m.Data.XP==(first==1 && second==1?62:51));
-            if(mixed)Check(m.Data.Drops==10 && m.Data.Crystals==0 && m.Data.Need.SequenceEqual(new double[]{63,88,60,100}));
+            Check(!m.Ready && m.SunLeft==(first==1 && second==1?0:30) && m.Data.PetDay==1);
+            // Three drills pay six XP. Replaying C04 adds seven plus four from food/sun.
+            Check(m.Data.Toys[3]==0 && m.Data.Stage==1 && m.Data.XP==(first==1 && second==1?68:57));
+            if(mixed)Check(m.Data.Drops==22 && m.Data.Crystals==4 && m.Data.Need.SequenceEqual(new double[]{63,88,60,100}));
+            FinishSecond(m);
             for(int s=0;s<4;s++)Check(m.ArcadeUnlocked(s,1)==(first==s+4 || second==s+4));
         }
         // Players may sample all four new games before E2 without paying,
@@ -153,7 +168,8 @@ static class PetGlassIntro
         }
         Check(sampler.Data.Need.SequenceEqual(new double[]{63,88,60,85}) && sampler.Data.Wins==5);
         Check(!sampler.Ready && !sampler.Evolve() && sampler.SunLeft==30);
-        Check(sampler.Begin(1,3) && sampler.Win() && sampler.Reward() && sampler.Sunbathe(12) && sampler.Feed(0) && sampler.Evolve());
+        Check(sampler.Begin(1,3) && sampler.Win() && sampler.Reward() && sampler.Sunbathe(12) && sampler.Feed(0) && !sampler.Evolve());
+        FinishSecond(sampler);
         for(int s=0;s<4;s++)Check(sampler.ArcadeUnlocked(s,1));
         var extra=Welcome(null,4);
         Check(!extra.Begin(1,3) && extra.Ready);
@@ -162,7 +178,8 @@ static class PetGlassIntro
         Check(extra.Begin(0) && extra.Win() && extra.Reward() && !extra.Ready);
         Check(extra.Data.Need[2]==72 && extra.Sunbathe(12) && !extra.Evolve());
         for(int k=0;k<2;k++)Check(extra.Begin(k+2) && extra.Win() && extra.Reward());
-        Check(extra.Evolve() && extra.Data.Drops==10 && extra.Data.Crystals==0 && extra.Data.Need[2]==88 && extra.SunLeft==0);
+        Check(!extra.Evolve() && extra.Data.Drops==22 && extra.Data.Crystals==4 && extra.Data.Need[2]==88 && extra.SunLeft==0);
+        FinishSecond(extra);
         Console.WriteLine($"PET_GLASS_INTRO_PASS {checks} checks, all 4 age groups, interrupted saves, 7-day absences, S13 before/after E1, 64 post-E1 classic/arcade pairs");
     }
 }

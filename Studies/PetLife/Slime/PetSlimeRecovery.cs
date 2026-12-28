@@ -10,6 +10,26 @@ namespace GravityBox.Venom
         public Vector3 PetViewWindow=FollowWindow;
         public System.Func<Vector3,Vector3,Vector3> PetWater;
         public bool PetGuideOwnsPower { get; set; }
+
+        // A safety pan translates the view during a hold. Keep both finger
+        // coordinates in screen space, including the original press. Reproject
+        // together so a stationary finger cannot add force or change direction.
+        public void ReprojectPetPull(){
+            if(!Pulling || !ToLane(screenStart,out var origin) || !ToLane(screenNow,out var tip))return;
+            pullStart=origin;
+            pullNow=tip;
+            Refresh();
+        }
+
+#if UNITY_STANDALONE
+        // Independent check of the live input state before the next MovePull.
+        public bool PetAimMatchesTouch(){
+            if(!Pulling || !ToLane(screenStart,out var a) || !ToLane(screenNow,out var b))return false;
+            Vector3 expected=Vector3.ClampMagnitude(Vector3.ProjectOnPlane(a-b,game.Root.forward),MaxPull);
+            return (a-pullStart).sqrMagnitude<1e-8f && (b-pullNow).sqrMagnitude<1e-8f &&
+                (expected-PullVector).sqrMagnitude<1e-8f;
+        }
+#endif
         // Each pull tick writes the entire active prefix before reading it.
         readonly Vector3[] petChargeForces=new Vector3[CohesiveOrganism.ParticleCount];
 

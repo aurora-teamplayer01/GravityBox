@@ -19,7 +19,8 @@ namespace AlienPet.Abyss
         static readonly string[] Flight={"Twin Spires","Cargo Climb","Reactor Run","Low Road","Jet Stream","Underbelly","Bank Shot","Thin Ice",
             "Dive Bell","Cross Current","Pulse Gate","Ricochet","Storm Drain",
             "Slipstream","Pinwheel","Gravity Hook","Whirlpool","Counterflow","Undertow","Polarity","Bank Run","Maelstrom","Storm Core",
-            "Moon Bounce","Spin Cycle","Sky Rail","Soft Landing","Double Take","Tidal Bore","Switchback","Cyclone","Deep Freeze","Supernova"};
+            "Moon Bounce","Spin Cycle","Sky Rail","Soft Landing","Double Take","Tidal Bore","Switchback","Cyclone","Deep Freeze","Supernova",
+            "Turnstile","Cross Traffic","Flywheel","High Window","Double Clutch","Tide Lock","Counterweight","Overdrive","Undertow Express","Midnight Run"};
 
         public static string Title(int skill,int lesson){
             if(skill==1 && lesson>=7 && lesson<7+Flight.Length)return Flight[lesson-7];
@@ -57,6 +58,11 @@ namespace AlienPet.Abyss
         string notice;
         bool positive;
         ActionKind kind;
+        internal float FootLift=>kind switch{
+            ActionKind.Run=>RunHeight,
+            ActionKind.Leap when flying=>96*Sin(PI*Clamp01(flight/LeapTime)),
+            _=>0
+        };
 
         public PetExercise(int skill,int lesson,int cleared=0){
             if(skill<0 || skill>3 || (skill==1 ? lesson<7||lesson>9 : lesson<0||lesson>6))

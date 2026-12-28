@@ -1,5 +1,7 @@
 # C37 · Switchback · Bẻ lái qua kính
 
+> Hồ sơ này mô tả phòng Flux rộng 2,71 m. Bản Campaign 50 màn đã mở rộng phòng về bên trái thành 5,05 m. Xem [bản đồ hiện tại](../../../../Verification/PetExpedition/review.html#c37) và [cách kích chốt C](../../../../Verification/PetExpedition/C37.md).
+
 ## 1. Định danh, phạm vi và trạng thái
 
 Flux Lab · 23/12/2026 · Codex · Đang kiểm chứng. Campaign 37/40, ID `coghe.pet.c37`. [LifeBuild](../../../../../Studies/PetLife/Assets/Editor/LifeBuild.cs) dựng `Assets/Playable/COgheSlimeS137.unity` và `Room37.asset` từ [bố trí mới](../../../../../Studies/PetLife/Assets/Editor/FluxPlan.cs). Giữ [hồ sơ Reverse Flow](../../PetMagnet/C37/README.md) để đối chiếu.

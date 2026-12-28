@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Alien Pet · Kiểm thử quảng cáo và Firebase</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:#eef9fc;background:radial-gradient(68% 740px at 72% 7%,#14445680,transparent),#08151f;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1200px,93%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{border-bottom:1px solid #34505e;padding:22px 0;font-size:14px}header b{display:flex;align-items:center;gap:11px;letter-spacing:.7px}
+a{color:#86f2dd;text-underline-offset:4px}nav a{color:#bfd4df;text-decoration:none}a:hover,button:hover{color:#fff}
+section{padding:48px 0;border-bottom:1px solid #284550}
+h1,h2,h3,p,figure{margin:0}h1,h2{letter-spacing:-.035em;line-height:1.17;text-wrap:balance}h1{font-size:clamp(35px,4.6vw,61px)}h2{font-size:clamp(25px,3.3vw,38px)}h3{font-size:21px}
+p,figcaption,small{color:#adc6d1}p{margin-top:12px;max-width:730px}p b,strong{color:#efffff}small{font-size:13px}.kicker{display:flex;align-items:center;gap:9px;color:#76e5d5;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 12px}
+.kicker:before{content:"";width:7px;height:7px;background:#69edcc;border-radius:50%;box-shadow:0 0 12px #65eac171}
+.top{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}.top h1 em{color:#81e8d8;font-style:normal}.top p{max-width:535px;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:21px;margin:28px 0}.stats b{font-size:24px;line-height:1.2;display:block;color:#ffde8e}.stats small{display:block;margin-top:5px}
+.note{background:#14303b;border-radius:14px;border:1px solid #315567;color:#c3dbe2;padding:15px 17px;font-size:15px!important}
+.picture{display:block;line-height:0;border-radius:14px;overflow:hidden;background:#06111a;outline:1px solid #57738175;box-shadow:0 15px 44px #0002;transition:transform .2s}
+.picture img{display:block;width:100%;height:auto}.picture:hover{transform:translateY(-3px)}
+figcaption{font-size:13px;line-height:1.45;margin-top:14px}figcaption strong{display:block;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.top .grid{gap:12px;margin:0;align-items:center}.top .grid figure:first-child{margin-top:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-width:0}
+.bench{margin-top:29px;display:grid;grid-template-columns:248px minmax(0,1fr) 275px;gap:32px;align-items:start}
+.options{display:grid;gap:5px}.options button{font:inherit;background:#102430;color:#c7dce4;cursor:pointer;border:1px solid #284551;display:flex;gap:13px;align-items:center;border-radius:12px;padding:13px;text-align:left;font-weight:570;min-height:52px}
+.options button b{font:600 12px ui-monospace,SFMono-Regular,monospace;color:#79a7b9}.options button[aria-pressed=true]{background:#85eedb;color:#09222b;border-color:transparent}
+.options button[aria-pressed=true] b{color:#126452}.options button:hover{border-color:#73e7d4}
+button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #ffde8e;outline-offset:4px}
+.details{background:linear-gradient(#173644,#0e2431);border:1px solid #345260;border-radius:18px;padding:23px}.details .delta{color:#ffdc86;font-size:24px;font-weight:700;letter-spacing:-.4px;line-height:1.25;margin:15px 0}
+.details hr{border:0;border-top:1px solid #385766;margin:19px 0}.details p{font-size:15px}
+.pair figure{max-width:258px;justify-self:center}.pair figcaption{text-align:center;font-weight:600;color:#ddecf1}
+.pair img{aspect-ratio:720/1600;object-fit:contain}.consent{grid-template-columns:1.15fr 1fr;display:grid;gap:54px;align-items:center}
+.consent .grid{margin:0;gap:12px}.consent li{color:#c3dae4;margin:8px 0}
+.log{margin-top:24px;display:flex;gap:6px;flex-wrap:wrap}.log span{font:600 13px/1.45 ui-monospace,monospace;color:#bdece3;padding:8px 11px;background:#11313b;border:1px solid #21464f;border-radius:8px}.log .win{color:#093027;background:#80e3d0}.log .lost{color:#ffd6a2;background:#482f25}
+.split{display:grid;gap:32px;grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.gallery img{aspect-ratio:16/10;object-fit:contain}
+footer{padding:30px 0 44px;font-size:14px;color:#acc2ca}details{margin-top:20px;color:#93e8db}summary{cursor:pointer}
+@media(max-width:980px){.top{grid-template-columns:1fr 45%;gap:16px}.bench{grid-template-columns:215px 1fr;gap:20px}.details{grid-column:1/-1}.consent{grid-template-columns:1fr}.consent .grid{width:min(95%,660px);margin:auto}.split{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){main,header,footer{width:91%}header{gap:10px}nav{gap:14px;font-size:13px}section{padding:30px 0}.top,.bench{grid-template-columns:1fr;gap:22px}.top p{font-size:16px}.stats{gap:18px}.top .grid{gap:9px;align-items:start}.top .grid figure:first-child{margin-top:0}.options{grid-template-columns:repeat(2,1fr)}.options button{font-size:14px;gap:7px;padding:9px;min-height:44px}.pair{gap:12px}.details{padding:18px}.consent{gap:20px}.consent .grid{width:100%}figcaption{font-size:12px}.stats b{font-size:20px}.gallery{gap:12px}.picture{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.picture:hover{transform:none}}
+</style></head><body>
+<header><b><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path fill="#72e9dc" d="M13 0Q1 13 1 18a12 12 0 0 0 24 0Q25 13 13 0Z"/><circle fill="#102736" cx="9" cy="18" r="2"/><circle fill="#102736" cx="17" cy="18" r="2"/></svg>ALIEN PET &nbsp; / &nbsp; 2.0.0 (13)</b><nav><a href="#video">Video thưởng</a><a href="#privacy">Quyền riêng tư</a><a href="#data">Firebase</a><a href="#upgrade">Cài đè</a></nav></header>
+<main>
+<section class="top">
+<div><div class="kicker">Google Play · Android · Kiểm thử bản cập nhật</div>
+<h1>Chơi liền mạch.<br><em>Thưởng đúng lúc.</em></h1>
+<p>Người chơi giữ phần thưởng cơ bản và quyết định có xem thêm video. Nhấn vào ảnh để xem màn hình gốc của game.</p>
+<div class="stats"><div><b>3</b><small>Dạng quảng cáo</small></div><div><b>8 / 8</b><small>Vị trí đã nhận quà</small></div><div><b>11 · 13 · 16</b><small>Phiên bản Android</small></div></div>
+<p class="note"><b>Ảnh kiểm thử dùng Test Ad.</b> <a href="GOOGLE_PLAY.md">Bản gửi Google Play ngày 28/12</a> dùng ba mã AdMob thật của Alien Pet. Chưa đo doanh thu thực. Thanh toán trong ứng dụng đang tạm hoãn.</p>
+</div><div class="grid">
+<figure><a class="picture" href="img/home.png"><img src="img/home.png" alt="Banner thích ứng đặt dưới thanh điều khiển ở Home"></a><figcaption><strong>Banner</strong>Dưới Home từ E1</figcaption></figure>
+<figure><a class="picture" href="img/break.png"><img src="img/break.png" alt="Quảng cáo xen kẽ thử nghiệm từ AdMob"></a><figcaption><strong>Xen kẽ</strong>Khi rời màn thắng</figcaption></figure>
+<figure><a class="picture" href="img/video.png"><img src="img/video.png" alt="Video thưởng thử nghiệm có đồng hồ của Google"></a><figcaption><strong>Video tự chọn</strong>Có thể đóng sớm</figcaption></figure>
+</div></section>
+<section id="video"><div class="kicker">01 · Kiểm tra từng phần thưởng</div><h2>Trước và sau khi xem video</h2><p>Chọn một tình huống. Các lượt thử dùng hồ sơ dựng sẵn để vào đúng màn. Quảng cáo, nút đóng và thông báo nhận quà chạy qua SDK Google trên máy giả lập Android.</p>
+<div class="bench"><div class="options" id="choices" role="group" aria-label="Vị trí video"></div>
+<div class="pair"><figure><a id="l1" class="picture" href="img/campaign.png"><img id="a" src="img/campaign.png" alt="Thưởng gốc"></a><figcaption id="before">Trước khi xem</figcaption></figure>
+<figure><a id="l2" class="picture" href="img/campaign-ok.png"><img id="b" src="img/campaign-ok.png" alt="Thưởng sau video"></a><figcaption id="after">Đã nhận quà</figcaption></figure></div>
+<aside class="details" aria-live="polite"><div class="kicker" id="pos">01 / 08</div><h3 id="name">Bank &amp; Slide</h3><div class="delta" id="delta">3 → 6 Drops</div><p id="effect">Điểm kinh nghiệm giữ nguyên.</p><hr><small id="why"></small></aside></div>
+<p class="note">Đóng sớm ở quà ngày vẫn còn <a href="img/skip.png">10 Drops</a>. Game giới hạn 8 lượt video trong 24 giờ, tính cả lượt đóng sớm. Màn thắng đã dùng video sẽ bỏ lượt xen kẽ đó.</p>
+</section>
+<section id="privacy" class="consent"><div>
+<div class="kicker">02 · Hai lựa chọn độc lập</div>
+<h2>Chỉ bật khi người lớn đồng ý</h2>
+<p>Người dưới 18 tuổi và người không khai tuổi chơi với cả hai dịch vụ tắt. Ảnh ngày 25/12 hiển thị thiết lập cũ. <a href="../Oppo20261228/README.md">Bản thử mới</a> hiển thị cả hai công tắc On cho người lớn lần đầu. Chỉ khi bấm cho phép, game mới dùng lựa chọn đó.</p>
+<ul><li>Bật Analytics để gửi dữ liệu chơi. Thao tác này không tự bật quảng cáo.</li><li>Bật quảng cáo để có thể xem nội dung không cá nhân hóa khi Google cho phép. Luôn có cách chơi miễn phí.</li><li>Đổi lựa chọn ở <b>Settings → Privacy</b>. Tại khu vực có yêu cầu, mở thêm <b>Google ad privacy</b>.</li></ul></div>
+<div class="grid">
+<figure><a class="picture" href="img/consent.png"><img loading="lazy" src="img/consent.png" alt="Hai nút đồng ý đều Off"></a><figcaption>Hồ sơ người lớn</figcaption></figure>
+<figure><a class="picture" href="img/google.png"><img loading="lazy" src="img/google.png" alt="Biểu mẫu Google UMP tại châu Âu trên máy thử"></a><figcaption>Yêu cầu của Google</figcaption></figure>
+<figure><a class="picture" href="img/privacy-off.png"><img loading="lazy" src="img/privacy-off.png" alt="Quyền Google từ chối nên quảng cáo bị chặn"></a><figcaption>Khi đã từ chối</figcaption></figure>
+</div></section>
+<section id="data">
+<div class="kicker">03 · Analytics</div><h2>Một lần thua, chơi lại rồi thắng</h2>
+<p>Chuỗi sự kiện của phòng C04. Cùng một lần chơi có hai cách đọc kết quả, nên không cộng <b>level_end</b> với <b>level_fail</b> hoặc <b>level_complete</b>.</p>
+<div class="log" aria-label="Thứ tự sự kiện Firebase"><span>level_start</span><span>level_end</span><span class="lost">level_fail</span><span>level_retry</span><span>level_start</span><span>level_end</span><span class="win">level_complete</span></div>
+<div class="split" style="margin-top:25px"><div><h3>Đã thấy trong DebugView</h3><p>Ở lượt kiểm tra C04, Firebase hiển thị 4 lượt bắt đầu, 4 kết thúc, 2 thua, 2 chơi lại và 2 thắng. Lượt thua có lý do laser. Đây là dữ liệu thử.</p></div>
+<div><h3>Chênh lệch với lượt cài</h3><p>Firebase chỉ nhận lượt chơi từ người lớn đã đồng ý. Trên máy Android 11 thử nghiệm, cập nhật Google Play services từ 20.18.17 lên 26.49.34 đã khôi phục việc gửi sự kiện.</p></div></div></section>
+<section id="upgrade"><div class="kicker">04 · Cập nhật ứng dụng</div><h2>Giữ tệp cũ, bắt đầu Pet Life</h2>
+<p>Thử cài đè bằng APK tách từ AAB tại máy, cùng khóa cục bộ ở cả hai lần. Tiến độ cũ được giữ riêng. Người chơi chọn tuổi lại và bắt đầu Pet Life ở Glass House.</p>
+<div class="grid gallery">
+<figure><a class="picture" href="img/old.png"><img loading="lazy" src="img/old.png" alt="Giao diện Escape Puzzle trước khi cập nhật"></a><figcaption><strong>1.0.9 (12)</strong>Trước khi cập nhật</figcaption></figure>
+<figure><a class="picture" href="img/update.png"><img loading="lazy" src="img/update.png" alt="Tuổi được hỏi lại trên Pet Life"></a><figcaption><strong>2.0.0 (13)</strong>Chọn tuổi lại</figcaption></figure>
+<figure><a class="picture" href="img/firstwin.png"><img loading="lazy" src="img/firstwin.png" alt="Kết quả ba sao Glass House trên máy tính bảng"></a><figcaption><strong>Glass House</strong>Thắng phòng đầu</figcaption></figure>
+<figure><a class="picture" href="img/resume.png"><img loading="lazy" src="img/resume.png" alt="Narrow Passage sau khi khởi động lại"></a><figcaption><strong>Narrow Passage</strong>Mở lại đúng phòng 2</figcaption></figure>
+</div>
+<details><summary>Cập nhật bằng bộ APK cho điện thoại Android 11</summary><div class="pair" style="max-width:522px;margin:20px auto">
+<figure><a class="picture" href="img/classic.png"><img loading="lazy" src="img/classic.png" alt="Phòng 2 trong bản cũ"></a><figcaption>Escape Puzzle · Day Lab</figcaption></figure>
+<figure><a class="picture" href="img/splits.png"><img loading="lazy" src="img/splits.png" alt="Pet Life hỏi tuổi sau khi cài đè"></a><figcaption>Pet Life · COghe Lab</figcaption></figure></div>
+<p>Hồ sơ người lớn trước khi cập nhật đã bật Analytics. Trong Pet Life, <a href="img/consent.png">hai lựa chọn đều tắt</a>. Chơi C01 qua các lần vuốt thực tế trên máy giả lập vẫn nhận <a href="img/phone-win.png">3 sao, 3 XP và 3 Drops</a>.</p></details>
+</section>
+</main><footer class="row"><span>COghe Lab · Kiểm tra cục bộ · 25/12/2026</span><nav><a href="README.md">Kết quả kỹ thuật</a><a href="GOOGLE_PLAY.md">Bản gửi Google Play</a><a href="../../../Marketing/AlienPet/GooglePlay/2026-12-28/review.html">8 ảnh cửa hàng</a></nav></footer>
+<script>
+const tests=[
+['campaign','Campaign','Bank & Slide','3 → 6 Drops','COghe giữ 21 XP và ba sao. Không có quảng cáo xen kẽ sau video.','Hai lượt kiểm tra cùng phòng C04, cùng phần thưởng gốc.'],
+['training','Luyện tập','Smash Lab','15 → 30 Drops','Tinh thạch tăng từ 3 lên 6. Vẫn nhận 2 XP, 12 điểm sức mạnh và 3 điểm sức bền.','Chỉ nhân đôi tài nguyên. Chỉ số luyện tập giữ nguyên.'],
+['gift','Quà ngày','Daily gift','10 → 20 Drops','Quà cơ bản đã thuộc về người chơi trước khi quyết định xem.','Xem xong, nút nhân đôi biến mất cho đến ngày tiếp theo.'],
+['boost','Trợ lực','Extra shield','+3 lần đỡ','COghe có thêm khiên trong lượt này. Số lượt nâng miễn phí được giữ lại.','Người chơi cũng có thể chọn giữ trợ lực cơ bản hoặc dùng lượt miễn phí.'],
+['revive','Hồi sinh','Jet Stream','Trở về bệ an toàn','Sau khi trúng laser, video đưa COghe trở lại phòng C12. Mức năng lượng vẫn là 94.','Người chơi có thể chọn Retry miễn phí bất cứ khi nào.'],
+['energy','Năng lượng','Recharge','3 → 33','Thêm 30 năng lượng. Thanh năng lượng đổi ngay trong phòng nghỉ.','Vẫn có thể chọn ngủ hoặc phơi nắng theo luật chăm sóc.'],
+['rest','Ngủ','Dreaming','Ngày 3 → 4','Kết thúc giấc ngủ và hồi từ 3 lên 100 năng lượng. COghe trở lại Home.','Nút video chỉ rút ngắn thời gian chờ.'],
+['molt','Ủ trứng','E4 → E5','Giảm 5 phút','Đồng hồ từ 5 phút 59 giây còn 39 giây sau khi trừ 5 phút và thời gian trôi khi xem.','Điều kiện lên cấp và chi phí tiến hóa giữ nguyên.']
+];
+const el=id=>document.getElementById(id);
+function choose(i){
+ const [file,label,title,delta,effect,why]=tests[i];
+ [...el('choices').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+ el('pos').textContent='0'+(i+1)+' / 08';
+ el('name').textContent=title;el('delta').textContent=delta;el('effect').textContent=effect;el('why').textContent=why;
+ el('a').src=el('l1').href='img/'+file+'.png';el('b').src=el('l2').href='img/'+file+'-ok.png';
+ el('a').alt=label+' trước khi xem';el('b').alt=label+' sau khi nhận thưởng';
+}
+tests.forEach((t,i)=>{const b=document.createElement('button');b.type='button';const n=document.createElement('b');n.textContent='0'+(i+1);b.append(n,t[1]);b.onclick=()=>{choose(i);try{history.replaceState(null,'','#'+t[0])}catch{}};el('choices').append(b)});
+const idx=tests.findIndex(t=>location.hash==='#'+t[0]);choose(Math.max(0,idx));
+if(idx>=0)el('video').scrollIntoView();
+</script>
+</body></html>

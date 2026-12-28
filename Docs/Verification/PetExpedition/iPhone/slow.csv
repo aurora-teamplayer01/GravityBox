@@ -1,0 +1,5 @@
+run,room,seconds_into_play,interval_ms,states
+1,30,2.4647,33.3356,Power Dive
+1,36,3.6472,33.3356,Shield
+1,30,0.7646,33.3355,Power Flight
+3,5,4.7132,33.3355,Shield

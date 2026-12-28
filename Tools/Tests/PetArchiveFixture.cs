@@ -6,6 +6,14 @@ using AlienPet.Abyss;
 
 static class PetArchiveFixture {
     internal const int LegacyRooms=30;
+    // The v1–20 archive, migration, XP and rotation regression matrices below
+    // exercise returning households. The current onboarding + full 10-molt
+    // path is exercised independently by PetGlassIntro and PetGrowth.
+    internal static bool StartPriorHousehold(PetLifeModel m){
+        if(!m.StartGlassStory())return false;
+        m.Data.Paced=false;
+        return m.Save();
+    }
     // A synthetic v1–11 fixture predates the room roster entirely.
     internal static void KeepOriginalRooms(PetState p){
         const int count=PetLifeModel.FirstCampaignLength;

@@ -8,6 +8,9 @@ namespace AlienPet.Abyss
     // shader, light and camera. The opening always faces the inspection lens.
     internal sealed class WarmBasin : System.IDisposable
     {
+        // A circular cross section keeps the same clearance at every bearing.
+        internal const float BowlScale=1.09f;
+        internal const float InsideRadius=137*BowlScale;
         readonly Transform shell,water;
         readonly Mesh tank,surface;
         public WarmBasin(Transform deck){
@@ -25,7 +28,7 @@ namespace AlienPet.Abyss
             Transform Layer(Mesh mesh){
                 var go=new GameObject(mesh.name,typeof(MeshFilter),typeof(MeshRenderer)){layer=deck.gameObject.layer};
                 go.transform.SetParent(deck,false);
-                go.transform.localScale=new Vector3(1,1,.87f);
+                go.transform.localScale=new Vector3(BowlScale,1,BowlScale);
                 go.GetComponent<MeshFilter>().sharedMesh=mesh;
                 var paint=go.GetComponent<MeshRenderer>();
                 paint.shadowCastingMode=ShadowCastingMode.Off;

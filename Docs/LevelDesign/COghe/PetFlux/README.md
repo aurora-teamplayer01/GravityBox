@@ -1,5 +1,7 @@
 # Flux Lab · Campaign 31–40
 
+> Xem [phụ lục phòng mở rộng](../PetExpedition/README.md) và [bản đồ hiện tại](../../../Verification/PetExpedition/review.html#c40) cho bố cục mới. Phần dưới lưu lại bản gốc.
+
 Bản Pet Life ngày 23/12/2026 · [Video 10 phòng](../../../Verification/PetFlux/review.html) · [Biên bản thử](../../../Verification/PetFlux/README.md) · [Bản trước](../PetMagnet/README.md)
 
 ## Luật chơi

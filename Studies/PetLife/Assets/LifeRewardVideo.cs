@@ -28,7 +28,7 @@ namespace AlienPet.Abyss
         bool receiptDoubled;
 
         bool CanOfferReward(RewardSlot slot){
-            if(!AdAudience || noFill || !ads.CanReward || d.Recovery!=0)return false;
+            if(!AdAudience || !RewardAvailable || !ads.CanReward || d.Recovery!=0)return false;
             if((slot==RewardSlot.Gift || slot==RewardSlot.Energy) && d.Now%86400+videoDuration>=86400)return false;
             return slot switch {
                 RewardSlot.Boost=>CanWatchBoost && upgradeRun==d.Run.Id,
@@ -56,7 +56,9 @@ namespace AlienPet.Abyss
                 RewardSlot.Boost=>AdPanel.Boost,RewardSlot.Gift=>AdPanel.Gift,_=>AdPanel.None
             };
             if(adPanel!=origin)return;
+#if !PET_PLAY
             if(slot==RewardSlot.Boost ? !ads.ShowBoost(upgradeRun) : !ads.ShowReward())return;
+#endif
             pendingAd=null;
             activeReward=slot;
             videoTicket=d.Run?.Id??receiptTicket;
@@ -70,10 +72,15 @@ namespace AlienPet.Abyss
                 RewardSlot.Gift=>"+"+PetLifeModel.DailyDrops+" Drops",
                 _=>slotExamples[(int)slot]
             };
+#if !PET_PLAY
             opened[(int)slot]++;
+#endif
             videoDone=videoEarned=false;
             music.Pause();
             OpenAdPanel(AdPanel.Video);
+#if PET_PLAY
+            ShowNative(true);
+#endif
         }
         void FinishAdVideo(){
             if(videoDone || adPanel!=AdPanel.Video)return;

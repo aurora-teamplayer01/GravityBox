@@ -8,6 +8,7 @@ namespace AlienPet.Abyss
     // the flight integrator too, including the curved bounce off a buffer.
     internal sealed class CandyVault : PetArcade
     {
+        internal override float FootLift=>shot||Back?20:0;
         readonly struct Gate {
             public readonly Vector2 Sweet,DrumA,DrumB;
             public readonly float Sway;

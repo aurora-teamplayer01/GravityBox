@@ -77,6 +77,9 @@ namespace AlienPet.Abyss
             PlayerSettings.Android.useCustomKeystore=false;
             EditorUserBuildSettings.exportAsGoogleAndroidProject=false;
             EditorUserBuildSettings.buildAppBundle=false;
+#if PET_PLAY_PROJECT
+            PlayBuild.Configure(named);
+#endif
 #endif
             if(!AssetDatabase.IsValidFolder("Assets/Playable"))AssetDatabase.CreateFolder("Assets","Playable");
             var home=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
@@ -114,6 +117,9 @@ namespace AlienPet.Abyss
             EditorBuildSettings.scenes=scenes.Select(x=>new EditorBuildSettingsScene(x,true)).ToArray();
             EditorSceneManager.OpenScene(scenes[0]);
             var build=new BuildPlayerOptions{scenes=scenes,locationPathName=Environment.GetEnvironmentVariable("ABYSS_OUTPUT"),target=target};
+#if UNITY_ANDROID && PET_PLAY_PROJECT
+            build.extraScriptingDefines=PlayBuild.Defines;
+#endif
             if(Environment.GetEnvironmentVariable("PET_AD_LAB")=="1")
                 build.extraScriptingDefines=new[]{"PET_AD_LAB"};
             if(target==BuildTarget.iOS && Environment.GetEnvironmentVariable("PET_TRAINING_LAB")=="1")

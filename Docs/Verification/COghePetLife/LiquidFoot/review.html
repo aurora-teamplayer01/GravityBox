@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>COghe · Thử nghiệm chân chất lỏng</title>
+<style>
+:root{--bg:#09171f;--ink:#eefafa;--muted:#9eb9c1;--a:#c1d3ee;--b:#7ef0d1;--c:#ffd3a0;--line:#29414b;--soft:#142a35;--radius:18px;color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse 1180px 620px at 15% -50px,#123341,transparent),var(--bg);min-height:100vh}
+button,a{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation}button,a{transition:background-color .18s,border-color .18s,color .18s}a{text-decoration-color:var(--muted);text-underline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:4px}button:hover{background:#27434e}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{background:var(--b);color:#102b2b;font-weight:720}
+svg{flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+.wrap{width:min(1200px,94%,151vh);margin:0 auto;padding:23px 0 45px}header,footer,.bar,.controls,.buttons,.petbar,.info,.row,.tabs,.frameHead,.player,.zoomBar,.logo{display:flex;align-items:center}
+header,footer,.bar,.controls,.player,.zoomBar{justify-content:space-between;gap:12px}
+header{padding:0 1px 18px;border-bottom:1px solid var(--line)}.logo{gap:10px;font-weight:800;letter-spacing:-.6px;font-size:22px}.logo svg{width:32px;height:34px}.stamp,.tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:680;color:var(--muted)}.stamp{padding:3px 0 2px 17px;border-left:1px solid #46616b;margin-left:6px}.tag{color:var(--b)}
+.tabs,.buttons,.switch{display:flex;gap:4px;border:1px solid var(--line);background:#07171faa;padding:4px;border-radius:14px;align-items:center}
+.tabs button,.buttons button,.switch button,.player button,.square{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;padding:9px 15px;border-radius:10px;min-height:36px;color:#c3d8df}
+.square{width:38px;height:38px;border:1px solid #354f59;padding:0;background:#112932;border-radius:50%}.square svg{width:16px}
+.bar{margin:21px 0 16px}.petbar{gap:14px}.petbar h1{margin:0;font-weight:740;font-size:clamp(29px,3.4vw,38px);line-height:1.15;letter-spacing:-.04em}.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{gap:8px}.buttons button{font-size:13px;padding:7px 13px;min-height:33px}.buttons button[aria-pressed=true]{background:#294a57;color:white}
+figure{margin:0;min-width:0}.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.frame{border-radius:var(--radius);overflow:hidden;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.frameHead{padding:14px 17px;gap:11px;font-size:17px;letter-spacing:-.02em;font-weight:680}
+.frameHead b,.videoLabels b{width:27px;height:27px;font:740 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:inline-grid;place-items:center;border-radius:9px;background:var(--mark);color:#10232a}
+.a{--mark:var(--a)}.b{--mark:var(--b)}.c{--mark:var(--c)}
+.shot{width:100%;overflow:hidden;display:block;aspect-ratio:1.105;position:relative;background:#769ab2;border-radius:0 0 var(--radius) var(--radius)}
+.shot>img{position:absolute;inset:auto 0 0;width:100%;display:block;transition:transform .32s;transform-origin:50% 83%}
+.closeFoot .shot>img{transform:scale(var(--magnify,1.51));transform-origin:var(--center,50%) 81%}
+.shot>span{position:absolute;right:12px;bottom:12px;border-radius:10px;background:#081c2cb3;color:white;padding:9px;opacity:0;line-height:0}.shot:hover>span,.shot:focus-visible>span{opacity:1}
+.controls{margin:16px 0 0;flex-wrap:wrap}.stages{display:flex;align-items:center;gap:4px;flex:1}.stages button{color:#bbd3dc;background:#152a35;min-width:41px;flex:1;font-variant-numeric:tabular-nums;border-radius:9px;padding:11px 0;font-size:14px;font-weight:620}
+.stages button:hover{background:#254653}.stages button[aria-pressed=true]{background:var(--b);color:#0b3130}.stages button:disabled{opacity:.45}
+.info{margin:16px 0 17px;min-height:53px;gap:13px;color:#ccdee3;line-height:1.5;font-size:15px}.info p{margin:0}.info svg{color:var(--b);width:22px;height:22px}.info strong{color:var(--b);font-weight:690}
+.pets{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}
+.pets button{display:grid;gap:0;width:100%;min-width:0;border-radius:13px;padding:3px 3px 7px;overflow:hidden;border:1px solid transparent;background:#132832;color:#c8d9dc;font-size:12px;line-height:1.3;font-weight:550}.pets img{width:100%;aspect-ratio:1.16;object-fit:cover;object-position:bottom;border-radius:9px;margin-bottom:7px}
+.pets button:hover{background:#24434e;color:white}.pets button[aria-pressed=true]{border-color:var(--b);color:var(--b);background:#163e3d;font-weight:700}
+[hidden]{display:none!important}.videoWrap{background:#122832;border-radius:var(--radius);overflow:hidden}.videoLabels{display:flex;align-items:center;justify-content:space-around;padding:12px 0;gap:0;font-weight:660}.videoLabels span{display:flex;justify-content:center;align-items:center;gap:9px;font-size:16px;flex:1}
+video{width:100%;display:block;aspect-ratio:3.375;object-fit:cover;cursor:pointer}.player{padding:12px 14px;line-height:1}.player .pause{background:var(--b);color:#102b2b;font-weight:700;min-width:93px}.player button{background:#203d48}.player input{flex:1;accent-color:var(--b);min-width:30px;cursor:pointer}.player span{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+aside{border-top:1px solid var(--line);margin-top:28px;padding-top:23px;display:grid;grid-template-columns:1fr 1fr;gap:35px}h2{font-weight:680;font-size:18px;margin:0 0 9px}aside p,footer{font-size:14px;line-height:1.65;color:var(--muted);margin:0}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:24px;flex-wrap:wrap}
+dialog{border:1px solid var(--line);padding:10px;background:#0e252f;color:var(--ink);max-width:96vw;border-radius:21px;width:min(92vw,82vh,900px);box-shadow:0 20px 80px #03141bcc}
+dialog::backdrop{background:#010c13cc;backdrop-filter:blur(8px)}.zoomBar{padding:3px 4px 11px;flex-wrap:wrap}.zoomBar h2{margin:0 0 0 7px}.detail img{display:block;width:100%;height:auto;border-radius:12px}.switch button{padding:6px 12px}
+@media(max-width:990px){.wrap{width:94%}.pets{grid-template-columns:repeat(6,minmax(0,1fr))}.pets img{max-height:82px;object-position:50% 86%}.stamp{display:none}.bar{margin:16px 0}.frameHead{padding:11px;font-size:15px;gap:7px}.frameHead b{width:24px;height:24px}.compare{gap:9px}.controls{gap:9px}.info{font-size:14px}}
+@media(max-width:720px){.wrap{padding:12px 0 28px}header{padding-bottom:11px;gap:7px}.logo{gap:5px;font-size:19px}.logo svg{width:26px}.tabs button{font-size:13px;padding:6px 12px;min-height:33px}.tabs button svg{display:none}.bar{flex-wrap:wrap;gap:11px}.petbar{width:100%;gap:10px}.petbar h1{flex:1;font-size:28px}.petbar .square{width:35px;height:35px}.bar .row{width:100%;justify-content:space-between;gap:4px}.buttons button{padding:6px 9px;min-height:33px}.frameHead{font-size:12px;padding:9px 5px;justify-content:center;gap:4px}.frameHead b,.videoLabels b{font-size:11px;width:17px;height:19px;border-radius:5px}.compare{gap:5px}.frame,.shot,.videoWrap{border-radius:11px}.shot{border-radius:0 0 11px 11px;aspect-ratio:1}.shot>span{display:none}.controls{margin:11px 0 0}.stages{gap:3px}.stages button{min-width:0;padding:12px 0;font-size:11px;border-radius:6px}.info{margin:12px 0;gap:9px}.info svg{display:none}.pets{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}.pets button{font-size:11px}.videoLabels{padding:9px 0}.videoLabels span{gap:4px;font-size:12px}.player{gap:6px;padding:8px}.player button,.player button.pause{min-width:45px;padding:8px;font-size:12px}.player span{font-size:12px}.player button svg{width:16px}.player .expand{min-width:29px}aside{grid-template-columns:1fr;gap:22px}.wide{display:none}.zoomBar h2{font-size:15px}.zoomBar{gap:6px}.switch button{min-height:32px}.square{width:33px;height:33px}.zoomBar .row{gap:6px}}
+@media(max-width:380px){.buttons button{font-size:12px;padding:6px}.frameHead{font-size:11px}.logo svg{display:none}.tabs button{padding:5px 9px}.videoLabels span{font-size:11px}.zoomBar .row{gap:4px}.switch button{padding:5px 9px}}
+.tabs button[aria-pressed=true],.switch button[aria-pressed=true]{color:#102b2b}
+.videoWrap:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.videoWrap:fullscreen video{min-height:0;max-height:calc(100vh - 124px);object-fit:contain}
+.approval{margin:21px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px}
+.approval strong{font-size:15px;letter-spacing:-.01em}.approval strong span{color:var(--b)}
+.approval .buttons button[aria-pressed=true]{background:var(--mark);color:#0d2330}
+.approval .buttons button{padding:7px 13px;min-width:40px}
+.approval .total{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto}
+.approval #copy{border:1px solid #375763;border-radius:11px;padding:11px 14px;color:var(--ink);font-weight:620}
+.note{background:#102731;display:block;border:1px solid var(--line);color:#cce2e9;border-radius:10px;padding:12px;width:100%;line-height:1.5;font-size:15px}
+.pets button{position:relative}.pets button[data-vote]::after{content:attr(data-vote);position:absolute;top:6px;right:6px;border-radius:7px;background:var(--mark);color:#0d2330;font-weight:800;padding:3px 6px;box-shadow:0 1px 3px #001b2955}
+@media(max-width:850px){.approval .buttons button{padding:7px 9px;min-width:36px}.approval .buttons button span{display:none}.approval{gap:8px}.approval #copy{font-size:13px}}
+@media(max-width:580px){.approval strong{width:calc(100% - 146px)}.approval .buttons{margin-left:auto}.approval .total{margin:0 auto 0 0;font-size:13px}.approval #copy{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><svg style="display:none" aria-hidden="true"><defs>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="motion" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/><path d="M3 7v10"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/><circle cx="15.5" cy="8.3" r="1.6"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+<div class="logo"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M18 1C17 9 3 16 3 24a15 15 0 0 0 30 0C33 16 20 9 18 1Z" stroke="#87f5da" fill="#153a3e" stroke-width="2.2"/><g fill="#8af7df" stroke="none"><ellipse cx="13.5" cy="23" rx="3.6" ry="4.6"/><ellipse cx="23" cy="23" rx="3.6" ry="4.6"/></g><g fill="#132f39" stroke="none"><circle cx="14.4" cy="22.5" r="1.7"/><circle cx="23.8" cy="22.5" r="1.7"/></g><path d="M15 30q3 2 6 0" stroke="#8af7df"/></svg>COghe<span class="stamp">Chân chất lỏng · Unity</span></div>
+<nav class="tabs" aria-label="Kiểu xem"><button id="still" aria-pressed="true"><svg><use href="#photo"/></svg>So sánh</button><button id="moving" aria-pressed="false"><svg><use href="#motion"/></svg>Chuyển động</button></nav>
+</header>
+<main>
+<div class="bar">
+<div class="petbar"><button class="square" id="left" aria-label="Dòng trước"><svg><use href="#prev"/></svg></button><button class="square" id="right" aria-label="Dòng sau"><svg><use href="#next"/></svg></button><h1 id="title">Mantis</h1><span class="count" id="count"></span></div>
+<div id="angles" class="row"><div class="buttons"><button id="front" aria-pressed="true">Chính diện</button><button id="side" aria-pressed="false">Góc nghiêng</button></div><div class="buttons"><button id="feet" aria-pressed="false"><svg><use href="#zoom"/></svg>Cận chân</button></div></div>
+<div class="row" id="filmMode" hidden><span class="tag">Home &nbsp; / &nbsp; E10</span><div class="buttons" id="speeds"><button data-speed="0.25">0,25×</button><button data-speed="0.5">0,5×</button><button data-speed="1" aria-pressed="true">1×</button></div></div>
+</div>
+<section id="photos" aria-label="Ba phương án">
+<div id="compare" class="compare"></div>
+<div class="controls"><div class="stages" id="stages" role="group" aria-label="Cấp tiến hoá"></div></div>
+</section>
+<section id="cinema" hidden>
+<div class="videoWrap" id="videoWrap">
+<div class="videoLabels" id="labels"></div>
+<video id="video" muted playsinline loop preload="none" aria-label="So sánh cùng một chuỗi động tác trong Home" disablepictureinpicture></video>
+<div class="player"><button class="pause" id="toggle">Phát</button><input type="range" min="0" max="151" step="1" value="0" id="scrub" aria-label="Tua theo khung hình"><span id="stamp">0,00 s</span><button id="landing">Tiếp đất</button><button class="expand" id="full" aria-label="Toàn màn hình"><svg><use href="#expand"/></svg></button></div>
+</div>
+</section>
+<div class="info"><svg><use href="#info"/></svg><p id="description" aria-live="polite"></p></div>
+<nav id="pets" class="pets" aria-label="Chọn dòng tiến hoá"></nav>
+<section class="approval" aria-label="Ghi chú riêng để duyệt, không thay đổi game">
+<strong>Chọn cho <span id="subject"></span></strong>
+<div class="buttons" id="vote" role="group" aria-label="Bấm lại để bỏ chọn"></div>
+<span class="total" id="total" aria-live="polite"></span>
+<button id="copy" disabled>Sao chép lựa chọn</button>
+<textarea class="note" id="note" hidden readonly aria-label="Kết quả lựa chọn"></textarea>
+</section>
+<aside>
+<section><h2>Điểm cần nhìn</h2><p>Ở E0 và E1, ba cột cùng giữ dáng sơ sinh. Từ E2, nhìn khoảng trống dưới bụng và mép chân ở góc nghiêng. Chọn <b>Chuyển động</b> rồi tua chậm để xem lúc chân thu lại và xoè ra trên sàn.</p></section>
+<section><h2>Gợi ý chọn dáng</h2><p>Ưu tiên B cho các dòng có chi rõ. Xem thêm C ở Eclipse, Manta và Watcher nếu muốn thân chảy xuống thấp. Riêng Swarm, A vẫn cho cảm giác lơ lửng rõ nhất.</p></section>
+</aside>
+</main>
+<footer><span>Bản thử macOS · 12 dòng · E0–E10 · Giữ nguyên bản chính</span><span><a href="COghe-contact.mp4">Clip so sánh</a>&nbsp; &nbsp; <a href="README.md">Kết quả kiểm tra</a></span></footer>
+</div>
+<dialog id="detail" class="detail"><div class="zoomBar"><h2 id="detailTitle"></h2><div class="row"><div class="switch" id="pick"><button>A</button><button>B</button><button>C</button></div><button class="square" id="hide" aria-label="Đóng"><svg><use href="#close"/></svg></button></div></div><img id="large" alt="Xem riêng một hình thái"></dialog>
+<script>
+const $=id=>document.getElementById(id), names=['Titan','Leviathan','Eclipse','Kraken','Mantis','Behemoth','Spectre','Stag','Watcher','Manta','Hydra','Swarm'];
+const tips=[
+'Hai nắm tay dồn trọng lượng xuống sàn. Ở B, mực chỉ tràn ra mép các đốt ngón tay. Ở C, cả bụng và bàn tay gần như liền một dải.',
+'Đoạn cong thấp nhất của thân chạm đất. B vẫn giữ đường uốn của đuôi, C cho cả thân chìm sát xuống.',
+'B kéo một nhánh mực xuống từ dưới cằm, vẫn chừa khoảng sáng giữa hai cánh. C hạ thấp đầu, cho mực loang thành vệt lớn hơn.',
+'Các xúc tu tì xuống thì loang ra. Đổi góc nghiêng để nhìn những xúc tu đang cuộn lên và phần chất lỏng nối ở giữa.',
+'B giữ khoảng trống dưới bụng và hai bàn chân riêng. C có thêm một điểm chạm ngay giữa bụng.',
+'Thân nặng khiến mực tràn ra dưới hai chân trước. Chuyển sang C để xem vệt mực chạy gần hết bề ngang của thân.',
+'Thân nghiêng theo chùm tua phía sau. Ở B, một tua kéo dài xuống sàn, phần còn lại vẫn đung đưa.',
+'Góc nghiêng cho thấy rõ bốn điểm tựa. Ở B, từng chân có mép mềm riêng. Sang C, các chân hoà vào bụng.',
+'B làm mềm chỗ bụng tiếp đất. C hạ mép xuống và nới rộng hai bên như một vệt mực.',
+'C hạ bụng sát sàn để đường cong từ hai cánh xuống thân liền hơn. B vẫn cho cảm giác đang lướt.',
+'B giữ độ cao của ba cổ và kéo mực ra phía trước. Ở C, phần bụng phủ rộng thêm về hai bên.',
+'Ở A, các cá thể nhỏ bay quanh một cơ thể lơ lửng. So với B và C, hãy nhìn khoảng sáng giữa thân chính và sàn.'];
+const labels=['Hiện tại','Bám gọn','Loang rộng'],letters=['A','B','C'],pad=x=>String(x).padStart(2,'0'),img=(i,s,v,a)=>a+'/p'+pad(i)+'-e'+pad(s)+'-'+v+'.webp';
+const init=new URLSearchParams(location.hash.slice(1));
+let line=names.indexOf(init.get('line')); if(line<0)line=4;
+let stage=init.has('e')&&/^(\d|10)$/.test(init.get('e'))?Number(init.get('e')):10;
+let angle=init.get('a')==='side'?'side':'front',foot=false,movie=false,active=1,speed=1;
+const player=$('video'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mark(el,pressed){el.setAttribute('aria-pressed',String(pressed))}
+function el(type,tag,content){const t=document.createElement(type);t.className=tag;t.innerHTML=content;return t}
+const saved=init.get('pick')||'';
+const choices=/^[ABC-]{12}$/.test(saved)?[...saved]:Array(12).fill('-');
+function url(){const newHash='#line='+names[line]+'&e='+stage+'&a='+angle+(movie?'&video=1':'')+(choices.some(x=>x!=='-')?'&pick='+choices.join(''):'');try{history.replaceState(null,'',newHash)}catch{}}
+function select(i){line=(i+names.length)%names.length;draw()}
+names.forEach((name,i)=>{
+ const btn=el('button','', '<img alt="" src="'+img(i,10,0,'front')+'"><span>'+name+'</span>');
+ btn.onclick=()=>select(i);$('pets').append(btn);
+});
+for(let i=0;i<=10;i++){
+ const s=el('button','','E'+i);
+ s.onclick=()=>{stage=i;draw()};$('stages').append(s)
+}
+labels.forEach((l,i)=>{
+ const key=letters[i],card=el('figure','frame '+key.toLowerCase(),'<figcaption class="frameHead"><b>'+key+'</b>'+l+'</figcaption><button class="shot" aria-label="Phóng to '+l+'"><img alt=""><span><svg><use href="#zoom"/></svg></span></button>');
+ card.querySelector('button').onclick=()=>show(i);$('compare').append(card);
+ $('labels').append(el('span',key.toLowerCase(),'<b>'+key+'</b>'+l))
+});
+function show(i){
+ active=i;
+ $('detailTitle').textContent=names[line]+' · E'+stage;
+ $('large').src=img(line,stage,i,angle);
+ $('large').alt=names[line]+' E'+stage+' · '+labels[i];
+ Array.from($('pick').children).forEach((b,j)=>mark(b,i===j));
+ if(!$('detail').open)$('detail').showModal()
+}
+Array.from($('pick').children).forEach((b,j)=>{b.onclick=()=>show(j);b.title=labels[j]});
+$('hide').onclick=()=>$('detail').close();
+$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
+$('left').onclick=()=>select(line-1);$('right').onclick=()=>select(line+1);
+$('front').onclick=()=>{angle='front';draw()};$('side').onclick=()=>{angle='side';draw()};
+$('feet').onclick=()=>{foot=!foot;draw()};
+function play(){player.playbackRate=speed;player.play().catch(()=>{})}
+function setMode(value){movie=value;draw()}
+$('still').onclick=()=>setMode(false);$('moving').onclick=()=>setMode(true);
+function flip(){if(player.paused)play();else player.pause()}
+$('toggle').onclick=flip;player.onclick=flip;
+player.onplay=()=>{$('toggle').textContent='Dừng'};
+player.onpause=()=>{$('toggle').textContent='Phát'};
+const sync=()=>{$('scrub').value=Math.min(151,Math.floor(player.currentTime*30));$('stamp').textContent=player.currentTime.toFixed(2).replace('.',',')+' s'};
+player.ontimeupdate=sync;
+$('scrub').oninput=e=>{player.pause();player.currentTime=Number(e.target.value)/30;sync()};
+$('landing').onclick=()=>{player.pause();player.currentTime=128/30;sync()};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('videoWrap').requestFullscreen)$('videoWrap').requestFullscreen().catch(()=>{});else player.webkitEnterFullscreen?.()};
+const rates=Array.from($('speeds').children);
+rates.forEach(b=>b.onclick=()=>{speed=Number(b.dataset.speed);rates.forEach(r=>mark(r,r===b));play()});
+labels.forEach((name,i)=>{
+ const key=letters[i],b=el('button',key.toLowerCase(),key+'<span> · '+name+'</span>');
+ b.setAttribute('aria-label',key+' · '+name);
+ b.onclick=()=>{choices[line]=choices[line]===key?'-':key;votes();url()};
+ $('vote').append(b)
+});
+function votes(){
+ $('subject').textContent=names[line];
+ const n=choices.filter(x=>x!=='-').length;
+ $('total').textContent=n+' / 12 dòng đã chọn';
+ $('copy').disabled=!n;$('copy').textContent='Sao chép lựa chọn';$('note').hidden=true;
+ Array.from($('vote').children).forEach((b,i)=>mark(b,choices[line]===letters[i]));
+ Array.from($('pets').children).forEach((b,i)=>{
+  const x=choices[i];
+  if(x==='-'){delete b.dataset.vote;b.style.removeProperty('--mark');b.setAttribute('aria-label',names[i]);return}
+  b.dataset.vote=x;b.style.setProperty('--mark','var(--'+x.toLowerCase()+')');b.setAttribute('aria-label',names[i]+' · Đã chọn '+x)
+ });
+}
+$('copy').onclick=async()=>{
+ const note=letters.map((key,i)=>{
+  const selected=names.filter((n,j)=>choices[j]===key);
+  return selected.length?key+' · '+labels[i]+' — '+selected.join(', '):''
+ }).filter(Boolean).join('\n');
+ try{await navigator.clipboard.writeText(note);$('copy').textContent='Đã sao chép'}
+ catch{$('note').value=note;$('note').hidden=false;$('note').select();$('copy').textContent='Chọn văn bản để sao chép'}
+};
+function draw(){
+ votes();
+ $('title').textContent=names[line];$('count').textContent=pad(line+1)+' / 12';
+ $('photos').hidden=movie;$('cinema').hidden=!movie;$('filmMode').hidden=!movie;$('angles').hidden=movie;
+ mark($('still'),!movie);mark($('moving'),movie);mark($('front'),angle==='front');mark($('side'),angle==='side');mark($('feet'),foot);
+ Array.from($('pets').children).forEach((b,i)=>mark(b,i===line));
+ Array.from($('stages').children).forEach((b,i)=>mark(b,i===stage));
+ $('compare').classList.toggle('closeFoot',foot);
+ $('compare').style.setProperty('--magnify',stage<=2?1.7:([0,4,5].includes(line)&&angle==='front'?1.14:line===6?1.4:1.49));
+ $('compare').style.setProperty('--center',line===6&&stage>2&&angle==='front'?'70%':'50%');
+ $('description').textContent=!movie&&stage<2?'E'+stage+' là mốc đối chiếu. Cả ba cột đều giữ nguyên hình dáng, màu và chất liệu ở cấp này.':!movie&&stage===2?'E2 vẫn mang dáng sơ sinh. Xem phần viền dưới bụng, sau đó chọn E3 để thấy các dòng bắt đầu tách rõ hình dáng.':tips[line];
+ if(movie){
+  const file='home/'+pad(line)+'.mp4';
+  if(player.getAttribute('src')!==file){player.src=file;player.load();player.currentTime=0}
+  if(!reduced)play();
+ }else{
+  player.pause();
+  document.querySelectorAll('.shot img').forEach((p,i)=>{p.src=img(line,stage,i,angle);p.alt=names[line]+' E'+stage+' · '+labels[i]})
+ }
+ url()
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='INPUT')return;
+ const d=$('detail').open;
+ const direct=letters.indexOf(e.key.toUpperCase());
+ if(direct>=0&&!movie){show(direct);return}
+ if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))return;
+ e.preventDefault();
+ if(d){show((active+(e.key==='ArrowLeft'||e.key==='ArrowDown'?2:1))%3);return}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')select(line+(e.key==='ArrowLeft'?-1:1));
+ else if(!movie){stage=Math.min(10,Math.max(0,stage+(e.key==='ArrowUp'?1:-1)));draw()}
+});
+movie=init.get('video')==='1';draw();
+</script></body></html>

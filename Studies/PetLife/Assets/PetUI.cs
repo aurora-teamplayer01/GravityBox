@@ -64,11 +64,11 @@ namespace AlienPet.Abyss
         }
         public Rect Content {get;private set;}
         public float BannerY {get;private set;}
-        public void Begin(bool reserveBanner=false){
+        public void Begin(bool reserveBanner=false,int pixels=0){
             var r=Screen.safeArea;
             // Reserve space before laying out either the camera or the HUD.
             // A 52-unit mock banner + a 16-unit non-interactive gutter.
-            if(reserveBanner)r.yMin+=68*Min(r.width/390f,r.height/912f);
+            if(reserveBanner)r.yMin+=pixels>0?pixels+16*Min(r.width/390f,r.height/912f):68*Min(r.width/390f,r.height/912f);
             Content=r;
             unit=Max(.05f,Min(r.width/390f,r.height/844f));
             ox=r.center.x-195*unit;oy=r.center.y+422*unit;

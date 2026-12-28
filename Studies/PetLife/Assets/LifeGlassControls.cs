@@ -9,6 +9,7 @@ namespace AlienPet.Abyss
         // restart through the HUD, then solve with the same paid attempt.
         int recordedStep=-1;
         int freeFrame;
+        float rimStart=-1;
         static string reloading;
         static int reloadStop,reloadBoost,reloadStars,reloadBugs;
         static int priorLaunches;
@@ -33,6 +34,21 @@ namespace AlienPet.Abyss
             var slime=campaign.Slime;
             if(campaign.Motion.GraphBuildCount!=0){StopSlimeProof("unexpected tap graph in launch room");return;}
             if(!slime||!circuit||campaign.Owner.Lost){StopSlimeProof("invalid glass room");return;}
+            if(qa.Contains("rim-") && campaign.Matter.EscapedCount>0 && Time.frameCount%15==0){
+                float distance=0;
+                int tail=0,disabled=0;
+                for(int i=0;i<32;i++){
+                    if(campaign.Matter.Escaped[i])continue;
+                    var b=campaign.Matter.Bodies[i];
+                    var d2=(b.position-campaign.Owner.Outlet.position).sqrMagnitude;
+                    if(d2>distance){distance=d2;tail=i;}
+                    if(!b.GetComponent<Collider>().enabled)disabled++;
+                }
+                var node=campaign.Matter.Bodies[tail];
+                Debug.Log($"PET_RIM t={clock:F2} escaped={campaign.Matter.EscapedCount} captured={disabled} tail={tail} pos={campaign.Owner.Outlet.InverseTransformPoint(node.position):F3} v={node.linearVelocity:F2}");
+                if(rimStart<0)rimStart=clock;
+                if(clock-rimStart>4){StopSlimeProof("partial outlet");return;}
+            }
             if(circuit.Free && qa.Contains("film-") && campaign.Matter.SimulationTime>.2f)
                 Shot($"frame-{freeFrame++:D4}");
             if(circuit.Free && qa.Contains("overview-") && campaign.Matter.SimulationTime<.82f){

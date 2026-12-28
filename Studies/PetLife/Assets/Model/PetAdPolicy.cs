@@ -5,7 +5,7 @@ using System.Text;
 
 namespace AlienPet.Abyss
 {
-    // Local demo only. This file holds neither store receipts nor consent. The
+    // Shared pacing ledger. This file holds neither store receipts nor consent. The
     // caller opts in each session and gates screens, tutorials and practice runs.
     internal sealed class PetAdPolicy
     {
@@ -33,13 +33,13 @@ namespace AlienPet.Abyss
             public int Kind,Pips;
         }
 
-        public PetAdPolicy(string directory,string seed){
+        public PetAdPolicy(string directory,string seed,bool play=false){
             if(directory==null)return; // QA without a filesystem
             if(string.IsNullOrEmpty(seed)){failed=true;return;}
             // The game seed never becomes a path component or leaves the device.
             using(var sha=SHA256.Create()){
                 string key=BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(seed)),0,12).Replace("-","");
-                path=Path.Combine(directory,"pet-ad-demo-"+key+"-");
+                path=Path.Combine(directory,(play?"pet-ad-play-":"pet-ad-demo-")+key+"-");
             }
             Load();
         }

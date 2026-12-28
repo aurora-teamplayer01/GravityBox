@@ -128,6 +128,10 @@ namespace AlienPet.Abyss
             if(page==Page.Slime){
                 Check(skill==1,"glass");
                 if(lesson==0){
+                    Check(d.Paced,"new journey uses the XP growth ladder");
+                    // Exercise the original three-drill route separately on
+                    // the same in-memory state a pre-v21 save would load.
+                    if(qa.EndsWith("-legacy"))d.Paced=false;
                     Check(contactTapped,"no automatic launch after film or Skip");
                     var s=campaign.Slime;
                     float high=campaign.Root.InverseTransformPoint(s.Centre()).y;
@@ -170,6 +174,15 @@ namespace AlienPet.Abyss
                     Shot("hungry");yield return null;
                     yield return Press(196,766);
                     Check(false,"kitchen transition");yield break;
+                }
+                if(lesson==4 && d.Paced){
+                    Check(d.Stage==1 && d.CampaignWins==4 && d.Wins==2 && d.Run==null &&
+                        m.Total==15 && !m.Unlocked(1,5) && !m.Ready && d.XP<m.Goal.XP,
+                        "first elective opens room 5 on E1 without auto-paying");
+                    for(int i=0;i<80;i++)yield return null;
+                    Shot("room-4");yield return null;
+                    for(int i=0;i<60*48;i++)yield return PilotGesture();
+                    Check(false,"room 5 timeout");yield break;
                 }
                 bool repeat=d.Stage==1;
                 Check(repeat?lesson==3&&d.Opening==8:lesson==d.Opening-1,"order");
@@ -280,6 +293,21 @@ namespace AlienPet.Abyss
                 yield return Press(252,764);
                 Check(false,"back to room 4");yield break;
             }
+            if(d.Paced && page==Page.Bonus && d.Run.Lesson==4){
+                Check(d.Stage==1 && d.Run.Won && d.Run.Campaign,"C5 saved win");
+                string fifth=d.Run.Id;
+                yield return null;
+                Check(page==Page.Win && d.Run==null && !m.Reward(id:fifth) &&
+                    d.CampaignWins==5 && d.XP==80 && m.LastCampaignXP==27 &&
+                    d.Wins==2 && m.Total==15 && !m.Unlocked(1,5) && !m.Ready,
+                    "room 5 on E1 grants XP once and needs training for room 6");
+                for(int i=0;i<67;i++)yield return null;
+                Shot("paid-c05");yield return null;
+                yield return Press(195,717);yield return Release(195,717);
+                Check(page==Page.Train && d.Stage==1 && m.CanTrain,"more training after room 5");
+                Debug.Log($"PET_CONTACT_PASS skip={skip} E1 drums C04 Smash Lab C05 train again E2 locked");
+                yield break;
+            }
             Check(page==Page.Bonus && d.Stage==1 && d.Run.Won && d.Run.Campaign && d.Run.Lesson==3,"C4 saved win");
             string campaignId=d.Run.Id;
             yield return null;
@@ -299,9 +327,15 @@ namespace AlienPet.Abyss
             Check(page==Page.Bonus&&d.Run.Arcade&&d.Run.Won,"Smash Lab win");
             for(int j=0;j<86;j++)yield return Press(195,690,j==0);
             yield return Release(195,690);
-            Check(page==Page.Win && d.Run==null && d.Wins==2 && d.TrainingWins==1 && d.XP==51,"one drill, two units");
+            Check(page==Page.Win && d.Run==null && d.Wins==2 && d.TrainingWins==1 && d.XP==(d.Paced?53:51),"one drill, two units");
             Check(m.Total==15 && d.Drops==12+OpeningDrops && d.Crystals==2 && d.Stats[0]==9,"training stats and resources");
             Shot("paid-1");yield return null;
+            if(d.Paced){
+                Check(E1RoomReady && NextStep()==Page.Map && m.NextCampaign==4 && !m.Ready &&
+                    m.Goal.Fresh==8 && m.Goal.XP==125,"next room, not a second evolution");
+                yield return Press(195,717);
+                Check(false,"launch room 5 after the first drill");yield break;
+            }
             yield return Press(195,717);yield return Release(195,717);
             for(int extra=0;extra<2;extra++){
                 Check(page==(extra==0?Page.Exercise:Page.Arcade) && skill==0 && d.Run==null,"next strength activity is free until first touch");

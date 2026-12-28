@@ -8,6 +8,7 @@ namespace AlienPet.Abyss
     // The shrinking halo is authoritative even if the speaker is muted.
     internal sealed class TentacleBeat : ReflexGame
     {
+        internal override float FootLift=>564-Y;
         int Direction=>Rank==0?Progress-1:
             Rank==1?(Progress%2==0?-1:1)*(Variant(0,2)==0?1:-1):
             Rank==2?Variant(Progress*2+Progress/3*2,3)-1:

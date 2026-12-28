@@ -68,7 +68,7 @@ namespace AlienPet.Abyss
         // training scores and current pigment are never changed by the viewer.
         int ViewedStage()=>page==Page.Album||page==Page.Portrait?album:page==Page.Reveal?
             Max(0,album-(clock<RevealAt?1:0)):d.Stage;
-        Lineage ViewedForm()=>d.Album[ViewedStage()].Body;
+        Lineage ViewedForm()=>page==Page.Dye && inkSpecimen!=null?inkSpecimen:d.Album[ViewedStage()].Body;
         Color ViewedTint(){
             if(page==Page.Dye && (inkReset || !inkDraft.Empty))return Color.clear;
             if(page==Page.Reveal && clock<RevealAt && !replay)return Pigment(d.PreviousDye);
@@ -106,10 +106,11 @@ namespace AlienPet.Abyss
             }
             var g=m.Goal;
             if(!showMoltDetails){MoltCard(g);return;}
-            py=FirstSteps?331:302;factor=FirstSteps?.73f:.65f;
+            bool early=FirstSteps&&!GrowAtE1;
+            py=early?331:302;factor=early?.73f:.65f;
             MoltLabels(g);
             StageBadge(85);
-            if(FirstSteps?EarlyGate(g):StandardGate(g))return;
+            if(early?EarlyGate(g):StandardGate(g))return;
             if(Button("Back to the egg",30,723,330,58,HoneyUI))showMoltDetails=false;
         }
 
@@ -124,8 +125,14 @@ namespace AlienPet.Abyss
             if(GoalRow("sun","Days together",d.PetDay,m.NextMoltDay,334,Lilac)){
                 Go(d.Recovery!=0?Page.Rest:Page.Sleep);return true;
             }
-            if(m.NeedsCampaign){
-                if(GoalRow("star","Campaign win",0,1,378,Gold)){CampaignMap();return true;}
+            if(d.Paced || m.NeedsCampaign){
+                int required=GrowAtE1?3:1;
+                int cleared=!m.NeedsCampaign?required:GrowAtE1?Clamp(m.NextCampaign-3,0,3):0;
+                if(GoalRow("star",GrowAtE1?"Rooms 4–6":"Campaign win",cleared,required,378,Gold)){
+                    if(GrowAtE1 && !E1RoomReady)Go(Page.Train);
+                    else CampaignMap();
+                    return true;
+                }
             }else if(GoalRow("pet","Level",d.Level,g.Level,378,Gold)){CampaignMap();return true;}
             if(GoalRow("heart","Needs at 60+",good,4,422,Peach)){CareFor(need);return true;}
             if(GoalRow("train","Training",m.Total,g.Total,466,Mint)){Go(Page.Train);return true;}
@@ -137,22 +144,35 @@ namespace AlienPet.Abyss
                 ui.Text(d.Stats[i]+" / "+g.Min,x+41,519,13,ok?Mint:White,true);
                 if(Hit(x,486,82,49)){ToSkill(i);return true;}
             }
-            if(GoalRow("star","Training units",d.Wins,g.Fresh,558,Gold)||
+            if(GoalRow("star",GrowAtE1?"Training wins":"Training units",GrowAtE1?d.TrainingWins:d.Wins,
+                       GrowAtE1?PetLifeModel.FirstDrills:g.Fresh,558,Gold)||
                GoalRow("drop","Drops cost",d.Drops,g.Drops,602,Mint)||
                GoalRow("crystal","Crystals cost",d.Crystals,g.Crystals,646,Lilac)){
                 Go(Page.Train);return true;
             }
+            if(d.Paced && GoalRow("star","Total XP",d.XP,g.XP,694,Gold)){
+                if(GrowAtE1 && !m.NeedsCampaign && m.FirstDrillsLeft>0)Go(Page.Train);
+                else if(m.GrowthRoom>=0)CampaignAction(m.GrowthRoom);
+                else Go(Page.Train);
+                return true;
+            }
             if(!m.Ready){
                 hold=0;drag=-1;
-                bool nextDay=!m.NeedsCampaign && d.PetDay<m.NextMoltDay && d.Level>=g.Level && d.Wins>=g.Fresh &&
+                if(GrowAtE1 && d.Recovery==0){
+                    var target=NextStep();
+                    if(Button(NextLabel(target),30,723,330,58,Mint))FollowStep(target);
+                    return true;
+                }
+                bool nextDay=!m.NeedsCampaign && d.PetDay<m.NextMoltDay && d.XP>=g.XP && d.Wins>=g.Fresh &&
                     m.Total>=g.Total && d.Stats[weak]>=g.Min && d.Drops>=g.Drops && d.Crystals>=g.Crystals;
+                bool play=(m.NeedsCampaign || d.XP<g.XP) && m.GrowthRoom>=0;
                 string hint=d.Recovery!=0?"Help me recover":nextDay?"Sleep to start a new day":good<4?"Care for me":
-                    (m.NeedsCampaign || d.XP<g.XP)?"Open campaign":d.Stats[weak]<g.Min?"Train "+skills[weak]:"Keep training";
+                    play?"Earn campaign XP":d.Stats[weak]<g.Min?"Train "+skills[weak]:"Keep training";
                 if(Button(hint,30,723,330,58,Mint)){
                     if(d.Recovery!=0)Go(Page.Rest);
                     else if(nextDay)Go(Page.Sleep);
                     else if(good<4)CareFor(need);
-                    else if(m.NeedsCampaign || d.XP<g.XP)CampaignMap();
+                    else if(play)CampaignAction(m.GrowthRoom);
                     else if(d.Stats[weak]<g.Min)ToSkill(weak);
                     else Go(Page.Train);
                 }

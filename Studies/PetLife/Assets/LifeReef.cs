@@ -151,7 +151,10 @@ namespace AlienPet.Abyss
         void EndDive(byte cause,bool restore=false){
             if(DiveLost)return;
             loss=cause;DivePanelY=0;
-            if(!restore)m.FailDive(cause);
+            if(!restore){
+                m.FailDive(cause);
+                MetricEnd(false,cause==1?"oxygen":cause==2?"fish":"laser");
+            }
             CancelInput();QuietTraining();
             if(!campaign.Owner.Paused)campaign.Owner.TogglePause();
             revivePad=AdAudience && m.CanRevive(d.Run?.Id)?FindRevivePad():-1;

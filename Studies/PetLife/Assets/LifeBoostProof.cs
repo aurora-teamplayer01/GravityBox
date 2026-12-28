@@ -17,7 +17,23 @@ namespace AlienPet.Abyss
             int fps=Time.captureFramerate;
             float Now()=>campaign.Matter.SimulationTime;
             Check(!powerOn && !oxygenOn && shields==0 && !checkpointOn && d.Run.Booster==0,"retry kept booster");
-            if(BoostRoom==5){
+            if(BoostRoom==41 && qa.Contains("edge-")){
+                int pad=circuit.Free.PowerPad;
+                bool miss=qa.Contains("miss-");
+                while(s.Launches==0)yield return PilotGesture();
+                for(int n=0;n<fps;n++){
+                    Check(!OnSupport(pad),"probe reached the original strip");
+                    yield return null;
+                }
+                Check(s.Anchored && powerOn==!miss && (d.Run.Booster&PowerSlot)==(miss?0:PowerSlot),
+                    "edge pickup at "+Lane+" power="+powerOn);
+                Check(!checkpointOn && shields==0 && circuit.Free.Mask==0 && laserIndex<0,"unrelated trigger");
+                // The independent flight pickup in the first chapter can
+                // catch a near pass, but a wider miss must still miss.
+                bool Swept(float height)=>BoostTouch(new(-.1f,height),new(.1f,height),Vector2.zero,FlightReach)<=1;
+                Check(Swept(.06f) && !Swept(.08f),"flight pickup radius");
+                Debug.Log($"PET_BOOST_EDGE_PASS C41 offset={Lane.x-circuit.Points[pad].x:F3} power={powerOn}");
+            }else if(BoostRoom==5){
                 while(s.Launches==0)yield return PilotGesture();
                 while(!s.Anchored || shields==0)yield return null;
                 for(int i=0;i<fps/3;i++)yield return null;

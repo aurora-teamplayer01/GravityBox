@@ -10,7 +10,7 @@ namespace AlienPet.Abyss
     // lab launch can access these files, and never the player's live save.
     public sealed partial class LifeGame
     {
-        enum AdPanel { None, Entry, Desk, Reset, Interstitial, Dismissed, Remove, Confirm, Boost, Video, Resume,
+        enum AdPanel { None, Privacy, Entry, Desk, Reset, Interstitial, Dismissed, Remove, Confirm, Boost, Video, Resume,
             Gift, Rewards, PreviewBoost, PreviewVideo }
         static bool AdLab;
         static PetAdPolicy ads;
@@ -51,9 +51,9 @@ namespace AlienPet.Abyss
             }else
 #endif
             m=new PetLifeModel(dir);
-            // Only the previous all-rooms sandbox had all 30 access bits set.
+            // Only the previous all-rooms sandboxes had every access bit set.
             // A hatchling playing the normal tutorial keeps its own gates.
-            if(m.Error==null && d.CampaignAccess==(1L<<30)-1)PetCampaignTrial.UnlockAll(d);
+            if(m.Error==null && (d.CampaignAccess==(1L<<30)-1 || d.CampaignAccess==(1L<<40)-1))PetCampaignTrial.UnlockAll(d);
             ads=new PetAdPolicy(dir,d.Seed);
             TickAdPolicy(0);
             if(!d.Intro && d.Age==3 && m.Error==null)adPanel=AdPanel.Entry;
@@ -74,11 +74,11 @@ namespace AlienPet.Abyss
 #endif
         }
 
-        bool AdAudience=>AdLab && ads!=null && ads.Adult && d.Age==3 && m.Error==null && !d.Guided && !m.PracticeOnly;
+        bool AdAudience=>Offers && ads!=null && ads.Adult && d.Age==3 && m.Error==null && !d.Guided && !m.PracticeOnly;
         bool CanWatchMolt=>CanOfferReward(RewardSlot.Molt);
-        bool CanWatchBoost=>AdAudience && !noFill && d.Run!=null &&
+        bool CanWatchBoost=>AdAudience && RewardAvailable && d.Run!=null &&
             (!FreeBoostAvailable || BoostRoom>=6) && ads.CanBoost(d.Run.Id);
-        bool FreeBoostAvailable=>AdLab && m.Error==null && ads.FreeCharge;
+        bool FreeBoostAvailable=>Offers && m.Error==null && ads.FreeCharge;
 
         bool ShowBanner {
             get {
@@ -103,13 +103,14 @@ namespace AlienPet.Abyss
                 _=>false
             };
             ads.Tick(d.Now,playing && !DiveLost && adPanel==AdPanel.None && !adBackground &&
-                (!campaign || !campaign.Owner.Paused)?elapsed:0,m.Error==null?d.Age:0);
+                (!campaign || !campaign.Owner.Paused)?elapsed:0,AudienceAge);
         }
 
         bool CloseAdTicket(bool refund=false){
             var run=d.Run;
             if(run==null)return true;
             if(!(refund?m.Refund(run.Id):m.Abandon(run.Id)))return false;
+            MetricExit(refund?"unavailable":"leave");
             ads?.EndTicket(run.Id);
             return true;
         }
@@ -117,24 +118,32 @@ namespace AlienPet.Abyss
         void RecordAdWin(PetRun run){
             pendingAd=receiptTicket=null;
             receiptDoubled=false;
-            if(!AdLab || run==null)return;
+            if(!Offers || run==null)return;
             if(run.Legacy || run.Original || m.PracticeOnly || d.Guided){
                 ads.EndTicket(run.Id);
                 return;
             }
             ads.Action();
-            bool ready=ads.Complete(run.Id,run.Campaign,run.Lesson,!noFill,run.Revived);
+            bool ready=ads.Complete(run.Id,run.Campaign,run.Lesson,InterAvailable,run.Revived);
             if(AdAudience && m.CanDoubleWin(run.Id))receiptTicket=run.Id;
-            if(ready && !noFill && AdAudience)pendingAd=run.Id;
+            if(ready && InterAvailable && AdAudience)pendingAd=run.Id;
         }
 
         // Store the user's navigation choice. Never restart a win callback or
         // re-run Reward when closing an ad or the one-time simulated purchase.
         void LeaveReceipt(Action following){
             string id=pendingAd;pendingAd=null;
-            if(id!=null && AdAudience && !noFill && (qa!=null || !adBackground) && ads.ShowInterstitial(id)){
+            if(id!=null && AdAudience && InterAvailable && (qa!=null || !adBackground)
+#if !PET_PLAY
+                && ads.ShowInterstitial(id)
+#endif
+            ){
                 afterAd=following;
                 music.Pause();OpenAdPanel(AdPanel.Interstitial);
+#if PET_PLAY
+                interTicket=id;
+                ShowNative(false);
+#endif
             }else following();
         }
 
@@ -160,7 +169,7 @@ namespace AlienPet.Abyss
         }
 
         void OpenBoostOffer(int kind,int pips,string title,string benefit){
-            if(!AdLab || !campaign || campaign.Owner.Paused || d.Run==null || d.Guided ||
+            if(!Offers || !campaign || campaign.Owner.Paused || d.Run==null || d.Guided ||
                 ads.Offered(d.Run.Id) || (!FreeBoostAvailable && !CanWatchBoost))return;
             if(!m.Save())return;
             upgradeRun=d.Run.Id;upgradeKind=kind;upgradePips=pips;
@@ -188,7 +197,11 @@ namespace AlienPet.Abyss
                     p=default;back=false;
                 }
             }else{p=default;back=false;adReleased=false;}
+#if PET_PLAY
+            DrawPlayPanel();
+#else
             DrawAdPanel();
+#endif
             ui.End();return true;
         }
     }

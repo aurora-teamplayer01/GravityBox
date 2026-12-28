@@ -8,6 +8,7 @@ namespace AlienPet.Abyss
     // Each shutter consumes the pose, including the frames of a burst.
     internal sealed class FreezeFlash : ReflexGame
     {
+        internal override float FootLift=>554-Y;
         const float HopPeriod=.63f;
         float age,hold,print,dance,landing;
         int origin,poseSide;

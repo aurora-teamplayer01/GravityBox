@@ -14,11 +14,13 @@ Shader "AlienPet/Abyss/Skin"
         _BaseColor ("Base liquid", Color) = (.022, .030, .035, 1)
         _BaseMetallic ("Base metallic", Range(0, 1)) = .20
         _BaseSmoothness ("Base smoothness", Range(0, 1)) = .68
-        [HideInInspector] _DstBlend ("Destination blend", Float) = 0
         [HideInInspector] _TintInk ("Legacy pigment", Vector) = (0,0,0,0)
         _DyeOn("Injected pigment", Float)=0
         _CareMark("Imprint, care, cleanliness, growth", Vector)=(0,0,0,0)
         _ExtraEyes("Eye arrangement (inherited, three, four, five)", Float)=0
+        [HideInInspector] _ApexLid("Mature eyelid", Vector)=(0,0,0,0)
+        [HideInInspector] _ApexIris("Mature iris", Vector)=(0,0,0,0)
+        [HideInInspector] _ApexCut("Mature lens shape", Vector)=(0,0,0,0)
     }
     SubShader
     {
@@ -28,7 +30,7 @@ Shader "AlienPet/Abyss/Skin"
             Name "Ink and ember"
             Tags {"LightMode"="SRPDefaultUnlit"}
             Cull Off
-            Blend One [_DstBlend]
+            Blend Off
             ZWrite On
             HLSLPROGRAM
             #pragma vertex vert
@@ -37,14 +39,14 @@ Shader "AlienPet/Abyss/Skin"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             float _AbyssMask;
             CBUFFER_START(UnityPerMaterial)
-                float _Kind;
+                float _Kind, _ElasticContact;
                 float _ExtraEyes;
                 float _Classic, _DyeOn, _PlayCoat, _Soil;
                 float4 _BaseColor, _TintInk;
-                float _DstBlend;
                 float _BaseMetallic, _BaseSmoothness;
                 float4 _Rinse, _Gaze, _JawCentre, _Hue, _Kin, _Morph, _PetFace, _PetMouth, _PetAccent;
                 float4 _CareMark;
+                float4 _ApexLid, _ApexIris, _ApexCut;
                 float _Flatten, _Opening, _Liquefy, _InkFold;
                 float4x4 _ToFace;
                 float4 _Species, _SatelliteA, _SatelliteB;
@@ -63,6 +65,13 @@ Shader "AlienPet/Abyss/Skin"
             };
             V vert(float3 p:POSITION,float3 normal:NORMAL,float2 uv:TEXCOORD0){
                 V v;
+                // The rim peels off after the upper mass. Apply the inverse transpose
+                // of this local vertical gradient to the normal so highlights stay smooth.
+                if (_ElasticContact>0. && p.y<.485) {
+                    float s=saturate((p.y-.005)/.48);
+                    p.y-=_ElasticContact*(1.-s*s*(3.-2.*s));
+                    normal.y/=1.+_ElasticContact*(6./.48)*s*(1.-s);
+                }
                 v.local=p;
                 v.p=mul(_ToFace,float4(p,1)).xyz;
                 v.w=TransformObjectToWorld(p);
@@ -325,8 +334,43 @@ Shader "AlienPet/Abyss/Skin"
                 return c+_Liquefy*(wet+sky*.28*panel);
             }
 
-            // Eyelids and smile stay in the skull frame. The irises remain
-            // round under the lids, so blinking never squashes the pupils.
+            // Care and surprise relax the brow. A closed eye keeps the same
+            // sleeping or smiling arc as the young form, including on a blink.
+            float huntingGaze(){
+                float relax=max(_PetFace.w,max(_PetMouth.z*1.15,_PetMouth.x*_PetMouth.w));
+                return _ApexLid.x*(1.-smoothstep(.10,.83,relax));
+            }
+            // Outward-facing coordinates, with the lower lid cupping the lens.
+            float lidField(float2 q){
+                float upper=q.y/max(.24,_ApexLid.w);
+                float lower=-q.y/max(.65,_ApexCut.y);
+                float x2=q.x*q.x;
+                return lerp(x2,x2*x2,_ApexCut.x)+max(upper,lower);
+            }
+            float3 hunterLens(float2 iris,float aa){
+                float3 tint=_ApexIris.rgb;
+                float r=length(iris*float2(1.,.92));
+                float height=saturate(.51-.65*iris.y);
+                float3 white=lerp(.16+.14*tint,.87+.12*tint,height);
+                float3 ring=tint*(.36+1.05*height);
+                ring+=float3(.46,.34,.16)*height*height*(1.-smoothstep(.32,.91,r));
+                // A dark limbal ring separates the coloured iris from the
+                // sclera. Use the same key-light direction on both sides.
+                ring*=1.-.94*smoothstep(.69-aa,.87+aa,r);
+                float width=_ApexIris.w*(1.-.19*saturate(_Gaze.z));
+                float taper=lerp(iris.y*iris.y,abs(iris.y),_ApexCut.w);
+                float slit=abs(iris.x)-width*(1.-_ApexCut.z*taper);
+                ring=lerp(float3(.002,.003,.006),ring,smoothstep(-aa,aa,slit));
+                float3 lens=lerp(ring,white,smoothstep(.89-aa,.94+aa,r));
+                lens+=tint*.49*bell((length(iris)-.61)*11.)*saturate(-iris.y*1.7);
+                return lens;
+            }
+            float catchlight(float2 iris,float aa,float hunt){
+                float2 key=lerp(float2(-.23,.31),float2(-.24,.15),hunt);
+                return 1.-smoothstep(lerp(.15,.08,hunt),lerp(.24,.185,hunt)+aa,length(iris-key));
+            }
+
+            // The iris travels independently under a closing lid.
             float3 specimenEyes(float3 skin,float2 p,float pixel){
                 float mature=_Morph.z;
                 bool single=mature>0. && _Morph.x==2.;
@@ -389,6 +433,13 @@ Shader "AlienPet/Abyss/Skin"
                 tall*=1.+(.14*focus-.059*mature*_Kin.z*(1.-.58*_PlayCoat))*(1.-satellite*.49);
                 float x=single?p.x:(abs(p.x)-offset);
                 slant=single?0.:slant*(1.-soft);
+                float hunt=huntingGaze();
+                UNITY_BRANCH
+                if(hunt>0.){
+                    span=lerp(span,_ApexLid.y,hunt);
+                    slant=lerp(slant,_ApexLid.z+.04*saturate(_Gaze.z),hunt);
+                    x-=.012*hunt;
+                }
                 float2 q=float2(x/span,(p.y-rise-slant*x)/tall);
                 float2 iris=q-float2(_Gaze.x*(single?1.:sign(p.x))*.34,_PetFace.y*.30);
                 iris.y+=.64*slant*x/tall;
@@ -400,6 +451,15 @@ Shader "AlienPet/Abyss/Skin"
                 q.y=lerp(q.y,arc,smoothstep(.06,.87,shut))/max(.095,1.-shut);
                 float d=dot(q,q)+((single||wide)?.045:.36-.12*_PlayCoat-.22*young)*abs(q.y*q.x);
                 float aa=clamp(pixel*(12.+5.*satellite),.052,.45);
+                UNITY_BRANCH
+                if(hunt>0.){
+                    d=lerp(d,lidField(q),hunt);
+                    // Both looks use one moving pupil and one key light. The
+                    // iris must not double during a blink or an affectionate look.
+                    float2 aim=float2(_Gaze.x*sign(p.x),_PetFace.y);
+                    float2 centre=float2(x+.018,p.y-rise+.024)/tall;
+                    iris=lerp(iris,(centre-aim*float2(.32,.19))/.72,hunt);
+                }
                 float3 irisColor=lerp(float3(.058,.91,.76),_Hue.rgb,.19+.2*mature);
                 irisColor=lerp(irisColor,_Hue.rgb,.4*satellite);
                 irisColor=lerp(irisColor,lerp(float3(.024,.72,.59),_PetAccent.rgb,.25+.2*satellite),_PlayCoat);
@@ -413,11 +473,16 @@ Shader "AlienPet/Abyss/Skin"
                 float3 color=lerp(lens,milk,smoothstep(.92-aa,.96+aa,pupil));
                 // Paired catchlights point toward the same light for both eyes.
                 iris.x*=single?1.:sign(p.x);
-                float lensLight=1.-smoothstep(.15,.24+aa,length(iris-float2(-.23,.31)));
-                color+=lensLight+float3(.62,.96,1.)*bell(length(iris-float2(.26,-.23))*8.)*.77;
+                UNITY_BRANCH
+                if(hunt>0.){
+                    color=lerp(color,hunterLens(iris,aa*.68),hunt);
+                    irisColor=lerp(irisColor,_ApexIris.rgb,hunt);
+                }
+                color+=catchlight(iris,aa,hunt)+float3(.62,.96,1.)*bell(length(iris-float2(.26,-.23))*8.)*(.77-.61*hunt);
                 float shadow=smoothstep(1.,1.52,d);
                 float3 paint=skin*lerp(.14,1.,shadow);
                 paint+=irisColor*(.045-.034*_PlayCoat)*bell((d-1.36)*2.2);
+                if(hunt>0.)paint+=irisColor*hunt*.13*bell((d-1.07)*3.3)*(1.-shut);
                 paint=lerp(paint,color,1.-smoothstep(.975-aa,1.+aa,d));
                 float curved=(1.-smoothstep(.06,.15+aa,abs(arc)))*(1.-smoothstep(.73,.93,abs(q.x)));
                 return lerp(paint,skin+float3(.45,1.,.92)*curved*(.58+.42*joy),smoothstep(.68,.96,shut));
@@ -521,6 +586,23 @@ Shader "AlienPet/Abyss/Skin"
                 float3 iris=lerp(.006+_Hue.rgb*.23,.97,smoothstep(radius*.50,radius*.66,pupil));
                 iris=lerp(iris,.006,1.-smoothstep(.29*radius,.4*radius,pupil));
                 iris+=bell(length(coord/radius+float2(.15,-.25))*5.);
+                UNITY_BRANCH
+                if(pos.w>0. && _ApexLid.x>0.){
+                    float hunt=huntingGaze();
+                    float2 lid=float2(abs(p.x)-eye,p.y)/radius;
+                    float2 aim=float2(_Gaze.x*sign(p.x),_PetFace.y);
+                    float2 pupilCoord=(lid+float2(.08,.13)-aim*float2(.26,.16))/.72;
+                    pupilCoord.x*=sign(p.x);
+                    lid.y=(lid.y-_ApexLid.z*lid.x*blink)/blink;
+                    float a=clamp(pixel/radius,.065,.45);
+                    white=lerp(white,1.-smoothstep(1.-a,1.+a,lidField(lid)),hunt);
+                    iris=lerp(iris,hunterLens(pupilCoord,a*.7)+catchlight(pupilCoord,a*.7,1.),hunt);
+                    float closed=smoothstep(.68,.96,_Gaze.y);
+                    float arch=p.y/radius-lerp(-.2,.28,_PetFace.w)*(1.-lid.x*lid.x);
+                    float curve=(1.-smoothstep(.07,.15+a,abs(arch)))*(1.-smoothstep(.73,.93,abs(lid.x)));
+                    white=lerp(white,curve,closed);
+                    iris=lerp(iris,float3(.45,1.,.92)*.65,closed);
+                }
                 paint=lerp(paint,iris,white);
                 if(pos.w>0.){
                     float grin=bell((q.y+.38-.69*p.x*p.x)*24.)*(1.-smoothstep(.24,.41,abs(p.x)));
@@ -530,7 +612,7 @@ Shader "AlienPet/Abyss/Skin"
             }
             // The same four material channels as the Play syringes. Keep
             // the lamp reflections and care markings on top of the pigment.
-            float3 injectedInk(float3 paint,V i,float3 n,float3 v,float pixel,inout float alpha){
+            float3 injectedInk(float3 paint,V i,float3 n,float3 v,float pixel){
                 float4 weights=i.dye;
                 float coverage=saturate(dot(weights,float4(1.,1.,1.,1.)));
                 if(coverage<.001)return paint;
@@ -565,10 +647,8 @@ Shader "AlienPet/Abyss/Skin"
                 float metal=.23+.63*smoothstep(-.16,-.02,r.y)+.46*bell((r.y+.37)*7.);
                 float3 lamp=lerp(1.,pigment*.9+.28,finish.x);
                 float3 coat=pigment*lerp(.27+.75*light,metal,finish.x)*(1.-.58*edge);
-                // Play's premultiplied clear inks retain wet highlights at
-                // the silhouette. The eyes and teeth are painted afterwards.
-                if(_DstBlend>0.)alpha=1.-coverage*finish.w*(1.-.7*edge)*(1.-smoothstep(.39,.96,_InkFold));
-                coat*=alpha;
+                // The twelve pigments tint an opaque liquid. The glass around
+                // the pet should never show through its eyes or cross its body.
                 coat+=accent*bell((r.y+.22*r.x-.7)*16.)*.15*finish.y;
                 coat+=pigment*finish.z*(.74+.18*sin(_Gaze.w*1.6));
                 UNITY_BRANCH
@@ -583,7 +663,10 @@ Shader "AlienPet/Abyss/Skin"
                     float glow=.67+.33*sin(_Gaze.w*2.4+seed*16.);
                     coat+=accent*fx.x*spark*glow*step(.63,seed)*4.*(1.-smoothstep(.016,.046,pixel));
                 }
-                float amount=1.-(1.-coverage)*(1.-coverage);
+                // Faster pickup at low doses. Use a smooth shoulder to keep
+                // the first droplet visible without flattening mixed colours.
+                float bare=1.-coverage;
+                float amount=1.-bare*bare*bare;
                 amount*=1.-smoothstep(.39,.96,_InkFold);
                 return lerp(paint,coat+paint*lamp*(.53+.47*finish.y),amount);
             }
@@ -597,12 +680,11 @@ Shader "AlienPet/Abyss/Skin"
                 if(_PetFace.x>.5){
                     float pixel=clamp(length(fwidth(i.p.xy))*.42,.004,.046);
                     float3 paint;
-                    float opacity=1.;
                     UNITY_BRANCH
                     if(_PlayCoat>.5)paint=classicInk(i,n,v,pixel);
                     else paint=specimen(i,n,v,pixel);
                     UNITY_BRANCH
-                    if(_DyeOn>.5)paint=injectedInk(paint,i,n,v,pixel,opacity);
+                    if(_DyeOn>.5)paint=injectedInk(paint,i,n,v,pixel);
                     else if(_TintInk.w>.5)paint+=_TintInk.rgb*(.21+.23*saturate(n.y));
                     UNITY_BRANCH
                     if(_Soil>.001){
@@ -634,7 +716,7 @@ Shader "AlienPet/Abyss/Skin"
                             +_Rinse.z*(.48*streak*streak+.3*rim+.45*spec));
                     }
                     UNITY_BRANCH
-                    if(_Classic>.5)return float4(max(classicFace(paint,i,pixel),0.),opacity);
+                    if(_Classic>.5)return float4(max(classicFace(paint,i,pixel),0.),1.);
                     float face=smoothstep(.21,.62,i.uv.x)*smoothstep(.028,.305,-i.p.z)
                         *(1.-smoothstep(.05,.67,_Liquefy))*(1.-smoothstep(.04,.27,_InkFold));
                     UNITY_BRANCH
@@ -648,7 +730,7 @@ Shader "AlienPet/Abyss/Skin"
                         extra=companion(extra,_SatelliteB,i.local,2.*pixel);
                         paint=lerp(paint,extra,smoothstep(.2,.62,-i.uv.x)*(1.-smoothstep(.01,.36,_Liquefy)));
                     }
-                    return float4(max(paint,0.),opacity);
+                    return float4(max(paint,0.),1.);
                 }
                 float2 uv=_Kind<.5 ? i.uv : lerp(i.w.xy*.36+i.w.z*.18, i.p.xy*.41+i.p.z*.1,i.uv.x)+.5;
                 float grain=noise(uv*float2(310,141))*.55+noise(uv*float2(125,66))*.45;

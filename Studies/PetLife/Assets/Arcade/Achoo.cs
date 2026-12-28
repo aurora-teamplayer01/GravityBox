@@ -8,6 +8,7 @@ namespace AlienPet.Abyss
     // ranks the first cloud clears a short opening before the second gust.
     internal sealed class Achoo : ReflexGame
     {
+        internal override float FootLift=>Deck-Y;
         enum Mode { Ready, Duck, Spring, Splat, Land }
         Mode mode;
         float age,release;

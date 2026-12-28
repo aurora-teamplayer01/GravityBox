@@ -177,7 +177,18 @@ namespace AlienPet.Abyss
             // Freeze repeat touches until both voices have finished.
             playWait=1.64f;
             double before=d.Need[3];
+#if PET_PLAY
+            bool guided=d.Opening==7;
+            int beforeDrops=d.Drops;
+#endif
             if(!m.Play(toy,lofts>=2,way<0))return;
+#if PET_PLAY
+            if(guided && d.Opening==8){
+                MetricDrops("tutorial",d.Drops-beforeDrops);
+                PetLive.Metrics.Event("tutorial_complete","campaign","pet_campaign");
+            }
+            MetricCare("toy");
+#endif
             int delta=RoundToInt((float)(d.Need[3]-before));
             Say(delta>0?"Together!   +"+delta+" Joy":"That was fun!","creature_happy");
         }

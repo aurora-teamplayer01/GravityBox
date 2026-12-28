@@ -45,6 +45,7 @@ namespace AlienPet.Abyss
             new(2.25f,.88f,.95f,-.24f,0xff6681), // Hydra
             new(1.63f,.92f,.91f,-.16f,0x8c88ff), // Swarm
         };
+        internal float FloorDrop {get;set;}
         public SpeciesBody(Lineage dna){
             d=dna;
             species=d.Species;

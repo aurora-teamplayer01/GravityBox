@@ -19,6 +19,9 @@ namespace AlienPet.Abyss
         // enters the guided track. 8 records the rooms earned there.
         public int Opening;
         public bool Guided=>Opening>0 && Opening<8;
+        // The modern campaign ladder starts with the v21 guided opening.
+        // Older households retain their original goals and unlocked rooms.
+        internal bool Paced;
         // Preserve goals and payments for profiles already past both opening molts.
         internal bool LegacyLadder;
         public double[] Need={45,45,90,45}, Credit=new double[4];

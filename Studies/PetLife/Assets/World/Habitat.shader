@@ -24,6 +24,7 @@ Shader "AlienPet/PetLife/Habitat"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Frame;  // elapsed, parallax, transformation, station
                 float4 _Mood;   // sun center, wash, asleep, yaw
+                float4 _WetFoot[4], _WetAxis;
                 float4 _Foot, _EarlierFoot;   // footprint xyz and scale
                 float4 _Layout; // half-screen and offset in portrait units
                 float4 _Orbit;  // sine, cosine, bearing in radians, extended bay
@@ -234,6 +235,20 @@ Shader "AlienPet/PetLife/Habitat"
                 surface*=1.-smear*(.15+.53*touch);
                 surface=lerp(surface,half3(.003,.011,.029),touch*shadow*.96);
                 surface+=tint*.060*bell((reach-1.33)*10)*touch;
+                // Soft local occlusion on porcelain. Move the penumbra out from under
+                // the centre of the body to the tips actually bearing its weight.
+                UNITY_BRANCH
+                if (_WetAxis.w > 0. && touch>0.) {
+                    float2 d=local;
+                    float2 foot=float2(dot(d,_WetAxis.xy),dot(d,float2(-_WetAxis.y,_WetAxis.x)));
+                    float pressure=0.;
+                    [unroll] for(int j=0;j<4;j++){
+                        float4 lobe=_WetFoot[j];
+                        float2 radial=(foot-lobe.xy)*lobe.zw;
+                        pressure=max(pressure,(1.-smoothstep(.36,1.35,dot(radial,radial)))*step(.0001,lobe.z));
+                    }
+                    surface=lerp(surface,half3(.002,.006,.015),pressure*touch*_WetAxis.w*.87);
+                }
                 if(_EarlierFoot.w>0.)
                 {
                     float2 then=q-_EarlierFoot.xz;

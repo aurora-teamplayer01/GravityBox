@@ -24,7 +24,17 @@ args.add_argument('--arcade-lab',action='store_true',help='Launch the four free 
 args.add_argument('--mini-lab',action='store_true',help='All Mini games on an isolated iPhone practice profile')
 args.add_argument('--campaign-lab',action='store_true',help='iPhone campaign and Agility trial, separate in-memory E4 pet')
 args.add_argument('--ad-lab',action='store_true',help='Local ad simulator with isolated saves, no SDK or payments')
+args.add_argument('--play',choices=['qa','internal','production'],help='Alien Pet Android: test-unit APK, test-unit AAB or live-unit AAB')
+args.add_argument('--side-by-side',action='store_true',help='Install the QA APK as Alien Pet Test, separate from the Play save')
+args.add_argument('--play-code',type=int,help='Google Play version code, required for bundles')
+args.add_argument('--play-version',default='2.0.0')
 opt=args.parse_args()
+if opt.side_by_side and (not opt.android or opt.play!='qa'):
+    args.error('--side-by-side is only for --android --play qa')
+if opt.play and (not opt.android or opt.ad_lab or opt.stage or opt.warm or opt.phone_bench or opt.evolution_lab or opt.training_lab or opt.arcade_lab or opt.mini_lab or opt.campaign_lab):
+    args.error('--play requires a full --android build without labs or instrumentation')
+if opt.play and opt.play!='qa' and (opt.play_code or 0)<=12:
+    args.error('Specify a new --play-code greater than the previous release (12)')
 if opt.ad_lab and (opt.stage or opt.warm or opt.phone_bench or opt.evolution_lab or opt.training_lab or opt.arcade_lab or opt.mini_lab or opt.campaign_lab):
     args.error('--ad-lab requires a full build without another preview')
 if opt.mini_lab and (not opt.ios or opt.warm or opt.stage or opt.evolution_lab or opt.training_lab or opt.arcade_lab or opt.campaign_lab):
@@ -44,6 +54,10 @@ if opt.phone_bench and (not opt.ios or opt.warm):
 target='Android' if opt.android else 'iOS' if opt.ios else 'StandaloneOSX'
 b.cache=root/'Artifacts'/('PetLifeUnity'+(target if target!='StandaloneOSX' else ''))
 b.output=root/'Builds/COghePetLife'/('COghe-arm64.apk' if opt.android else opt.ios_folder if opt.ios else 'COghe.app')
+if opt.play:
+    import pet_play
+    b.cache=root/'Artifacts'/('PetLifeUnitySideQA' if opt.side_by_side else 'PetLifeUnityPlay')
+    b.output=pet_play.output(root,opt)
 b.rooms=[1,5,6,13,4,11,18,16,17,20]
 b.app_name='COghe'
 version=(root/'ProjectSettings/ProjectVersion.txt').read_text().splitlines()[0].split()[-1]
@@ -214,12 +228,21 @@ env=dict(os.environ,ABYSS_OUTPUT=str(b.output),PET_TARGET=target,
          PET_MINI_LAB='1' if opt.mini_lab else '0',
          PET_TRAINING_LAB='1' if opt.training_lab else '0',
          PET_EVOLUTION_LAB='1' if opt.evolution_lab else '0')
+if opt.play:
+    pet_play.stage(root,b.cache,editor,env,opt)
 log=b.cache/('warm.log' if opt.warm else 'build.log')
-b.run_editor([editor,'-batchmode','-nographics','-quit','-projectPath',b.cache,'-buildTarget',target,
-            *method,'-logFile',log],env,log,True)
+try:
+    b.run_editor([editor,'-batchmode','-nographics','-quit','-projectPath',b.cache,'-buildTarget',target,
+                *method,'-logFile',log],env,log,True)
+finally:
+    if opt.play and opt.play!='qa':pet_play.scrub_signing(b.cache,env)
 if not opt.warm:
     if 'ABYSS_PLAY_OK' not in log.read_text() or not b.output.exists(): raise RuntimeError(f'Check {log}')
-    if opt.android:b.verify_android(b.output,tools,java,'house.suri.coghe.petlife')
+    if opt.play:
+        pet_play.verify(root,b.output,editor,opt)
+        if opt.side_by_side:
+            pet_play.verify_side_apk(b.output,tools,opt)
+    elif opt.android:b.verify_android(b.output,tools,java,'house.suri.coghe.petlife')
     if target=='StandaloneOSX':
         preview=b.output.parent/'COghe - Fresh Start.command'
         preview.write_text('''#!/bin/sh

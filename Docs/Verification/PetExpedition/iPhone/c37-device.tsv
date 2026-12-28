@@ -1,0 +1,10 @@
+trial	stage	stats	total	target_fps	pickups	play_frames	aid_frames	aid_used	launch_three_lit	centre_x_mm	centre_y_mm	seals	open	escaped	throws	completed	seconds
+again	4	2,2,12,2	18	60	0	1219	0	False	8	2728	747	3	True	0	15	False	21.079
+basic	4	2,2,12,2	18	60	0	829	0	False	7	2721	746	3	True	32	13	True	14.953
+live	4	6,102,12,6	126	60	3	828	0	False	7	2720	745	3	True	32	13	True	14.728
+minimum-slow	6	19,102,250,19	390	60	0	830	0	False	7	2706	747	3	True	32	13	True	14.758
+minimum	6	19,102,250,19	390	60	0	828	0	False	7	2706	747	3	True	32	13	True	14.727
+recover-repeat	4	2,2,12,2	18	60	0	1218	0	False	-	-	-	2	False	0	14	False	21.057
+recover	4	2,2,12,2	18	60	0	1218	0	False	-	-	-	2	False	0	14	False	21.068
+return	4	2,2,12,2	18	60	0	1217	0	False	9	2688	747	3	True	0	15	False	21.055
+sill	4	2,2,12,2	18	60	0	1218	0	False	-	-	-	2	False	0	15	False	21.063

@@ -8,6 +8,7 @@ namespace AlienPet.Abyss
     // including the one after a turbo tile, even on a long frame.
     internal sealed class SmashLab : PetArcade
     {
+        internal override float FootLift=>stage is Phase.Ready or Phase.Hit ? 0:20;
         enum Tile { Ice, Shield, Burst, Boost, Cracked, Spring }
         enum Phase { Ready, Drop, Hit, Bounce, Rise }
         enum Wave { Ice, Pair, Blast, Boost, Spark, Armor, Citadel }

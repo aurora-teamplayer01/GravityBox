@@ -51,7 +51,9 @@ namespace AlienPet.Abyss
             var plan=new FreePlan{Number=number};
             if(number<=20)plan.Draw(number);
             else if(number<=30)plan.DrawStorm(number);
-            else plan.DrawFlux(number);
+            else if(number<=40)plan.DrawFlux(number);
+            else plan.DrawTempo(number);
+            if(number>=30)plan.Expedition();
             return plan;
         }
         void Draw(int room){
@@ -225,10 +227,14 @@ namespace AlienPet.Abyss
                 var lo=p-V(0,0);var hi=V(Width,Height)-p;
                 float nearest=Mathf.Min(lo.x,lo.y,hi.x,hi.y);
                 foreach(var u in Units){
-                    if(u.Kind is Wind or Pole or Vortex or Rail or Gel)continue;
+                    if(u.Kind is Wind or Pole or Vortex or Rail or Gel or Sweep)continue;
                     Vector2 q=Quaternion.Euler(0,0,-u.Angle)*(p-u.Centre);
                     float d;
-                    if(u.Kind is Pin or Rotor)d=q.magnitude-.5f*u.Size.x;
+                    if(u.Kind is Pin or Rotor or Shuttle or Orbit){
+                        // Include the complete sweep, even before the first physics tick.
+                        d=new Vector2(Mathf.Max(0,Mathf.Abs(q.x)-Mathf.Abs(u.Travel.x)),
+                            Mathf.Max(0,Mathf.Abs(q.y)-Mathf.Abs(u.Travel.y))).magnitude-.5f*u.Size.x;
+                    }
                     else d=new Vector2(Mathf.Max(0,Mathf.Abs(q.x)-.5f*u.Size.x),
                                        Mathf.Max(0,Mathf.Abs(q.y)-.5f*u.Size.y)).magnitude;
                     nearest=Mathf.Min(nearest,d);
@@ -241,6 +247,7 @@ namespace AlienPet.Abyss
         }
 
         public void Install(GlassCircuit c,TankChamber t,List<VenomSurfacePatch> faces,Action<int,int,Vector2,int> pad){
+            if(Number>=41)CheckTempoTracks(c.Height);
             Backing(c.transform,(c.Height-.012f)*.5f);
             var f=c.Free=c.gameObject.AddComponent<FreeGlass>();
             f.Required=Locks;f.Units=Units.ToArray();
@@ -263,17 +270,17 @@ namespace AlienPet.Abyss
             Debug.Log("FREE_PLAN "+JsonUtility.ToJson(this));
             PhysicsMaterial slip=null;
             foreach(var u in Units){
-                if(u.Kind is Wind or Pole or Vortex or Rail or Gel)continue;
+                if(u.Kind is Wind or Pole or Vortex or Rail or Gel or Sweep)continue;
                 var tr=new GameObject(u.Kind.ToString()).transform;
                 tr.SetParent(c.transform,false);
                 tr.localPosition=u.Centre;
                 tr.localRotation=Quaternion.Euler(0,0,u.Angle);
-                bool smooth=u.Kind is Slick or Bounce or Pin or Belt or Spring or Rotor;
+                bool smooth=u.Kind is Slick or Bounce or Pin or Belt or Spring or Rotor or Shuttle or Orbit;
                 if(smooth && !slip){
                     slip=new PhysicsMaterial("Polished glass"){staticFriction=0,dynamicFriction=0,frictionCombine=PhysicsMaterialCombine.Minimum};
                     AssetDatabase.CreateAsset(slip,$"Assets/Playable/C{Number}Slip.asset");
                 }
-                if(u.Kind is Pin or Rotor){
+                if(u.Kind is Pin or Rotor or Shuttle or Orbit){
                     var drum=u.Drum=tr.gameObject.AddComponent<CapsuleCollider>();
                     drum.direction=2;
                     drum.radius=u.Size.x*.5f;

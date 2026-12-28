@@ -1,5 +1,9 @@
 # COghe Pet Life · Quảng cáo và trợ lực Campaign
 
+**Bản Android 2.0.0 (13)** · [Ảnh kiểm thử](../../../Docs/Verification/COghePetLife/Live/review.html) · [Cấu hình và kết quả](../../../Docs/Verification/COghePetLife/Live/README.md)
+
+Phạm vi Google Play hiện tại gồm 50 phòng, AdMob và Firebase. Chỉ bật từng dịch vụ khi người từ 18 tuổi chọn đồng ý. IAP tạm hoãn theo quyết định của chủ game, nên gói phát hành ẩn toàn bộ nút mua, khôi phục và đề nghị Remove Ads. Mô phỏng cũ vẫn dành riêng cho Ad Lab.
+
 **[Thiết kế Campaign C21–30 · Kho hình dạng](../../../Docs/LevelDesign/COghe/PetFoundry/README.md)** · [Duyệt từng phòng](../../../Docs/LevelDesign/COghe/PetFoundry/review.html) · [Booster miễn phí từ C03](../../../Docs/LevelDesign/COghe/PetFoundry/EARLY.md) · [XP tăng theo phòng, chơi lại nhận ⅓](../../../Docs/LevelDesign/COghe/PetFoundry/BALANCE.md). Đã có trong Pet Life. [Bản chơi và kiểm thử](../../../Docs/Verification/COghePetLife/Foundry/README.md) · [Cơ quan trong Unity](../../../Docs/LevelDesign/COghe/PetFoundry/MECHANISMS.md).
 
 ## Ad Lab hiện tại · 30 phòng

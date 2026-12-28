@@ -11,7 +11,10 @@ namespace AlienPet.Abyss
         string awardAmount,awardLevel;
         void PrepareAward(){
             awardShown=-1;
-            awardLevel="Level "+d.Level+"    ·    "+(m.NextLevelXP-d.XP)+" XP to go";
+            if(d.Paced && d.Stage<PetLifeModel.MaxStage){
+                GrowthLabels();
+                awardLevel="Lv "+d.Level+"   ·   "+growthLabel;
+            }else awardLevel="Level "+d.Level+"    ·    "+(m.NextLevelXP-d.XP)+" XP to go";
         }
 
         // A receipt, never a claim. The save is already committed before
@@ -50,10 +53,11 @@ namespace AlienPet.Abyss
             int shownLevel=PetLifeModel.LevelForXP(total);
             long low=PetLifeModel.FloorXP(shownLevel);
             long high=PetLifeModel.FloorXP(shownLevel+1);
-            float progress=Clamp01((total-low)/(float)(high-low));
+            float progress=d.Paced && d.Stage<PetLifeModel.MaxStage
+                ?Clamp01(total/(float)m.Goal.XP):Clamp01((total-low)/(float)(high-low));
             Meter(65,y+85,260,progress,AquaUI,10);
             if(amp>0)ui.Glow(65+260*progress,y+90,16,Alpha(White,.85f*amp));
-            ui.Text(levelUp && phase<.92f?"LEVEL UP!":awardLevel,195,y+(bonus?123:113),16,SignalUI,true);
+            ui.Text(levelUp && phase<.92f?"LEVEL UP!":awardLevel,195,y+(bonus?123:113),awardLevel.Length>31?14:16,SignalUI,true);
             if(!bonus && !m.PracticeOnly)ui.Text("Get all 3 stars for +3 Drops",195,y+139,13,HoneyUI,true);
             if(levelUp && phase>=.92f)ui.Icon("spark",57,y+122,16,HoneyUI);
             if(d.Reduced)return;
@@ -96,7 +100,7 @@ namespace AlienPet.Abyss
                 if(Button(RoomButton(next),37,687,316,60,HoneyUI)){LeaveReceipt(()=>CampaignAction(next));return;}
             }else{
                 Page target=Page.Train;
-                if(d.Stage<PetLifeModel.CampaignStage(next)){
+                if(d.Stage<m.RoomStage(next)){
                     var gate=m.Goal;
                     if(m.Ready)target=Page.Evolve;
                     else if(d.Wins>=gate.Fresh && m.Total>=gate.Total && d.Crystals>=gate.Crystals && d.Drops>=gate.Drops){
@@ -106,7 +110,7 @@ namespace AlienPet.Abyss
                         else if(d.PetDay<m.NextMoltDay)target=Page.Sleep;
                     }
                 }
-                int stage=PetLifeModel.CampaignStage(next);
+                int stage=m.RoomStage(next);
                 string hint=d.Stage<stage?"Evolve to E"+stage+" to open room "+ChapterNumbers[next]:
                     "Room "+ChapterNumbers[next]+"    ·    "+m.Total+" / "+m.CampaignMin(next)+" training points";
                 ui.Text(hint,195,669,14,LabelUI,true);
@@ -119,7 +123,7 @@ namespace AlienPet.Abyss
             if(Button("Campaign",37,757,316,53)||back)LeaveReceipt(CampaignMap);
         }
         void FollowCampaignTarget(Page target){
-            if(target==Page.Map && m.CampaignReplay>=0)CampaignAction(m.CampaignReplay);
+            if(target==Page.Map && m.GrowthRoom>=0)CampaignAction(m.GrowthRoom);
             else if(target==Page.Map)CampaignMap();
             else if(target==Page.Train)Go(Page.Train);
             else FollowStep(target);

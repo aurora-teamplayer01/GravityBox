@@ -145,7 +145,8 @@ namespace AlienPet.Abyss
                 float spread=1.35f+.12f*span+.125f*flare+.22f*Tilt;
                 float r=(.27f+.10f*Cos(j*1.67f+time*1.22f))*k;
                 var offset=new Vector3(spread*Cos(a),(1.19f-.12f*Tilt)*Sin(a)+.32f*Tilt*Cos(a),.45f*Cos(2*a))*k;
-                var p=head+offset;
+                // Keep satellites on their original path as the host settles.
+                var p=head+offset+Vector3.up*FloorDrop;
                 if(j<2)Companion(p,r,j==0?-1:1,true);
                 // The orbiters are miniature bodies, not luminous beads.
                 // Keep their cores in the birth coat. Only their tails light up.

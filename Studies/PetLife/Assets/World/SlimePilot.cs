@@ -88,7 +88,10 @@ namespace AlienPet.Abyss
             if(room!=lastFreeRoom){
                 lastFreeRoom=room;
                 string custom=System.Environment.GetEnvironmentVariable("PET_THROW");
-                recordedRoute=custom==null;
+                // Prefix a QA path with + to keep position-based corrections
+                // while testing a longer recording. Literal shots stay literal.
+                recordedRoute=custom==null || custom.StartsWith("+");
+                if(recordedRoute && custom!=null)custom=custom.Substring(1);
                 string path=custom??FreeReplay.Path(room);
                 freeInput=path.Split(new[]{' '},System.StringSplitOptions.RemoveEmptyEntries);
             }
@@ -110,17 +113,6 @@ namespace AlienPet.Abyss
                     return true;
                 }
             }
-            // In Sky Rail the launch pad is angled. A few centimetres of
-            // variation after emerging from the slits can send the body back
-            // off its edge. Aim again from the actual landing, not the wall.
-            if(recordedRoute && room==33 && c.Free.Mask==7 && launches>=10 && launches<20){
-                if(at.x>2.55f)shot=new Vector2(at.y>1.56f?-88:88,1);
-                else if(at.y<.25f && at.x>1.7f && at.x<2.1f)
-                    shot=new Vector2(at.x>1.90f?81:77,1);
-                else shot=new Vector2(0,1);
-                Debug.Log($"FREE_REAIM C33 n={launches} x={at.x:F3} y={at.y:F3} shot={shot}");
-                return true;
-            }
             int cracks=0;
             foreach(var u in c.Free.Units)if(u.Kind==FreeKind.Brittle)cracks=u.Hits;
             if(launches<freeInput.Length){
@@ -129,17 +121,64 @@ namespace AlienPet.Abyss
                 if(pair.Length>2){
                     // A landing just before the cycle wraps must wait for the
                     // next open window rather than flicking into a closed gate.
-                    float phase=Repeat(now+.1333f,room==20?2.7f:2.5f);
+                    float phase=Repeat(now+.1333f,pair.Length>4?Read(4):room==20?2.7f:2.5f);
                     if(phase<Read(2) || (pair.Length>3 && phase>Read(3)))return false;
                 }
                 shot=new Vector2(Read(0),Read(1));
-                // C40 can clear the brittle wall one flick earlier after a
-                // rotor bank. Take a short skim if already inside the wall.
-                if(recordedRoute && room==40 && launches>=10 && c.Free.Mask==7 && at.y<.1f){
-                    if(at.x<.62f)shot=new Vector2(0,.57f);
-                    else if(at.x<.9f)shot=new Vector2(180,.33f);
-                    else if(at.x<1.32f && cracks<2)shot=new Vector2(180,1);
+                // Aim into the return vent from the lip. A parasite slows
+                // this jump and shifts the landing closer to the wall.
+                if(recordedRoute && room==30 && launches==9 && at.y>1.076f)shot.x=68;
+                if(recordedRoute && room==30 && launches==11 && at.x>2.6f)
+                    shot.x=Clamp(90+(at.x-2.55f)*80,94,109);
+                if(recordedRoute && room==30 && launches==13 && at.y>2.40f)
+                    shot=new Vector2(Clamp(90+(at.x-1.965f)*85,79,108),1);
+                if(recordedRoute && room==35 && launches>=18 && at.x>2.5f){
+                    if(at.y>3.36f)shot=new Vector2(-40,.2f);
+                    else if(at.y<3.10f)shot=new Vector2(45,.52f);
                 }
+                if(recordedRoute && room==32 && launches==14 && at.x<.15f)
+                    shot=at.y<.2f?new Vector2(90,.75f):new Vector2(-91,.45f);
+                // C40: the rotor can deflect a return shot an entire
+                // ledge sideways. Re-aim along the floor to the next
+                // air stop, wait at the iris then climb the opposite wall.
+                if(recordedRoute && room==40 && c.Free.Mask==7 && launches>=10){
+                    if(at.x>1.23f && at.x<1.63f && at.y<.24f){
+                        float phase=Repeat(now+.1333f,2.5f);
+                        if(phase<1.24f || phase>1.58f)return false;
+                    }
+                    if(at.x<.08f && at.y>1.06f && at.y<1.52f){
+                        float phase=Repeat(now+.1333f,2.5f);
+                        if(phase<1.02f || phase>1.34f)return false;
+                    }
+                    if(at.x>.07f && at.y<.61f || at.x>.56f)
+                        shot=new Vector2(180,1);
+                    else if(at.y<1.75f)shot=new Vector2(89,1);
+                    else shot=new Vector2(at.y>2.08f?35:65,1);
+                }
+                if(recordedRoute && room==42 && launches>=11 && at.x<1 && at.y>2.45f && at.y<2.55f)
+                    shot=new Vector2(12,1);
+                if(recordedRoute && room==43 && launches==10 && at.x>1.85f)
+                    shot.x=Lerp(134,138.5f,InverseLerp(4.63f,4.69f,at.y));
+                // The wall can be reached from either the upper bank or the
+                // floor. Climb until level with the exit instead of counting jumps.
+                if(recordedRoute && room==46 && launches>=15 && at.x<.07f)
+                    shot=new Vector2(at.y<4.89f?92:at.y>5.27f?-120:115,1);
+                // The travelling updraft in Undertow may bank all the way
+                // through the seam. Only wait when still ahead of the iris.
+                if(recordedRoute && room==49 && launches>=10 && at.x<3.32f){
+                    if(at.x>1.4f && at.x<1.76f && at.y<.2f){
+                        float phase=Repeat(now+.1333f,2.5f);
+                        if(phase<1.45f || phase>1.65f)return false;
+                    }
+                    if(at.y>2.05f)shot=new Vector2(at.x>.22f?160:20,.15f);
+                    else if(at.x>.08f)shot=new Vector2(180,1);
+                    else if(at.y<.17f)shot=new Vector2(83,1);
+                    else shot=new Vector2(at.y<1.48f?90:71,1);
+                }
+                // From the last shutter, climb the frame, then bank towards
+                // the aperture. The moving vane sometimes holds a shot back.
+                if(recordedRoute && room==50 && launches>=21 && at.x>2.87f && at.y>4.6f)
+                    shot=at.y>5.65f?new Vector2(151,.26f):new Vector2(at.y>5.26f?117:88,1);
             }
             Debug.Log($"FREE_AT n={launches} x={at.x*1000:F0} y={at.y*1000:F0} mask={c.Free.Mask} bank={c.Free.Motion.BestChain} cracks={cracks} air={c.Tank.Breath:F2} t={now:F2}");
             if(launches<freeInput.Length)return true;
@@ -183,7 +222,13 @@ namespace AlienPet.Abyss
                 // Project the world endpoint through the current follow camera.
                 // Preserve all sixteen physics ticks of the original drag.
                 float fraction=Clamp01((now-pressed)*7.5f);
-                var point=ui.Local(view.WorldToScreenPoint(Vector3.Lerp(start,finish,fraction)));
+                var aim=Vector3.Lerp(start,finish,fraction);
+                // The hand stays on the screen if a gust carries the pet
+                // outside the held frame. Keep the original finger path.
+                if(lesson>=29 && circuit && circuit.Free &&
+                   slime.ToLane(ui.Pixel(195,422),out var anchor) && (anchor-start).sqrMagnitude>1e-8f)
+                    aim+=anchor-start;
+                var point=ui.Local(view.WorldToScreenPoint(aim));
                 var delta=point-cursor;
                 cursor=point;
                 if(fraction>=.9999f)

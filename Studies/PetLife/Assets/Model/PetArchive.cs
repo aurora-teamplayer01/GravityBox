@@ -12,13 +12,14 @@ namespace AlienPet.Abyss
         const int Magic=0x464c4743; // CGLF
         // Use the oldest layout that can represent this save. v19 expands
         // access to 64 bits and puts stars in each persistent room record.
-        const int Version=16, EggVersion=17, RewardVersion=18, ExpandedVersion=19;
-        const int LegacyRooms=30, DigestBytes=32, MaxBytes=16384;
+        const int Version=16, EggVersion=17, RewardVersion=18, ExpandedVersion=19, TempoVersion=20, BondVersion=21, GrowthVersion=22;
+        const int LegacyRooms=30, FluxRooms=40, DigestBytes=32, MaxBytes=16384;
         // Persistent Cxx IDs in display order. Never recycle an ID. The first
         // ten additionally keep their v1..v11 lesson slots as a compatibility check.
         static readonly byte[] RoomIds=new byte[PetLifeModel.CampaignLength]{
             1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,
-            21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40
+            21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,
+            41,42,43,44,45,46,47,48,49,50
         };
         const int LegacyTrainingCost=12, LegacySunBudget=40, Hour=3600;
         readonly string directory;
@@ -70,6 +71,7 @@ namespace AlienPet.Abyss
             if(!valid)throw new InvalidDataException("Invalid COghe save.");
         }
         static void Validate(PetState p){
+            Check(!p.Paced || (p.Opening>0 && !p.LegacyLadder));
             Check(p.Revision>0 && p.Now>=0 && p.LastCare<=p.Now && p.Born<=p.Now &&
                 (uint)p.Parasites<=3 && p.ExtraMeals>=0 && p.ExtraMeals<=PetLifeModel.MaxExtraMeals &&
                 p.Age>=0 && p.Age<=4 && (!p.Intro || (p.Age>0 && p.Born>=0)) &&
@@ -143,7 +145,7 @@ namespace AlienPet.Abyss
                 // it for backwards compatibility, never as a seal mask.
                 Check(r.AirStop==0 || (r.Campaign && r.Lesson>=10 &&
                     ((PetLifeModel.FreeLayout(r.Lesson) && r.AirStop>=128 && r.AirStop<176) ||
-                    ((r.Lesson>=15 || (r.Booster&32)!=0) && r.AirStop<=(r.Lesson<20?r.Lesson+5:r.Lesson<LegacyRooms?42:64)))));
+                    (r.Lesson<FluxRooms && (r.Lesson>=15 || (r.Booster&32)!=0) && r.AirStop<=(r.Lesson<20?r.Lesson+5:r.Lesson<LegacyRooms?42:64)))));
                 Check(!r.Revived || (r.Campaign && r.Lesson>=11));
                 if(r.Legacy && r.Skill==1)Check((uint)r.Lesson<PetLifeModel.FirstCampaignLength);
                 Check(r.EnergyCost==PetLifeModel.TrainingCost || r.EnergyCost==LegacyTrainingCost);
@@ -187,20 +189,21 @@ namespace AlienPet.Abyss
             }
             return page;
         }
-        static bool NeedsExpandedRoster(PetState p){
-            if(p.Rotation>=LegacyRooms || p.LastRevisit>=LegacyRooms || (p.CampaignAccess>>LegacyRooms)!=0 ||
-                (p.Run?.Campaign==true && p.Run.Lesson>=LegacyRooms))return true;
-            for(int i=LegacyRooms;i<RoomIds.Length;i++)
-                if(RoomIds[i]<=LegacyRooms || p.CampaignClears(i)!=0 || p.BestStars[i]!=0)return true;
+        static bool NeedsMoreRooms(PetState p,int capacity){
+            if(p.Rotation>=capacity || p.LastRevisit>=capacity || (p.CampaignAccess>>capacity)!=0 ||
+                (p.Run?.Campaign==true && p.Run.Lesson>=capacity))return true;
+            for(int i=capacity;i<RoomIds.Length;i++)
+                if(RoomIds[i]<=capacity || p.CampaignClears(i)!=0 || p.BestStars[i]!=0)return true;
             return false;
         }
         static byte[] Encode(PetState p){
             using(var mem=new MemoryStream(1536+p.Album.Count*360))
             using(var w=new BinaryWriter(mem)){
                 bool egg=p.Incubating || p.HatchReveal;
-                bool expanded=NeedsExpandedRoster(p);
+                bool expanded=p.Paced || NeedsMoreRooms(p,LegacyRooms);
+                bool tempo=p.Paced || expanded && NeedsMoreRooms(p,FluxRooms);
                 bool rewards=expanded || p.GiftDay>=0 || p.EnergyDay>=0 || p.Run?.Revived==true;
-                int format=expanded?ExpandedVersion:rewards?RewardVersion:egg?EggVersion:Version;
+                int format=p.Paced?GrowthVersion:tempo?TempoVersion:expanded?ExpandedVersion:rewards?RewardVersion:egg?EggVersion:Version;
                 w.Write(Magic);w.Write(format);w.Write(p.Revision);w.Write(p.Seed);
                 w.Write(p.Age);w.Write(p.Dye);w.Write(p.PreviousDye);
                 w.Write(p.Intro);w.Write(p.Sound);w.Write(p.Reduced);
@@ -247,7 +250,10 @@ namespace AlienPet.Abyss
                 w.Write((byte)p.Parasites);
                 w.Write(run?.SpentBugs??(byte)0);
                 w.Write(run?.Defeat??(byte)0);
-                int count=expanded?RoomIds.Length:LegacyRooms;
+                // Keep v19 until the first C41+ data. A distinct format makes a
+                // v19 reader protect the newer profile instead of treating the
+                // longer roster as damage and rolling back to an older slot.
+                int count=tempo?RoomIds.Length:expanded?FluxRooms:LegacyRooms;
                 if(!expanded){
                     ulong stars=0;
                     for(int i=0;i<count;i++)stars|=(ulong)p.BestStars[i]<<(2*(RoomIds[i]-1));
@@ -287,7 +293,7 @@ namespace AlienPet.Abyss
         static void ReadRooms(BinaryReader r,PetState p,int format){
             const int initial=PetLifeModel.FirstCampaignLength;
             int count=format>=12?r.ReadByte():initial;
-            int limit=format>=ExpandedVersion?RoomIds.Length:format>=15?LegacyRooms:20;
+            int limit=format>=TempoVersion?RoomIds.Length:format>=ExpandedVersion?FluxRooms:format>=15?LegacyRooms:20;
             Check(count>=initial && count<=limit);
             int rotation=p.Rotation,last=p.LastRevisit;
             long access=p.CampaignAccess;
@@ -371,7 +377,7 @@ namespace AlienPet.Abyss
             using(var r=new BinaryReader(mem)){
                 Check(r.ReadInt32()==Magic);
                 int format=r.ReadInt32();
-                if(format<1 || format>ExpandedVersion)throw new NotSupportedException("A newer COghe save requires a compatible game.");
+                if(format<1 || format>GrowthVersion)throw new NotSupportedException("A newer COghe save requires a compatible game.");
                 var p=new PetState();
                 p.Revision=r.ReadInt64();p.Seed=r.ReadString();
                 p.Age=r.ReadInt32();p.Dye=r.ReadInt32();p.PreviousDye=r.ReadInt32();
@@ -461,6 +467,18 @@ namespace AlienPet.Abyss
                     Check(!revived || p.Run!=null);
                     if(p.Run!=null)p.Run.Revived=revived;
                     egg=r.ReadBoolean();
+                }
+                p.Paced=format>=BondVersion;
+                if(format==BondVersion){
+                    // The retired v21 timer preceded both checkpoints and eggs.
+                    // Only the old format missed the seven E1 training payouts.
+                    double oldSeconds=r.ReadDouble();
+                    Check(oldSeconds>=0 && oldSeconds<=86400);
+                    if(p.Stage==1){
+                        Check(p.TrainingWins>=0 && p.XP>=0);
+                        p.XP+=Math.Min(p.TrainingWins,PetLifeModel.FirstDrills)*PetLifeModel.TrainingXP;
+                        PetLifeModel.UnlockFreeToys(p);
+                    }
                 }
                 // Optional checkpoint extension. Absence means start at the
                 // dock, including paid tickets from earlier v12 test builds.

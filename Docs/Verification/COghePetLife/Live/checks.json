@@ -1,0 +1,130 @@
+{
+  "version": "2.0.0",
+  "code": 13,
+  "package": "com.gravityboxlab.venom",
+  "aab_sha256": "76bc5af0b96d38788912ee96cd2793b26b643ff86e7e6430a6cc4d9dbf332ac4",
+  "qa_apk_sha256": "fc245faf3e30b37cad0e7a8141f776122015795ffe679320607d011d029eaccc",
+  "test_inventory": "Google demo units only",
+  "emulators": {
+    "11": [
+      "PASS child",
+      "PASS teen",
+      "PASS unknown",
+      "PASS off",
+      "PASS analytics",
+      "PASS adsonly",
+      "PASS revoke"
+    ],
+    "13": [
+      "PASS child",
+      "PASS teen",
+      "PASS unknown",
+      "PASS off",
+      "PASS analytics",
+      "PASS adsonly",
+      "PASS revoke"
+    ],
+    "16": [
+      "PASS child",
+      "PASS teen",
+      "PASS unknown",
+      "PASS off",
+      "PASS analytics",
+      "PASS adsonly",
+      "PASS revoke"
+    ]
+  },
+  "rewarded": {
+    "energy": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    },
+    "sleep": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    },
+    "molt": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    },
+    "training": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    },
+    "booster": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    },
+    "revive": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    },
+    "campaign": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    },
+    "gift": {
+      "earned_callback": 1,
+      "rewarded_earned": 1
+    }
+  },
+  "play_error_on_old_android_11": "20.18.17",
+  "play_verified_android_11": "26.49.34",
+  "early_dismissal_bonus": 0,
+  "interstitial_closed_and_advanced": true,
+  "firebase_android_11": {
+    "campaign": "pet_campaign",
+    "level_id": "pet_C04",
+    "sequence": [
+      "level_start",
+      "level_end",
+      "level_fail",
+      "level_retry",
+      "level_start",
+      "level_end",
+      "level_complete"
+    ],
+    "response": 204
+  },
+  "firebase_android_13": {
+    "campaign": "pet_campaign",
+    "level_id": "pet_C04",
+    "sequence": [
+      "level_start",
+      "level_end",
+      "level_fail",
+      "level_retry",
+      "level_start",
+      "level_end",
+      "level_complete"
+    ],
+    "response": 204
+  },
+  "ump_eea": {
+    "after_declining": false,
+    "after_opt_in": true,
+    "after_withdrawal": false,
+    "analytics": false
+  },
+  "automated_suites": [
+    "PetAdPolicy",
+    "PetCampaign",
+    "PetCareHistory",
+    "PetDays",
+    "PetGestures",
+    "PetGlassIntro",
+    "PetIncubation",
+    "PetInk",
+    "PetLife",
+    "PetPlay",
+    "PetRewards",
+    "PetTrainingEconomy"
+  ],
+  "local_upgrade": {
+    "source": "1.0.9 (12)",
+    "target": "2.0.0 (13)",
+    "retained_package_uid_and_install_time": true,
+    "local_apk_signing": "debug",
+    "play_distribution_tested": false
+  }
+}

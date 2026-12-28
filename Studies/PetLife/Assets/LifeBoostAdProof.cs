@@ -15,7 +15,7 @@ namespace AlienPet.Abyss
                 if(!campaign){
                     skill=1;lesson=qa.EndsWith("early-booster-ads")?3:qa.EndsWith("spring-booster-ads")?5:
                         qa.EndsWith("reserve-booster-ads")?7:qa.EndsWith("cargo-booster-ads")?8:qa.EndsWith("reactor-booster-ads")?9:
-                        qa.EndsWith("flux-booster-ads")?int.Parse(System.Environment.GetEnvironmentVariable("PET_ROOM"))-1:
+                        (qa.EndsWith("flux-booster-ads") || qa.EndsWith("tempo-booster-ads"))?int.Parse(System.Environment.GetEnvironmentVariable("PET_ROOM"))-1:
                         qa.EndsWith("aim-booster-ads")?10:qa.EndsWith("oxygen-booster-ads")?15:11;
                     // C06 and C10 follow a free upgrade. Only the ad ledger
                     // is primed, the room is played with regular touches.
@@ -39,7 +39,7 @@ namespace AlienPet.Abyss
         System.Collections.IEnumerator TryFieldOffer(){
             while(!offering && offerFrames<850)yield return PilotGesture();
             int stop=circuit.Free.PowerPad+1;
-            Check(offering && offerAid==Aid.Power && padNumber==stop && AtBoostRest(),"safe Flux power offer");
+            Check(offering && offerAid==Aid.Power && padNumber==stop && AtBoostRest(),"safe power offer");
             int seals=circuit.Free.Mask;
             int frame=offerFrames;
             while(adPanel==AdPanel.None){
@@ -50,7 +50,7 @@ namespace AlienPet.Abyss
             Check(duration>=89 && duration<=92 && padNumber==stop && circuit.Free.Mask==seals &&
                 adPanel==AdPanel.Boost && campaign.Owner.Paused && ads.DayVideos==0,
                 $"offer timing C{BoostRoom} pad {stop} after {duration} frames");
-            Shot("flux-offer");
+            Shot(lesson>=TempoStart?"tempo-offer":"flux-offer");
             yield return null;
             Debug.Log($"PET_BOOST_AD_PASS C{BoostRoom} Power stop={stop} frames={duration} no autoplay");
         }
